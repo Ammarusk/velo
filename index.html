@@ -13,9 +13,9 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.3.2 -->
-<meta name="velo-version" content="3.2">
-<script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#101a2b",1],emerald:["#10231f",1],burgundy:["#29151d",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs)})()</script>
+<!-- velo-version: 3000.3.3 -->
+<meta name="velo-version" content="3.3">
+<script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs)})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#060d21;--surface:#0a1531;--surface2:#0f1e42;--text:#e8ebf2;--dim:#9aa6c4;--border:#1b2b57;--accent:#c9a45c;--accent-soft:#2a2413;--on-accent:#1a1405;--teal:#2dd4bf;--teal-soft:#0d2f2b;--danger:#f87171;--danger-soft:#3a1620;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 16px rgba(0,0,0,.35);--hero-bg:#0a1531;--hero-text:#e8ebf2;--hero-dim:#aeb9d4;--hero-line:#1b2b57;--hero-chip:#0f1e42;--bar-track:#16244a;--deep-bg:#070f28;--deep-text:#e8ebf2;--deep-accent:#e3c888;--star-off:rgba(255,255,255,.22)}
@@ -1164,7 +1164,7 @@ button{transition:transform .15s ease}
 
 /* ---- selectable themes only (no light/dark mode): Midnight Gold default + fixed palettes ---- */
 :root{--deep-dim:#c9c4b8;--on-gold:#1a1405;--accent-shadow:rgba(169,143,95,.7);--splash-glow:rgba(214,188,139,.13)}
-:root[data-palette="navy"]{color-scheme:dark;--bg:#101a2b;--surface:#18263d;--surface2:#20314e;--text:#f2f5fa;--dim:#aebdd2;--border:#2b3d5c;
+:root[data-palette="navy"]{color-scheme:dark;--bg:#0f1725;--surface:#162134;--surface2:#1c2a42;--text:#f2f5fa;--dim:#aebdd2;--border:#27364f;
 --primary:#243856;--primary-soft:#20314e;--on-primary:#f2f5fa;--secondary:#b9c9df;--secondary-soft:rgba(185,201,223,.13);
 --accent:#b9c9df;--accent-soft:rgba(185,201,223,.14);--on-accent:#101a2b;--success:#82c7b2;--success-soft:#17332f;
 --warning:#e0b56f;--warning-soft:#342b18;--teal:#82c7b2;--teal-soft:#17332f;--danger:#eba49b;--danger-soft:#3a2028;
@@ -1178,7 +1178,7 @@ button{transition:transform .15s ease}
 --teal-grad:#2e7d68;--teal-edge:#256554;--teal-lip:#1d5244;--glow1:transparent;--glow2:transparent;--dia:transparent;--dot:transparent;
 --gold-grad:#b9c9df;--gold-edge:#8fa8c6;--gold-lip:#728bac;--on-gold:#101a2b;--accent-shadow:rgba(185,201,223,.45);--splash-glow:rgba(185,201,223,.13);
 --raised:0 12px 30px -18px rgba(0,0,0,.7);--raised-sm:0 6px 18px -12px rgba(0,0,0,.65);--sunken:inset 0 1px 4px rgba(0,0,0,.35)}
-:root[data-palette="emerald"]{color-scheme:dark;--bg:#10231f;--surface:#18302a;--surface2:#1f3b33;--text:#f3f0e4;--dim:#b2bcae;--border:#2d4a40;
+:root[data-palette="emerald"]{color-scheme:dark;--bg:#0f1e1a;--surface:#162a25;--surface2:#1c352e;--text:#f3f0e4;--dim:#b2bcae;--border:#29453c;
 --primary:#27473c;--primary-soft:#213c34;--on-primary:#f3f0e4;--secondary:#c5b078;--secondary-soft:rgba(197,176,120,.13);
 --accent:#c5b078;--accent-soft:rgba(197,176,120,.14);--on-accent:#17231b;--success:#8fc9ae;--success-soft:#1d352c;
 --warning:#dfb36b;--warning-soft:#352b17;--teal:#8fc9ae;--teal-soft:#1d352c;--danger:#eba49b;--danger-soft:#3a2422;
@@ -1192,7 +1192,7 @@ button{transition:transform .15s ease}
 --teal-grad:#2e7d68;--teal-edge:#256554;--teal-lip:#1d5244;--glow1:transparent;--glow2:transparent;--dia:transparent;--dot:transparent;
 --gold-grad:#c5b078;--gold-edge:#a8945f;--gold-lip:#87743f;--on-gold:#17231b;--accent-shadow:rgba(197,176,120,.5);--splash-glow:rgba(197,176,120,.13);
 --raised:0 12px 30px -18px rgba(0,0,0,.7);--raised-sm:0 6px 18px -12px rgba(0,0,0,.65);--sunken:inset 0 1px 4px rgba(0,0,0,.35)}
-:root[data-palette="burgundy"]{color-scheme:dark;--bg:#29151d;--surface:#35202a;--surface2:#402834;--text:#f7f0e6;--dim:#c4b0b4;--border:#513644;
+:root[data-palette="burgundy"]{color-scheme:dark;--bg:#23121a;--surface:#2e1b24;--surface2:#39242f;--text:#f7f0e6;--dim:#c4b0b4;--border:#4a303e;
 --primary:#4a2d3b;--primary-soft:#402834;--on-primary:#f7f0e6;--secondary:#d8c6a0;--secondary-soft:rgba(216,198,160,.13);
 --accent:#d8c6a0;--accent-soft:rgba(216,198,160,.14);--on-accent:#2a1a20;--success:#91c7ae;--success-soft:#22352d;
 --warning:#e3b978;--warning-soft:#3a2b1a;--teal:#91c7ae;--teal-soft:#22352d;--danger:#efa79d;--danger-soft:#42242b;
@@ -1678,6 +1678,48 @@ h2{margin:34px 2px 16px}
 @keyframes screenIn{from{opacity:.35;transform:translateX(-16px)}to{opacity:1;transform:none}}
 #app.screen-in{animation:screenIn .28s cubic-bezier(.22,.8,.32,1) both}
 @media(prefers-reduced-motion:reduce){#app.screen-in{animation:none}.speak{transition:none}}
+/* 3.3: no leftover colour strip under the floating nav — the old
+   nav:after fill (from the full-width bar) painted a surface-coloured
+   rectangle below the rounded nav; the themed page background now runs
+   clean to the bottom edge, matching the phone-button bar colour */
+nav:after{content:none;display:none}
+html,body{background-color:var(--bg)}
+/* ---- 3.3 smoothness: 120Hz-friendly scrolling & transitions ----
+   The expensive painters are gone from the scroll path:
+   - the themed gradient moves from background-attachment:fixed on body
+     (repainted every scroll frame in the WebView) to one fixed,
+     composited layer behind the content;
+   - backdrop-filter blur on the sticky top bar, floating nav and glass
+     level card (re-blurred every frame while scrolling) is replaced by
+     near-opaque themed surfaces that look the same at rest;
+   - card/nav shadows get a smaller blur radius, the recording pulse
+     animates transform instead of box-shadow, and screen transitions
+     are short transform/opacity only. No scroll handlers in JS, search
+     input is debounced, long rows already use content-visibility. */
+body{background:var(--bg);transition:none;touch-action:manipulation}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(95% 440px at 88% -270px,color-mix(in srgb,var(--gold) 30%,transparent),transparent 66%),
+  radial-gradient(85% 420px at 4% 126%,color-mix(in srgb,var(--teal) 20%,transparent),transparent 66%),
+  linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--surface2) 72%,var(--bg)) 24%,var(--bg) 54%,color-mix(in srgb,var(--deep-bg) 62%,var(--bg)) 86%,var(--bg) 100%);
+ transform:translateZ(0);will-change:transform}
+:root[data-palette="ivory"] body:before{background:
+  radial-gradient(95% 440px at 88% -270px,color-mix(in srgb,var(--gold) 42%,transparent),transparent 66%),
+  radial-gradient(85% 420px at 4% 126%,color-mix(in srgb,var(--teal) 16%,transparent),transparent 66%),
+  linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--surface2) 80%,var(--bg)) 24%,var(--bg) 54%,color-mix(in srgb,var(--gold) 20%,var(--bg)) 86%,var(--bg) 100%)}
+.qs,nav,.dash-level,.prof-level{-webkit-backdrop-filter:none;backdrop-filter:none}
+.qs{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+nav{background:color-mix(in srgb,var(--surface) 97%,transparent);
+ box-shadow:0 12px 28px -14px rgba(0,0,0,.5);will-change:transform}
+.dash-level,.prof-level{background:color-mix(in srgb,var(--surface) 90%,transparent)}
+:root{--card-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+:root[data-theme="light"]{--card-shadow:0 10px 24px -18px rgba(80,62,24,.34)}
+.ringwrap svg{filter:none}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes screenIn{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}
+#app.screen-in{animation-duration:.22s}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){#app.screen-in{animation:none}.mic.live{animation:none}}
 </style>
 </head>
 <body>
@@ -1935,10 +1977,10 @@ function cleanLessonResume(r){
    retry:!!r.quiz.retry,score:num(r.quiz.score,60),picked:numOrNull(r.quiz.picked)}}
  return out}
 var THEMES=[
- {id:"midnight",name:"Midnight Gold",desc:"الأساسي",bg:"#101113",surface:"#191a1d",accent:"#d6bc8b",dark:true},
- {id:"navy",name:"Royal Navy",desc:"كحلي ملكي",bg:"#101a2b",surface:"#18263d",accent:"#b9c9df",dark:true},
- {id:"emerald",name:"Emerald",desc:"زمردي",bg:"#10231f",surface:"#18302a",accent:"#c5b078",dark:true},
- {id:"burgundy",name:"Royal Burgundy",desc:"عنابي ملكي",bg:"#29151d",surface:"#35202a",accent:"#d8c6a0",dark:true},
+ {id:"midnight",name:"Midnight Gold",desc:"الأساسي",bg:"#111215",surface:"#1a1b1f",accent:"#d6bc8b",dark:true},
+ {id:"navy",name:"Royal Navy",desc:"كحلي ملكي",bg:"#0f1725",surface:"#162134",accent:"#b9c9df",dark:true},
+ {id:"emerald",name:"Emerald",desc:"زمردي",bg:"#0f1e1a",surface:"#162a25",accent:"#c5b078",dark:true},
+ {id:"burgundy",name:"Royal Burgundy",desc:"عنابي ملكي",bg:"#23121a",surface:"#2e1b24",accent:"#d8c6a0",dark:true},
  {id:"ivory",name:"Ivory Light",desc:"عاجي فاتح",bg:"#f5f2ea",surface:"#e3d5b8",accent:"#846c38",dark:false}];
 function currentTheme(){var id=S.settings.palette||"midnight";
  for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i];
@@ -1952,7 +1994,11 @@ function applyTheme(){var th=currentTheme(),r=document.documentElement,dark=isDa
  document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",bg)});
  var ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
  if(ab)ab.setAttribute("content",dark?"black-translucent":"default");
- r.style.background=bg;r.style.colorScheme=dark?"dark":"light"}
+ r.style.background=bg;r.style.colorScheme=dark?"dark":"light";
+ try{var nb=window.VeloNative;
+  if(nb&&typeof nb.setBarColors==="function")nb.setBarColors(bg)}catch(e){}}
+/* if the shell injects its bridge after load, re-apply so the bars match */
+window.addEventListener("pageshow",function(){applyTheme()});
 /* ---------- profile picture (saved in settings, editable in Settings) ---------- */
 function profilePhoto(){var p=S.settings.photo;
  return typeof p==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(p)?p:""}
@@ -2498,7 +2544,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="3.2";
+var APP_VERSION="3.3";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
