@@ -13,8 +13,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.2.7 -->
-<meta name="velo-version" content="2.7">
+<!-- velo-version: 3000.2.8 -->
+<meta name="velo-version" content="2.8">
 <script>(function(){var _p="midnight",_P={midnight:["#101113",1],navy:["#101a2b",1],emerald:["#10231f",1],burgundy:["#29151d",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light"})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1237,9 +1237,9 @@ button{transition:transform .15s ease}
 .theme-card{min-width:0;text-align:start;background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:10px;color:var(--text)}
 .theme-card:first-child{grid-column:1/-1}
 .theme-card.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--frame),var(--raised-sm)}
-.theme-preview{height:72px;border-radius:13px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(127,127,127,.28)}
+.theme-preview{height:72px;border-radius:13px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(127,127,127,.45);box-shadow:inset 0 0 0 1px rgba(127,127,127,.18)}
 .theme-card:first-child .theme-preview{height:62px}
-.theme-preview .tp-card{height:32px;border-radius:9px;display:flex;align-items:center;gap:8px;padding:0 9px}
+.theme-preview .tp-card{height:32px;border-radius:9px;display:flex;align-items:center;gap:8px;padding:0 9px;border:1px solid rgba(127,127,127,.35)}
 .theme-preview .tp-dot{flex:none;width:17px;height:17px;border-radius:50%}
 .theme-preview .tp-bar{height:5px;border-radius:99px;width:52%}
 .theme-preview .tp-line{height:5px;border-radius:99px;width:38%}
@@ -1247,6 +1247,14 @@ button{transition:transform .15s ease}
 .theme-name{display:block;font-weight:900;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
 .theme-desc{display:block;color:var(--dim);font-size:12.5px;font-weight:800;line-height:1.5;margin-top:1px}
 .theme-check{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--on-gold)}
+.pstep.open .pnode{background:var(--accent-soft);border-color:var(--edge-strong);color:var(--accent)}
+.statebadge.open{background:var(--accent-soft);color:var(--accent)}
+.place-band{font-size:56px;font-weight:900;line-height:1.1;color:var(--gold2)}
+.opt.sel,.btn.ghost.sel{border-color:var(--gold);background:var(--accent-soft);color:var(--text)}
+.place-sec{display:flex;align-items:center;gap:12px;text-align:start;padding:13px 2px;border-bottom:1px solid var(--hero-line)}
+.place-sec:last-child{border-bottom:0}
+.reading-passage{margin-top:13px;padding:15px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}
+.reading-passage .reading{margin:8px 0 0}
 /* profile picture: next to the name on Home, editable in Settings */
 .dash-ava-wrap{position:relative;flex:none}
 button.dash-ava,label.dash-ava{border:0;padding:0;cursor:pointer;font:inherit;overflow:hidden}
@@ -1487,7 +1495,7 @@ function cleanMap(m,fn){if(m==null)return {};if(!isPlainObj(m))return null;var o
  for(var i=0;i<ks.length;i++){var v=m[ks[i]];if(!isPlainObj(v))continue;var c=fn(ks[i],v);if(c)out[ks[i]]=c}
  return out}
 function sanitizeState(p){if(!isPlainObj(p))return null;
- var lessons=cleanMap(p.lessons,function(k,v){return{bestScore:cleanNum(v.bestScore,100000),stars:Math.min(3,cleanNum(v.stars,3)),completed:!!v.completed,attempts:cleanNum(v.attempts,100000),placed:!!v.placed}});
+ var lessons=cleanMap(p.lessons,function(k,v){if(v.placed&&!cleanNum(v.attempts,100000))return null;return{bestScore:cleanNum(v.bestScore,100000),stars:Math.min(3,cleanNum(v.stars,3)),completed:!!v.completed,attempts:cleanNum(v.attempts,100000),placed:!!v.placed}});
  var cards=cleanMap(p.cards,function(k,v){return{box:Math.min(10,cleanNum(v.box,10)),due:typeof v.due==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.due)?v.due:"",reviews:cleanNum(v.reviews,1000000)}});
  var activity=cleanMap(p.activity,function(k,v){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return null;
   return{points:cleanNum(v.points),lessons:cleanNum(v.lessons,100000),reviews:cleanNum(v.reviews,1000000),voice:cleanNum(v.voice,1000000)}});
@@ -1527,7 +1535,7 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
    genderAsked:!!st.genderAsked,
    photo:typeof st.photo==="string"&&st.photo.length<=200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(st.photo)?st.photo:"",
    photoUpdatedAt:cleanNum(st.photoUpdatedAt,9999999999999),reminder:(function(r){r=isPlainObj(r)?r:{};return{on:!!r.on,time:/^\d{2}:\d{2}$/.test(r.time||"")?r.time:"19:00",at:cleanNum(r.at,9999999999999)}})(st.reminder),offline:(function(o){o=isPlainObj(o)?o:{};function lv(a){return Array.isArray(a)?a.filter(function(x){return /^[A-C][12]$/.test(x)}).slice(0,6):[]}return{en:lv(o.en),de:lv(o.de)}})(st.offline)};
- return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,placement:(function(pl){pl=isPlainObj(pl)?pl:{};function one(x){if(!isPlainObj(x))return null;return{level:/^[A-C][12]$/.test(x.level)?x.level:"A1",date:typeof x.date==="string"?x.date.slice(0,10):"",score:cleanNum(x.score,100000),total:cleanNum(x.total,100000),skipped:!!x.skipped}}return{en:one(pl.en),de:one(pl.de)}})(p.placement),hearts:(function(hh){hh=isPlainObj(hh)?hh:{};return{date:/^\d{4}-\d{2}-\d{2}$/.test(hh.date||"")?hh.date:"",left:Math.min(5,cleanNum(hh.left,5))}})(p.hearts),dailyDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={score:cleanNum(m[k].score,1000),total:cleanNum(m[k].total,1000)}});return out})(p.dailyDone),reviewDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={count:cleanNum(m[k].count,10000),known:cleanNum(m[k].known,10000)}});return out})(p.reviewDone),weeklyClaim:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,200).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.weeklyClaim),certs:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,24).forEach(function(k){if(/^(en|de):[A-C][12]$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.certs),friends:(Array.isArray(p.friends)?p.friends:[]).filter(isPlainObj).slice(0,50).map(function(f){return{name:typeof f.name==="string"?f.name.slice(0,24):"",week:typeof f.week==="string"?f.week.slice(0,10):"",points:cleanNum(f.points,1000000),streak:cleanNum(f.streak,10000),level:/^[A-C][12]$/.test(f.level)?f.level:"A1",lang:f.lang==="de"?"de":"en",added:typeof f.added==="string"?f.added.slice(0,10):""}}).filter(function(f){return f.name}),lastRemind:typeof p.lastRemind==="string"?p.lastRemind.slice(0,10):"",
+ return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,placement:(function(pl){pl=isPlainObj(pl)?pl:{};function one(x){if(!isPlainObj(x))return null;if(x.v!==2&&!x.skipped&&x.level&&x.level!=="A1")return null;function band(v){v=Number(v);return isFinite(v)?Math.max(0,Math.min(9,Math.round(v*2)/2)):0}var sec=isPlainObj(x.sections)?x.sections:{};return{level:/^[A-C][12]$/.test(x.level)?x.level:"A1",date:typeof x.date==="string"?x.date.slice(0,10):"",score:cleanNum(x.score,100000),total:cleanNum(x.total,100000),skipped:!!x.skipped,v:x.v===2?2:1,band:band(x.band),sections:{listening:band(sec.listening),reading:band(sec.reading),use:band(sec.use)}}}return{en:one(pl.en),de:one(pl.de)}})(p.placement),hearts:(function(hh){hh=isPlainObj(hh)?hh:{};return{date:/^\d{4}-\d{2}-\d{2}$/.test(hh.date||"")?hh.date:"",left:Math.min(5,cleanNum(hh.left,5))}})(p.hearts),dailyDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={score:cleanNum(m[k].score,1000),total:cleanNum(m[k].total,1000)}});return out})(p.dailyDone),reviewDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={count:cleanNum(m[k].count,10000),known:cleanNum(m[k].known,10000)}});return out})(p.reviewDone),weeklyClaim:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,200).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.weeklyClaim),certs:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,24).forEach(function(k){if(/^(en|de):[A-C][12]$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.certs),friends:(Array.isArray(p.friends)?p.friends:[]).filter(isPlainObj).slice(0,50).map(function(f){return{name:typeof f.name==="string"?f.name.slice(0,24):"",week:typeof f.week==="string"?f.week.slice(0,10):"",points:cleanNum(f.points,1000000),streak:cleanNum(f.streak,10000),level:/^[A-C][12]$/.test(f.level)?f.level:"A1",lang:f.lang==="de"?"de":"en",added:typeof f.added==="string"?f.added.slice(0,10):""}}).filter(function(f){return f.name}),lastRemind:typeof p.lastRemind==="string"?p.lastRemind.slice(0,10):"",
   totalPoints:cleanNum(p.totalPoints),voiceCount:cleanNum(p.voiceCount),
   seenBadges:Array.isArray(p.seenBadges)?p.seenBadges.filter(function(x){return typeof x==="string"}).slice(0,200):null,
   goalBonusDate:typeof p.goalBonusDate==="string"?p.goalBonusDate.slice(0,10):"",
@@ -1543,7 +1551,7 @@ var THEMES=[
  {id:"navy",name:"Royal Navy",desc:"كحلي ملكي",bg:"#101a2b",surface:"#18263d",accent:"#b9c9df",dark:true},
  {id:"emerald",name:"Emerald",desc:"زمردي",bg:"#10231f",surface:"#18302a",accent:"#c5b078",dark:true},
  {id:"burgundy",name:"Royal Burgundy",desc:"عنابي ملكي",bg:"#29151d",surface:"#35202a",accent:"#d8c6a0",dark:true},
- {id:"ivory",name:"Ivory Light",desc:"عاجي فاتح",bg:"#f5f2ea",surface:"#fcf9f1",accent:"#a78d55",dark:false}];
+ {id:"ivory",name:"Ivory Light",desc:"عاجي فاتح",bg:"#f5f2ea",surface:"#e3d5b8",accent:"#846c38",dark:false}];
 function currentTheme(){var id=S.settings.palette||"midnight";
  for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i];
  return THEMES[0]}
@@ -1730,8 +1738,17 @@ function activeDay(d){var a=S.activity[d];return !!a&&(a.points>0||a.reviews>0||
 function lessonDone(id){var r=S.lessons[id];return !!(r&&r.completed)}
 function completedCount(){return LESSONS.filter(function(l){return lessonDone(l.id)}).length}
 function totalStars(){return LESSONS.reduce(function(s,l){return s+((S.lessons[l.id]||{}).stars||0)},0)}
-function nextLesson(){for(var i=0;i<LESSONS.length;i++)if(!lessonDone(LESSONS[i].id))return LESSONS[i];return null}
-function currentLevel(){var n=nextLesson();return n?n.level:LEVELS[LEVELS.length-1][0]}
+function placementFloorIdx(){var rec=S.placement&&S.placement[typeof LANG==="function"?LANG():"en"];
+ if(rec&&rec.v===2&&!rec.skipped&&/^[A-C][12]$/.test(rec.level||""))
+  for(var i=0;i<LEVELS.length;i++)if(LEVELS[i][0]===rec.level)return i;
+ return -1}
+function nextLesson(){var f=placementFloorIdx(),i;
+ for(i=0;i<LESSONS.length;i++)
+  if(!lessonDone(LESSONS[i].id)&&levelIdx(LESSONS[i].level)>=f)return LESSONS[i];
+ for(i=0;i<LESSONS.length;i++)if(!lessonDone(LESSONS[i].id))return LESSONS[i];
+ return null}
+function currentLevel(){var n=nextLesson(),idx=n?levelIdx(n.level):LEVELS.length-1;
+ var f=placementFloorIdx();if(f>idx)idx=f;return LEVELS[idx][0]}
 function dueCards(){var t=todayStr();return CARDS.filter(function(c){var s=S.cards[c.id];return !levelLocked(c.level)&&s&&s.due<=t})}
 function newCards(){return CARDS.filter(function(c){return !levelLocked(c.level)&&!S.cards[c.id]})}
 function starsHtml(v,sz){var h='<span class="stars" role="img" aria-label="'+v+' من 3 نجوم">';for(var i=1;i<=3;i++)h+='<span class="'+(i<=v?"on":"off")+'">'+icon("star",sz||15)+"</span>";return h+"</span>"}
@@ -1825,7 +1842,9 @@ var AUDIO_INDEX={"a0000":[0,0.0,2.8],"a0001":[0,3.15,2.475],"a0002":[0,5.975,1.0
      from the real position, so a stall can never cut the tail either */
 var spriteEls={},curAudio=null,activeAudioFin=null;
 function spriteEl(n){var a=spriteEls[n];
- if(!a){a=new Audio();a.preload="auto";a.src=(window.__veloSpriteBlob&&window.__veloSpriteBlob[n])||"assets/audio/sprite"+n+".ogg";spriteEls[n]=a}
+ var blob=window.__veloSpriteBlob&&window.__veloSpriteBlob[n];
+ if(!a){a=new Audio();a.preload="auto";a.src=blob||"assets/audio/sprite"+n+".ogg";spriteEls[n]=a}
+ else if(blob&&a.paused&&a.src!==blob)a.src=blob;
  return a}
 function preloadRecorded(text,variant){var f=recordedFor(text,variant),seg=f&&AUDIO_INDEX[f];
  if(seg)spriteEl(seg[0])}
@@ -2054,7 +2073,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="2.7";
+var APP_VERSION="2.8";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -2280,12 +2299,13 @@ function viewHome(){
  return h}
 /* ---------- lessons list ---------- */
 function lessonState(l,nxIdx){if(lessonDone(l.id))return"done";if(nxIdx<0)return"done";
- var i=LESSONS.indexOf(l);return i===nxIdx?"cur":i===nxIdx+1?"upcoming":"locked"}
+ var i=LESSONS.indexOf(l);
+ return i===nxIdx?"cur":i<nxIdx?"open":i===nxIdx+1?"upcoming":"locked"}
 function lessonRow(l,nxIdx){var r=S.lessons[l.id],st=lessonState(l,nxIdx);
  var node=st==="done"?icon("check",20):st==="cur"?icon("play",18):st==="locked"?icon("lock",18):'<span dir="ltr">'+l.level+'</span>';
- var badge=st==="done"?'<span class="statebadge done">مكتمل</span>':st==="cur"?'<span class="statebadge cur">التالي</span>':st==="upcoming"?'<span class="statebadge">قادم</span>':'<span class="statebadge">مقفل</span>';
+ var badge=st==="done"?'<span class="statebadge done">مكتمل</span>':st==="cur"?'<span class="statebadge cur">التالي</span>':st==="open"?'<span class="statebadge open">مفتوح</span>':st==="upcoming"?'<span class="statebadge">قادم</span>':'<span class="statebadge">مقفل</span>';
  return '<div class="pstep '+st+'"><span class="pnode" aria-hidden="true">'+node+'</span>'
- +'<button class="lesson pcard '+st+'" data-act="'+(st==="done"||st==="cur"?"open-lesson":"locked-lesson")+'" data-v="'+l.id+'" aria-label="'+(st==="done"||st==="cur"?"افتح درس ":"درس مقفل: ")+esc(l.titleAr)+'">'
+ +'<button class="lesson pcard '+st+'" data-act="'+(st==="done"||st==="cur"||st==="open"?"open-lesson":"locked-lesson")+'" data-v="'+l.id+'" aria-label="'+(st==="done"||st==="cur"||st==="open"?"افتح درس ":"درس مقفل: ")+esc(l.titleAr)+'">'
  +lessonIcon(l)+'<span class="grow"><span class="bold" style="display:block;font-size:16.5px;line-height:1.5">'+esc(l.titleAr)+'</span>'
  +'<span class="en mut small" style="display:block">'+esc(l.titleEn)+'</span>'
  +'<span class="mut small"><span class="lvlchip" dir="ltr">'+l.level+'</span> '+esc(l.themeAr)+' · '+l.minutes+' دقائق · '+l.vocab.length+' كلمات</span>'
@@ -2369,7 +2389,7 @@ function viewAcademyLevel(code){
   var pair=st.lessons.slice(u,u+2),uDone=pair.filter(function(l){return lessonDone(l.id)}).length;
   var target=null;
   for(var k=0;k<pair.length;k++){var pst=lessonState(pair[k],nxIdx);
-   if(pst==="cur"||pst==="done"){target=pair[k];if(pst==="cur")break}}
+   if(pst==="cur"||pst==="done"||pst==="open"){target=pair[k];if(pst==="cur")break}}
   var uState=uDone===pair.length?"done":target?"cur":"locked";
   h+='<button class="unit-card '+uState+'" data-act="'+(target?"open-lesson":"locked-lesson")+'" data-v="'+(target?target.id:pair[0].id)+'">'
    +'<span class="unit-top"><span class="unit-num">الوحدة '+(u/2+1)+'</span>'
@@ -2379,7 +2399,7 @@ function viewAcademyLevel(code){
    +'<span class="bar acad-bar" style="display:block"><i style="width:'+(pair.length?uDone/pair.length*100:0)+'%"></i></span>'
    +pair.map(function(l){var s2=lessonState(l,nxIdx);
      return '<span class="unit-lesson'+(s2==="done"?" done":"")+'"><span class="st">'
-     +icon(s2==="done"?"check":s2==="cur"?"play":"lock",16)+'</span>'+esc(l.titleAr)+'</span>'}).join("")
+     +icon(s2==="done"?"check":s2==="cur"||s2==="open"?"play":"lock",16)+'</span>'+esc(l.titleAr)+'</span>'}).join("")
    +'</button>'}
  /* ---- Lessons ---- */
  h+=acadSecHead("acad-lessons","book","الدروس","Lessons");
@@ -4678,7 +4698,7 @@ function mergeStates(a,b){
     [a.missionsDone||{},b.missionsDone||{}].forEach(function(m){Object.keys(m).forEach(function(k){
      out[k]=out[k]||[];(m[k]||[]).forEach(function(x){if(out[k].indexOf(x)<0)out[k].push(x)})})});
     return out})(),
-  placement:(function(){function pick(x,y){if(!x)return y||null;if(!y)return x;if(x.skipped&&!y.skipped)return y;if(y.skipped&&!x.skipped)return x;return (y.date||"")>(x.date||"")?y:x}return{en:pick((a.placement||{}).en,(b.placement||{}).en),de:pick((a.placement||{}).de,(b.placement||{}).de)}})(),hearts:(function(){var x=a.hearts||{},y=b.hearts||{};if((y.date||"")>(x.date||""))return y;if((x.date||"")>(y.date||""))return x;return{date:x.date||"",left:Math.max(x.left||0,y.left||0)}})(),dailyDone:Object.assign({},a.dailyDone||{},b.dailyDone||{}),reviewDone:Object.assign({},a.reviewDone||{},b.reviewDone||{}),weeklyClaim:Object.assign({},a.weeklyClaim||{},b.weeklyClaim||{}),certs:Object.assign({},a.certs||{},b.certs||{}),friends:(function(){var seen={},out=[];(a.friends||[]).concat(b.friends||[]).forEach(function(f){if(!f||!f.name)return;var k=f.name;if(seen[k]!=null){if((f.week||"")>(out[seen[k]].week||""))out[seen[k]]=f}else{seen[k]=out.length;out.push(f)}});return out})(),lastRemind:(a.lastRemind||"")>(b.lastRemind||"")?a.lastRemind:(b.lastRemind||""),settings:st})}
+  placement:(function(){function pick(x,y){if(!x)return y||null;if(!y)return x;if((x.v===2)!==(y.v===2))return x.v===2?x:y;if(x.skipped&&!y.skipped)return y;if(y.skipped&&!x.skipped)return x;return (y.date||"")>(x.date||"")?y:x}return{en:pick((a.placement||{}).en,(b.placement||{}).en),de:pick((a.placement||{}).de,(b.placement||{}).de)}})(),hearts:(function(){var x=a.hearts||{},y=b.hearts||{};if((y.date||"")>(x.date||""))return y;if((x.date||"")>(y.date||""))return x;return{date:x.date||"",left:Math.max(x.left||0,y.left||0)}})(),dailyDone:Object.assign({},a.dailyDone||{},b.dailyDone||{}),reviewDone:Object.assign({},a.reviewDone||{},b.reviewDone||{}),weeklyClaim:Object.assign({},a.weeklyClaim||{},b.weeklyClaim||{}),certs:Object.assign({},a.certs||{},b.certs||{}),friends:(function(){var seen={},out=[];(a.friends||[]).concat(b.friends||[]).forEach(function(f){if(!f||!f.name)return;var k=f.name;if(seen[k]!=null){if((f.week||"")>(out[seen[k]].week||""))out[seen[k]]=f}else{seen[k]=out.length;out.push(f)}});return out})(),lastRemind:(a.lastRemind||"")>(b.lastRemind||"")?a.lastRemind:(b.lastRemind||""),settings:st})}
 function applyRemote(remote){
  if(!remote)return false;
  var merged=mergeStates(S,remote);
@@ -4833,7 +4853,17 @@ function ensureFeatState(){
  if(!S.settings.offline||typeof S.settings.offline!=="object")
   S.settings.offline={en:[],de:[]};
  if(!Array.isArray(S.settings.offline.en))S.settings.offline.en=[];
- if(!Array.isArray(S.settings.offline.de))S.settings.offline.de=[]}
+ if(!Array.isArray(S.settings.offline.de))S.settings.offline.de=[];
+ /* the old placement test could hand out C2 by guessing the predictable
+    answer slot and auto-completed every earlier lesson: retire its result
+    and its placed-only lesson credit (real completed lessons stay) */
+ ["en","de"].forEach(function(lang){
+  var rec=S.placement&&S.placement[lang];
+  if(rec&&rec.v!==2&&!rec.skipped&&rec.level&&rec.level!=="A1"){
+   S.placement[lang]=null;
+   (lang==="de"?DE_DATA:DATA).lessons.forEach(function(l){
+    var r=S.lessons[l.id];
+    if(r&&r.placed&&!r.attempts)delete S.lessons[l.id]})}})}
 var HEARTS_MAX=5;
 function heartsLeft(){ensureFeatState();var t=todayStr();
  if(S.hearts.date!==t){S.hearts={date:t,left:HEARTS_MAX};save()}
@@ -4853,87 +4883,203 @@ function seededShuffle(a,rnd){a=a.slice();
  return a}
 function dayKey(){return LANG()+":"+todayStr()}
 
-/* ---------- 1) placement test ---------- */
+/* ---------- 1) placement test (IELTS-style, adaptive) ----------
+   Three sections like IELTS — Listening, Reading, Grammar & Vocabulary —
+   each one adaptive: a correct answer raises the next question a CEFR
+   level, a wrong one lowers it. Options are shuffled for every question
+   (the lesson banks keep the correct answer in a predictable slot, which
+   is how the old test handed out C2), there is no feedback or teaching
+   during the test, and each section earns a Band-like score (1–9) mapped
+   to CEFR. C2 needs sustained correct answers at C2 level in at least two
+   sections with no section below C1. Applying the result only opens the
+   level — earlier lessons stay open and uncompleted, never auto-credited. */
+var PLACE_SECTIONS=[
+ {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",kinds:["listening"],n:8},
+ {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",kinds:["reading"],n:8},
+ {id:"use",ar:"القواعد والمفردات",en:"Grammar & Vocabulary",icon:"pen",kinds:["grammar","vocab"],n:10}];
+var PLACE_TOTAL=PLACE_SECTIONS.reduce(function(s,x){return s+x.n},0);
 function placementRecord(){ensureFeatState();return S.placement[LANG()]||null}
-function langHasProgress(){return LESSONS.some(function(l){return lessonDone(l.id)})}
-function placementQuestions(){
- var items=[];
- LEVELS.forEach(function(lv){
-  var ls=LESSONS.filter(function(l){return l.level===lv[0]});
-  var picked=[];
-  [0,2,5,1,3,6,4,7].forEach(function(li){
-   if(picked.length>=3||!ls[li])return;
-   var qs=ls[li].quiz.filter(function(q){return q.kind!=="listening"});
-   var q=qs.filter(function(x){return x.kind==="grammar"})[0]||qs[0];
-   if(q&&picked.indexOf(q)<0)picked.push(q)});
-  if(picked.length<3){ls.forEach(function(l){l.quiz.forEach(function(q){
-   if(picked.length<3&&q.kind!=="listening"&&picked.indexOf(q)<0)picked.push(q)})})}
-  picked.slice(0,3).forEach(function(q){items.push({level:lv[0],q:q})})});
- return items}
+function langHasProgress(){return LESSONS.some(function(l){
+ var r=S.lessons[l.id];return r&&r.completed&&!r.placed})}
+function placePool(sec,levelIdxWanted,used){
+ var code=LEVELS[levelIdxWanted][0],pool=[];
+ LESSONS.forEach(function(l){
+  if(l.level!==code)return;
+  l.quiz.forEach(function(q,qi){
+   if(sec.kinds.indexOf(q.kind)<0)return;
+   var key=l.id+":"+qi;
+   if(!used[key])pool.push({lesson:l,q:q,key:key})})});
+ return pool}
+function pickPlaceItem(p){
+ var sec=PLACE_SECTIONS[p.secIdx];
+ for(var d=0;d<LEVELS.length;d++){
+  var tries=d===0?[p.diff]:[p.diff+d,p.diff-d];
+  for(var t=0;t<tries.length;t++){
+   var li=tries[t];
+   if(li<0||li>=LEVELS.length)continue;
+   var pool=placePool(sec,li,p.used);
+   if(!pool.length)continue;
+   var chosen=pool[Math.floor(Math.random()*pool.length)];
+   p.used[chosen.key]=1;
+   var opts=shuffle(chosen.q.options.map(function(o,i){
+    return{o:o,ok:i===chosen.q.answer}}));
+   var answer=0;
+   opts.forEach(function(x,i){if(x.ok)answer=i});
+   return{section:sec.id,level:LEVELS[li][0],levelIdx:li,lesson:chosen.lesson,
+    q:{kind:chosen.q.kind,q:chosen.q.q,audio:chosen.q.audio||"",
+     options:opts.map(function(x){return x.o}),answer:answer,
+     why:chosen.q.why||""}}}}
+ return null}
 function startPlacement(){
- UI.placement={lang:LANG(),items:placementQuestions(),idx:0,picked:null,
-  scores:{},finished:null};
+ UI.placement={lang:LANG(),intro:true,secIdx:0,qInSec:0,diff:2,picked:null,
+  used:{},answers:[],item:null,listenPlays:0,finished:null};
  UI.tab="placement";UI.lessonId=null;UI.quiz=null;render()}
-function placementLevelDone(p,level){
- return p.items.filter(function(it){return it.level===level})
-  .every(function(it){return p.scores[it.level]&&
-   p.scores[it.level].total>=p.items.filter(function(x){return x.level===level}).length})}
-function placementResultLevel(p){
- for(var i=0;i<LEVELS.length;i++){var code=LEVELS[i][0],sc=p.scores[code];
-  if(!sc)return code;
-  if(sc.right<2)return code}
- return "C2"}
+function placeSectionResult(answers,sec){
+ var a=answers.filter(function(x){return x.section===sec.id});
+ var rightBy=[0,0,0,0,0,0],totBy=[0,0,0,0,0,0],right=0;
+ a.forEach(function(x){totBy[x.levelIdx]++;
+  if(x.ok){rightBy[x.levelIdx]++;right++}});
+ var idx=0;
+ for(var L=5;L>=1;L--){
+  var need=L>=4?3:2,r=rightBy[L],t=totBy[L];
+  /* correct answers above a level also prove that level (climbing fast
+     must not starve the confirmation count); C2 itself needs its own 3 */
+  if(L<5)for(var k=L+1;k<=5;k++){r+=rightBy[k];t+=totBy[k]}
+  if(r>=need&&r>=t-r){idx=L;break}}
+ var band=[2.5,3.5,4.5,6,7.5,8.5][idx];
+ var acc=a.length?right/a.length:0;
+ if(idx<5&&acc>=0.85)band+=0.5;
+ if(idx>0&&acc<=0.35)band-=0.5;
+ if(idx===5&&rightBy[5]>=5&&a.length-right<=1)band=9;
+ if(right===0)band=2;
+ band=Math.max(1,Math.min(9,Math.round(band*2)/2));
+ return{id:sec.id,ar:sec.ar,en:sec.en,icon:sec.icon,idx:idx,
+  level:LEVELS[idx][0],band:band,right:right,total:a.length}}
 function finishPlacement(p){
- var score=0,total=0;
- Object.keys(p.scores).forEach(function(k){score+=p.scores[k].right;total+=p.scores[k].total});
- p.finished={level:placementResultLevel(p),score:score,total:total};
- recordTest("placement","اختبار تحديد المستوى",p.finished.level,score,total);
+ var secs=PLACE_SECTIONS.map(function(sec){
+  return placeSectionResult(p.answers,sec)});
+ var band=secs.reduce(function(s,x){return s+x.band},0)/secs.length;
+ band=Math.round(band*2)/2;
+ var idx=band>=8.5?5:band>=7?4:band>=5.5?3:band>=4?2:band>=3?1:0;
+ var minIdx=Math.min(secs[0].idx,secs[1].idx,secs[2].idx);
+ var c2Sections=secs.filter(function(x){return x.idx===5}).length;
+ /* the weakest section caps the result, and C2 must be earned broadly */
+ idx=Math.min(idx,minIdx+2);
+ if(idx===5&&(c2Sections<2||minIdx<4))idx=4;
+ band=Math.min(band,[3,3.5,5,6.5,8,9][idx]);
+ var score=p.answers.filter(function(x){return x.ok}).length;
+ p.finished={level:LEVELS[idx][0],idx:idx,band:band,sections:secs,
+  score:score,total:p.answers.length};
+ recordTest("placement","اختبار تحديد المستوى (IELTS) · Band "+band.toFixed(1),
+  p.finished.level,score,p.answers.length);
  fx("done");render()}
+function bandText(b){return (Math.round(b*2)/2).toFixed(1)}
 function viewPlacement(){
  var p=UI.placement;
  if(!p||p.lang!==LANG()){UI.placement=null;return viewHome()}
+ if(p.intro){
+  return '<button class="back" data-act="placement-exit">'+icon("chev",18)
+   +'رجوع · اختبار تحديد المستوى</button>'
+   +'<section class="hero pop" style="padding:26px 20px">'
+   +'<div style="color:var(--gold);display:flex;justify-content:center">'
+   +icon("target",48)+'</div>'
+   +'<h1 style="text-align:center;margin:10px 0 6px">اختبار مستوى بأسلوب IELTS</h1>'
+   +'<p style="color:var(--hero-dim);text-align:center;margin:0 0 8px">'
+   +PLACE_TOTAL+' سؤال بثلاثة أقسام، والأسئلة بتتأقلم معك: كل جواب صح بيرفع '
+   +'مستوى السؤال اللي بعده، وكل غلط بينزّلو. ما في تصحيح أثناء الاختبار، '
+   +'والنتيجة Band تقريبي من 1 لـ 9 مع مستواك CEFR.</p>'
+   +PLACE_SECTIONS.map(function(sec,i){
+     return '<div class="place-sec"><span class="feat-ic">'+icon(sec.icon,21)
+      +'</span><span class="grow"><b>'+(i+1)+'. '+sec.ar
+      +' · <span dir="ltr">'+sec.en+'</span></b>'
+      +'<span class="small" style="display:block;color:var(--hero-dim)">'
+      +sec.n+' أسئلة'
+      +(sec.id==="listening"?" · بتسمع كل جملة مرتين بالكتير"
+        :sec.id==="reading"?" · نص قصير مع كل سؤال"
+        :" · اختيار من متعدد")
+      +'</span></span></div>'}).join("")
+   +'<button class="btn block" data-act="placement-begin" style="margin-top:16px">'
+   +icon("play",18)+' ابدأ الاختبار</button>'
+   +'<button class="btn ghost block" data-act="placement-beginner" '
+   +'style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">'
+   +'أنا '+g("مبتدئ","مبتدئة")+'، بلّش من A1</button>'
+   +'</section>'}
  if(p.finished){
   var f=p.finished,cur=currentLevel();
   var already=levelIdx(f.level)<=levelIdx(cur)&&langHasProgress();
-  return '<section class="hero pop" style="text-align:center;padding:30px 20px">'
-   +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon("target",52)+'</div>'
-   +'<p class="mut small" style="margin:12px 0 2px;color:var(--hero-dim)">مستواك حسب الاختبار</p>'
-   +'<div class="place-code" dir="ltr">'+f.level+'</div>'
-   +'<h1 style="margin:4px 0 6px">'+LEVEL_AR[f.level]+' بـ'+langNameAr()+'</h1>'
-   +'<p style="color:var(--hero-dim);margin:0 0 6px">جاوبت صح على '+f.score+' من '+f.total+' سؤال. '
-   +(f.level==="A1"
-     ?"رح نبلّش من الأساس خطوة خطوة، وهاد أحسن طريق."
-     :"دروس المستويات اللي قبل "+f.level+" رح تنحسب مكتملة، وبتبلّش من مستواك الحقيقي دغري. فيك ترجعلها بأي وقت.")
-   +'</p>'
-   +(already?'<p class="small" style="color:var(--hero-dim)">انت أصلاً '+g("واصل","واصلة")+' لمستوى <b dir="ltr">'+cur+'</b> بالدروس، فما رح نغيّر شي بتقدمك.</p>':"")
+  return '<section class="hero pop" style="text-align:center;padding:28px 20px">'
+   +'<p class="mut small" style="margin:0;color:var(--hero-dim)">'
+   +'نتيجتك التقريبية بأسلوب IELTS</p>'
+   +'<div class="place-band" dir="ltr">Band '+bandText(f.band)+'</div>'
+   +'<h1 style="margin:2px 0 4px">مستواك <span dir="ltr">'+f.level+'</span> · '
+   +LEVEL_AR[f.level]+' بـ'+langNameAr()+'</h1>'
+   +'<p style="color:var(--hero-dim);margin:0 0 10px">جاوبت صح على '
+   +f.score+' من '+f.total+' سؤال. هي نتيجة تقريبية لتحديد وين تبلّش، '
+   +'مو شهادة IELTS رسمية.</p>'
+   +'<div style="text-align:start">'
+   +f.sections.map(function(sec){
+     return '<div class="place-sec"><span class="feat-ic">'+icon(sec.icon,21)
+      +'</span><span class="grow"><b>'+sec.ar+' · <span dir="ltr">'+sec.en
+      +'</span></b><span class="small" style="display:block;color:var(--hero-dim)">'
+      +sec.right+' من '+sec.total+' صح · مستوى <span dir="ltr">'+sec.level
+      +'</span></span></span><b dir="ltr">Band '+bandText(sec.band)+'</b></div>'
+    }).join("")
+   +'</div>'
+   +(already?'<p class="small" style="color:var(--hero-dim)">انت أصلاً '
+     +g("واصل","واصلة")+' لمستوى <b dir="ltr">'+cur
+     +'</b> بالدروس، فما رح نغيّر شي بتقدمك.</p>'
+     :f.level!=="A1"?'<p class="small" style="color:var(--hero-dim)">'
+     +'رح ينفتحلك مستوى <b dir="ltr">'+f.level+'</b> وتبلّش منو. دروس '
+     +'المستويات اللي قبل بتضل مفتوحة لترجعلها، بس ما رح تنحسب مكتملة.</p>':"")
    +'<button class="btn block" data-act="placement-apply" style="margin-top:14px">'
-   +icon("play",18)+(already?"تمام، كمّل من وين وصلت":"ابدأ من مستوى "+f.level)+'</button>'
+   +icon("play",18)+(already?"تمام، كمّل من وين وصلت"
+     :"ابدأ من مستوى "+f.level)+'</button>'
    +(f.level!=="A1"&&!already
-     ?'<button class="btn ghost block" data-act="placement-beginner" style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">لا، بدي بلّش من A1 على مهلي</button>':"")
+     ?'<button class="btn ghost block" data-act="placement-beginner" '
+      +'style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">'
+      +'لا، بدي بلّش من A1 على مهلي</button>':"")
+   +'<button class="btn ghost block" data-act="placement-start" '
+   +'style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">'
+   +'أعد الاختبار</button>'
    +'</section>'}
- var item=p.items[p.idx],q=item.q;
- var h='<button class="back" data-act="placement-exit">'+icon("chev",18)+'رجوع · اختبار تحديد المستوى</button>'
+ var sec=PLACE_SECTIONS[p.secIdx],item=p.item,q=item.q;
+ var done=p.answers.length;
+ var h='<button class="back" data-act="placement-exit">'+icon("chev",18)
+  +'رجوع · اختبار تحديد المستوى</button>'
   +'<div class="row" style="justify-content:space-between"><span class="badge">'
-  +({grammar:"قواعد",vocab:"كلمات",reading:"قراءة"}[q.kind]||"سؤال")+'</span>'
-  +'<span class="mut small bold">سؤال '+(p.idx+1)+'</span></div>'
+  +sec.ar+' · <span dir="ltr">'+sec.en+'</span></span>'
+  +'<span class="mut small bold">سؤال '+(done+1)+' من '+PLACE_TOTAL+'</span></div>'
   +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'
-  +(p.idx/p.items.length*100)+'%"></i></div>'
-  +'<section class="card pop">'+quizQHtml(q.q)
-  +'<div style="margin-top:16px">'+q.options.map(function(o,i){
-    var cls="";
-    if(p.picked!=null){if(i===q.answer)cls=" right";else if(i===p.picked)cls=" wrong"}
-    var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[؀-ۿ]/.test(o);
-    return '<button class="opt'+(enOpt?" en":"")+cls+'"'+(enOpt?' dir="ltr" lang="'+LANG()+'"':"")
-     +' data-act="placement-pick" data-v="'+i+'" '+(p.picked!=null?"disabled":"")+">"+esc(o)+"</button>"}).join("")
-  +'</div>';
- if(p.picked!=null){
-  var ok=p.picked===q.answer;
-  h+='<div class="why pop"><b style="color:'+(ok?"var(--teal)":"var(--danger)")+'">'
-   +(ok?pick(PRAISE):p.picked===-1?"عادي، هاد هو هدف الاختبار":"مو تمام")+"</b> — "+rich(q.why)+"</div>"
-   +'<button class="btn block" data-act="placement-next" style="margin-top:14px">'
-   +(p.idx+1>=p.items.length?"شوف نتيجتك":"السؤال اللي بعده")+"</button>"}
- else h+='<button class="btn ghost block" data-act="placement-pick" data-v="-1" style="margin-top:2px">ما بعرف، اللي بعده</button>';
- return h+"</section>"}
+  +(done/PLACE_TOTAL*100)+'%"></i></div>'
+  +'<section class="card pop">';
+ if(sec.id==="reading"&&item.lesson.reading){
+  h+='<div class="reading-passage" style="margin-top:0">'
+   +'<b class="en" dir="ltr" style="display:block;text-align:left">'
+   +esc(item.lesson.reading.title)+'</b>'
+   +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'
+   +esc(item.lesson.reading.text)+'</p></div>'}
+ h+='<div style="margin-top:14px">'+quizQHtml(q.q)+'</div>';
+ if(sec.id==="listening"&&q.audio){
+  h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'
+   +'<button class="speak" data-act="placement-listen" aria-label="اسمع الجملة">'
+   +icon("vol",20)+'</button>'
+   +'<span class="mut small">اسمع الجملة واختر معناها. فيك تعيدها مرة وحدة بس، '
+   +'متل IELTS.</span></div>'}
+ h+='<div style="margin-top:16px">'+q.options.map(function(o,i){
+   var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[؀-ۿ]/.test(o);
+   return '<button class="opt'+(enOpt?" en":"")+(p.picked===i?" sel":"")+'"'
+    +(enOpt?' dir="ltr" lang="'+LANG()+'"':"")
+    +' data-act="placement-pick" data-v="'+i+'" aria-pressed="'+(p.picked===i)
+    +'">'+esc(o)+"</button>"}).join("")
+  +'</div>'
+  +'<button class="btn ghost block'+(p.picked===-1?" sel":"")
+  +'" data-act="placement-pick" data-v="-1" style="margin-top:2px">ما بعرف</button>'
+  +'<button class="btn block" data-act="placement-next" style="margin-top:12px"'
+  +(p.picked==null?" disabled":"")+'>'
+  +(done+1>=PLACE_TOTAL?"خلّص وشوف نتيجتك"
+    :p.qInSec+1>=sec.n?"القسم اللي بعده":"السؤال اللي بعده")
+  +'</button></section>';
+ return h}
 function placementPromptHtml(){
  ensureFeatState();
  if(UI.tab!=="home"||UI.lessonId||UI.placement||UI.nameModal)return "";
@@ -4941,20 +5087,19 @@ function placementPromptHtml(){
  if(!S.settings.name&&!S.settings.nameAsked)return "";
  if(!S.settings.gender&&!S.settings.genderAsked)return "";
  if(UI.placementPromptOff)return "";
- return '<div class="name-bg"><div class="name-card pop"><span class="ic">'+icon("target",28)+'</span>'
+ return '<div class="name-bg"><div class="name-card pop"><span class="ic">'
+  +icon("target",28)+'</span>'
   +'<h1>شو مستواك بـ'+langNameAr()+'؟</h1>'
-  +'<p class="mut small" style="margin:8px 0 0">اختبار قصير من أسئلة المستويات كلها، حتى تبلّش من مستواك الحقيقي وما تعيد اللي بتعرفو. بيوقف لحالو بس يبين مستواك.</p>'
-  +'<button class="btn block" data-act="placement-start" style="margin-top:16px">'+icon("play",18)+' ابدأ اختبار تحديد المستوى</button>'
-  +'<button class="btn ghost block" data-act="placement-beginner" style="margin-top:9px">أنا '+g("مبتدئ","مبتدئة")+'، بلّش من A1</button>'
-  +'<button class="btn ghost block" data-act="placement-skip" style="margin-top:9px">تخطي هلق</button>'
+  +'<p class="mut small" style="margin:8px 0 0">اختبار بأسلوب IELTS: استماع '
+  +'وقراءة وقواعد ومفردات، '+PLACE_TOTAL+' سؤال بيتأقلم مع مستواك، '
+  +'وبيعطيك Band تقريبي ومستواك الحقيقي حتى تبلّش من المكان الصح.</p>'
+  +'<button class="btn block" data-act="placement-start" style="margin-top:16px">'
+  +icon("play",18)+' ابدأ اختبار تحديد المستوى</button>'
+  +'<button class="btn ghost block" data-act="placement-beginner" style="margin-top:9px">'
+  +'أنا '+g("مبتدئ","مبتدئة")+'، بلّش من A1</button>'
+  +'<button class="btn ghost block" data-act="placement-skip" style="margin-top:9px">'
+  +'تخطي هلق</button>'
   +'</div></div>'}
-function applyPlacementLevel(level){
- var target=levelIdx(level),credited=0;
- LESSONS.forEach(function(l){
-  if(levelIdx(l.level)<target&&!lessonDone(l.id)){
-   S.lessons[l.id]={bestScore:Math.ceil(l.quiz.length/2),stars:1,completed:true,attempts:0,placed:true};
-   credited++}});
- return credited}
 
 /* ---------- 2) stepped daily lesson with hearts ---------- */
 function dailyDoneToday(){ensureFeatState();return S.dailyDone[dayKey()]||null}
@@ -5404,23 +5549,51 @@ function weeklyFriendsHtml(){
   +'</section>';
  return h}
 
-/* ---------- 5) reminder notifications ---------- */
+/* ---------- 5) reminder notifications ----------
+   In a browser/PWA this uses the Notification API. Inside the Android
+   WebView shell there is no Notification API and no page timer survives
+   the app being closed, so a closed-app reminder needs the shell: if a
+   future shell exposes window.VeloNative.scheduleDailyReminder(time,
+   title, body) / cancelDailyReminder(), the page registers the daily
+   reminder with it on every change and on startup. Until then the
+   reminder fires while the app is open and immediately on reopening
+   after the chosen time — and the settings copy says exactly that. */
 var remindTimer=null;
 function reminderCfg(){ensureFeatState();return S.settings.reminder}
 function reminderSupported(){return "Notification" in window}
+function nativeReminderBridge(){
+ var b=window.VeloNative;
+ return b&&typeof b.scheduleDailyReminder==="function"?b:null}
+function syncNativeReminder(){
+ var cfg=reminderCfg(),b=nativeReminderBridge();
+ if(!b)return false;
+ try{
+  if(cfg.on)b.scheduleDailyReminder(cfg.time||"19:00",
+   "Velo — تذكير التعلم",
+   "وقت درس اليوم السريع — خمس دقائق بس وبتضل سلسلتك ماشية.");
+  else if(typeof b.cancelDailyReminder==="function")b.cancelDailyReminder();
+  return true}catch(e){return false}}
+function reminderDueDate(dayOffset){
+ var cfg=reminderCfg(),parts=String(cfg.time||"19:00").split(":");
+ var hh=parseInt(parts[0],10),mm=parseInt(parts[1],10);
+ if(isNaN(hh)||hh<0||hh>23)hh=19;
+ if(isNaN(mm)||mm<0||mm>59)mm=0;
+ var now=new Date();
+ return new Date(now.getFullYear(),now.getMonth(),
+  now.getDate()+(dayOffset||0),hh,mm,0)}
 function fireReminder(test){
  var body="وقت درس اليوم السريع بـ"+langNameAr()+" — خمس دقائق بس وبتضل سلسلتك ماشية.";
  if(reminderSupported()&&Notification.permission==="granted"){
-  try{new Notification("Velo — تذكير التعلم",{body:body,icon:"assets/app-icon.jpg"})}catch(e){}}
+  try{new Notification("Velo — تذكير التعلم",
+   {body:body,icon:"assets/app-icon.jpg",tag:"velo-daily-reminder"})}catch(e){}}
  if(!test){S.lastRemind=todayStr();save()}
  UI.remindBanner=true;render(true)}
 function scheduleReminder(){
  if(remindTimer){clearTimeout(remindTimer);remindTimer=null}
+ syncNativeReminder();
  var cfg=reminderCfg();if(!cfg.on)return;
- var parts=String(cfg.time||"19:00").split(":");
- var now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),
-  parseInt(parts[0],10)||19,parseInt(parts[1],10)||0,0);
- if(next<=now)next.setDate(next.getDate()+1);
+ var now=new Date(),next=reminderDueDate(0);
+ if(next<=now)next=reminderDueDate(1);
  var wait=Math.min(next-now,2147483000);
  remindTimer=setTimeout(function(){
   if(!activeDay(todayStr()))fireReminder(false);
@@ -5428,14 +5601,11 @@ function scheduleReminder(){
 function checkMissedReminder(){
  var cfg=reminderCfg();if(!cfg.on)return;
  if(S.lastRemind===todayStr()||activeDay(todayStr()))return;
- var parts=String(cfg.time||"19:00").split(":");
- var now=new Date();
- var due=new Date(now.getFullYear(),now.getMonth(),now.getDate(),
-  parseInt(parts[0],10)||19,parseInt(parts[1],10)||0,0);
- if(now>=due)fireReminder(false)}
+ if(new Date()>=reminderDueDate(0))fireReminder(false)}
 function remindBannerHtml(){
  if(!UI.remindBanner)return "";
- return '<div class="remind-banner pop" role="status"><span class="ic">'+icon("clock",22)+'</span>'
+ return '<div class="remind-banner pop" role="status"><span class="ic">'
+  +icon("clock",22)+'</span>'
   +'<span class="grow"><b>وقت التعلم اليوم</b>'
   +'<span class="mut small" style="display:block">درس سريع بقلوب كاملة ناطرك. خمس دقائق بس.</span></span>'
   +'<button class="btn" data-act="daily-start" style="flex:none">ابدأ</button>'
@@ -5443,41 +5613,57 @@ function remindBannerHtml(){
 function reminderSettingsHtml(){
  var cfg=reminderCfg();
  var perm=reminderSupported()?Notification.permission:"unsupported";
+ var native=!!nativeReminderBridge();
  return '<h2>التذكير اليومي</h2><section class="card">'
   +'<div class="row" style="justify-content:space-between"><span><b>ذكّرني كل يوم</b>'
   +'<span class="mut small" style="display:block">إشعار بوقت بتختارو، بس إذا ما تعلمت بهاليوم بعد.</span></span>'
-  +'<button class="chip'+(cfg.on?" on":"")+'" data-act="reminder-toggle" aria-pressed="'+!!cfg.on+'">'
+  +'<button class="chip'+(cfg.on?" on":"")+'" data-act="reminder-toggle" style="flex:none;white-space:nowrap" aria-pressed="'+!!cfg.on+'">'
   +(cfg.on?"شغال":"مطفي")+'</button></div>'
   +(cfg.on
     ?'<div class="row" style="justify-content:space-between;margin-top:14px"><b>وقت التذكير</b>'
      +'<input class="txt" type="time" id="reminder-time" value="'+esc(cfg.time||"19:00")+'" aria-label="وقت التذكير" style="flex:none;width:auto"></div>'
      +'<button class="btn ghost block" data-act="reminder-test" style="margin-top:13px">جرّب التذكير هلق</button>'
      +'<p class="mut small" style="margin:11px 0 0">'
-     +(perm==="granted"?"إذن الإشعارات معطى. التذكير بيوصلك والتطبيق مفتوح، وإذا فتحتو بعد الوقت وما كنت متعلم بعد بيذكرك دغري."
-       :perm==="denied"?"إذن الإشعارات مرفوض من المتصفح، فالتذكير رح يظهر داخل التطبيق بس. فيك تسمح بالإشعارات من إعدادات المتصفح."
-       :"لسا ما عطيت إذن إشعارات. اضغط «جرّب التذكير» أو طفي وشغّل التذكير ليعطيك المتصفح خيار السماح.")
+     +(native?"التذكير مسجّل بالتطبيق وبيوصلك بوقتو حتى لو التطبيق مسكّر، إذا ما كنت متعلم بهاليوم بعد."
+       :perm==="granted"?"إذن الإشعارات معطى. التذكير بيوصلك والتطبيق مفتوح، وإذا فتحتو بعد الوقت وما كنت متعلم بعد بيذكرك دغري."
+       :perm==="denied"?"إذن الإشعارات مرفوض، فالتذكير رح يظهر داخل التطبيق بس أول ما تفتحو بعد الوقت. فيك تسمح بالإشعارات من إعدادات المتصفح أو التطبيق."
+       :perm==="unsupported"?"التذكير بيظهر داخل التطبيق: والتطبيق مفتوح بوقتو، أو دغري أول ما تفتحو بعد الوقت إذا ما كنت متعلم بعد."
+       :"لسا ما عطيت إذن إشعارات. اضغط «جرّب التذكير» ليعطيك خيار السماح.")
      +'</p>'
     :"")
   +'</section>'}
 
-/* ---------- 6) offline level download (audio sprites into Cache Storage) ---------- */
-function levelTexts(lessons,code){
+/* ---------- 6) offline level download (audio sprites into Cache Storage) ----------
+   Downloading a level stores every sprite that holds a clip for that level
+   (all voice variants and split sentences included), then loadOfflineBlobs
+   turns the stored sprites into blob URLs that spriteEl actually plays —
+   so downloaded audio works with no connection instead of streaming. */
+function levelTexts(data,code){
  var texts=[];
- lessons.filter(function(l){return l.level===code}).forEach(function(l){
-  l.vocab.forEach(function(v){texts.push(v.word);if(v.ex)texts.push(v.ex)});
-  l.phrases.forEach(function(p){texts.push(p.en)});
-  l.examples.forEach(function(e){texts.push(e.en)});
-  if(l.dialogue&&l.dialogue.lines)l.dialogue.lines.forEach(function(x){texts.push(x.en)});
-  if(l.mistake&&l.mistake.right)texts.push(l.mistake.right);
-  l.quiz.forEach(function(q){if(q.audio)texts.push(q.audio)});
-  if(l.reading&&l.reading.text)splitS(l.reading.text).forEach(function(s){texts.push(s)})});
+ function add(t){if(t)texts.push(t)}
+ data.lessons.filter(function(l){return l.level===code}).forEach(function(l){
+  l.vocab.forEach(function(v){add(v.word);add(v.ex)});
+  l.phrases.forEach(function(p){add(p.en)});
+  l.examples.forEach(function(e){add(e.en)});
+  if(l.dialogue&&l.dialogue.lines)l.dialogue.lines.forEach(function(x){add(x.en)});
+  if(l.mistake){add(l.mistake.right);add(l.mistake.wrong)}
+  l.quiz.forEach(function(q){add(q.audio)});
+  if(l.reading&&l.reading.text)add(l.reading.text)});
+ (data.pron||[]).forEach(function(p){if(p.level===code)add(p.text)});
+ (data.fluency||[]).forEach(function(a){
+  if(a[4]===code){add(a[0]);add(a[3])}});
+ (data.idioms||[]).forEach(function(x){
+  if(x.level===code){add(x.expr);add(x.ex)}});
+ (data.mistakes||[]).forEach(function(x){
+  if(x.level===code){add(x.right);add(x.wrong)}});
  return texts}
 function levelSprites(code,lang){
- var lessons=(lang==="de"?DE_DATA:DATA).lessons;
- var set={};
- levelTexts(lessons,code).forEach(function(t){
-  var f=recordedFor(t),seg=f&&AUDIO_INDEX[f];
-  if(seg)set[seg[0]]=1});
+ var data=lang==="de"?DE_DATA:DATA,set={};
+ levelTexts(data,code).forEach(function(t){
+  [t].concat(splitS(t)).forEach(function(s){
+   [null,"female","male","female2","male2"].forEach(function(variant){
+    var f=recordedFor(s,variant),seg=f&&AUDIO_INDEX[f];
+    if(seg)set[seg[0]]=1})})});
  return Object.keys(set).map(Number).sort(function(a,b){return a-b})}
 function offlineDownloaded(code,lang){
  ensureFeatState();
@@ -5490,57 +5676,86 @@ function allDownloadedSprites(){
   S.settings.offline[lang].forEach(function(code){
    levelSprites(code,lang).forEach(function(n){set[n]=1})})});
  return Object.keys(set).map(Number)}
+function useOfflineBlob(n,blob){
+ var url=URL.createObjectURL(blob);
+ window.__veloSpriteBlob=window.__veloSpriteBlob||{};
+ window.__veloSpriteBlob[n]=url;
+ var el=spriteEls[n];
+ if(el&&el.paused&&el.src!==url)el.src=url}
 function loadOfflineBlobs(){
  if(!window.caches)return;
  window.__veloSpriteBlob=window.__veloSpriteBlob||{};
  var nums=allDownloadedSprites();
  if(!nums.length)return;
  caches.open("velo-offline-v1").then(function(cache){
-  nums.forEach(function(n){
-   cache.match("assets/audio/sprite"+n+".ogg").then(function(res){
-    if(!res)return res.blob().then(function(blob){
-     var url=URL.createObjectURL(blob);
-     window.__veloSpriteBlob[n]=url;
-     var el=spriteEls[n];
-     if(el&&el.paused&&el.src.indexOf("blob:")!==0)el.src=url})})
-   .catch(function(){})})}).catch(function(){})}
+  var present={};
+  return Promise.all(nums.map(function(n){
+   return cache.match("assets/audio/sprite"+n+".ogg").then(function(res){
+    if(!res)return null;
+    present[n]=1;
+    return res.blob().then(function(blob){useOfflineBlob(n,blob)})})
+   .catch(function(){return null})}))
+  .then(function(){
+   /* a level marked downloaded whose sprites were evicted is not
+      downloaded anymore — say so instead of failing silently offline */
+   var changed=false;
+   ["en","de"].forEach(function(lang){
+    S.settings.offline[lang]=S.settings.offline[lang].filter(function(code){
+     var ok=levelSprites(code,lang).every(function(n){return present[n]});
+     if(!ok)changed=true;
+     return ok})});
+   if(changed){save();render(true)}})
+ }).catch(function(){})}
 function downloadLevel(code){
  ensureFeatState();
+ if(UI.offlineProg)return;
  var lang=LANG(),sprites=levelSprites(code,lang);
- var urls=sprites.map(function(n){return "assets/audio/sprite"+n+".ogg"})
-  .concat(["assets/fonts/plex-ar-400-arabic.woff2",
-   "assets/fonts/plex-ar-700-arabic.woff2","assets/app-icon.jpg",
-   window.location.pathname]);
- UI.offlineProg={code:code,pct:0};render(true);
- var done=0,failedSprites=0;
- function step(ok,isSprite){
-  if(isSprite&&!ok)failedSprites++;
-  done++;UI.offlineProg={code:code,pct:Math.round(done/urls.length*100)};
-  render(true);
-  if(done>=urls.length){
-   UI.offlineProg=null;
-   if(failedSprites){
-    showToast("ما اكتمل تنزيل مستوى "+code+" — تأكد من الإنترنت وجرّب مرة تانية.");
-    render(true);return}
-   if(!offlineDownloaded(code,lang))S.settings.offline[lang].push(code);
-   save();loadOfflineBlobs();
-   showToast("نزّل مستوى "+code+" — أصواتو محفوظة على جهازك وبتشتغل بدون إنترنت.");
-   render(true)}}
  if(!window.caches){
-  /* no Cache Storage (some WebViews): warm the HTTP cache instead */
-  urls.forEach(function(u,i){
-   fetch(u,{cache:"force-cache"})
-    .then(function(res){step(!!(res&&res.ok),i<sprites.length)})
-    .catch(function(){step(false,i<sprites.length)})});
+  showToast("هالمتصفح ما بيدعم حفظ الأصوات على الجهاز، فما قدرنا ننزّل المستوى.");
   return}
+ var extras=["assets/fonts/plex-ar-400-arabic.woff2",
+  "assets/fonts/plex-ar-500-arabic.woff2",
+  "assets/fonts/plex-ar-600-arabic.woff2",
+  "assets/fonts/plex-ar-700-arabic.woff2","assets/app-icon.jpg"];
+ var jobs=sprites.map(function(n){
+   return{url:"assets/audio/sprite"+n+".ogg",sprite:true}})
+  .concat(extras.map(function(u){return{url:u,sprite:false}}));
+ UI.offlineProg={code:code,pct:0};render(true);
  caches.open("velo-offline-v1").then(function(cache){
-  urls.forEach(function(u,i){
-   fetch(u).then(function(res){
-    if(res&&res.ok)return cache.put(u,res.clone()).then(function(){return true});
-    return false})
-   .then(function(ok){step(ok!==false,i<sprites.length)})
-   .catch(function(){step(false,i<sprites.length)})})})
- .catch(function(){
+  var done=0,failed=0,next=0;
+  function fetchAndStore(job,attempt){
+   return fetch(job.url).then(function(res){
+     if(!res||!res.ok)throw new Error("http");
+     return cache.put(job.url,res.clone())})
+    .then(function(){return true})
+    .catch(function(){
+     if(attempt<1)return fetchAndStore(job,attempt+1);
+     return false})}
+  function worker(){
+   if(next>=jobs.length)return Promise.resolve();
+   var job=jobs[next++];
+   return fetchAndStore(job,0).then(function(ok){
+    if(job.sprite&&!ok)failed++;
+    done++;
+    UI.offlineProg={code:code,pct:Math.round(done/jobs.length*100)};
+    render(true);
+    return worker()})}
+  /* two at a time: parallel enough to be quick, gentle on slow lines */
+  return Promise.all([worker(),worker()]).then(function(){
+   return Promise.all(sprites.map(function(n){
+    return cache.match("assets/audio/sprite"+n+".ogg")
+     .then(function(res){return !!res})
+     .catch(function(){return false})}))
+   .then(function(present){
+    UI.offlineProg=null;
+    if(failed||present.indexOf(false)>=0){
+     showToast("ما اكتمل تنزيل مستوى "+code+" — تأكد من الإنترنت وجرّب مرة تانية.");
+     render(true);return}
+    if(!offlineDownloaded(code,lang))S.settings.offline[lang].push(code);
+    save();loadOfflineBlobs();
+    showToast("نزّل مستوى "+code+" — أصواتو محفوظة على جهازك وبتشتغل بدون إنترنت.");
+    render(true)})});
+ }).catch(function(){
   UI.offlineProg=null;
   showToast("ما قدرنا ننزّل المستوى هلق. تأكد من الإنترنت وجرّب مرة تانية.");
   render(true)})}
@@ -5553,7 +5768,12 @@ function removeLevelDownload(code){
  if(window.caches)caches.open("velo-offline-v1").then(function(cache){
   levelSprites(code,lang).forEach(function(n){
    if(!keep[n]){cache.delete("assets/audio/sprite"+n+".ogg");
-    if(window.__veloSpriteBlob)delete window.__veloSpriteBlob[n]}})})
+    if(window.__veloSpriteBlob&&window.__veloSpriteBlob[n]){
+     try{URL.revokeObjectURL(window.__veloSpriteBlob[n])}catch(e){}
+     delete window.__veloSpriteBlob[n]}
+    var el=spriteEls[n];
+    if(el&&el.paused&&el.src.indexOf("blob:")===0)
+     el.src="assets/audio/sprite"+n+".ogg"}})})
   .catch(function(){});
  showToast("انحذف تنزيل مستوى "+code+" من جهازك.");
  render(true)}
@@ -5563,14 +5783,14 @@ function offlineRowHtml(code){
  return '<div class="game-row'+(dl?" done":"")+'"><span class="game-ic">'
   +icon(dl?"check":"layers",20)+'</span>'
   +'<span class="grow"><b style="display:block">مستوى <span dir="ltr">'+code+'</span> · '+LEVEL_AR[code]+'</b>'
-  +'<span class="mut small">'+(dl?"منزّل على جهازك — بيشتغل بدون إنترنت"
+  +'<span class="mut small">'+(dl?"منزّل على جهازك — أصواتو بتشتغل بدون إنترنت"
     :prog!=null?"عم ينزّل… "+prog+"%"
     :"أصوات المستوى تقريباً "+offlineSizeMb(code)+" MB")+'</span>'
   +(prog!=null?'<span class="bar light" style="display:block;margin-top:7px;height:8px"><i style="width:'+prog+'%"></i></span>':"")
   +'</span>'
   +(dl?'<button class="btn ghost" data-act="offline-remove" data-v="'+code+'" style="flex:none">احذف</button>'
     :'<button class="btn" data-act="offline-download" data-v="'+code+'" style="flex:none"'
-     +(prog!=null?" disabled":"")+'>نزّل</button>')
+     +(UI.offlineProg?" disabled":"")+'>نزّل</button>')
   +'</div>'}
 function offlineSettingsHtml(){
  return '<h2>التنزيل بدون إنترنت</h2><section class="card">'
@@ -5733,10 +5953,10 @@ function settingsFeatHtml(){
   +'<h2>مستواك</h2><section class="card">'
   +'<div class="row" style="justify-content:space-between"><span><b>اختبار تحديد المستوى</b>'
   +'<span class="mut small" style="display:block">'
-  +(rec&&!rec.skipped?"آخر نتيجة: مستوى "+rec.level+" بـ"+langNameAr()
+  +(rec&&!rec.skipped?"آخر نتيجة: "+(rec.band?'Band <span dir="ltr">'+bandText(rec.band)+'</span> · ':"")+"مستوى "+rec.level+" بـ"+langNameAr()
      +(rec.date?' · <span dir="ltr">'+rec.date+'</span>':"")
     :"لسا ما عملت الاختبار بـ"+langNameAr()+".")
-  +' بيعطيك مستواك الحقيقي وما بيغيّر تقدمك إلا إذا وافقت.</span></span>'
+  +' اختبار بأسلوب IELTS (استماع، قراءة، قواعد ومفردات) بيعطيك Band تقريبي ومستواك الحقيقي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>'
   +'<button class="btn" data-act="placement-start" style="flex:none">ابدأ</button></div>'
   +'</section>'
   +offlineSettingsHtml()}
@@ -5761,43 +5981,40 @@ document.addEventListener("click",function(e){
  if(act==="placement-start"){UI.placementPromptOff=false;startPlacement()}
  else if(act==="placement-exit"){UI.placement=null;UI.tab="home";render()}
  else if(act==="placement-skip"){
-  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true};
+  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true,v:2,band:0,sections:{listening:0,reading:0,use:0}};
   UI.placementPromptOff=true;save();render(true)}
  else if(act==="placement-beginner"){
-  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false};
+  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false,v:2,band:0,sections:{listening:0,reading:0,use:0}};
   UI.placement=null;UI.placementPromptOff=true;UI.tab="home";save();
   showToast("تمام، منبلّش من A1 خطوة خطوة.");render()}
+ else if(act==="placement-begin"){
+  var pb=UI.placement;if(!pb)return;
+  pb.intro=false;pb.item=pickPlaceItem(pb);pb.picked=null;pb.listenPlays=0;render()}
+ else if(act==="placement-listen"){
+  var pl=UI.placement;if(!pl||!pl.item||!pl.item.q.audio)return;
+  if(pl.listenPlays>=2){showToast("سمعتها مرتين، متل IELTS. اختر جوابك هلق.");return}
+  pl.listenPlays++;speak(pl.item.q.audio,false,null,el)}
  else if(act==="placement-pick"){
-  var p=UI.placement;if(!p||p.picked!=null)return;
-  p.picked=parseInt(v,10);
-  var item=p.items[p.idx],ok=p.picked===item.q.answer;
-  var sc=p.scores[item.level]||(p.scores[item.level]={right:0,total:0});
-  sc.total++;if(ok)sc.right++;
-  fx(ok?"correct":"wrong");render(true)}
+  var p=UI.placement;if(!p||p.intro||p.finished)return;
+  p.picked=parseInt(v,10);render(true)}
  else if(act==="placement-next"){
-  var p2=UI.placement;if(!p2)return;
-  var curItem=p2.items[p2.idx];
-  var nextItem=p2.items[p2.idx+1];
-  var levelJustDone=!nextItem||nextItem.level!==curItem.level;
-  var stop=false;
-  if(levelJustDone){
-   var li=levelIdx(curItem.level),sc2=p2.scores[curItem.level];
-   var prev=li>0?p2.scores[LEVELS[li-1][0]]:null;
-   if(sc2&&sc2.right===0&&li>0)stop=true;
-   if(curItem.level==="A2"&&sc2&&sc2.right<=1&&prev&&prev.right<=1)stop=true;
-   if(curItem.level==="A1"&&sc2&&sc2.right===0)stop=false}
-  if(stop||!nextItem)finishPlacement(p2);
-  else{p2.idx++;p2.picked=null;render()}}
+  var p2=UI.placement;if(!p2||p2.picked==null||!p2.item)return;
+  var ok=p2.picked===p2.item.q.answer;
+  p2.answers.push({section:p2.item.section,levelIdx:p2.item.levelIdx,ok:ok});
+  p2.diff=Math.max(0,Math.min(LEVELS.length-1,p2.diff+(ok?1:-1)));
+  p2.qInSec++;p2.picked=null;p2.listenPlays=0;
+  if(p2.qInSec>=PLACE_SECTIONS[p2.secIdx].n){
+   p2.secIdx++;p2.qInSec=0;p2.diff=2}
+  if(p2.secIdx>=PLACE_SECTIONS.length){stopSpeak();finishPlacement(p2)}
+  else{p2.item=pickPlaceItem(p2);render()}}
  else if(act==="placement-apply"){
   var p3=UI.placement;if(!p3||!p3.finished)return;
-  var lvl=p3.finished.level;
-  var credited=applyPlacementLevel(lvl);
-  S.placement[LANG()]={level:lvl,date:todayStr(),score:p3.finished.score,
-   total:p3.finished.total,skipped:false};
+  var f3=p3.finished;
+  var secBands={};f3.sections.forEach(function(x){secBands[x.id]=x.band});
+  S.placement[LANG()]={level:f3.level,date:todayStr(),score:f3.score,
+   total:f3.total,skipped:false,v:2,band:f3.band,sections:secBands};
   UI.placement=null;UI.tab="home";save();
-  if(credited)celebrate("level","مستواك "+lvl+"!",
-   "انحسبت "+credited+" دروس من المستويات اللي قبل مكتملة. بلّش من مستواك الحقيقي.");
-  else showToast("تمام، كمّل من وين وصلت.");
+  showToast("مستواك "+f3.level+" · Band "+bandText(f3.band)+" — بلّش من هون، ودروس اللي قبل مفتوحة لترجعلها.");
   render()}
  else if(act==="daily-start"){UI.remindBanner=false;startDaily()}
  else if(act==="daily-pick"){
@@ -5968,6 +6185,9 @@ document.addEventListener("keydown",function(e){
   var b=document.querySelector('[data-act="friend-add"]');if(b)b.click()}});
 document.addEventListener("visibilitychange",function(){
  if(!document.hidden){checkMissedReminder();scheduleReminder()}});
+window.addEventListener("pageshow",function(){
+ checkMissedReminder();scheduleReminder()});
+window.addEventListener("focus",function(){checkMissedReminder()});
 ensureFeatState();
 scheduleReminder();
 checkMissedReminder();
