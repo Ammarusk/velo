@@ -1858,6 +1858,34 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
  .opt.right:after,.opt.wrong:after{animation:none}
  #splash{animation-delay:.7s}
  #splash .ring2,#splash .splash-stars,#splash .splash-tag,#splash .splash-bar i{animation:none}}
+/* settings: each section is a tappable title that opens/closes its content */
+.set-acc{margin-top:12px}
+.set-acc-h{margin:0}
+.set-acc-h:before{display:none}
+.set-acc-btn{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;text-align:start;
+ background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 18px;
+ color:var(--text);box-shadow:var(--raised-sm)}
+.set-acc-btn:active{transform:translateY(1px)}
+.set-acc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.set-acc-ic{width:42px;height:42px;flex:none;border-radius:14px;background:var(--accent-soft);
+ color:var(--accent);display:flex;align-items:center;justify-content:center}
+.set-acc-title{flex:1;min-width:0;font-size:17.5px;font-weight:900;line-height:1.45}
+.set-acc-chev{display:flex;flex:none;color:var(--dim)}
+.set-acc-chev svg{transform:rotate(90deg);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.set-acc.open .set-acc-btn{border-color:var(--edge-strong)}
+.set-acc.open .set-acc-chev{color:var(--accent)}
+.set-acc.open .set-acc-chev svg{transform:rotate(-90deg)}
+.set-acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;
+ transition:grid-template-rows .34s cubic-bezier(.2,.7,.3,1),visibility 0s linear .34s}
+.set-acc.open .set-acc-body{grid-template-rows:1fr;visibility:visible;
+ transition:grid-template-rows .34s cubic-bezier(.2,.7,.3,1),visibility 0s}
+.set-acc-inner{overflow:hidden;min-height:0}
+.set-acc-inner>.card{margin:10px 0 4px}
+:root[data-density="compact"] .set-acc{margin-top:9px}
+:root[data-density="compact"] .set-acc-btn{min-height:56px;padding:11px 15px;border-radius:17px}
+:root[data-density="compact"] .set-acc-ic{width:38px;height:38px;border-radius:12px}
+@media(max-width:430px){.set-acc-btn{gap:12px;padding:13px 16px}.set-acc-title{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){.set-acc-body,.set-acc.open .set-acc-body,.set-acc-chev svg{transition:none}}
 </style>
 </head>
 <body>
@@ -2691,13 +2719,13 @@ var DE_CORRECTIONS=[
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
 function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(said);var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS;for(var i=0;i<list.length;i++){var c=list[i];if(subj&&c[0].source.indexOf("(go|come")>=0)continue;if(c[0].test(said))return{fixed:c[1](said),noteAr:c[2]}}return null}
 /* ---------- UI state + router ---------- */
-var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:null,lab:null,lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:"",backTo:null};
+var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:null,lab:null,lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:"",settingsOpen:{},backTo:null};
 
 /* Short version shown to the user. The velo-version comment marker at the top
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="3.4";
+var APP_VERSION="3.5";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5000,8 +5028,30 @@ function viewProgressDetail(){
  h+='<button class="tile" style="margin-top:14px" data-act="tab" data-v="skills"><span class="row"><span class="ic" style="margin:0">'+icon("chart")+'</span><span class="grow"><span class="bold" style="display:block">التحليلات وبنك الأخطاء</span><span class="small mut">مهاراتك الست، أخطاؤك الأكثر تكراراً، وتوصياتك بـ'+langNameAr()+'</span></span>'+icon("chev",19)+'</span></button>';
  return h}
 /* ---------- settings: its own tab ---------- */
+/* every settings section sits behind its title: tap to open, tap again to close */
+function setAccHead(id,title,ic){
+ var open=!!(UI.settingsOpen&&UI.settingsOpen[id]);
+ return '<div class="set-acc'+(open?" open":"")+'" data-set-acc="'+id+'">'
+  +'<h2 class="set-acc-h"><button type="button" class="set-acc-btn" data-act="set-acc-toggle" data-v="'+id+'"'
+  +' aria-expanded="'+open+'" aria-controls="set-acc-'+id+'">'
+  +'<span class="set-acc-ic" aria-hidden="true">'+icon(ic,22)+'</span>'
+  +'<span class="set-acc-title">'+title+'</span>'
+  +'<span class="set-acc-chev" aria-hidden="true">'+icon("chev",20)+'</span>'
+  +'</button></h2>'
+  +'<div class="set-acc-body" id="set-acc-'+id+'" role="region" aria-label="'+title+'"'+(open?"":" inert")+'>'
+  +'<div class="set-acc-inner">'}
+function setAccFoot(){return '</div></div></div>'}
+function toggleSettingsSection(el,id){
+ if(!UI.settingsOpen)UI.settingsOpen={};
+ var open=!UI.settingsOpen[id];UI.settingsOpen[id]=open;
+ var wrap=el.closest?el.closest(".set-acc"):null;
+ if(!wrap){render(true);return}
+ wrap.classList.toggle("open",open);
+ el.setAttribute("aria-expanded",open?"true":"false");
+ var body=wrap.querySelector(".set-acc-body");
+ if(body){if(open)body.removeAttribute("inert");else body.setAttribute("inert","")}}
 function viewSettings(){
- var h=backBtnHtml()+quickSearchHtml()+'<h1>الإعدادات</h1>'+accountHtml()+'<h2>عام</h2><section class="card">'
+ var h=backBtnHtml()+quickSearchHtml()+'<h1>الإعدادات</h1>'+accountHtml()+setAccHead("general","عام","cog")+'<section class="card">'
  +'<b>اسمك</b><div class="row" style="margin:9px 0 16px"><input class="txt" id="settings-name" maxlength="24" style="direction:rtl;text-align:start" placeholder="اسمك" aria-label="اسمك" value="'+esc(S.settings.name||"")+'"><button class="btn" data-act="save-settings-name" style="flex:none">حفظ</button></div>'
  +'<b>الصورة الشخصية</b><div class="photo-row"><span class="photo-ava" aria-hidden="true">'+avatarInner()+'</span>'
  +'<span class="grow"><span class="photo-btns"><span class="photo-pick"><span class="btn" aria-hidden="true">'+icon("camera",17)+(profilePhoto()?"غيّر الصورة":"اختر صورة")+'</span><input class="photo-overlay" type="file" accept="image/*" aria-label="'+(profilePhoto()?"غيّر الصورة":"اختر صورة")+'"></span>'
@@ -5023,8 +5073,8 @@ function viewSettings(){
    +(on?'<span class="theme-check" aria-hidden="true">'+icon("check",15)+'</span>':"")
    +'</span></button>'}).join("")+'</div>'
  +'<div style="margin-bottom:16px"></div>' 
- +'</section>'
- +'<h2>الصوت والهدف</h2><section class="card"><b>النطق</b>'+(LANG()==="de"?'<p class="mut small" style="margin:9px 0 16px">الألماني بصوت طبيعي مسجّل، والميكروفون بيسمعك بالألماني.</p>':'<div class="seg" style="margin:9px 0 16px"><button class="'+(S.settings.accent==="en-GB"?"on":"")+'" data-act="set-accent" data-v="en-GB">بريطاني</button><button class="'+(S.settings.accent==="en-US"?"on":"")+'" data-act="set-accent" data-v="en-US">أمريكي</button></div>')
+ +'</section>'+setAccFoot()
+ +setAccHead("sound","الصوت والهدف","vol")+'<section class="card"><b>النطق</b>'+(LANG()==="de"?'<p class="mut small" style="margin:9px 0 16px">الألماني بصوت طبيعي مسجّل، والميكروفون بيسمعك بالألماني.</p>':'<div class="seg" style="margin:9px 0 16px"><button class="'+(S.settings.accent==="en-GB"?"on":"")+'" data-act="set-accent" data-v="en-GB">بريطاني</button><button class="'+(S.settings.accent==="en-US"?"on":"")+'" data-act="set-accent" data-v="en-US">أمريكي</button></div>')
  +'<div class="row" style="justify-content:space-between"><b>سرعة الصوت</b>'+speakBtn(LANG()==="de"?"Hallo! Wie geht es dir? Ich lerne Deutsch.":"Hello! How are you today? I am learning English.")+'</div>'
  +'<input type="range" id="rate" min="0.7" max="1.05" step="0.01" value="'+S.settings.rate+'" aria-label="سرعة الصوت">'
  +'<div class="row" style="justify-content:space-between;margin-top:8px"><b>هدف اليوم</b><span class="badge">'+DAILY_GOAL+' نقطة</span></div>'
@@ -5046,12 +5096,12 @@ function viewSettings(){
   +'</div></div>'
   +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>وضع القراءة المريح</b><span class="mut small" style="display:block">خط أكبر ومسافات أوسع بنصوص الدروس</span></span>'
   +'<button class="chip'+(S.settings.readingMode?" on":"")+'" data-act="reading-toggle" aria-pressed="'+!!S.settings.readingMode+'">'+(S.settings.readingMode?"شغال":"مطفي")+"</button></div>"
-  +'</section>'+settingsFeatHtml()+'<h2>التحديثات</h2><section class="card">'
+  +'</section>'+setAccFoot()+settingsFeatHtml()+setAccHead("updates","التحديثات","refresh")+'<section class="card">'
  +'<div class="row" style="justify-content:space-between"><b>نسخة التطبيق</b><span class="badge" dir="ltr">'+APP_VERSION+'</span></div>'
  +'<p class="mut small" style="margin:8px 0 13px">اضغط الزر لنتحقق إذا في نسخة أجدد من Velo. إذا في تحديث، رح يتحمّل لحالو وتقدّمك بيضل محفوظ متل ما هو.</p>'
  +'<button class="btn block'+(UI.checkingUpdate?" spin":"")+'" data-act="check-update"'+(UI.checkingUpdate?" disabled":"")+'>'+icon("refresh",18)+(UI.checkingUpdate?"عم نتحقق من التحديثات…":"تحقق من التحديثات")+'</button>'
  +(UI.updateMsg?'<p class="upd-msg '+UI.updateKind+'" role="status">'+esc(UI.updateMsg)+'</p>':"")
- +"</section>";
+ +"</section>"+setAccFoot();
  return h}
 /* ---------- library: idioms, mistakes, writing ---------- */
 function viewLibrary(){var m=UI.libMode;
@@ -5192,6 +5242,7 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  var act=el.getAttribute("data-act"),v=el.getAttribute("data-v");
  if(act==="speak"){if(el.classList.contains("playing")){stopSpeak();return}speak(el.getAttribute("data-text"),el.getAttribute("data-slow")==="1",el.getAttribute("data-variant"),el);return}
  if(act==="tab"){if(SUB_TABS[v]&&UI.tab!==v)UI.backTo=UI.lessonId?"lessons":UI.tab;UI.tab=v;UI.lessonId=null;UI.quiz=null;UI.cards=null;UI.conv=null;UI.assess=null;if(v==="lessons"){UI.academyLevel=null;UI.lessonSearch=""}render()}
+ else if(act==="set-acc-toggle"){toggleSettingsSection(el,v)}
  else if(act==="go-level"){if(levelLocked(v)){showLevelLockedToast()}else{UI.tab="lessons";UI.academyLevel=v;UI.lessonId=null;UI.assess=null;render()}}
  else if(act==="go-back"){goBackOne()}
  else if(act==="go-voice"){UI.tab="voice";UI.voiceMode=v;render()}
@@ -5720,7 +5771,7 @@ function syncStatusHtml(){
  var t=ACC.lastSync?new Date(ACC.lastSync).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
  return '<span class="sync-dot"></span>تقدمك متزامن مع حسابك'+(t?' · آخر مزامنة <span dir="ltr">'+esc(t)+'</span>':"")}
 function accountHtml(){
- var h='<h2>حسابك</h2><section class="card">';
+ var h=setAccHead("account","حسابك","user")+'<section class="card">';
  if(ACC.status==="idle"&&!ACC.loadFailed){
   h+='<p class="mut" style="margin:0">'+icon("refresh",17)+' عم نتحقق من حسابك…</p>';
  }else if(ACC.status==="signedin"&&ACC.user){
@@ -5752,7 +5803,7 @@ function accountHtml(){
  }
  if(ACC.msg)h+='<p class="small bold" style="color:var(--teal,#0a7d6c);margin:12px 0 0" role="status">'+esc(ACC.msg)+'</p>';
  if(ACC.err)h+='<div class="alert" style="margin-top:12px" role="alert">'+esc(ACC.err)+'</div>';
- return h+"</section>"}
+ return h+"</section>"+setAccFoot()}
 
 /* =====================================================================
    Velo 2.7 — placement test, stepped daily lesson with hearts, smart
@@ -6535,7 +6586,7 @@ function reminderSettingsHtml(){
  var cfg=reminderCfg();
  var perm=reminderSupported()?Notification.permission:"unsupported";
  var native=!!nativeReminderBridge();
- return '<h2>التذكير اليومي</h2><section class="card">'
+ return setAccHead("reminder","التذكير اليومي","clock")+'<section class="card">'
   +'<div class="row" style="justify-content:space-between"><span><b>ذكّرني كل يوم</b>'
   +'<span class="mut small" style="display:block">إشعار بوقت بتختارو، بس إذا ما تعلمت بهاليوم بعد.</span></span>'
   +'<button class="chip'+(cfg.on?" on":"")+'" data-act="reminder-toggle" style="flex:none;white-space:nowrap" aria-pressed="'+!!cfg.on+'">'
@@ -6552,7 +6603,7 @@ function reminderSettingsHtml(){
        :"لسا ما عطيت إذن إشعارات. اضغط «جرّب التذكير» ليعطيك خيار السماح.")
      +'</p>'
     :"")
-  +'</section>'}
+  +'</section>'+setAccFoot()}
 
 /* ---------- 6) offline level download (audio sprites into Cache Storage) ----------
    Downloading a level stores every sprite that holds a clip for that level
@@ -6714,10 +6765,10 @@ function offlineRowHtml(code){
      +(UI.offlineProg?" disabled":"")+'>نزّل</button>')
   +'</div>'}
 function offlineSettingsHtml(){
- return '<h2>التنزيل بدون إنترنت</h2><section class="card">'
+ return setAccHead("offline","التنزيل بدون إنترنت","layers")+'<section class="card">'
   +'<p class="mut small" style="margin:0 0 6px">الدروس موجودة بالتطبيق أصلاً. التنزيل بيحفظ أصوات المستوى على جهازك حتى تسمعها بدون إنترنت، متل بالطيارة أو بمكان ما في تغطية.</p>'
   +LEVELS.map(function(lv){return offlineRowHtml(lv[0])}).join("")
-  +'</section>'}
+  +'</section>'+setAccFoot()}
 
 /* ---------- 7) level completion certificate ---------- */
 function levelComplete(code){
@@ -6871,7 +6922,7 @@ function settingsFeatHtml(){
  ensureFeatState();
  var rec=placementRecord();
  return reminderSettingsHtml()
-  +'<h2>مستواك</h2><section class="card">'
+  +setAccHead("level","مستواك","trend")+'<section class="card">'
   +'<div class="row" style="justify-content:space-between"><span><b>اختبار تحديد المستوى</b>'
   +'<span class="mut small" style="display:block">'
   +(rec&&!rec.skipped?"آخر نتيجة: "+(rec.band?'Band <span dir="ltr">'+bandText(rec.band)+'</span> · ':"")+"مستوى "+rec.level+" بـ"+langNameAr()
@@ -6879,7 +6930,7 @@ function settingsFeatHtml(){
     :"لسا ما عملت الاختبار بـ"+langNameAr()+".")
   +' اختبار بأسلوب IELTS (استماع، قراءة، قواعد ومفردات) بيعطيك Band تقريبي ومستواك الحقيقي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>'
   +'<button class="btn" data-act="placement-start" style="flex:none">ابدأ</button></div>'
-  +'</section>'
+  +'</section>'+setAccFoot()
   +offlineSettingsHtml()}
 function academyFeatHtml(code){
  var h='<section class="card" style="margin-top:14px">'
