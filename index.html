@@ -13,8 +13,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.3.8 -->
-<meta name="velo-version" content="3.9">
+<!-- velo-version: 3000.4.0 -->
+<meta name="velo-version" content="4.0">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2895,7 +2895,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="3.9";
+var APP_VERSION="4.0";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -6444,7 +6444,11 @@ document.addEventListener("input",function(e){
   else if(id==="flu-search"){UI.flu=UI.flu||{level:"ALL",q:"",shown:50};UI.flu.q=val;UI.flu.shown=50;var el3=document.getElementById("flu-list");if(el3)el3.innerHTML=femText(fluListHtml())}
   else{UI.libSearch=val;var el2=document.getElementById("lib-list");if(el2)el2.innerHTML=femText(idiomListHtml())}},130)}
  if(id==="acc-email")UI.accEmail=val;
- if(e.target.id==="write-text"){clearTimeout(draftT);draftT=setTimeout(saveDraft,350);var c=document.getElementById("write-count");if(c)c.textContent=wordCount(e.target.value)}});
+ if(e.target.id==="write-text"){clearTimeout(draftT);draftT=setTimeout(saveDraft,350);var c=document.getElementById("write-count");if(c)c.textContent=wordCount(e.target.value)}
+ if(e.target.id==="place-write-text"&&UI.placement){UI.placement.writeText=e.target.value;
+  var pc=document.getElementById("place-write-count");if(pc)pc.textContent=wordCount(e.target.value)}
+ if(e.target.id==="place-speak-typed"&&UI.placement&&UI.placement.speak)
+  UI.placement.speak.typedText=e.target.value});
 document.addEventListener("change",function(e){
  if(e.target.id==="rate"){S.settings.rate=parseFloat(e.target.value)||0.92;save();speak("Hello! How are you today?")}});
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;
@@ -6738,6 +6742,10 @@ function accountHtml(){
    ===================================================================== */
 function ensureFeatState(){
  if(!S.placement||typeof S.placement!=="object")S.placement={en:null,de:null};
+ if(!S.placementUsed||typeof S.placementUsed!=="object")S.placementUsed={en:[],de:[]};
+ if(!Array.isArray(S.placementUsed.en))S.placementUsed.en=[];
+ if(!Array.isArray(S.placementUsed.de))S.placementUsed.de=[];
+ if(!Array.isArray(S.placementHistory))S.placementHistory=[];
  if(!S.levelPass||typeof S.levelPass!=="object")S.levelPass={en:{},de:{}};
  if(!S.levelPass.en||typeof S.levelPass.en!=="object")S.levelPass.en={};
  if(!S.levelPass.de||typeof S.levelPass.de!=="object")S.levelPass.de={};
@@ -6759,7 +6767,7 @@ function ensureFeatState(){
     and its placed-only lesson credit (real completed lessons stay) */
  ["en","de"].forEach(function(lang){
   var rec=S.placement&&S.placement[lang];
-  if(rec&&rec.v!==2&&rec.v!==3&&rec.v!==4&&!rec.skipped&&rec.level&&rec.level!=="A1"){
+  if(rec&&rec.v!==2&&rec.v!==3&&rec.v!==4&&rec.v!==5&&!rec.skipped&&rec.level&&rec.level!=="A1"){
    S.placement[lang]=null;
    (lang==="de"?DE_DATA:DATA).lessons.forEach(function(l){
     var r=S.lessons[l.id];
@@ -6808,10 +6816,17 @@ var PLACE_BANK={"en":{"listening":{"A1":[["I get up at six. I always drink coffe
 /* Placement v4 (English): 40 items (12 listening + 12 reading + 16 use of
    language), enlarged hard bank with close distractors, stricter CEFR
    thresholds and score-ratio gates for C1/C2. German keeps v3 sizing. */
-function placeSections(){var de=typeof LANG==="function"&&LANG()==="de";return[
- {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",n:de?10:12},
- {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",n:de?9:12},
- {id:"use",ar:"استعمال اللغة",en:"Use of Language",icon:"pen",n:de?12:16}]}
+function placeSections(){var de=typeof LANG==="function"&&LANG()==="de";
+ if(de)return[
+ {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",n:10},
+ {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",n:9},
+ {id:"use",ar:"استعمال اللغة",en:"Use of Language",icon:"pen",n:12}];
+ return[
+ {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",n:10},
+ {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",n:9},
+ {id:"use",ar:"القواعد والمفردات",en:"Grammar & Vocabulary",icon:"pen",n:14},
+ {id:"writing",ar:"الكتابة",en:"Writing",icon:"feather",n:2},
+ {id:"speaking",ar:"المحادثة",en:"Speaking",icon:"mic",n:3}]}
 function placeTotal(){return placeSections().reduce(function(s,x){return s+x.n},0)}
 function placeThresh(){return (typeof LANG==="function"&&LANG()==="de")
  ?[0.65,1.6,2.6,3.6,4.5]:[0.8,1.8,2.8,3.85,4.65]}
@@ -6845,6 +6860,391 @@ C2:[{title:"In Praise of Boredom",text:"Boredom has acquired a poor reputation, 
  Object.keys(PLACE_EXTRA_EN.reading).forEach(function(lv){
   PLACE_BANK.en.reading[lv]=(PLACE_BANK.en.reading[lv]||[]).concat(PLACE_EXTRA_EN.reading[lv])});
 }catch(e){}})();
+
+/* ---------- placement v5 (English): writing + speaking, 5-skill result ----------
+   English now assesses five skills independently: Listening, Reading,
+   Grammar & Vocabulary (adaptive MCQ, IRT-style theta), Writing (two
+   adaptive tasks scored against a fixed rubric: grammar accuracy,
+   vocabulary range, coherence & cohesion, task achievement, sentence
+   structure) and Speaking (Part 1 personal, Part 2 long turn, Part 3
+   discussion; recorded with speech recognition and scored for fluency,
+   pronunciation, grammar, vocabulary, coherence and idea development —
+   speed alone never decides fluency, and accent/mic quality is only a
+   small, floored pronunciation proxy). Items are not repeated across
+   attempts until the bank is exhausted. The result is an internal
+   educational estimate mapped to CEFR, not an official certificate. */
+var PLACE_LISTEN2={
+A1:[["Lina: Excuse me, where is the bus stop? || Omar: It is next to the bank, on the left. || Lina: Thank you. Is it far? || Omar: No, two minutes from here.","Where is the bus stop?",["Next to the bank.","Inside the bank.","Behind the school.","Far from here."],0],
+["Attention, please. The train to the city leaves at four fifteen from platform two. It does not stop at the airport.","When does the train leave?",["At 4:15.","At 2:00.","At 4:50.","At 5:15."],0]],
+A2:[["Sara: I was going to visit my cousin on Saturday, but she has to work. || Adam: Why don't we go cycling instead? The weather should be fine. || Sara: Good idea. Let's meet at the park at ten.","What will Sara and Adam probably do on Saturday?",["Visit Sara's cousin.","Go cycling.","Work together.","Stay at home."],1],
+["Welcome to the City Museum. Guided tours start every hour, and the last tour begins at five. Photography is allowed, but please do not use a flash in the old paintings room.","What are visitors asked not to do?",["Take photos at all.","Join the last tour.","Use a flash near old paintings.","Enter the museum after five."],2]],
+B1:[["Interviewer: You changed careers at forty. Was that difficult? || Guest: The first months were, honestly. I earned less and felt like a beginner again. But within a year I was doing work I actually cared about, and that made the risk worthwhile.","How does the guest feel about changing careers now?",["She regrets it.","It was worth it despite a hard start.","It was easy from the beginning.","She wants her old job back."],1],
+["Maya: The flat is lovely, but the rent is higher than we planned. || Tom: True, but it includes heating, and it's ten minutes from your office. We'd save on transport. || Maya: When you put it that way, it might actually work out cheaper.","Why does Maya change her mind about the flat?",["The rent was reduced.","Extra savings may offset the higher rent.","Tom offers to pay everything.","It is larger than expected."],1]],
+B2:[["Lecturer: It is tempting to assume that more data automatically produces better decisions. In practice, beyond a certain point, additional information mainly increases confidence, not accuracy — a distinction managers routinely overlook.","What is the lecturer's main point?",["Data is useless for decisions.","Extra data can raise confidence without improving accuracy.","Managers need much more data.","Confidence guarantees accuracy."],1],
+["Host: Critics say the new housing plan will price out local families. || Planner: That risk is real, which is precisely why a third of the homes are reserved at below-market rents. Without that condition, I would share the critics' concern.","What is the planner's position?",["The critics are entirely wrong.","The plan includes a safeguard against the critics' concern.","Local families should move away.","Below-market rents were removed."],1]],
+C1:[["Researcher: Our findings are often summarised as showing that bilingual children are simply 'better' at attention tasks. The reality is narrower: the advantage appears only when the task requires suppressing conflicting information, and it vanishes in well-matched samples.","What does the researcher imply about popular summaries of the study?",["They are fully accurate.","They overstate and oversimplify the result.","They ignore bilingual children.","They were written by the research team."],1],
+["Nadia: The merger was presented as a partnership of equals. || Paul: In name, perhaps. Yet every senior role went to their executives, and our product line was quietly discontinued within months. || Nadia: So the language was diplomatic; the outcome was not.","What does Paul imply about the merger?",["It was genuinely equal.","One side effectively took over.","Both product lines expanded.","Executives were shared fairly."],1]],
+C2:[["Critic: What distinguishes the novel is not its plot, which is almost wilfully uneventful, but the precision with which it registers the slow erosion of a marriage — each chapter withholding the confrontation the reader has been led to expect.","What does the critic praise most?",["The fast-moving plot.","The subtle portrayal of a deteriorating marriage.","The dramatic final confrontation.","The large cast of characters."],1],
+["Economist: To call the policy a failure because growth slowed is to mistake the instrument for the objective. The measures were designed to cool an overheating housing market; judged on those terms, the slowdown is evidence that they worked.","How does the economist defend the policy?",["Growth actually accelerated.","The slowdown was the intended effect in housing.","Housing prices rose sharply.","The policy had no objective."],1]]};
+(function(){try{Object.keys(PLACE_LISTEN2).forEach(function(lv){
+ PLACE_BANK.en.listening[lv]=(PLACE_BANK.en.listening[lv]||[]).concat(PLACE_LISTEN2[lv])});
+}catch(e){}})();
+
+/* placement bank expansion: dialogue / announcement / interview / lecture
+   listening, an extra reading passage per level, harder use-of-language */
+var PLACE_LISTEN3={
+A1:[["Man: Good morning. Can I have a cup of tea, please? || Woman: With milk? || Man: No, thank you. Just tea, and a piece of cake.","What does the man want?",["Tea with milk and cake.","Tea without milk, and cake.","Coffee and cake.","Only cake."],1],
+["Attention, students. The school library closes at three today, not at five. Please return your books before lunch.","When does the library close today?",["At five.","At lunch.","At three.","It does not close."],2],
+["Girl: Is this your bag? || Boy: No, mine is blue. This one is black. || Girl: Oh, it is my brother's bag.","Whose bag is it?",["The girl's.","The boy's.","The brother's.","Nobody knows."],2],
+["I live with my parents and my little sister. Our house is small, but it has a big garden. I play football there with my friends.","What is true about the house?",["It is big with a small garden.","It is small with a big garden.","It has no garden.","Only the speaker lives there."],1]],
+A2:[["Woman: I'd like to change this shirt. It's too small. || Assistant: Do you have the receipt? || Woman: Yes, here it is. Do you have a medium? || Assistant: Let me check. We have it in blue, but not in white.","What is the problem?",["The shirt is the wrong colour.","The shirt is too small and the size she wants is not in white.","She lost the receipt.","The shop is closed."],1],
+["Passengers for the flight to Istanbul, please go to gate twelve. Boarding will begin in twenty minutes. Please have your passport and boarding pass ready.","What should passengers do now?",["Board the plane immediately.","Go to gate twelve and prepare their documents.","Buy a ticket.","Wait at gate twenty."],1],
+["Interviewer: How do you usually get to work? || Man: I used to drive, but the traffic was terrible. Now I cycle, even in winter. It takes longer, but I feel healthier.","Why did the man stop driving to work?",["His car broke.","The traffic was very bad.","Cycling is faster.","He moved house."],1],
+["Sara: Have you finished the report? || Omar: Almost. I just need the sales numbers from Layla. She said she'd send them this afternoon.","What is Omar waiting for?",["Layla's sales numbers.","A new computer.","Sara's report.","The afternoon meeting."],0]],
+B1:[["Host: You run a bakery that employs only people over sixty. Why? || Guest: Because experience matters. My bakers have made bread for forty years. Customers taste the difference, and younger staff learn patience from them.","Why does the guest employ older bakers?",["They are cheaper.","Their experience improves quality and teaches younger staff.","Young people refuse to bake.","The law requires it."],1],
+["Man: The apartment looks great online, but is it noisy? || Agent: The street is quiet at night. However, I should tell you the neighbours above have a baby, so early mornings can be lively. || Man: I appreciate the honesty. I get up early anyway.","What does the agent warn the man about?",["Traffic noise at night.","A baby upstairs in the early morning.","The rent increasing.","No parking space."],1],
+["Lecturer: Sleep is not simply rest. While you sleep, your brain organises memories, which is why revising just before bed can help you remember. But this only works if you actually sleep enough hours afterwards.","According to the lecturer, why can revising before bed help?",["The brain organises memories during sleep.","You dream about the lesson.","Bedrooms are quiet.","It makes you tired."],0],
+["Woman: I was going to take the job in Dubai, but then my father became ill. || Friend: So you stayed? || Woman: For now. The company said the offer will still be open next year, which took a lot of pressure off.","Why did the woman delay taking the job?",["The salary was too low.","Her father became ill.","The company cancelled the offer.","She dislikes Dubai."],1]],
+B2:[["Interviewer: Your novel took nine years. Were you ever tempted to abandon it? || Author: Constantly. What kept me going was not confidence but stubbornness — and an editor who refused to let me start something new until I finished this.","What kept the author writing?",["Confidence in success.","Stubbornness and a firm editor.","A large advance payment.","Readers' letters."],1],
+["Lecturer: We tend to treat attention as a spotlight we control. In reality it behaves more like a budget: every notification spends a little of it, and the cost is paid later, in the work we fail to finish.","What comparison does the lecturer make?",["Attention is a spotlight.","Attention is like money that gets spent.","Notifications are free.","Work is a budget."],1],
+["Nadia: The committee approved the budget, but only after cutting the training programme. || Paul: That's short-sighted. We'll save money this year and pay for it in mistakes next year. || Nadia: I made exactly that point, but the vote was already decided.","How does Paul view the decision?",["He supports it fully.","He thinks it will cost more later.","He was absent from the vote.","He wants a bigger budget."],1],
+["Host: Is remote work making cities emptier? || Economist: In the centre, yes — offices are half full. But the suburbs are busier than ever, because people now spend their days, and their money, near home. The activity moved; it did not disappear.","What is the economist's main point?",["Cities are dying.","Economic activity has shifted to the suburbs.","Remote work will end soon.","Offices are full again."],1]],
+C1:[["Researcher: We assumed the intervention failed because outcomes did not improve. Closer inspection revealed something subtler: it worked, but only for participants who attended consistently — precisely those least likely to need it.","What did closer inspection show?",["The intervention worked for everyone.","It helped mainly those who needed it least.","Attendance made no difference.","Outcomes improved dramatically."],1],
+["Critic: The director's restraint is easily mistaken for coldness. Yet by refusing to underline every emotion, she forces the audience to do the feeling themselves, which is why the final scene lands with such force.","Why does the critic praise the director's restraint?",["It makes the film colder.","It makes the audience experience the emotion themselves.","It shortens the film.","It hides weak acting."],1],
+["Interviewer: You argue that expertise is becoming less trusted. Is that a failure of experts or of the public? || Guest: Neither, primarily. It is a failure of institutions that rewarded confident prediction over honest uncertainty, until the public noticed the predictions were often wrong.","Whom does the guest mainly blame?",["The public.","Individual experts.","Institutions that rewarded overconfidence.","The media alone."],2],
+["Lecturer: Averages conceal as much as they reveal. A country can grow richer on average while most of its citizens grow poorer, if the gains concentrate at the top. Any claim about 'the economy' should therefore prompt the question: for whom?","What warning does the lecturer give about averages?",["They are always wrong.","They can hide who actually benefits.","They favour the poor.","They should never be used."],1]],
+C2:[["Historian: To describe the treaty as a compromise is generous to the point of distortion. One party dictated terms, the other signed under threat of invasion; the language of mutual agreement was retained purely for diplomatic decorum.","How does the historian characterise the treaty?",["A fair compromise.","An imposed settlement dressed up as agreement.","A diplomatic triumph for both sides.","A temporary arrangement."],1],
+["Critic: There is a particular pleasure in prose that trusts the reader — that leaves the crucial inference unstated, confident it will be drawn. This novel, alas, explains everything twice, as if afraid its own subtleties might be taken at face value.","What fault does the critic find in the novel?",["It is too subtle.","It over-explains instead of trusting the reader.","It leaves too much unstated.","Its prose is too plain."],1],
+["Economist: The policy's architects mistook a correlation for a lever. Because prosperous regions had strong universities, they assumed building universities would manufacture prosperity, overlooking that the causation largely ran the other way.","What error does the economist identify?",["Building too many universities.","Reversing cause and effect.","Ignoring prosperous regions.","Confusing regions with countries."],1],
+["Interviewer: Your memoirs are strikingly candid about your failures. Was that honesty difficult? || Guest: Less difficult than the alternative. A memoir that burnishes its author persuades nobody; the reader smells varnish. Candour, paradoxically, is the more effective form of self-defence.","Why did the guest write candidly?",["To apologise to critics.","Because honesty is more convincing than self-praise.","The publisher demanded it.","To sell more copies abroad."],1]]};
+var PLACE_READ2={
+A1:{title:"A Letter from Rana",text:"Dear Salma, I am in my new school now. It is big and clean. My teacher is kind and she helps me every day. I have two new friends, Nour and Huda. We eat lunch together in the garden. I miss you and our old class. Please write to me soon and tell me about your family. Love, Rana",
+qs:[["Why does Rana like her teacher?",["She is funny.","She helps her every day.","She gives presents.","She is young."],1],
+["Where do Rana and her friends eat lunch?",["In the classroom.","In the garden.","At home.","In a café."],1],
+["What does Rana ask Salma to do?",["Visit the school.","Write to her soon.","Send a photo.","Call the teacher."],1]]},
+A2:{title:"The Lost Wallet",text:"Karim was walking home from the market when he saw a wallet on the pavement. Inside there was money, a bank card and a photo of a small girl. Karim took the wallet to the police station. The officer phoned the owner, an old man who lived nearby. When the man arrived, he was so grateful that he tried to give Karim some money. Karim refused politely. 'One day,' he said, 'someone may do the same for me.'",
+qs:[["Where did Karim find the wallet?",["In the market.","On the pavement.","At the police station.","On a bus."],1],
+["How did the police contact the owner?",["They visited his house.","They phoned him.","They sent a letter.","Karim knew him."],1],
+["Why did Karim refuse the money?",["It was too little.","He hoped someone would help him one day too.","He was in a hurry.","The officer told him to."],1]]},
+B1:{title:"Learning to Cook at Thirty",text:"Until last year, Dina could barely boil an egg. She ate in restaurants or ordered food to her flat, and her kitchen was mostly used for making tea. Then her doctor warned her that her diet was harming her health, and she decided to learn properly. She joined an evening class where the teacher, a retired chef, made everyone cook the same dish and then taste each other's versions. 'The mistakes were the best part,' Dina says. 'You learn more from a burnt sauce than from a perfect one.' A year later, she cooks for friends every Friday and has lost the weight her doctor was worried about.",
+qs:[["Why did Dina decide to learn to cook?",["She wanted a new job.","Her doctor warned her about her diet.","Her friends asked her to.","Restaurants became expensive."],1],
+["What did students do in the class?",["Watched the teacher cook.","Cooked the same dish and tasted each other's food.","Read cookery books.","Cooked for the teacher."],1],
+["What does Dina believe about mistakes?",["They should be avoided.","They teach you more than success.","They waste money.","They embarrass students."],1]]},
+B2:{title:"The Office That Banned Email",text:"When a logistics firm in Rotterdam banned internal email for one month, managers predicted chaos. Instead, something unexpected happened: meetings became shorter, because people who could no longer hide behind messages had to resolve disagreements face to face. Staff reported feeling less stressed, and the average working day shrank by forty minutes. Not everything improved. Decisions taken in corridors were sometimes forgotten, and employees in different time zones struggled to keep up. The firm eventually restored email but kept two email-free mornings a week — a compromise its director calls 'the useful part of the experiment'.",
+qs:[["What surprised managers during the experiment?",["Meetings became shorter and stress fell.","Staff refused to work.","Email use increased.","The firm lost clients."],0],
+["What was a disadvantage of banning email?",["Meetings became longer.","Some decisions were forgotten.","Staff felt more stressed.","Days became longer."],1],
+["What did the firm do after the experiment?",["Banned email permanently.","Kept two email-free mornings a week.","Fired the director.","Moved to Rotterdam."],1]]},
+C1:{title:"The Myth of the Lone Genius",text:"Popular accounts of scientific discovery tend to centre on solitary figures: Newton under his apple tree, Curie in her laboratory. The historical record tells a less romantic story. Newton's insights drew heavily on correspondence with rivals he later tried to erase from the record, while Curie's work depended on an industrial-scale operation of assistants processing tonnes of ore. This is not to diminish either figure. Rather, it suggests that what we call genius is often the visible peak of a largely invisible structure of collaboration, patronage and prior work. The lone-genius myth persists partly because it is narratively convenient: a single protagonist is easier to celebrate than a network. But it carries a cost, discouraging those who cannot see themselves in the role of solitary hero from entering science at all.",
+qs:[["What is the writer's main argument?",["Newton and Curie were not talented.","Discovery usually depends on hidden collaboration.","Scientists should work alone.","History books are always wrong."],1],
+["Why does the lone-genius myth persist, according to the writer?",["Scientists promote it.","A single hero is easier to celebrate than a network.","It attracts funding.","It is mostly accurate."],1],
+["What cost of the myth does the writer mention?",["It wastes money.","It may discourage people from entering science.","It angers historians.","It slows research."],1]]},
+C2:{title:"In Defence of Difficulty",text:"There is a persistent assumption in education that difficulty is a defect: that a text which resists the reader has failed, and that the teacher's task is to smooth every obstacle away. Yet some obstacles are the point. A poem that yields its meaning at first reading has, in a sense, nothing left to give; it is the resistance — the syntax that must be untangled, the image that refuses to settle — that forces the slow attention in which understanding actually consists. This is not an argument for obscurity for its own sake, still less for the gatekeeping that mistakes exclusion for rigour. It is, rather, a reminder that ease and learning are not synonyms, and that a curriculum engineered never to frustrate may succeed only in never quite engaging. The question is not whether students should struggle, but whether the struggle is the kind that repays them.",
+qs:[["What assumption does the writer challenge?",["Poetry is difficult.","Difficulty in a text is always a failure.","Teachers should set homework.","Students dislike reading."],1],
+["What does the writer say creates understanding?",["Smooth, easy texts.","The slow attention forced by resistance.","Memorising definitions.","Gatekeeping by teachers."],1],
+["Which statement best reflects the writer's position?",["All difficulty is good.","Obscurity should be celebrated.","Struggle is valuable when it repays the student.","Curricula should frustrate students."],2]]}};
+var PLACE_USE2={
+A1:[["I ___ a student.",["is","am","are","be"],1],["They ___ football on Fridays.",["plays","play","playing","played yesterday"],1],
+["___ is your name?",["What","Where","When","Who book"],0],["She has ___ apple.",["a","an","the book","some apples"],1]],
+A2:[["We ___ to the cinema last night.",["go","went","gone","goes"],1],["He is good ___ maths.",["in","at","on","for"],1],
+["I will call you when I ___ home.",["will arrive","arrive","arrived yesterday","arrives"],1],["There isn't ___ milk left.",["some","any","many","a"],1]],
+B1:[["She asked me where I ___.",["live","lived","lives","living"],1],["The report ___ by Friday, please.",["must finish","must be finished","must finishing","must finished"],1],
+["I look forward to ___ from you.",["hear","hearing","heard","hears"],1],["___ he was tired, he finished the work.",["Despite","Although","Because of","In spite"],1]],
+B2:[["Hardly ___ the door when the phone rang.",["I had closed","had I closed","I closed","did I had closed"],1],
+["The manager insisted that the report ___ rewritten.",["is","be","was being","has"],1],
+["She has a real talent ___ languages.",["of","for","with","about"],1],
+["He denied ___ anything about the missing files.",["know","knowing","to know","known"],1]],
+C1:[["___ the instructions twice, he still assembled it incorrectly.",["Having read","Read","To read","He read"],0],
+["The proposal was rejected, ___ surprised nobody who had read it.",["that","which","what","it"],1],
+["She spoke with a confidence that bordered ___ arrogance.",["with","on","to","for"],1],
+["Were the data ___ reliable, the conclusion would be unavoidable.",["more","most","much","very"],0]],
+C2:[["Little ___ she realise how much the decision would cost her.",["did","has","was","would"],0],
+["His argument, ___ ingenious, rests on a premise few would accept.",["however","whatever","wherever","whenever"],0],
+["The committee's decision was tantamount ___ a refusal.",["with","to","for","of"],1],
+["Scarcely ___ the announcement been made than shares began to fall.",["had","has","did","was"],0]]};
+(function(){try{
+ Object.keys(PLACE_LISTEN3).forEach(function(lv){
+  PLACE_BANK.en.listening[lv]=(PLACE_BANK.en.listening[lv]||[]).concat(PLACE_LISTEN3[lv])});
+ Object.keys(PLACE_READ2).forEach(function(lv){
+  PLACE_BANK.en.reading[lv]=(PLACE_BANK.en.reading[lv]||[]).concat([PLACE_READ2[lv]])});
+ Object.keys(PLACE_USE2).forEach(function(lv){
+  PLACE_BANK.en.use[lv]=(PLACE_BANK.en.use[lv]||[]).concat(PLACE_USE2[lv])});
+}catch(e){}})();
+
+var PLACE_WRITE=[
+[{t:"Write about yourself: your name, where you live, your family, and what you do every day.",ar:"اكتب عن حالك: اسمك، وين ساكن، عيلتك، وشو بتعمل كل يوم.",target:45,keys:["live","family","every day","work","study","name"]},
+ {t:"Write a short message to a friend. Invite your friend to your home this weekend and say what you will do together.",ar:"اكتب رسالة قصيرة لرفيقك: ادعيه لعندك هالويكند وقلّو شو رح تعملوا سوا.",target:45,keys:["weekend","home","come","together","eat","play"]},
+ {t:"Describe your town or village: what places there are, what people do, and what you like about it.",ar:"اوصف مدينتك أو ضيعتك: شو فيها أماكن، شو بيعملوا الناس، وشو بتحب فيها.",target:50,keys:["town","people","market","school","like","street"]}],
+[{t:"Write about a journey you took or would like to take: where you went, how you travelled, and what happened.",ar:"اكتب عن رحلة عملتها أو بتحب تعملها: لوين رحت، كيف سافرت، وشو صار.",target:70,keys:["travel","went","bus","train","visited","because"]},
+ {t:"Your friend is often tired and ill. Write an email giving advice about sleep, food and exercise.",ar:"رفيقك دايماً تعبان وبيمرض. اكتبلو إيميل فيه نصايح عن النوم والأكل والرياضة.",target:70,keys:["should","sleep","eat","exercise","healthy","tired"]},
+ {t:"Describe a person you admire. Say who they are, what they do, and why you admire them.",ar:"اوصف شخص بتعجب فيه: مين هو، شو بيعمل، وليش بتعجب فيه.",target:70,keys:["admire","because","kind","works","helps","always"]}],
+[{t:"Write a story about a day when something unexpected happened. Say what happened, how you felt, and how it ended.",ar:"اكتب قصة عن يوم صار فيه شي غير متوقع: شو صار، كيف حسّيت، وكيف خلصت القصة.",target:85,keys:["suddenly","felt","finally","because","decided","happened"]},
+ {t:"Some people prefer studying alone, others in a group. Write a paragraph giving your opinion with reasons and examples.",ar:"في ناس بتفضّل تدرس لحالها وناس بمجموعة. اكتب فقرة برأيك مع أسباب وأمثلة.",target:85,keys:["opinion","because","example","however","prefer","group"]},
+ {t:"Write an email to a language school. Ask about courses, prices and times, and explain your level and goals.",ar:"اكتب إيميل لمدرسة لغات: اسأل عن الدورات والأسعار والأوقات، واشرح مستواك وأهدافك.",target:80,keys:["course","price","level","goal","information","please"]}],
+[{t:"Write an essay discussing the advantages and disadvantages of working from home. Give your own opinion.",ar:"اكتب مقال عن إيجابيات وسلبيات الشغل من البيت، وعطي رأيك.",target:115,keys:["advantage","disadvantage","however","opinion","although","productivity"]},
+ {t:"Write a formal email to a company complaining about a product you bought. Explain the problem and say what you want them to do.",ar:"اكتب إيميل رسمي لشركة بتشتكي فيه عن منتج اشتريته: اشرح المشكلة وقلّن شو بدك يعملوا.",target:100,keys:["purchased","problem","refund","however","request","disappointed"]},
+ {t:"Describe a problem in your city and suggest practical solutions. Explain which solution you think is best and why.",ar:"اوصف مشكلة بمدينتك واقترح حلول عملية، واشرح أي حل الأفضل وليش.",target:115,keys:["problem","solution","government","should","because","result"]}],
+[{t:"Write an essay evaluating the claim that social media has done more harm than good to public debate. Support your argument with examples.",ar:"اكتب مقال بتقيّم فيه ادعاء إنو السوشيال ميديا ضرّت النقاش العام أكتر ما فادته، مع أمثلة.",target:145,keys:["argue","evidence","nevertheless","consequently","debate","influence"]},
+ {t:"Write a report for your manager on why a project is behind schedule, what the risks are, and what you recommend.",ar:"اكتب تقرير لمديرك: ليش المشروع متأخر، شو المخاطر، وشو بتوصي.",target:135,keys:["recommend","risk","delay","however","deadline","resources"]},
+ {t:"Discuss whether governments should prioritise economic growth or environmental protection. Justify your position.",ar:"ناقش إذا لازم الحكومات تعطي أولوية للنمو الاقتصادي أو حماية البيئة، وبرّر موقفك.",target:145,keys:["whereas","priority","sustainable","consequently","policy","argue"]}],
+[{t:"Write an essay examining how the concept of privacy has been transformed by digital technology, considering competing interpretations.",ar:"اكتب مقال بيفحص كيف تغيّر مفهوم الخصوصية مع التكنولوجيا الرقمية، مع النظر بتفسيرات متنافسة.",target:165,keys:["notion","whereas","paradox","arguably","consent","surveillance"]},
+ {t:"Write a critical review of a book, film or exhibition, evaluating its strengths and limitations with precise, nuanced language.",ar:"اكتب نقد لكتاب أو فيلم أو معرض: قيّم نقاط قوته وحدوده بلغة دقيقة ومتوازنة.",target:155,keys:["whereas","nuance","compelling","flawed","portrayal","ultimately"]},
+ {t:"Assess the extent to which artificial intelligence will reshape professional work, addressing counterarguments.",ar:"قيّم لحد وين رح يعيد الذكاء الاصطناعي تشكيل الشغل المهني، وردّ على الحجج المضادة.",target:165,keys:["extent","counterargument","nevertheless","reshape","expertise","arguably"]}]] ;
+var PLACE_SPEAK=[
+[{t:"Tell me about yourself: where you live, your family, and what you do.",ar:"احكي عن حالك: وين ساكن، عيلتك، وشو بتشتغل أو بتدرس.",keys:["live","family","work","study"]},
+ {t:"What do you usually do in your free time?",ar:"شو بتعمل عادة بوقت فراغك؟",keys:["usually","free time","like","friends"]}],
+[{t:"Describe your daily routine and say what you would like to change about it.",ar:"اوصف روتينك اليومي وقلّي شو بتحب تغيّر فيه.",keys:["usually","morning","because","would like"]},
+ {t:"Tell me about a place you have visited and what you did there.",ar:"احكي عن مكان زرته وشو عملت فيه.",keys:["visited","went","because","enjoyed"]}],
+[{t:"Tell me about a skill you would like to learn and why.",ar:"احكي عن مهارة بتحب تتعلمها وليش.",keys:["learn","because","future","practice"]},
+ {t:"Describe a memorable experience from your life and how it affected you.",ar:"اوصف تجربة ما بتنساها وكيف أثّرت فيك.",keys:["remember","felt","because","changed"]}],
+[{t:"How has technology changed the way people communicate? Give examples.",ar:"كيف غيّرت التكنولوجيا طريقة تواصل الناس؟ عطي أمثلة.",keys:["technology","however","example","communicate"]},
+ {t:"Do you think it is better to live in a city or in the countryside? Why?",ar:"برأيك العيش بالمدينة أفضل أو بالريف؟ ليش؟",keys:["although","however","because","opinion"]}],
+[{t:"To what extent should governments regulate social media platforms?",ar:"لحد وين لازم الحكومات تنظّم منصات السوشيال ميديا؟",keys:["regulate","nevertheless","freedom","consequently"]},
+ {t:"How can societies balance economic growth with environmental responsibility?",ar:"كيف في المجتمعات توازن بين النمو الاقتصادي والمسؤولية البيئية؟",keys:["whereas","sustainable","policy","balance"]}],
+[{t:"Is genuine privacy still possible in a digital society? Argue your position.",ar:"هل الخصوصية الحقيقية لسا ممكنة بمجتمع رقمي؟ دافع عن موقفك.",keys:["privacy","arguably","whereas","consent"]},
+ {t:"What distinguishes expertise from mere information in the age of AI?",ar:"شو بيفرّق الخبرة الحقيقية عن مجرد المعلومات بعصر الذكاء الاصطناعي؟",keys:["expertise","whereas","judgement","arguably"]}]] ;
+var PLACE_SPEAK2=[
+[{t:"Describe a person in your family.",pts:["who this person is","what they look like","what you do together"],ar:"اوصف شخص من عيلتك.",keys:["family","kind","together"]},
+ {t:"Describe your favourite place in your town.",pts:["where it is","what you can do there","why you like it"],ar:"اوصف مكانك المفضّل بمدينتك.",keys:["place","like","because"]}],
+[{t:"Describe a journey you remember well.",pts:["where you went","who you were with","what happened"],ar:"اوصف رحلة بتتذكرها منيح.",keys:["went","travelled","remember"]},
+ {t:"Describe a useful object you own.",pts:["what it is","how you use it","why it is important to you"],ar:"اوصف غرض مفيد عندك.",keys:["use","important","every day"]}],
+[{t:"Describe a time when you helped someone.",pts:["who you helped","what the problem was","how you felt afterwards"],ar:"اوصف مرة ساعدت فيها حدا.",keys:["helped","problem","felt"]},
+ {t:"Describe a goal you want to achieve.",pts:["what the goal is","why it matters to you","how you plan to achieve it"],ar:"اوصف هدف بدك تحققه.",keys:["goal","plan","because"]}],
+[{t:"Describe a change that has improved your life.",pts:["what changed","why it happened","how your life is different now"],ar:"اوصف تغيير حسّن حياتك.",keys:["changed","although","result"]},
+ {t:"Describe a difficult decision you had to make.",pts:["what the decision was","what options you had","whether you made the right choice"],ar:"اوصف قرار صعب اضطريت تاخده.",keys:["decision","however","chose"]}],
+[{t:"Describe an idea or invention that has changed society.",pts:["what it is","how it changed daily life","what problems it created"],ar:"اوصف فكرة أو اختراع غيّر المجتمع.",keys:["consequently","whereas","society"]},
+ {t:"Describe a time when you changed your opinion about something important.",pts:["what you believed before","what made you reconsider","what you think now"],ar:"اوصف مرة غيّرت فيها رأيك بشي مهم.",keys:["nevertheless","evidence","opinion"]}],
+[{t:"Describe a work of art, book or film that challenged your assumptions.",pts:["what it was","which assumption it challenged","how it influenced your thinking"],ar:"اوصف عمل فني أو كتاب أو فيلم تحدّى افتراضاتك.",keys:["assumption","whereas","ultimately"]},
+ {t:"Describe a dilemma where two important values conflicted.",pts:["what the values were","how you resolved it","what you learned"],ar:"اوصف معضلة تعارضت فيها قيمتين مهمتين.",keys:["whereas","dilemma","arguably"]}]] ;
+var PLACE_SPEAK3=[
+[{t:"Do you prefer mornings or evenings? Why? And what is your favourite day of the week?",ar:"بتفضّل الصبح أو المسا؟ ليش؟ وشو يومك المفضّل بالأسبوع؟",keys:["prefer","because","usually"]},
+ {t:"What food do you like, and do you enjoy cooking? Why or why not?",ar:"شو الأكل اللي بتحبه، وبتحب الطبخ؟ ليش؟",keys:["like","cook","because"]}],
+[{t:"How do people in your country usually spend weekends? Has this changed?",ar:"كيف بيقضوا الناس ببلدك الويكند عادة؟ تغيّر هالشي؟",keys:["usually","changed","because"]},
+ {t:"Is it better to travel alone or with other people? Why?",ar:"السفر لحالك أفضل أو مع ناس؟ ليش؟",keys:["prefer","however","because"]}],
+[{t:"How important is learning English for your future? What is the hardest part?",ar:"قديش تعلّم الإنجليزية مهم لمستقبلك؟ وشو أصعب شي فيه؟",keys:["important","future","difficult"]},
+ {t:"Should children spend less time on phones? What could they do instead?",ar:"لازم الأطفال يقضّوا وقت أقل عالهواتف؟ وشو فيهن يعملوا بدل هالشي؟",keys:["should","however","instead"]}],
+[{t:"Are university degrees still worth the cost? Why or why not?",ar:"هل الشهادات الجامعية لسا بتستاهل كلفتها؟ ليش؟",keys:["although","however","career"]},
+ {t:"How will work change in the next twenty years?",ar:"كيف رح يتغيّر الشغل بالعشرين سنة الجاية؟",keys:["future","technology","whereas"]}],
+[{t:"Should freedom of speech have limits online? Where would you draw the line?",ar:"هل لازم يكون لحرية التعبير حدود أونلاين؟ وين بترسم الحد؟",keys:["nevertheless","freedom","harm"]},
+ {t:"Is economic inequality inevitable, or can policy meaningfully reduce it?",ar:"هل التفاوت الاقتصادي حتمي، أو السياسات فيها تخففه فعلياً؟",keys:["policy","whereas","consequently"]}],
+[{t:"Can a society be both highly meritocratic and genuinely humane?",ar:"في مجتمع يكون جدارة صارمة وإنساني فعلياً بنفس الوقت؟",keys:["whereas","arguably","merit"]},
+ {t:"Does language shape thought, or merely express it? Defend a view.",ar:"هل اللغة بتشكّل التفكير أو بس بتعبّر عنه؟ دافع عن رأي.",keys:["whereas","arguably","thought"]}]] ;
+var PLACE_ADV_WORDS=("however although nevertheless consequently furthermore moreover whereas despite therefore "
++"significant essential particular opportunity experience environment government development education "
++"information available responsible professional community available considered necessary important "
++"different difficult possible probably recently especially actually generally certainly clearly "
++"argue evidence influence policy society culture economy technology research behaviour behaviour "
++"advantage disadvantage opportunity challenge solution improve increase reduce require provide "
++"suggest recommend consider achieve maintain establish demonstrate indicate represent contribute "
++"inevitable arguably nuanced compelling sustainable expertise assumption dilemma notion paradox "
++"surveillance consent reshape counterargument priority resources deadline disappointed purchased").split(/\s+/);
+var PLACE_CONNECTORS=["however","although","because","therefore","moreover","furthermore","nevertheless","consequently","whereas","despite","in addition","on the other hand","for example","for instance","as a result","in my opinion","firstly","secondly","finally","in conclusion","meanwhile","instead","otherwise","in fact","in other words","above all","in contrast","similarly","afterwards","eventually","suddenly","at first","in the end"];
+var PLACE_SUBORD=["although","because","whereas","while","when","if","unless","despite","since","so that","even though","provided that","as long as","which","who","whom","whose","that"];
+function placeClamp5(x){return Math.max(0,Math.min(5,x))}
+function placeWordsOf(t){return String(t||"").toLowerCase().match(/[a-z']+/g)||[]}
+function placeCountHits(words,list){var seen={},n=0;var text=" "+words.join(" ")+" ";
+ list.forEach(function(w){if(text.indexOf(" "+w+" ")>=0||text.indexOf(" "+w+"s ")>=0){if(!seen[w]){seen[w]=1;n++}}});
+ return n}
+function placeErrorCount(text,words){var n=0;
+ try{CORRECTIONS.forEach(function(c){if(c[0].test(text))n++})}catch(e){}
+ if(/\bi\b/.test(text))n++;
+ for(var i=1;i<words.length;i++)if(words[i]===words[i-1]&&words[i].length>2)n++;
+ return n}
+function placeAnalyzeText(text,target,keys,spoken,segments){
+ var words=placeWordsOf(text),n=words.length;
+ var sent=(String(text).match(/[.!?]+/g)||[]).length;
+ if(spoken)sent=Math.max(sent,segments||0);
+ sent=Math.max(sent,n>0?1:0);
+ var asl=sent?n/sent:0;
+ var uniq={},uc=0;words.forEach(function(w){if(!uniq[w]){uniq[w]=1;uc++}});
+ var uniqRatio=n?uc/n:0;
+ var avgLen=n?words.reduce(function(s,w){return s+w.length},0)/n:0;
+ var longRatio=n?words.filter(function(w){return w.length>=8}).length/n:0;
+ var adv=placeCountHits(words,PLACE_ADV_WORDS);
+ var conn=placeCountHits(words,PLACE_CONNECTORS);
+ var sub=placeCountHits(words,PLACE_SUBORD);
+ var low=" "+words.join(" ")+" ";
+ var struct=0;
+ if(/\b(was|were|had|went|came|saw|took|made|felt|thought|bought|brought|began|became|left|kept|spent|met|paid|sent|built|chose|wrote|spoke|gave|found|told|became)\b/.test(low)||/\b\w+ed\b/.test(low))struct++;
+ if(/\b(have|has|had)\s+\w+(ed|en)\b/.test(low))struct++;
+ if(/\b(is|are|was|were|be|been)\s+\w+(ed|en)\b/.test(low))struct++;
+ if(/\bif\b[^.]*\bwould\b/.test(low)||/\bwould\b/.test(low))struct++;
+ if(/\b(can|could|should|must|might|may|ought)\b/.test(low))struct++;
+ if(/\b(more|less)\s+\w+\b/.test(low)||/\b\w+er than\b/.test(low)||/\bthe \w+est\b/.test(low))struct++;
+ if(/\b(which|who|whose|whom)\b/.test(low))struct++;
+ if(/\b(will|going to)\b/.test(low))struct++;
+ if(/\b\w+ing\b/.test(low))struct++;
+ var errors=placeErrorCount(text,words);
+ var errRate=n?errors*100/n:0;
+ var keyCov=0;
+ if(keys&&keys.length){var hit=0;keys.forEach(function(k){
+   if(low.indexOf(" "+k.toLowerCase())>=0)hit++});keyCov=hit/keys.length}
+ var arabic=(String(text).match(/[؀-ۿ]/g)||[]).length;
+ var vocab=placeClamp5((avgLen-3.7)*1.2+longRatio*4.5+Math.min(adv,12)*0.12+(uniqRatio-0.5)*1.6);
+ var grammar=placeClamp5(0.4+struct*0.27+Math.min(sub,8)*0.18+Math.min(asl,22)*0.045-Math.min(1.6,errRate*0.18));
+ var coherence=placeClamp5(0.2+Math.min(conn,9)*0.28+Math.min(sub,8)*0.13+Math.min(sent,10)*0.07+(asl>=8&&asl<=28?0.5:0.1));
+ var task=placeClamp5(0.6+Math.min(target?n/target:0,1.15)*1.7+keyCov*1.4);
+ if(arabic>10){vocab*=0.6;grammar*=0.7;task*=0.6}
+ return{words:n,sentences:sent,errors:errors,keyCov:keyCov,
+  vocab:vocab,grammar:grammar,coherence:coherence,task:task,
+  structure:placeClamp5(0.3+struct*0.34+Math.min(asl,24)*0.05)}}
+function placeLengthCap(n,spoken){
+ var caps=spoken?[[15,0.9],[30,1.6],[50,2.5],[80,3.4],[120,4.2]]
+               :[[20,1],[35,1.7],[50,2.5],[75,3.3],[110,4.1]];
+ for(var i=0;i<caps.length;i++)if(n<caps[i][0])return caps[i][1];
+ return 5}
+function placeScoreWriting(text,task){
+ var a=placeAnalyzeText(text,task.target,task.keys,false,0);
+ var theta=a.grammar*0.28+a.vocab*0.26+a.coherence*0.18+a.task*0.14+a.structure*0.14;
+ theta=Math.min(theta,placeLengthCap(a.words,false),task.levelIdx+1.7);
+ if(a.words>=task.target*0.8&&a.keyCov>=0.5&&a.errors<=2)
+  theta=Math.max(theta,Math.min(task.levelIdx-0.2,placeLengthCap(a.words,false)));
+ return{theta:placeClamp5(theta),rubric:a}}
+function placeScoreSpeaking(text,task,seconds,segments,conf,typed){
+ var a=placeAnalyzeText(text,task.target||70,task.keys,true,segments);
+ var wpm=seconds>5?a.words/(seconds/60):0;
+ var wps=segments?a.words/segments:a.words;
+ var fluency=placeClamp5(0.6+Math.min(wps,18)*0.11+(wpm>=70?0.9:wpm>=45?0.5:0.15)+Math.min(segments||0,8)*0.08);
+ var theta;
+ if(typed)theta=a.grammar*0.34+a.vocab*0.3+a.coherence*0.18+a.task*0.18;
+ else theta=a.grammar*0.26+a.vocab*0.24+a.coherence*0.15+a.task*0.15+fluency*0.2;
+ theta=Math.min(theta,placeLengthCap(a.words,true),task.levelIdx+1.8);
+ if(!typed&&conf!=null&&conf>0){
+  var pron=placeClamp5(1.2+conf*3.6);
+  theta=theta*0.9+pron*0.1;a.pronunciation=pron}
+ a.fluency=typed?null:fluency;a.wpm=Math.round(wpm);
+ return{theta:placeClamp5(theta),rubric:a}}
+var PLACE_CEFR_AR=[
+"بتفهم وبتستعمل عبارات يومية بسيطة، وبتعرّف عن حالك وبتسأل عن احتياجاتك الأساسية.",
+"بتتواصل بمهام يومية مألوفة، وبتحكي عن ماضيك وخططك بجمل بسيطة مترابطة.",
+"بتتعامل مع أغلب المواقف أثناء السفر، وبتوصف تجاربك وبتعبّر عن رأيك بأسباب بسيطة.",
+"بتفهم الأفكار الرئيسية بنصوص معقدة، وبتتناقش بطلاقة نسبية وبتكتب نصوص واضحة ومفصّلة.",
+"بتستعمل اللغة بمرونة ودقة لأهداف أكاديمية ومهنية، وبتفهم النصوص الطويلة والمعقدة.",
+"بتفهم تقريباً كل شي بتسمعه وبتقراه، وبتعبّر عن حالك بدقة وبتفرّق بين أدقّ فروق المعنى."];
+var PLACE_PLAN_AR={
+listening:"ركّز على دروس الاستماع بمستواك، واسمع كل جملة قبل ما تقرأها، وجرّب تفهم الفكرة العامة قبل التفاصيل.",
+reading:"اقرأ نصوص القراءة بمستواك كل يوم، ودوّر على الفكرة الرئيسية قبل ما تترجم كل كلمة.",
+use:"راجع قواعد ومفردات مستواك بالدروس، وانتبه للمتلازمات وحروف الجر الثابتة.",
+writing:"استعمل تمارين الكتابة بالمكتبة بمستواك، واكتب فقرات قصيرة بروابط مثل however وbecause.",
+speaking:"تدرّب بالمحادثة الصوتية كل يوم ولو خمس دقايق، واحكي بجمل كاملة بلا ما تخاف من الغلط."};
+function placePickVariant(p,kind,arr){
+ var free=[],all=[];
+ arr.forEach(function(_,i){all.push(i);
+  var k=kind+":"+i;
+  if(!p.used[k]&&!(p.prevUsed&&p.prevUsed[k]))free.push(i)});
+ var pool=free.length?free:all.filter(function(i){return !p.used[kind+":"+i]});
+ if(!pool.length)pool=all;
+ var idx=pool[Math.floor(Math.random()*pool.length)];
+ p.used[kind+":"+idx]=1;return{idx:idx,item:arr[idx]}}
+function placeSetupItem(p){
+ var sec=placeSections()[p.secIdx];if(!sec)return;
+ p.picked=null;p.listenPlays=0;p.itemAt=Date.now();p.item=null;
+ p.writeTask=null;p.writeText="";p.speakTask=null;
+ p.speak={recording:false,transcript:"",interim:"",seconds:0,segments:0,
+  conf:[],error:"",typed:false,typedText:"",redoUsed:false,startedAt:0};
+ if(sec.id==="writing"){
+  var base=p.writeScores.length
+   ?(p.theta*0.5+p.writeScores[0].theta*0.5):p.theta;
+  var li=Math.max(0,Math.min(5,Math.round(base)));
+  var pick=placePickVariant(p,"writing:"+li,PLACE_WRITE[li]);
+  p.writeTask=Object.assign({levelIdx:li},pick.item)}
+ else if(sec.id==="speaking"){
+  var part=p.qInSec;
+  var li2=Math.max(0,Math.min(5,Math.round(p.theta)-(part===0?1:0)));
+  var bank=part===0?PLACE_SPEAK[li2]:part===1?PLACE_SPEAK2[li2]:PLACE_SPEAK3[li2];
+  var pick2=placePickVariant(p,"speaking"+part+":"+li2,bank);
+  p.speakTask=Object.assign({levelIdx:li2,part:part,
+   target:part===0?45:part===1?85:75},pick2.item)}
+ else p.item=pickPlaceItem(p)}
+function placeSecTheta(p,sec){
+ if(sec.id==="writing"){
+  if(!p.writeScores.length)return null;
+  if(p.writeScores.length===1)return p.writeScores[0].theta;
+  return p.writeScores[0].theta*0.45+p.writeScores[1].theta*0.55}
+ if(sec.id==="speaking"){
+  if(!p.speakScores.length)return null;
+  var w=[0.25,0.4,0.35],s=0,tw=0;
+  p.speakScores.forEach(function(x,i){s+=x.theta*(w[i]||0.3);tw+=(w[i]||0.3)});
+  return s/tw}
+ return p.theta}
+function placeStepDone(p){
+ var secs=placeSections(),sec=secs[p.secIdx];
+ p.qInSec++;
+ if(p.qInSec>=sec.n){
+  p.secThetas[p.secIdx]=placeSecTheta(p,sec);
+  p.secIdx++;p.qInSec=0;p.readQueue=null;
+  var done=p.secThetas.filter(function(x){return x!=null});
+  if(done.length)p.theta=Math.max(0,Math.min(5,
+   done.reduce(function(a,b){return a+b},0)/done.length));
+  if(p.secIdx>=secs.length){stopSpeak();placeStopTimer();finishPlacement(p);return}}
+ placeSetupItem(p);render()}
+var placeTimerInt=null;
+function placeStopTimer(){if(placeTimerInt){clearInterval(placeTimerInt);placeTimerInt=null}}
+function placeStartTimer(p){
+ placeStopTimer();
+ placeTimerInt=setInterval(function(){
+  if(!UI.placement||UI.placement!==p){placeStopTimer();return}
+  var el=document.getElementById("place-timer");
+  if(el&&p.startedAt){var s=Math.floor((Date.now()-p.startedAt)/1000);
+   el.textContent=Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+  if(p.speak&&p.speak.recording){
+   var sec2=Math.floor((Date.now()-p.speak.startedAt)/1000);
+   var el2=document.getElementById("place-rec-time");
+   if(el2)el2.textContent=sec2+" ثانية";
+   if(sec2>=120)placeSpeakStop(p)}},500)}
+var placeRec=null;
+function placeSpeakStart(p){
+ var C=recCtor();
+ if(!C){p.speak.error="الميكروفون مو متوفر على هالمتصفح. فيك تكتب جوابك بدل التسجيل، ورح ينحسب على اللغة بس.";
+  p.speak.typed=true;render();return}
+ stopSpeak();
+ p.speak.error="";p.speak.recording=true;p.speak.startedAt=Date.now();
+ p.speak.transcript="";p.speak.interim="";p.speak.segments=0;p.speak.conf=[];
+ render();
+ function launch(){
+  if(!p.speak.recording)return;
+  var rec=new C();placeRec=rec;
+  rec.lang=S.settings.accent||"en-GB";rec.interimResults=true;
+  rec.continuous=true;rec.maxAlternatives=1;
+  rec.onresult=function(e){var interim="";
+   for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];
+    if(!r||!r[0])continue;
+    if(r.isFinal){p.speak.transcript+=(p.speak.transcript?" ":"")+r[0].transcript.trim();
+     p.speak.segments++;
+     if(r[0].confidence)p.speak.conf.push(r[0].confidence)}
+    else interim+=r[0].transcript}
+   p.speak.interim=interim.trim();
+   var el=document.getElementById("place-transcript");
+   if(el)el.textContent=(p.speak.transcript+" "+p.speak.interim).trim()||"…عم بسمعك"};
+  rec.onerror=function(e){
+   if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+    p.speak.recording=false;
+    p.speak.error="الميكروفون مسكّر. اسمح للتطبيق يستعمل الميكروفون، أو اكتب جوابك بدل التسجيل.";
+    p.speak.typed=true;render()}};
+  rec.onend=function(){if(p.speak.recording)setTimeout(launch,250)};
+  try{rec.start()}catch(e){setTimeout(launch,400)}}
+ launch()}
+function placeSpeakStop(p){
+ if(!p.speak.recording)return;
+ p.speak.seconds=Math.max(1,Math.round((Date.now()-p.speak.startedAt)/1000));
+ p.speak.recording=false;
+ if(p.speak.interim){p.speak.transcript+=(p.speak.transcript?" ":"")+p.speak.interim;
+  p.speak.interim="";p.speak.segments++}
+ try{if(placeRec)placeRec.stop()}catch(e){}
+ placeRec=null;render()}
+function placeRubricHtml(title,rubric,spoken){
+ if(!rubric)return "";
+ var rows=[["دقة القواعد",rubric.grammar],["مدى المفردات",rubric.vocab],
+  ["الترابط والتماسك",rubric.coherence],["إنجاز المهمة",rubric.task]];
+ if(spoken){rows.push(["الطلاقة",rubric.fluency]);
+  if(rubric.pronunciation!=null)rows.push(["النطق",rubric.pronunciation])}
+ else rows.push(["تركيب الجمل",rubric.structure]);
+ return '<div style="text-align:start;margin-top:12px"><b class="small">'+title+'</b>'
+  +rows.filter(function(r){return r[1]!=null}).map(function(r){
+   var idx=placeIdxForTheta(r[1]);
+   return '<div class="row" style="justify-content:space-between;padding:3px 0">'
+    +'<span class="small" style="color:var(--hero-dim)">'+r[0]+'</span>'
+    +'<b class="small" dir="ltr">'+LEVELS[idx][0]+'</b></div>'}).join("")+"</div>"}
+
 function placementRecord(){ensureFeatState();return S.placement[LANG()]||null}
 function langHasProgress(){return LESSONS.some(function(l){
  var r=S.lessons[l.id];return r&&r.completed&&!r.placed})}
@@ -6867,6 +7267,8 @@ function pickPlaceItem(p){
    passages.forEach(function(ps,pi){
     if(!p.used["reading-pass:"+li+":"+pi])free.push(pi)});
    if(!free.length)continue;
+   var freshR=free.filter(function(pi){return !(p.prevUsed&&p.prevUsed["reading-pass:"+li+":"+pi])});
+   if(freshR.length)free=freshR;
    var pi2=free[Math.floor(Math.random()*free.length)];
    p.used["reading-pass:"+li+":"+pi2]=1;
    var ps2=passages[pi2];
@@ -6881,6 +7283,8 @@ function pickPlaceItem(p){
   items.forEach(function(it,ii){
    if(!p.used[sec.id+":"+li2+":"+ii])free2.push(ii)});
   if(!free2.length)continue;
+  var fresh2=free2.filter(function(ii){return !(p.prevUsed&&p.prevUsed[sec.id+":"+li2+":"+ii])});
+  if(fresh2.length)free2=fresh2;
   var ii2=free2[Math.floor(Math.random()*free2.length)];
   p.used[sec.id+":"+li2+":"+ii2]=1;
   var raw=items[ii2];
@@ -6889,8 +7293,14 @@ function pickPlaceItem(p){
   return placeItem(sec.id,li2,{q:raw[0],options:raw[1],answer:raw[2]})}
  return null}
 function startPlacement(){
+ ensureFeatState();
+ var prev={};((S.placementUsed&&S.placementUsed[LANG()])||[])
+  .forEach(function(k){prev[k]=1});
  UI.placement={lang:LANG(),intro:true,secIdx:0,qInSec:0,theta:1.6,secThetas:[],
-  picked:null,used:{},answers:[],item:null,listenPlays:0,finished:null,readQueue:null};
+  picked:null,used:{},prevUsed:prev,answers:[],item:null,listenPlays:0,
+  finished:null,readQueue:null,startedAt:0,itemAt:0,
+  writeTask:null,writeText:"",writeScores:[],
+  speakTask:null,speakScores:[],speak:null};
  UI.tab="placement";UI.lessonId=null;UI.quiz=null;render()}
 function placeIdxForTheta(theta){
  var th=placeThresh();for(var i=0;i<th.length;i++)if(theta<th[i])return i;
@@ -6908,28 +7318,68 @@ function placeSectionResult(sec,theta,answers){
 function score0(p){return p.answers.filter(function(x){return x.ok}).length}
 function finishPlacement(p){
  var secs=placeSections().map(function(sec,i){
-  return placeSectionResult(sec,p.secThetas[i],p.answers)});
- var theta=0.3*p.secThetas[0]+0.3*p.secThetas[1]+0.4*p.secThetas[2];
+  var th=p.secThetas[i];
+  if(th==null)return{id:sec.id,ar:sec.ar,en:sec.en,icon:sec.icon,idx:null,
+   level:null,band:null,right:0,total:0,skipped:true,theta:null};
+  var r=placeSectionResult(sec,th,p.answers);r.theta=th;return r});
+ var assessed=secs.filter(function(x){return !x.skipped});
+ var weights={listening:0.2,reading:0.2,use:0.2,writing:0.2,speaking:0.2};
+ if(LANG()==="de")weights={listening:0.3,reading:0.3,use:0.4};
+ var tw=0,theta=0;
+ assessed.forEach(function(x){var w=weights[x.id]||0.2;theta+=x.theta*w;tw+=w});
+ theta=tw?theta/tw:0;
  var idx=placeIdxForTheta(theta);
- var minIdx=Math.min(secs[0].idx,secs[1].idx,secs[2].idx);
- var c2Sections=secs.filter(function(x){return x.idx===5}).length;
- var c1Sections=secs.filter(function(x){return x.idx>=4}).length;
- /* the weakest section caps the result, and C1/C2 must be earned broadly */
+ var minIdx=Math.min.apply(null,assessed.map(function(x){return x.idx}));
+ var c2Sections=assessed.filter(function(x){return x.idx===5}).length;
+ var c1Sections=assessed.filter(function(x){return x.idx>=4}).length;
+ /* the weakest skill caps the result, and C1/C2 must be earned broadly:
+    one strong skill never hides a much weaker one */
  idx=Math.min(idx,minIdx+1);
- var ratio=p.answers.length?score0(p)/p.answers.length:0;
- if(idx===5&&(c2Sections<2||minIdx<4||ratio<0.78))idx=4;
- if(idx===4&&(c1Sections<2||ratio<0.65))idx=3;
+ var mcq=p.answers.filter(function(x){return x.ok!=null&&x.section!=="writing"&&x.section!=="speaking"});
+ var ratio=mcq.length?mcq.filter(function(x){return x.ok}).length/mcq.length:0;
+ if(idx===5&&(c2Sections<2||minIdx<4||ratio<0.75))idx=4;
+ if(idx===4&&(c1Sections<2||ratio<0.62))idx=3;
  var band=placeBand(theta,idx);
- var score=p.answers.filter(function(x){return x.ok}).length;
+ var score=mcq.filter(function(x){return x.ok}).length;
+ var sorted=assessed.slice().sort(function(a,b){return b.theta-a.theta});
+ var strengths=sorted.filter(function(x){return x.idx>=idx}).slice(0,2)
+  .map(function(x){return x.ar});
+ var weak=sorted.slice().reverse().filter(function(x){return x.idx<idx||x===sorted[sorted.length-1]})
+  .slice(0,2);
+ var weaknesses=weak.map(function(x){return x.ar});
+ var plan=weak.map(function(x){return PLACE_PLAN_AR[x.id]}).filter(Boolean);
+ var complete=assessed.length===secs.length;
+ var duration=p.startedAt?Math.round((Date.now()-p.startedAt)/1000):0;
  p.finished={level:LEVELS[idx][0],idx:idx,band:band,sections:secs,
-  score:score,total:p.answers.length};
+  score:score,total:mcq.length,recommended:LEVELS[idx][0],
+  strengths:strengths,weaknesses:weaknesses,plan:plan,complete:complete,
+  duration:duration,answers:p.answers,
+  writeRubric:p.writeScores.length?p.writeScores[p.writeScores.length-1].rubric:null,
+  speakRubric:p.speakScores.length?p.speakScores[p.speakScores.length-1].rubric:null};
+ /* persist attempt: history + used items so the next attempt draws fresh
+    questions instead of repeating this set */
+ try{ensureFeatState();
+  if(!Array.isArray(S.placementHistory))S.placementHistory=[];
+  S.placementHistory.push({lang:LANG(),date:todayStr(),level:p.finished.level,
+   band:band,duration:duration,complete:complete,bank:5,
+   sections:secs.map(function(x){return{id:x.id,level:x.level,band:x.band}}),
+   answers:p.answers.map(function(a){return{section:a.section,levelIdx:a.levelIdx,
+    ok:a.ok==null?null:!!a.ok,score:a.score==null?null:Math.round(a.score*100)/100,
+    secs:a.secs||0}})});
+  S.placementHistory=S.placementHistory.slice(-10);
+  if(!S.placementUsed||typeof S.placementUsed!=="object")S.placementUsed={en:[],de:[]};
+  var prev=S.placementUsed[LANG()]||[];
+  Object.keys(p.used).forEach(function(k){if(prev.indexOf(k)<0)prev.push(k)});
+  S.placementUsed[LANG()]=prev.slice(-420);
+  save()}catch(e){}
  recordTest("placement","اختبار تحديد المستوى · Band "+band.toFixed(1),
-  p.finished.level,score,p.answers.length);
+  p.finished.level,score,mcq.length);
  fx("done");render()}
 function bandText(b){return (Math.round(b*2)/2).toFixed(1)}
 function viewPlacement(){
  var p=UI.placement;
  if(!p||p.lang!==LANG()){UI.placement=null;return viewHome()}
+ var isEn=LANG()==="en";
  if(p.intro){
   return '<button class="back" data-act="placement-exit">'+icon("chev",18)
    +'رجوع · اختبار تحديد المستوى</button>'
@@ -6938,21 +7388,28 @@ function viewPlacement(){
    +icon("target",48)+'</div>'
    +'<h1 style="text-align:center;margin:10px 0 6px">اختبار تحديد مستوى حقيقي</h1>'
    +'<p style="color:var(--hero-dim);text-align:center;margin:0 0 8px">'
-   +placeTotal()+' سؤال بثلاثة أقسام على معايير CEFR وبأسلوب '
-   +(LANG()==="de"?"Goethe":"IELTS وCambridge")
-   +'. الأسئلة بتتأقلم مع مستواك وبخيارات متقاربة ما بتنحل بالتخمين، والخيارات بـ'+langNameAr()
-   +' نفسها، بلا ترجمة عربية. ما في تصحيح أثناء الاختبار، والنتيجة Band '
-   +'تقريبي من 1 لـ 9 مع مستواك. المستوى بينكسب، ما بينعطى: C2 بدها '
-   +'إجابات صح ثابتة بمستوى C2 بأكتر من قسم.</p>'
+   +(isEn
+     ?'خمس مهارات متل الامتحانات العالمية: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة، '
+      +'على معايير CEFR من A1 لـ C2 وبأسلوب IELTS وCambridge. الأسئلة بتتأقلم مع مستواك: '
+      +'كل ما جاوبت صح بتصعب، وكل ما غلطت بتسهل، وكل مهارة إلها نتيجتها لحالها. '
+      +'الاختبار بياخد حوالي ٢٥ لـ ٣٥ دقيقة، وما في تصحيح أثناءه. '
+      +'النتيجة تقدير تعليمي داخلي لمستواك، مو شهادة IELTS رسمية. '
+      +'فيك تعيدو أي وقت، بس الأدق تعيدو بعد ما تدرس أسبوعين على الأقل، والأسئلة ما بتتكرر بين المحاولات.'
+     :placeTotal()+' سؤال بثلاثة أقسام على معايير CEFR وبأسلوب Goethe. الأسئلة بتتأقلم مع مستواك '
+      +'وبخيارات متقاربة ما بتنحل بالتخمين، والخيارات بالألمانية نفسها، بلا ترجمة عربية. '
+      +'ما في تصحيح أثناء الاختبار، والنتيجة Band تقريبي من 1 لـ 9 مع مستواك.')
+   +'</p>'
    +placeSections().map(function(sec,i){
      return '<div class="place-sec"><span class="feat-ic">'+icon(sec.icon,21)
       +'</span><span class="grow"><b>'+(i+1)+'. '+sec.ar
       +' · <span dir="ltr">'+sec.en+'</span></b>'
       +'<span class="small" style="display:block;color:var(--hero-dim)">'
-      +sec.n+' أسئلة'
-      +(sec.id==="listening"?" · جمل مسجّلة، بتسمع كل وحدة مرتين بالكتير"
-        :sec.id==="reading"?" · نصوص كاملة بمستوى CEFR مع أسئلة استنتاج"
-        :" · قواعد ومفردات ومتلازمات بأسلوب الامتحانات العالمية")
+      +(sec.id==="writing"?"مهمتين كتابة بيتأقلموا مع مستواك، وبيتقيّموا على القواعد والمفردات والترابط وإنجاز المهمة"
+        :sec.id==="speaking"?"٣ أجزاء: تعريف بنفسك، حديث مطوّل عن موضوع، ومناقشة أعمق — بتسجّل صوتك"
+        :sec.n+' أسئلة'
+        +(sec.id==="listening"?" · حوارات وإعلانات ومقابلات مسجّلة، بتسمع كل وحدة مرتين بالكتير، والنص ما بيبين"
+          :sec.id==="reading"?" · نصوص كاملة بمستوى CEFR مع أسئلة فهم واستنتاج ومفردات من السياق"
+          :" · أزمنة وشرطيات ومبني للمجهول وphrasal verbs ومتلازمات بأسلوب الامتحانات العالمية"))
       +'</span></span></div>'}).join("")
    +'<button class="btn block" data-act="placement-begin" style="margin-top:16px">'
    +icon("play",18)+' ابدأ الاختبار</button>'
@@ -6962,52 +7419,124 @@ function viewPlacement(){
    +'</section>'}
  if(p.finished){
   var f=p.finished,cur=currentLevel();
-  var already=levelIdx(f.level)<=levelIdx(cur)&&langHasProgress();
+  var already=levelIdx(f.recommended)<=levelIdx(cur)&&langHasProgress();
+  var mins=f.duration?Math.max(1,Math.round(f.duration/60)):0;
   return '<section class="hero pop" style="text-align:center;padding:28px 20px">'
    +'<p class="mut small" style="margin:0;color:var(--hero-dim)">'
-   +'نتيجتك التقريبية على معايير CEFR</p>'
-   +'<div class="place-band" dir="ltr">Band '+bandText(f.band)+'</div>'
-   +'<h1 style="margin:2px 0 4px">مستواك <span dir="ltr">'+f.level+'</span> · '
-   +LEVEL_AR[f.level]+' بـ'+langNameAr()+'</h1>'
-   +'<p style="color:var(--hero-dim);margin:0 0 10px">جاوبت صح على '
-   +f.score+' من '+f.total+' سؤال. هي نتيجة تقريبية لتحديد وين تبلّش، '
-   +'مو شهادة رسمية.</p>'
+   +'مستواك الإجمالي المقدّر على معايير CEFR</p>'
+   +'<div class="place-band" dir="ltr">'+f.level+' · Band '+bandText(f.band)+'</div>'
+   +'<h1 style="margin:2px 0 4px">'+LEVEL_AR[f.level]+' بـ'+langNameAr()+'</h1>'
+   +'<p style="color:var(--hero-dim);margin:0 0 10px">'+PLACE_CEFR_AR[f.idx]+'</p>'
+   +'<p class="small" style="color:var(--hero-dim);margin:0 0 10px">'
+   +'جاوبت صح على '+f.score+' من '+f.total+' سؤال اختيار'
+   +(mins?' · أخد الاختبار حوالي '+mins+' دقيقة':'')
+   +'. هي نتيجة تقديرية داخلية لتحديد وين تبلّش، مو شهادة رسمية.</p>'
    +'<div style="text-align:start">'
    +f.sections.map(function(sec){
      return '<div class="place-sec"><span class="feat-ic">'+icon(sec.icon,21)
       +'</span><span class="grow"><b>'+sec.ar+' · <span dir="ltr">'+sec.en
       +'</span></b><span class="small" style="display:block;color:var(--hero-dim)">'
-      +sec.right+' من '+sec.total+' صح · مستوى <span dir="ltr">'+sec.level
-      +'</span></span></span><b dir="ltr">Band '+bandText(sec.band)+'</b></div>'
+      +(sec.skipped?"ما تقيّمت بهالمحاولة"
+        :(sec.id==="writing"||sec.id==="speaking"
+          ?"مستوى <span dir=\"ltr\">"+sec.level+"</span>"
+          :sec.right+' من '+sec.total+' صح · مستوى <span dir="ltr">'+sec.level+'</span>'))
+      +'</span></span>'+(sec.skipped?"":'<b dir="ltr">'+sec.level+' · Band '+bandText(sec.band)+'</b>')+'</div>'
     }).join("")
    +'</div>'
-   +(already?'<p class="small" style="color:var(--hero-dim)">انت أصلاً '
-     +g("واصل","واصلة")+' لمستوى <b dir="ltr">'+cur
-     +'</b> بالدروس، فما رح نغيّر شي بتقدمك.</p>'
-     :f.level!=="A1"?'<p class="small" style="color:var(--hero-dim)">'
-     +'رح ينفتحلك مستوى <b dir="ltr">'+f.level+'</b> وتبلّش منو. دروس '
-     +'المستويات اللي قبل بتضل مفتوحة لترجعلها، بس ما رح تنحسب مكتملة.</p>':"")
+   +(f.strengths.length?'<p class="small" style="text-align:start;color:var(--hero-dim);margin:12px 0 0">'
+     +'<b style="color:var(--hero-text)">نقاط قوتك:</b> '+f.strengths.join("، ")+'</p>':"")
+   +(f.weaknesses.length?'<p class="small" style="text-align:start;color:var(--hero-dim);margin:6px 0 0">'
+     +'<b style="color:var(--hero-text)">بيحتاج تطوير:</b> '+f.weaknesses.join("، ")+'</p>':"")
+   +(f.plan.length?'<div style="text-align:start;margin-top:10px"><b class="small">خطة بداية مقترحة</b>'
+     +f.plan.map(function(x){return '<p class="small" style="color:var(--hero-dim);margin:4px 0 0">• '+x+'</p>'}).join("")
+     +'</div>':"")
+   +placeRubricHtml("تقييم الكتابة بالتفصيل",f.writeRubric,false)
+   +placeRubricHtml("تقييم المحادثة بالتفصيل",f.speakRubric,true)
+   +(!f.complete?'<p class="small" style="color:var(--hero-dim);margin-top:12px">'
+     +'في مهارة ما تقيّمت بهالمحاولة، فالنتيجة مبنية على باقي المهارات. '
+     +'أعد الاختبار كامل لما تقدر لتكون النتيجة أدق.</p>':"")
+   +'<p class="small" style="color:var(--hero-dim);margin-top:12px">'
+   +'المستوى المقترح تبلّش منو: <b dir="ltr">'+f.recommended+'</b>'
+   +(already?' — وانت أصلاً '+g("واصل","واصلة")+' لمستوى <b dir="ltr">'+cur
+     +'</b> بالدروس، فما رح نغيّر شي بتقدمك.'
+     :f.recommended!=="A1"?' — رح ينفتحلك هالمستوى وتبلّش منو، ودروس المستويات اللي قبل بتضل مفتوحة لترجعلها بس ما بتنحسب مكتملة.'
+     :' — منبلّش من الأساس خطوة خطوة.')
+   +'</p>'
    +'<button class="btn block" data-act="placement-apply" style="margin-top:14px">'
    +icon("play",18)+(already?"تمام، كمّل من وين وصلت"
-     :"ابدأ من مستوى "+f.level)+'</button>'
-   +(f.level!=="A1"&&!already
+     :"ابدأ من مستوى "+f.recommended)+'</button>'
+   +(f.recommended!=="A1"&&!already
      ?'<button class="btn ghost block" data-act="placement-beginner" '
       +'style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">'
       +'لا، بدي بلّش من A1 على مهلي</button>':"")
    +'<button class="btn ghost block" data-act="placement-start" '
    +'style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">'
-   +'أعد الاختبار</button>'
+   +'أعد الاختبار بأسئلة جديدة</button>'
    +'</section>'}
- var sec=placeSections()[p.secIdx],item=p.item,q=item.q;
+ var sec=placeSections()[p.secIdx];
  var done=p.answers.length;
  var h='<button class="back" data-act="placement-exit">'+icon("chev",18)
   +'رجوع · اختبار تحديد المستوى</button>'
   +'<div class="row" style="justify-content:space-between"><span class="badge">'
   +sec.ar+' · <span dir="ltr">'+sec.en+'</span></span>'
-  +'<span class="mut small bold">سؤال '+(done+1)+' من '+placeTotal()+'</span></div>'
+  +'<span class="mut small bold">'+icon("clock",15)+' <span id="place-timer" dir="ltr">0:00</span>'
+  +' · خطوة '+(done+1)+' من '+placeTotal()+'</span></div>'
   +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'
-  +(done/placeTotal()*100)+'%"></i></div>'
-  +'<section class="card pop">';
+  +(done/placeTotal()*100)+'%"></i></div>';
+ if(sec.id==="writing"&&p.writeTask){
+  var wt=p.writeTask;
+  return h+'<section class="card pop">'
+   +'<span class="badge">مهمة كتابة '+(p.qInSec+1)+' من 2 · حوالي '+wt.target+' كلمة</span>'
+   +'<p class="en" dir="ltr" style="text-align:left;font-size:18px;margin:14px 0 6px">'+esc(wt.t)+'</p>'
+   +'<p class="mut small" style="margin:0 0 12px">'+esc(wt.ar)+'</p>'
+   +'<textarea class="txt area" id="place-write-text" rows="9" dir="ltr" lang="en" '
+   +'placeholder="Write in English here…" aria-label="اكتب جوابك بالإنجليزية">'+esc(p.writeText||"")+'</textarea>'
+   +'<div class="row" style="justify-content:space-between;margin-top:9px">'
+   +'<span class="mut small bold">عدد الكلمات: <span id="place-write-count" dir="ltr">'
+   +wordCount(p.writeText||"")+'</span> / '+wt.target+'</span>'
+   +'<span class="mut small">اكتب بجمل كاملة وروابط، مو كلمات مفردة</span></div>'
+   +'<button class="btn block" data-act="placement-write-next" style="margin-top:14px">'
+   +(p.qInSec+1>=sec.n?"خلّص الكتابة وروح للمحادثة":"المهمة اللي بعدها")+'</button>'
+   +'<button class="btn ghost block" data-act="placement-write-skip" style="margin-top:9px">'
+   +'ما بقدر اكتب هلق — تخطي قسم الكتابة</button></section>'}
+ if(sec.id==="speaking"&&p.speakTask){
+  var st=p.speakTask,sp=p.speak;
+  var partAr=["الجزء الأول · تعريف ونفس وحياة يومية","الجزء التاني · احكي عن موضوع لحالك",
+   "الجزء التالت · مناقشة أعمق ورأيك"][st.part];
+  h+='<section class="card pop"><span class="badge">'+partAr+'</span>'
+   +'<p class="en" dir="ltr" style="text-align:left;font-size:18px;margin:14px 0 6px">'+esc(st.t)+'</p>'
+   +(st.pts?'<ul class="checklist" dir="ltr" style="text-align:left">'
+     +st.pts.map(function(x){return '<li class="en">'+esc(x)+'</li>'}).join("")+'</ul>'
+     +'<p class="mut small">خد دقيقة تفكير، واحكي حوالي دقيقة لدقيقتين.</p>':"")
+   +'<p class="mut small" style="margin:0 0 12px">'+esc(st.ar)+'</p>';
+  if(sp.error)h+='<div class="why" style="margin-bottom:12px">'+esc(sp.error)+'</div>';
+  if(sp.typed){
+   h+='<textarea class="txt area" id="place-speak-typed" rows="6" dir="ltr" lang="en" '
+    +'placeholder="Type your answer in English…" aria-label="اكتب جوابك بالإنجليزية">'
+    +esc(sp.typedText||"")+'</textarea>'
+    +'<p class="mut small">الجواب المكتوب بينحسب على اللغة والأفكار بس، بلا طلاقة ونطق.</p>'}
+  else{
+   h+='<div class="why" style="min-height:64px"><span class="mut small bold">كلامك عم ينكتب هون:</span>'
+    +'<p class="en" id="place-transcript" dir="ltr" style="text-align:left;margin:6px 0 0">'
+    +esc((sp.transcript+" "+sp.interim).trim()||"اضغط زر التسجيل واحكي بالإنجليزية…")+'</p></div>';
+   if(sp.recording)
+    h+='<button class="btn block" data-act="placement-speak-stop" style="margin-top:14px">'
+     +icon("stop",18)+' وقّف التسجيل · <span id="place-rec-time">0 ثانية</span></button>';
+   else
+    h+='<button class="btn block" data-act="placement-speak-start" style="margin-top:14px">'
+     +icon("mic",18)+(sp.transcript?"سجّل من جديد":"ابدأ التسجيل واحكي")+'</button>';
+   if(sp.transcript&&!sp.recording&&!sp.redoUsed)
+    h+='<p class="mut small" style="text-align:center">فيك تعيد التسجيل مرة وحدة إذا ما عجبك جوابك.</p>'}
+  h+='<button class="btn block" data-act="placement-speak-next" style="margin-top:12px"'
+   +(sp.recording?" disabled":"")+'>'
+   +(done+1>=placeTotal()?"خلّص وشوف نتيجتك":"الجزء اللي بعده")+'</button>'
+   +(sp.typed?"":'<button class="btn ghost block" data-act="placement-speak-typed" style="margin-top:9px">'
+     +'ما في ميكروفون — اكتب جوابي</button>')
+   +'<button class="btn ghost block" data-act="placement-speak-skip" style="margin-top:9px">'
+   +'ما بقدر احكي هلق — تخطي قسم المحادثة</button></section>';
+  return h}
+ var item=p.item,q=item.q;
+ h+='<section class="card pop">';
  if(sec.id==="reading"&&item.passage){
   h+='<div class="reading-passage" style="margin-top:0">'
    +'<b class="en" dir="ltr" style="display:block;text-align:left">'
@@ -7017,11 +7546,11 @@ function viewPlacement(){
  h+='<div style="margin-top:14px">'+quizQHtml(q.q)+'</div>';
  if(sec.id==="listening"&&q.audio){
   h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'
-   +'<button class="speak" data-act="placement-listen" aria-label="اسمع الجملة">'
+   +'<button class="speak" data-act="placement-listen" aria-label="اسمع التسجيل">'
    +icon("vol",20)+'</button>'
-   +'<span class="mut small">اسمع واختر الجواب الصح. فيك تعيدها مرة وحدة بس، '
-   +'متل الامتحانات العالمية.</span></div>'}
- h+='<div style="margin-top:16px">'+q.options.map(function(o,i){
+   +'<span class="mut small">اسمع واختر الجواب الصح. فيك تعيد التسجيل مرة وحدة بس، '
+   +'متل الامتحانات العالمية، والنص ما رح يبين.</span></div>'}
+ h+= '<div style="margin-top:16px">'+q.options.map(function(o,i){
    var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[؀-ۿ]/.test(o);
    return '<button class="opt'+(enOpt?" en":"")+(p.picked===i?" sel":"")+'"'
     +(enOpt?' dir="ltr" lang="'+LANG()+'"':"")
@@ -7046,9 +7575,14 @@ function placementPromptHtml(){
  return '<div class="name-bg"><div class="name-card pop"><span class="ic">'
   +icon("target",28)+'</span>'
   +'<h1>شو مستواك بـ'+langNameAr()+'؟</h1>'
-  +'<p class="mut small" style="margin:8px 0 0">اختبار على معايير CEFR: استماع '
-  +'وقراءة واستعمال لغة، '+placeTotal()+' سؤال بيتأقلم مع مستواك وخياراته '
-  +'بـ'+langNameAr()+' نفسها، وبيعطيك Band تقريبي ومستواك الحقيقي حتى تبلّش من المكان الصح.</p>'
+  +'<p class="mut small" style="margin:8px 0 0">'
+  +(LANG()==="en"
+    ?'اختبار كامل على معايير CEFR بخمس مهارات: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة. '
+     +'الأسئلة بتتأقلم مع مستواك، وكل مهارة إلها نتيجتها، حتى تبلّش من المكان الصح. بياخد حوالي نص ساعة.'
+    :'اختبار على معايير CEFR: استماع وقراءة واستعمال لغة، '+placeTotal()
+     +' سؤال بيتأقلم مع مستواك وخياراته ب'+langNameAr()
+     +' نفسها، وبيعطيك Band تقريبي ومستواك الحقيقي حتى تبلّش من المكان الصح.')
+  +'</p>'
   +'<button class="btn block" data-act="placement-start" style="margin-top:16px">'
   +icon("play",18)+' ابدأ اختبار تحديد المستوى</button>'
   +'<button class="btn ghost block" data-act="placement-beginner" style="margin-top:9px">'
@@ -7909,12 +8443,12 @@ function homeFeatHtml(){
      :"ما في شي مستحق اليوم — ذاكرتك ثابتة. فيك تتدرّب زيادة إذا بدك.")
   +'</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>';
  var prec=placementRecord();
- if(prec&&!prec.skipped&&prec.v<3)
+ if(prec&&!prec.skipped&&(LANG()==="en"?prec.v<5:prec.v<3))
   h+='<button class="feat-row" data-act="placement-start"><span class="feat-ic">'
    +icon("target",22)+'</span><span class="grow"><b style="display:block">'
-   +'اختبار تحديد المستوى صار أصعب وأدق</b>'
-   +'<span class="mut small">نتيجتك القديمة ('+prec.level+') كانت من اختبار أسهل. '
-   +'أعد الاختبار الجديد على معايير CEFR لتعرف مستواك الحقيقي.</span></span>'
+   +'اختبار تحديد المستوى صار كامل بخمس مهارات</b>'
+   +'<span class="mut small">نتيجتك القديمة ('+prec.level+') كانت من اختبار بلا كتابة ومحادثة. '
+   +'أعد الاختبار الجديد على معايير CEFR لتعرف مستواك الحقيقي بكل مهارة.</span></span>'
    +'<span class="dash-chev">'+icon("chev",19)+'</span></button>';
  h+=weeklyStripHtml();
  return h}
@@ -7929,7 +8463,9 @@ function settingsFeatHtml(){
      +(rec.date?' · <span dir="ltr">'+rec.date+'</span>':"")
      +(rec.v<3?" — هي من الاختبار القديم الأسهل.":"")
     :"لسا ما عملت الاختبار بـ"+langNameAr()+".")
-  +' اختبار جديد أصعب على معايير CEFR (استماع، قراءة، استعمال لغة) بيعطيك Band تقريبي ومستواك الحقيقي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>'
+  +(LANG()==="en"
+    ?' الاختبار الكامل على معايير CEFR بيقيس خمس مهارات (استماع، قراءة، قواعد ومفردات، كتابة، محادثة) وبيعطيك مستوى كل مهارة ومستواك الإجمالي، وما بيغيّر تقدمك إلا إذا وافقت.</span>'
+    :' اختبار على معايير CEFR (استماع، قراءة، استعمال لغة) بيعطيك Band تقريبي ومستواك الحقيقي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>')
   +'<button class="btn" data-act="placement-start" style="flex:none">ابدأ</button></div>'
   +'</section>'+setAccFoot()
   +offlineSettingsHtml()}
@@ -7969,48 +8505,108 @@ document.addEventListener("click",function(e){
   showToast(S.settings.readingMode?"وضع القراءة المريح شغال — خط أكبر بالدروس.":"وضع القراءة المريح مطفي.");
   render(true)}
  else if(act==="placement-start"){UI.placementPromptOff=false;startPlacement()}
- else if(act==="placement-exit"){UI.placement=null;UI.tab="home";render()}
+ else if(act==="placement-exit"){placeStopTimer();stopSpeak();
+  if(UI.placement&&UI.placement.speak)UI.placement.speak.recording=false;
+  try{if(placeRec)placeRec.stop()}catch(e){}placeRec=null;
+  UI.placement=null;UI.tab="home";render()}
  else if(act==="placement-skip"){
-  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true,v:4,band:0,sections:{listening:0,reading:0,use:0}};
+  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true,v:5,band:0,sections:{listening:0,reading:0,use:0,writing:0,speaking:0}};
   UI.placementPromptOff=true;save();render(true)}
  else if(act==="placement-beginner"){
-  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false,v:4,band:0,sections:{listening:0,reading:0,use:0}};
+  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false,v:5,band:0,sections:{listening:0,reading:0,use:0,writing:0,speaking:0}};
   UI.placement=null;UI.placementPromptOff=true;UI.tab="home";save();
   showToast("تمام، منبلّش من A1 خطوة خطوة.");render()}
  else if(act==="placement-begin"){
   var pb=UI.placement;if(!pb)return;
-  pb.intro=false;pb.item=pickPlaceItem(pb);pb.picked=null;pb.listenPlays=0;render()}
+  pb.intro=false;pb.startedAt=Date.now();placeSetupItem(pb);
+  render();placeStartTimer(pb)}
  else if(act==="placement-listen"){
   var pl=UI.placement;if(!pl||!pl.item||!pl.item.q.audio)return;
   if(pl.listenPlays>=2){showToast("سمعتها مرتين، متل الامتحانات العالمية. اختر جوابك هلق.");return}
-  pl.listenPlays++;speak(pl.item.q.audio,false,null,el)}
+  pl.listenPlays++;
+  if(pl.item.q.audio.indexOf(" || ")>=0){
+   speakDialogue(pl.item.q.audio.split(" || ").map(function(line){
+    var m=line.match(/^([^:]{1,20}):\s*(.*)$/);
+    return m?{who:m[1].trim(),en:m[2].trim()}:{who:"Speaker",en:line.trim()}}))}
+  else speak(pl.item.q.audio,false,null,el)}
  else if(act==="placement-pick"){
   var p=UI.placement;if(!p||p.intro||p.finished)return;
   p.picked=parseInt(v,10);render(true)}
  else if(act==="placement-next"){
   var p2=UI.placement;if(!p2||p2.picked==null||!p2.item)return;
   var ok=p2.picked===p2.item.q.answer;
-  p2.answers.push({section:p2.item.section,levelIdx:p2.item.levelIdx,ok:ok});
+  p2.answers.push({section:p2.item.section,levelIdx:p2.item.levelIdx,ok:ok,
+   secs:p2.itemAt?Math.round((Date.now()-p2.itemAt)/1000):0});
   /* IRT-style ability update: hard items move the estimate more */
   var phat=1/(1+Math.exp(-1.6*(p2.theta-p2.item.levelIdx)));
   p2.theta=Math.max(-0.6,Math.min(5.6,
    p2.theta+(1.15/(1+0.1*p2.qInSec))*((ok?1:0)-phat)));
-  p2.qInSec++;p2.picked=null;p2.listenPlays=0;
-  if(p2.qInSec>=placeSections()[p2.secIdx].n){
-   p2.secThetas.push(p2.theta);p2.secIdx++;p2.qInSec=0;p2.readQueue=null;
-   /* carry the estimate into the next section */
-   p2.theta=p2.secIdx===1?Math.max(0,Math.min(5,p2.secThetas[0]))
-    :Math.max(0,Math.min(5,(p2.secThetas[0]+p2.secThetas[1])/2))}
-  if(p2.secIdx>=placeSections().length){stopSpeak();finishPlacement(p2)}
-  else{p2.item=pickPlaceItem(p2);render()}}
+  placeStepDone(p2)}
+ else if(act==="placement-write-next"){
+  var pw=UI.placement;if(!pw||!pw.writeTask)return;
+  var ta=document.getElementById("place-write-text");
+  var text=ta?ta.value:(pw.writeText||"");pw.writeText=text;
+  if(wordCount(text)<10){showToast("اكتب على الأقل ١٠ كلمات بجمل كاملة، أو تخطى قسم الكتابة.");return}
+  var ws;try{ws=placeScoreWriting(text,pw.writeTask)}catch(e){showToast("صار خطأ بتقييم الكتابة، جرّب مرة تانية.");return}
+  pw.writeScores.push(ws);
+  pw.answers.push({section:"writing",levelIdx:pw.writeTask.levelIdx,ok:null,
+   score:ws.theta,words:ws.rubric.words,
+   secs:pw.itemAt?Math.round((Date.now()-pw.itemAt)/1000):0});
+  placeStepDone(pw)}
+ else if(act==="placement-write-skip"){
+  var pws=UI.placement;if(!pws)return;
+  pws.answers.push({section:"writing",levelIdx:pws.writeTask?pws.writeTask.levelIdx:0,
+   ok:null,score:null,skipped:true,secs:0});
+  pws.qInSec=placeSections()[pws.secIdx].n-1;
+  placeStepDone(pws)}
+ else if(act==="placement-speak-start"){
+  var ps=UI.placement;if(!ps||!ps.speakTask)return;
+  if(ps.speak.transcript&&ps.speak.redoUsed){
+   showToast("أعدت التسجيل مرة. كمّل جوابك هلق.");return}
+  if(ps.speak.transcript)ps.speak.redoUsed=true;
+  placeSpeakStart(ps)}
+ else if(act==="placement-speak-stop"){
+  var pst=UI.placement;if(pst)placeSpeakStop(pst)}
+ else if(act==="placement-speak-typed"){
+  var pt=UI.placement;if(!pt)return;
+  pt.speak.typed=true;pt.speak.recording=false;
+  try{if(placeRec)placeRec.stop()}catch(e){}placeRec=null;render()}
+ else if(act==="placement-speak-next"){
+  var pn=UI.placement;if(!pn||!pn.speakTask||pn.speak.recording)return;
+  var stext=pn.speak.typed?(document.getElementById("place-speak-typed")||{}).value||pn.speak.typedText||""
+   :pn.speak.transcript;
+  if(wordCount(stext)<8){
+   showToast(pn.speak.typed?"اكتب جواب أطول شوية، أو تخطى قسم المحادثة."
+    :"سجّل جوابك أولاً واحكي بجمل كاملة، أو تخطى قسم المحادثة.");return}
+  var conf=pn.speak.conf.length
+   ?pn.speak.conf.reduce(function(a,b){return a+b},0)/pn.speak.conf.length:null;
+  var ss;try{ss=placeScoreSpeaking(stext,pn.speakTask,pn.speak.seconds,
+   pn.speak.segments,conf,pn.speak.typed)}catch(e){showToast("صار خطأ بتقييم المحادثة، جرّب مرة تانية.");return}
+  pn.speakScores.push(ss);
+  pn.answers.push({section:"speaking",levelIdx:pn.speakTask.levelIdx,ok:null,
+   score:ss.theta,words:ss.rubric.words,typed:!!pn.speak.typed,
+   secs:pn.itemAt?Math.round((Date.now()-pn.itemAt)/1000):0});
+  placeStepDone(pn)}
+ else if(act==="placement-speak-skip"){
+  var psk=UI.placement;if(!psk)return;
+  psk.speak.recording=false;
+  try{if(placeRec)placeRec.stop()}catch(e){}placeRec=null;
+  psk.answers.push({section:"speaking",levelIdx:psk.speakTask?psk.speakTask.levelIdx:0,
+   ok:null,score:null,skipped:true,secs:0});
+  psk.qInSec=placeSections()[psk.secIdx].n-1;
+  placeStepDone(psk)}
  else if(act==="placement-apply"){
   var p3=UI.placement;if(!p3||!p3.finished)return;
   var f3=p3.finished;
-  var secBands={};f3.sections.forEach(function(x){secBands[x.id]=x.band});
-  S.placement[LANG()]={level:f3.level,date:todayStr(),score:f3.score,
-   total:f3.total,skipped:false,v:4,band:f3.band,sections:secBands};
+  var secBands={},secLevels={};
+  f3.sections.forEach(function(x){secBands[x.id]=x.band;secLevels[x.id]=x.level});
+  S.placement[LANG()]={level:f3.recommended,overall:f3.level,date:todayStr(),
+   score:f3.score,total:f3.total,skipped:false,v:5,band:f3.band,
+   sections:secBands,sectionLevels:secLevels,complete:f3.complete,
+   duration:f3.duration};
+  placeStopTimer();
   UI.placement=null;UI.tab="home";save();
-  showToast("مستواك "+f3.level+" · Band "+bandText(f3.band)+" — بلّش من هون، ودروس اللي قبل مفتوحة لترجعلها.");
+  showToast("مستواك "+f3.level+" · Band "+bandText(f3.band)+" — بلّش من "+f3.recommended+"، ودروس اللي قبل مفتوحة لترجعلها.");
   render()}
  else if(act==="daily-start"){UI.remindBanner=false;startDaily()}
  else if(act==="daily-pick"){
