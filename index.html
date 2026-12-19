@@ -15,7 +15,7 @@
 <title>Velo</title>
 <!-- velo-version: 3000.3.3 -->
 <meta name="velo-version" content="3.3">
-<script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs)})()</script>
+<script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#060d21;--surface:#0a1531;--surface2:#0f1e42;--text:#e8ebf2;--dim:#9aa6c4;--border:#1b2b57;--accent:#c9a45c;--accent-soft:#2a2413;--on-accent:#1a1405;--teal:#2dd4bf;--teal-soft:#0d2f2b;--danger:#f87171;--danger-soft:#3a1620;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 16px rgba(0,0,0,.35);--hero-bg:#0a1531;--hero-text:#e8ebf2;--hero-dim:#aeb9d4;--hero-line:#1b2b57;--hero-chip:#0f1e42;--bar-track:#16244a;--deep-bg:#070f28;--deep-text:#e8ebf2;--deep-accent:#e3c888;--star-off:rgba(255,255,255,.22)}
@@ -1720,15 +1720,156 @@ nav{background:color-mix(in srgb,var(--surface) 97%,transparent);
 #app.screen-in{animation-duration:.22s}
 button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){#app.screen-in{animation:none}.mic.live{animation:none}}
+
+/* ---- Velo 3.4 UI: daily art, bigger options, answer marks, stars,
+   gold lesson title, rounder word cards, density, level strip, splash ---- */
+/* 4 light stars over the themed background (one fixed composited layer,
+   tinted by each palette's own gold/teal; softer on the light palette) */
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;
+ background-image:
+  radial-gradient(circle,color-mix(in srgb,var(--gold) 75%,transparent) 1.3px,transparent 1.9px),
+  radial-gradient(circle,color-mix(in srgb,var(--text) 50%,transparent) 1px,transparent 1.6px),
+  radial-gradient(circle,color-mix(in srgb,var(--teal) 60%,transparent) 1.1px,transparent 1.7px);
+ background-size:190px 190px,270px 270px,350px 350px;
+ background-position:24px 36px,96px 128px,158px 64px;
+ transform:translateZ(0)}
+:root[data-palette="ivory"] body:after{opacity:.2}
+:root[data-palette="burgundy"] body:after,:root[data-palette="navy"] body:after,
+:root[data-palette="emerald"] body:after{opacity:.4}
+/* 1 daily-lesson card: a big illustration, not a small icon */
+.btn.dash-continue .lesson-art.daily-art{width:108px;height:108px;border-radius:30px;
+ background:radial-gradient(120% 120% at 80% 0,rgba(255,255,255,.34),transparent 58%),rgba(26,20,5,.14);
+ border:1.5px solid rgba(26,20,5,.28);color:#241a05;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 22px rgba(26,20,5,.16)}
+.btn.dash-continue .lesson-art.daily-art .la-bg{color:#241a05;opacity:.55}
+.btn.dash-continue .lesson-art.daily-art .la-ic svg{width:54px!important;height:54px!important}
+.feat-daily .feat-ic{width:74px;height:74px;border-radius:25px;
+ background:radial-gradient(120% 120% at 80% 0,color-mix(in srgb,var(--gold) 34%,transparent),transparent 60%),var(--accent-soft);
+ border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.feat-daily .feat-ic svg{width:37px!important;height:37px!important}
+@media(max-width:430px){
+ .btn.dash-continue .lesson-art.daily-art{width:88px;height:88px;border-radius:26px}
+ .btn.dash-continue .lesson-art.daily-art .la-ic svg{width:45px!important;height:45px!important}
+ .feat-daily .feat-ic{width:64px;height:64px;border-radius:22px}
+ .feat-daily .feat-ic svg{width:32px!important;height:32px!important}}
+/* 2 bigger, clearer quiz options everywhere */
+.opt{position:relative;padding:18px 20px;padding-inline-end:56px;margin-bottom:12px;
+ min-height:66px;border-radius:20px;font-size:17.5px;line-height:1.65;font-weight:800}
+.opt.en{font-size:18px}
+/* 3 animated correct / wrong mark on the answered option */
+.opt.right:after,.opt.wrong:after{position:absolute;inset-inline-end:14px;top:50%;
+ width:32px;height:32px;margin-top:-16px;border-radius:50%;display:flex;
+ align-items:center;justify-content:center;font-size:17px;font-weight:900;line-height:1}
+.opt.right:after{content:"✓";background:var(--teal);color:#fff;animation:markPop .45s cubic-bezier(.2,1.6,.4,1) both}
+.opt.wrong:after{content:"✕";background:var(--danger);color:#fff;animation:markShake .45s ease both}
+@keyframes markPop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+@keyframes markShake{0%{transform:translateX(0) scale(.6);opacity:0}
+ 25%{transform:translateX(-4px) scale(1.1);opacity:1}50%{transform:translateX(4px)}
+ 75%{transform:translateX(-2px)}100%{transform:translateX(0) scale(1)}}
+/* 5 lesson title: bigger and gold (darker gold on the light palette) */
+.lesson-title{font-size:37px;line-height:1.3;color:var(--gold)}
+:root[data-palette="ivory"] .lesson-title{color:#8a660c}
+@media(max-width:430px){.lesson-title{font-size:32px}}
+/* 6 rounder word cards */
+.vocab{border-radius:28px}
+.vocab-hero{border-radius:34px}
+.face{border-radius:38px}
+.word-chip{border-radius:18px}
+.sum-word{border-radius:18px}
+/* 8 A1-C2 level strip in level colours */
+.lvl-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:18px}
+.lvl-seg{display:block;text-align:center}
+.lvl-seg i{display:block;height:8px;border-radius:99px;background:var(--lvl-soft);
+ border:1px solid var(--lvl-line);transition:background .3s ease}
+.lvl-seg b{display:block;margin-top:6px;font-size:12.5px;font-weight:900;color:var(--dim);letter-spacing:.04em}
+.lvl-seg.done i{background:var(--lvl)}
+.lvl-seg.done b{color:var(--lvl)}
+.lvl-seg.cur i{height:11px;background:var(--lvl);
+ box-shadow:0 0 0 3px var(--lvl-soft),0 6px 14px -6px var(--lvl)}
+.lvl-seg.cur b{color:var(--lvl);font-size:14px}
+/* 7 density: comfortable (default, airy) / compact (more per screen) */
+:root[data-density="comfortable"] .wrap{padding:20px 17px 16px}
+:root[data-density="comfortable"] .card{padding:24px}
+:root[data-density="comfortable"] .lesson,:root[data-density="comfortable"] .step{padding:19px 20px;margin-bottom:15px}
+:root[data-density="comfortable"] .vocab{padding:18px 19px;margin-bottom:14px}
+:root[data-density="compact"] .wrap{padding:10px 12px 8px}
+:root[data-density="compact"] h2{margin:18px 2px 9px}
+:root[data-density="compact"] .card{padding:14px;border-radius:18px}
+:root[data-density="compact"] .hero{padding:15px}
+:root[data-density="compact"] .tile{padding:13px}
+:root[data-density="compact"] .lesson,:root[data-density="compact"] .step{padding:11px 13px;margin-bottom:8px;border-radius:16px}
+:root[data-density="compact"] .vocab{padding:10px 13px;margin-bottom:7px;border-radius:20px}
+:root[data-density="compact"] .grid2{gap:8px}
+:root[data-density="compact"] .btn.dash-continue{padding:16px;min-height:104px;border-radius:24px;gap:13px}
+:root[data-density="compact"] .btn.dash-continue .lesson-art.daily-art{width:78px;height:78px;border-radius:22px}
+:root[data-density="compact"] .btn.dash-continue .lesson-art.daily-art .la-ic svg{width:40px!important;height:40px!important}
+:root[data-density="compact"] .dash-level{margin-top:13px;padding:14px}
+:root[data-density="compact"] .dash-stats{margin-top:12px;padding:10px 2px}
+:root[data-density="compact"] .feat-daily{margin-top:12px;padding:14px}
+:root[data-density="compact"] .feat-daily .feat-ic{width:54px;height:54px;border-radius:18px}
+:root[data-density="compact"] .feat-row,:root[data-density="compact"] .feat-week{margin-top:8px;padding:11px 13px}
+:root[data-density="compact"] .dash-plan-head{margin:16px 2px 3px}
+:root[data-density="compact"] .dash-task{padding:8px 2px}
+:root[data-density="compact"] .opt{padding:13px 16px;padding-inline-end:52px;min-height:56px;margin-bottom:9px;font-size:16.5px;border-radius:16px}
+:root[data-density="compact"] .vocab-hero{padding:18px 15px 15px;border-radius:26px}
+:root[data-density="compact"] .qs{margin-bottom:9px}
+/* splash: stronger design — stars, double halo ring, glow, loading bar */
+#splash{gap:16px;animation:splashOut .5s ease 1.7s forwards;
+ background:radial-gradient(78% 52% at 50% 40%,var(--splash-glow),transparent 70%),
+  radial-gradient(60% 40% at 50% 108%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),var(--bg)}
+#splash .splash-stars{position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background-image:
+  radial-gradient(circle,color-mix(in srgb,var(--gold) 85%,transparent) 1.5px,transparent 2.1px),
+  radial-gradient(circle,color-mix(in srgb,var(--text) 55%,transparent) 1.1px,transparent 1.7px),
+  radial-gradient(circle,color-mix(in srgb,var(--teal) 65%,transparent) 1.2px,transparent 1.8px);
+ background-size:150px 150px,220px 220px,300px 300px;
+ background-position:18px 28px,74px 104px,132px 52px;
+ animation:splashStars 1.8s ease both}
+@keyframes splashStars{from{opacity:0}to{opacity:.55}}
+#splash .ring{position:relative;width:168px;height:168px;
+ border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);
+ background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 68%);
+ box-shadow:0 0 0 10px color-mix(in srgb,var(--gold) 7%,transparent),
+  0 0 64px color-mix(in srgb,var(--gold) 38%,transparent),
+  inset 0 0 34px color-mix(in srgb,var(--gold) 16%,transparent)}
+#splash .ring2{position:absolute;inset:-22px;border-radius:50%;
+ border:1px dashed color-mix(in srgb,var(--gold) 42%,transparent);
+ animation:splashSpin 14s linear infinite}
+#splash .ring2:before,#splash .ring2:after{content:"";position:absolute;width:7px;height:7px;
+ border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#splash .ring2:before{top:6%;inset-inline-start:16%}
+#splash .ring2:after{bottom:4%;inset-inline-end:20%;width:5px;height:5px}
+@keyframes splashSpin{to{transform:rotate(360deg)}}
+#splash .ring svg{width:98px;height:82px;filter:drop-shadow(0 8px 18px color-mix(in srgb,var(--gold) 55%,transparent))}
+#splash .word{font-size:58px;letter-spacing:.2em;padding-inline-start:.2em;
+ text-shadow:0 10px 34px color-mix(in srgb,var(--gold) 45%,transparent)}
+#splash .rule{width:74px;height:2.5px}
+#splash .splash-tag{font-size:12.5px;font-weight:800;letter-spacing:.34em;padding-inline-start:.34em;
+ color:var(--dim);animation:splashIn .7s cubic-bezier(.2,.7,.3,1) .5s both}
+#splash .splash-bar{width:132px;height:4px;border-radius:99px;overflow:hidden;margin-top:10px;
+ background:color-mix(in srgb,var(--gold) 20%,transparent)}
+#splash .splash-bar i{display:block;height:100%;width:100%;border-radius:99px;transform-origin:left;
+ background:linear-gradient(90deg,var(--gold2),var(--gold));
+ animation:splashLoad 1.55s cubic-bezier(.3,.7,.3,1) .15s both}
+@keyframes splashLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:430px){#splash .ring{width:148px;height:148px}#splash .ring svg{width:86px;height:72px}
+ #splash .word{font-size:50px}}
+@media(prefers-reduced-motion:reduce){
+ .opt.right:after,.opt.wrong:after{animation:none}
+ #splash{animation-delay:.7s}
+ #splash .ring2,#splash .splash-stars,#splash .splash-tag,#splash .splash-bar i{animation:none}}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-<div class="ring"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><defs><linearGradient id="splashGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold2)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-edge)"/></linearGradient></defs><path d="M14 12 L43 84 Q47 94 55 84 L88 12 L72 12 L50 60 L30 12 Z" fill="url(#splashGold)"/><path d="M88 12 Q104 5 112 16" stroke="url(#splashGold)" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="splash-stars"></div>
+<div class="ring"><span class="ring2"></span><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><defs><linearGradient id="splashGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold2)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-edge)"/></linearGradient></defs><path d="M14 12 L43 84 Q47 94 55 84 L88 12 L72 12 L50 60 L30 12 Z" fill="url(#splashGold)"/><path d="M88 12 Q104 5 112 16" stroke="url(#splashGold)" stroke-width="5" stroke-linecap="round"/></svg></div>
 <div class="word">Velo</div>
 <div class="rule"></div>
+<div class="splash-tag" dir="ltr">ENGLISH&nbsp;&nbsp;·&nbsp;&nbsp;DEUTSCH</div>
+<div class="splash-bar"><i></i></div>
 </div>
-<script>(function(){var s=document.getElementById("splash");if(!s)return;function done(){if(s.parentNode)s.parentNode.removeChild(s)}s.addEventListener("pointerdown",function(){s.classList.add("gone");setTimeout(done,320)});setTimeout(done,1900)})();</script>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;function done(){if(s.parentNode)s.parentNode.removeChild(s)}s.addEventListener("pointerdown",function(){s.classList.add("gone");setTimeout(done,320)});setTimeout(done,2300)})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
@@ -1827,22 +1968,29 @@ function lessonArtIcon(l){
  var pool=["book","sparkles","feather","quote","target","globe"],h=0,id=String(l.id||"");
  for(var j=0;j<id.length;j++)h+=id.charCodeAt(j);
  return pool[h%pool.length]}
-function lessonArt(l,big){
+function lessonArt(l,big,extra){
  var h=0,id=String(l.id||"");for(var j=0;j<id.length;j++)h+=id.charCodeAt(j);
  var v=h%3,bg;
  if(v===0)bg='<circle cx="52" cy="10" r="14" fill="currentColor" opacity=".16"/><circle cx="52" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="10" cy="54" r="3" fill="currentColor" opacity=".5"/><circle cx="20" cy="58" r="2" fill="currentColor" opacity=".4"/>';
  else if(v===1)bg='<path d="M-4 50 Q16 38 32 48 T68 46" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".5"/><path d="M-4 58 Q16 47 32 56 T68 54" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".32"/><circle cx="54" cy="12" r="3" fill="currentColor" opacity=".5"/>';
  else bg='<circle cx="12" cy="12" r="2.4" fill="currentColor" opacity=".55"/><circle cx="22" cy="9" r="1.8" fill="currentColor" opacity=".4"/><circle cx="9" cy="23" r="1.8" fill="currentColor" opacity=".4"/><path d="M40 64 L64 40" stroke="currentColor" stroke-width="1.8" opacity=".4"/><path d="M50 64 L64 50" stroke="currentColor" stroke-width="1.8" opacity=".28"/>';
- return '<span class="lesson-art '+lvlCls(l.level)+(big?" big":"")+'" aria-hidden="true">'
+ return '<span class="lesson-art '+lvlCls(l.level)+(big?" big":"")+(extra?" "+extra:"")+'" aria-hidden="true">'
   +'<svg class="la-bg" viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true">'+bg+'</svg>'
   +'<span class="la-ic">'+icon(lessonArtIcon(l),big?34:27)+"</span></span>"}
+function levelStripHtml(cur){
+ var codes=["A1","A2","B1","B2","C1","C2"],ci=codes.indexOf(cur);if(ci<0)ci=0;
+ return '<div class="lvl-strip" role="img" aria-label="مستواك الحالي '+cur+' من A1 إلى C2">'
+  +codes.map(function(c,i){
+   var st=i<ci?" done":i===ci?" cur":"";
+   return '<span class="lvl-seg '+lvlCls(c)+st+'"><i></i><b dir="ltr">'+c+'</b></span>'}).join("")
+  +'</div>'}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function addDays(day,n){var d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n);return todayStr(d)}
 /* ---------- saved progress (on this device, works offline) ---------- */
 var KEY="learnEnglish.v1";
 var DAILY_GOAL=100; /* fixed daily goal in points; not user-selectable */
-var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},placement:{en:null,de:null},hearts:{date:"",left:5},dailyDone:{},reviewDone:{},weeklyClaim:{},certs:{},friends:[],lastRemind:"",lessonResume:null,settings:{lang:"en",accent:"en-GB",rate:0.92,goal:100,soundFx:true,vibrateFx:true,fontScale:"m",readingMode:false,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0,reminder:{on:false,time:"19:00",at:0},offline:{en:[],de:[]}}};
+var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},placement:{en:null,de:null},hearts:{date:"",left:5},dailyDone:{},reviewDone:{},weeklyClaim:{},certs:{},friends:[],lastRemind:"",lessonResume:null,settings:{lang:"en",accent:"en-GB",rate:0.92,goal:100,soundFx:true,vibrateFx:true,fontScale:"m",density:"comfortable",readingMode:false,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0,reminder:{on:false,time:"19:00",at:0},offline:{en:[],de:[]}}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};S.placement=(p.placement&&typeof p.placement==="object")?p.placement:{en:null,de:null};S.hearts=(p.hearts&&typeof p.hearts==="object")?p.hearts:{date:"",left:5};S.dailyDone=(p.dailyDone&&typeof p.dailyDone==="object")?p.dailyDone:{};S.reviewDone=(p.reviewDone&&typeof p.reviewDone==="object")?p.reviewDone:{};S.weeklyClaim=(p.weeklyClaim&&typeof p.weeklyClaim==="object")?p.weeklyClaim:{};S.certs=(p.certs&&typeof p.certs==="object")?p.certs:{};S.friends=Array.isArray(p.friends)?p.friends:[];S.lessonResume=(p.lessonResume&&typeof p.lessonResume==="object"&&typeof p.lessonResume.id==="string")?p.lessonResume:null;S.lastRemind=typeof p.lastRemind==="string"?p.lastRemind:"";if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- gender: correct Arabic forms when addressing the user ---------- */
@@ -1929,6 +2077,7 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
   goal:DAILY_GOAL,
   soundFx:st.soundFx!==false,vibrateFx:st.vibrateFx!==false,
    fontScale:["s","m","l","xl"].indexOf(st.fontScale)>=0?st.fontScale:"m",
+   density:st.density==="compact"?"compact":"comfortable",
    readingMode:!!st.readingMode,
   palette:["midnight","navy","emerald","burgundy","ivory"].indexOf(st.palette)>=0?st.palette:"midnight",
   appearanceUpdatedAt:cleanNum(st.appearanceUpdatedAt,9999999999999),
@@ -2385,6 +2534,10 @@ var FONT_SCALES={s:.92,m:1,l:1.12,xl:1.25};
 function applyFontScale(){
  var z=FONT_SCALES[S.settings.fontScale]||1;
  document.documentElement.style.setProperty("--app-zoom",z)}
+function applyDensity(){
+ var d=S.settings.density==="compact"?"compact":"comfortable";
+ document.documentElement.setAttribute("data-density",d);
+ if(document.body)document.body.classList.toggle("density-compact",d==="compact")}
 /* ---------- answer feedback: light vibration + generated tones (offline) ----------
    Vibration is its own setting, independent of sound: a short tap for a
    correct answer, a double tap for a wrong one, a gentle triple for done. */
@@ -2544,7 +2697,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="3.3";
+var APP_VERSION="3.4";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -2744,7 +2897,7 @@ function viewHome(){
  h+=resumeCardHtml();
  /* continue: the most prominent action on the page */
  if(next)h+='<button class="btn dash-continue" data-act="open-lesson" data-v="'+next.id+'">'
-  +'<span class="dash-play">'+icon("play",24)+'</span>'
+  +lessonArt(next,true,"daily-art")
   +'<span class="grow"><span class="dash-cont-title">تابع تعلّمك</span>'
   +'<span class="dash-cont-lesson">'+esc(next.titleAr)+'</span>'
   +'<span class="dash-cont-sub">'+esc(next.themeAr||"")+' · <span dir="ltr">'+next.level+'</span> · '+next.minutes+' دقائق</span></span>'
@@ -2761,7 +2914,7 @@ function viewHome(){
   +'<span class="grow"><span class="dash-lvl-code" dir="ltr">'+cur+'</span> '
   +'<span class="dash-lvl-name">'+(lvlNames[cur]||"")+'</span>'
   +'<p class="dash-lvl-cap">'+(next?lvlDone+" من "+lvlLessons.length+" دروس مكتملة بمستواك":"كل الدروس مكتملة، أحسنت!")+'</p>'
-  +'</span></div></section>';
+  +'</span></div>'+levelStripHtml(cur)+'</section>';
  /* brief stats */
  h+='<div class="dash-stats">'
   +'<div class="dash-stat"><span class="ic">'+icon("flame",19)+'</span><b>'+streak()+'</b><span>يوم متواصل</span></div>'
@@ -3222,7 +3375,7 @@ function lessonOptBtn(label,picked,correct,act,val,en){
  if(picked!=null){if(correct)cls=" right";else if(picked)cls=" wrong"}
  return '<button class="opt'+(en?" en":"")+cls+'"'+(en?' dir="ltr" lang="'+LANG()+'"':"")
   +' data-act="'+act+'" data-v="'+val+'" '+(picked!=null?"disabled":"")+">"
-  +(picked!=null&&correct?icon("check",18)+" ":"")+esc(label)+"</button>"}
+  +esc(label)+"</button>"}
 function viewLesson(){
  var l=LESSONS.find(function(x){return x.id===UI.lessonId});
  if(!l){UI.lessonId=null;return viewHome()}
@@ -4885,6 +5038,12 @@ function viewSettings(){
     var on=(S.settings.fontScale||"m")===o[0];
     return '<button class="'+(on?"on":"")+'" data-act="set-font" data-v="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+'</button>'}).join("")
   +'</div></div>'
+  +'<div style="margin-top:16px"><b>كثافة الشاشة</b><span class="mut small" style="display:block">مضغوط بيقرّب العناصر وبيعرض أكثر بنفس الشاشة، ومريح بيعطي مساحة وفراغ أكبر</span>'
+  +'<div class="seg" style="margin:9px 0 4px" role="group" aria-label="كثافة الشاشة">'
+  +[["compact","مضغوط"],["comfortable","مريح"]].map(function(o){
+    var on=(S.settings.density==="compact"?"compact":"comfortable")===o[0];
+    return '<button class="'+(on?"on":"")+'" data-act="set-density" data-v="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+'</button>'}).join("")
+  +'</div></div>'
   +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>وضع القراءة المريح</b><span class="mut small" style="display:block">خط أكبر ومسافات أوسع بنصوص الدروس</span></span>'
   +'<button class="chip'+(S.settings.readingMode?" on":"")+'" data-act="reading-toggle" aria-pressed="'+!!S.settings.readingMode+'">'+(S.settings.readingMode?"شغال":"مطفي")+"</button></div>"
   +'</section>'+settingsFeatHtml()+'<h2>التحديثات</h2><section class="card">'
@@ -5268,6 +5427,8 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="set-vibrate"){S.settings.vibrateFx=S.settings.vibrateFx===false;save();render(true);if(S.settings.vibrateFx)fx("correct")}
  else if(act==="set-font"){S.settings.fontScale=FONT_SCALES[v]?v:"m";
   S.settings.appearanceUpdatedAt=Date.now();save();applyFontScale();render(true)}
+ else if(act==="set-density"){S.settings.density=v==="compact"?"compact":"comfortable";
+  S.settings.appearanceUpdatedAt=Date.now();save();applyDensity();render(true)}
  else if(act==="ach-sound"){fx("ach",parseInt(v,10)||0)}
  else if(act==="set-accent"){S.settings.accent=v;save();render();speak("Hello! This is my voice.")}
  else if(act==="name-gender"){var inpG=document.getElementById("name-input");
@@ -5466,7 +5627,7 @@ function applyRemote(remote){
  if(JSON.stringify(merged)===JSON.stringify(sanitizeState(S)))return false;
  S=merged;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
- applyTheme();applyFontScale();applyLang();
+ applyTheme();applyFontScale();applyDensity();applyLang();
   if(!UI.lessonId&&!UI.cards&&!UI.conv&&!UI.pron)render(true);else accRender();
  return true}
 function cloudRef(){return firebase.firestore().collection("users").doc(ACC.user.uid)}
