@@ -8,6 +8,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>تعلّم الإنجليزية</title>
+<!-- velo-version: 2026.12.19.1 -->
+<meta name="velo-version" content="2026.12.19.1">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelector('meta[name="theme-color"]').setAttribute("content",_d?"#0a0a15":"#f6f1e6")}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -673,6 +675,18 @@ nav button.on:before{background:var(--gold)}
 .langpill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--gold-edge);background:var(--surface2);box-shadow:inset 0 1px 0 var(--hi)}
 .langpill button{border:0;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.2px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:34px}
 .langpill button.on{background:var(--gold-grad);color:#1a1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+
+/* ---- settings tab (7 items) + update check ---- */
+nav .in{grid-template-columns:repeat(7,1fr)}
+nav button{font-size:10px;margin:5px 2px;padding:10px 1px 8px}
+nav button span{white-space:nowrap}
+@media(max-width:380px){nav button{font-size:9.5px}nav button svg.ic{width:19px;height:19px}}
+.upd-msg{margin:13px 0 0;padding:12px 15px;border-radius:14px;font-weight:800;font-size:14.5px;border:2px solid var(--edge)}
+.upd-msg.ok{background:var(--teal-soft-grad);border-color:var(--teal);color:var(--text)}
+.upd-msg.err{background:var(--warning-soft-grad);border-color:var(--warning);color:var(--text)}
+.btn.spin svg{animation:veloSpin .9s linear infinite}
+@keyframes veloSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.btn.spin svg{animation:none}}
 </style>
 </head>
 <body>
@@ -682,6 +696,8 @@ nav button.on:before{background:var(--gold)}
 <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
 <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
@@ -1085,11 +1101,35 @@ var DE_CORRECTIONS=[
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
 function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(said);var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS;for(var i=0;i<list.length;i++){var c=list[i];if(subj&&c[0].source.indexOf("(go|come")>=0)continue;if(c[0].test(said))return{fixed:c[1](said),noteAr:c[2]}}return null}
 /* ---------- UI state + router ---------- */
-var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,confirmReset:false,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null};
+var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,confirmReset:false,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null,checkingUpdate:false,updateMsg:"",updateKind:""};
+
+var APP_VERSION="2026.12.19.1";
+function cmpVersion(a,b){var pa=String(a).split("."),pb=String(b).split(".");
+ for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
+  if(x!==y)return x>y?1:-1}return 0}
+function checkForUpdate(){
+ if(UI.checkingUpdate)return;
+ UI.checkingUpdate=true;UI.updateMsg="";UI.updateKind="";render(true);
+ function fail(msg){UI.checkingUpdate=false;UI.updateKind="err";UI.updateMsg=msg;render(true)}
+ fetch("index.html?velo-check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}})
+ .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text()})
+ .then(function(txt){
+  var m=txt.match(/velo-version:\s*([0-9A-Za-z.\-]+)/);
+  if(!m){fail("ما قدرنا نعرف إذا في تحديث. جرّب مرة تانية بعد شوي.");return}
+  if(cmpVersion(m[1],APP_VERSION)<=0){
+   UI.checkingUpdate=false;UI.updateKind="ok";
+   UI.updateMsg="إنت على أحدث نسخة ✓ ("+APP_VERSION+")";render(true);return}
+  UI.updateKind="ok";UI.updateMsg="في تحديث جديد! عم نحمّلو هلق، لحظة…";render(true);
+  setTimeout(function(){
+   window.location.replace("index.html?velo-update="+Date.now())},1000)})
+ .catch(function(){
+  fail(navigator.onLine===false
+   ?"ما في إنترنت هلق. اتصل بالإنترنت وجرّب مرة تانية."
+   :"ما قدرنا نتحقق من التحديثات. تأكد من الإنترنت وجرّب مرة تانية.")})}
 var app=document.getElementById("app"),navEl=document.getElementById("nav");
 var navKey="";function renderNav(){var t=todayStr(),due=0;CARDS.concat(FLU).forEach(function(cd){var st=S.cards[cd.id];if(st&&st.due<=t)due++});
  var key=UI.tab+"|"+(UI.lessonId?1:0)+"|"+due;if(key===navKey)return;navKey=key;
- var items=[["home","الرئيسية","home"],["lessons","الدروس","book"],["voice","الصوت","mic"],["cards","كلمات","layers"],["library","المكتبة","hint"],["progress","تقدمي","chart"]];
+ var items=[["home","الرئيسية","home"],["lessons","الدروس","book"],["voice","الصوت","mic"],["cards","كلمات","layers"],["library","المكتبة","hint"],["progress","تقدمي","chart"],["settings","الإعدادات","gear"]];
  navEl.innerHTML='<div class="in">'+items.map(function(it){return '<button data-act="tab" data-v="'+it[0]+'" class="'+(UI.tab===it[0]&&!UI.lessonId?"on":"")+'" aria-label="'+it[1]+'">'+icon(it[2])+"<span>"+it[1]+"</span>"+(it[0]==="cards"&&due?'<span class="bdg">'+due+"</span>":"")+"</button>"}).join("")+"</div>"}
 function render(keepScroll){var sy=keepScroll?window.scrollY:0;stopSpeak();if(listenHandle){listenHandle.stop();listenHandle=null}
  if(UI.lessonId&&UI.quiz)app.innerHTML=viewQuiz();
@@ -1099,6 +1139,7 @@ function render(keepScroll){var sy=keepScroll?window.scrollY:0;stopSpeak();if(li
  else if(UI.tab==="cards")app.innerHTML=viewCards();
  else if(UI.tab==="library")app.innerHTML=viewLibrary();
  else if(UI.tab==="progress")app.innerHTML=viewProgress();
+ else if(UI.tab==="settings")app.innerHTML=viewSettings();
  else app.innerHTML=viewHome();
  if(UI.celebrateQ&&UI.celebrateQ.length){var cb=UI.celebrateQ[0];
   app.insertAdjacentHTML("beforeend",'<div class="celeb-bg"><div class="celeb pop">'+Array.from({length:26},function(_,i){return '<span class="conf" style="left:'+(4+i*3.7)+'%;background:'+["#c9a45c","#ecd3a0","#45c9a8","#f2efe6","#8a6a1f"][i%5]+';animation-delay:'+(i%9)*0.09+'s;transform:rotate('+(i*37%180)+'deg)"></span>'}).join("")
@@ -1685,20 +1726,29 @@ function viewProgress(){var mastered=CARDS.filter(function(x){return((S.cards[x.
  +"</section>";
  h+='<h2>الإنجازات</h2><section class="card">'
  +ach.map(function(a){return '<div class="ach'+(a[3]?" done":"")+'"><span class="ic">'+icon(a[3]?"check":a[0],21)+'</span><div class="grow"><b>'+a[1]+'</b><div class="mut small">'+a[2]+"</div></div>"+(a[3]?'<span class="badge teal">تحقق</span>':'<span class="mut small bold" dir="ltr">'+a[4]+'</span>')+"</div>"}).join("")+"</section>";
- h+='<h2>الإعدادات</h2><section class="card">'
+ h+='<button class="btn ghost block" data-act="tab" data-v="settings" style="margin-top:16px">'+icon("gear",18)+' الإعدادات والنسخة الاحتياطية</button>';
+ return h}
+/* ---------- settings: its own tab ---------- */
+function viewSettings(){
+ var h='<h1>الإعدادات</h1><h2>عام</h2><section class="card">'
  +'<b>اسمك</b><div class="row" style="margin:9px 0 16px"><input class="txt" id="settings-name" maxlength="24" style="direction:rtl;text-align:start" placeholder="اسمك" aria-label="اسمك" value="'+esc(S.settings.name||"")+'"><button class="btn" data-act="save-settings-name" style="flex:none">حفظ</button></div>'
  +'<b>لغة التعلم</b><div style="margin:9px 0 6px">'+langSegHtml()+'</div>'
  +'<p class="mut small" style="margin:0 0 16px">Velo — المستويات حسب الإطار الأوروبي CEFR متل ما بيستعملوه معهد غوته وtelc وDW. الإنجليزية والألمانية كاملتين من A1 لـ C2، كل وحدة 48 درس. تقدم كل لغة منفصل عن التانية.</p>'
  +'<b>المظهر</b><div class="seg" style="margin:9px 0 16px">'
- +[["auto","تلقائي"],["light","نهاري"],["dark","ليلي"]].map(function(o){return '<button class="'+((S.settings.theme||"auto")===o[0]?"on":"")+'" data-act="set-theme" data-v="'+o[0]+'">'+(o[0]==="light"?icon("sun",16)+" ":o[0]==="dark"?icon("moon",16)+" ":"")+o[1]+'</button>'}).join("")+'</div>'
- +'<b>النطق</b><p class="mut small" style="margin:5px 0 0">كل الكلمات والجمل والأمثلة بصوت طبيعي مسجّل داخل البرنامج وبيشتغل بدون إنترنت. اختيار اللهجة بيأثر على التعرف على صوتك بالميكروفون.</p>'+(LANG()==="de"?'<p class="mut small" style="margin:9px 0 16px">الألماني بصوت طبيعي مسجّل، والميكروفون بيسمعك بالألماني.</p>':'<div class="seg" style="margin:9px 0 16px"><button class="'+(S.settings.accent==="en-GB"?"on":"")+'" data-act="set-accent" data-v="en-GB">بريطاني</button><button class="'+(S.settings.accent==="en-US"?"on":"")+'" data-act="set-accent" data-v="en-US">أمريكي</button></div>')
+ +[["auto","تلقائي"],["light","نهاري"],["dark","ليلي"]].map(function(o){return '<button class="'+((S.settings.theme||"auto")===o[0]?"on":"")+'" data-act="set-theme" data-v="'+o[0]+'">'+(o[0]==="light"?icon("sun",16)+" ":o[0]==="dark"?icon("moon",16)+" ":"")+o[1]+'</button>'}).join("")+'</div></section>'
+ +'<h2>الصوت والهدف</h2><section class="card"><b>النطق</b><p class="mut small" style="margin:5px 0 0">كل الكلمات والجمل والأمثلة بصوت طبيعي مسجّل داخل البرنامج وبيشتغل بدون إنترنت. اختيار اللهجة بيأثر على التعرف على صوتك بالميكروفون.</p>'+(LANG()==="de"?'<p class="mut small" style="margin:9px 0 16px">الألماني بصوت طبيعي مسجّل، والميكروفون بيسمعك بالألماني.</p>':'<div class="seg" style="margin:9px 0 16px"><button class="'+(S.settings.accent==="en-GB"?"on":"")+'" data-act="set-accent" data-v="en-GB">بريطاني</button><button class="'+(S.settings.accent==="en-US"?"on":"")+'" data-act="set-accent" data-v="en-US">أمريكي</button></div>')
  +'<div class="row" style="justify-content:space-between"><b>سرعة الصوت</b>'+speakBtn(LANG()==="de"?"Hallo! Wie geht es dir? Ich lerne Deutsch.":"Hello! How are you today? I am learning English.")+'</div>'
  +'<input type="range" id="rate" min="0.7" max="1.05" step="0.01" value="'+S.settings.rate+'" aria-label="سرعة الصوت">'
  +'<div class="row" style="justify-content:space-between;margin-top:8px"><b>هدف اليوم</b><select class="sel" id="goal" aria-label="هدف اليوم بالنقاط">'
  +[30,50,80,120].map(function(g){return '<option value="'+g+'"'+(S.settings.goal===g?" selected":"")+">"+g+" نقطة</option>"}).join("")+"</select></div>"
  +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>أصوات الصح والغلط</b><span class="mut small" style="display:block">نغمة للجواب الصح ونغمة مختلفة للغلط</span></span>'
   +'<button class="chip'+(S.settings.soundFx!==false?" on":"")+'" data-act="set-soundfx" aria-pressed="'+(S.settings.soundFx!==false)+'">'+(S.settings.soundFx!==false?"شغالة":"مطفية")+"</button></div>"
-  +'<div style="border-top:1px dashed var(--border);margin-top:17px;padding-top:15px">'
+  +'</section><h2>التحديثات</h2><section class="card">'
+ +'<div class="row" style="justify-content:space-between"><b>نسخة التطبيق</b><span class="badge" dir="ltr">'+APP_VERSION+'</span></div>'
+ +'<p class="mut small" style="margin:8px 0 13px">اضغط الزر لنتحقق إذا في نسخة أجدد من Velo. إذا في تحديث، رح يتحمّل لحالو وتقدّمك بيضل محفوظ متل ما هو.</p>'
+ +'<button class="btn block'+(UI.checkingUpdate?" spin":"")+'" data-act="check-update"'+(UI.checkingUpdate?" disabled":"")+'>'+icon("refresh",18)+(UI.checkingUpdate?"عم نتحقق من التحديثات…":"تحقق من التحديثات")+'</button>'
+ +(UI.updateMsg?'<p class="upd-msg '+UI.updateKind+'" role="status">'+esc(UI.updateMsg)+'</p>':"")
+ +'</section><h2>النسخة الاحتياطية</h2><section class="card">'
  +'<b>'+icon("shield",17)+' نسخة احتياطية لتقدمك</b>'
  +'<p class="mut small" style="margin:6px 0 12px">اعمل كود نسخة احتياطية واحفظو عندك بملاحظة أو رسالة. إذا غيّرت موبايلك أو انمسح التطبيق، الصق الكود هون وبيرجع كل تقدمك بالإنجليزية والألمانية.</p>'
  +(UI.backupCode
@@ -1712,11 +1762,11 @@ function viewProgress(){var mastered=CARDS.filter(function(x){return((S.cards[x.
  +'<textarea class="txt" id="backup-import" rows="4" dir="ltr" placeholder="VELO1.…" aria-label="الصق كود النسخة الاحتياطية" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;word-break:break-all">'+esc(UI.importText)+'</textarea>'
  +(UI.pendingImport?backupConfirmHtml()
    :'<button class="btn ghost block" data-act="backup-restore" style="margin-top:10px">استرجع التقدم من الكود</button>')
- +"</div>"
-  +'<div style="border-top:1px dashed var(--border);margin-top:17px;padding-top:15px">'
+ +"</section>"
+  +'<h2>مسح التقدم</h2><section class="card">'
  +(UI.confirmReset?'<p class="bold" style="color:var(--danger);margin-top:0">متأكد؟ رح ينمسح كل تقدمك.</p><div class="grid2"><button class="btn ghost" data-act="reset-no">لا، خلّيه</button><button class="btn" data-act="reset-yes" style="background:var(--danger);color:#fff;box-shadow:none">إي، امسح الكل</button></div>'
   :'<button class="btn ghost block" data-act="reset-ask" style="color:var(--danger)">مسح التقدم والبدء من جديد</button>')
- +"</div></section>";
+ +"</section>";
  return h}
 /* ---------- library: idioms, mistakes, writing ---------- */
 function viewLibrary(){var m=UI.libMode;
@@ -1931,6 +1981,7 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="reset-ask"){UI.confirmReset=true;render()}
  else if(act==="reset-no"){UI.confirmReset=false;render()}
  else if(act==="reset-yes"){S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},seenBadges:[],goalBonusDate:"",challengeDate:"",settings:S.settings};UI.confirmReset=false;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;save();render()}
+ else if(act==="check-update"){checkForUpdate()}
  else if(act==="backup-make"){UI.backupCode=makeBackupCode();UI.backupErr="";UI.backupMsg="الكود جاهز. انسخو واحفظو بمكان آمن برا التطبيق.";render(true);
   var bc=document.getElementById("backup-code");if(bc){bc.focus();bc.select()}}
  else if(act==="backup-copy"){var code=UI.backupCode,ta3=document.getElementById("backup-code");
