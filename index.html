@@ -1839,7 +1839,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="1.8";
+var APP_VERSION="1.9";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -3816,12 +3816,10 @@ function viewSettings(){
  +'<span class="grow"><span class="photo-btns"><button class="btn" data-act="pick-photo">'+icon("camera",17)+(profilePhoto()?"غيّر الصورة":"اختر صورة")+'</button>'
  +(profilePhoto()?'<button class="btn ghost" data-act="remove-photo">احذف الصورة</button>':"")+'</span>'
  +'<span class="mut small" style="display:block;margin-top:7px">بتظهر جنب اسمك بالصفحة الرئيسية وبتضل محفوظة.</span></span></div>'
- +'<b>الجنس</b><div class="seg" style="margin:9px 0 6px" role="group" aria-label="الجنس">'
+ +'<b>الجنس</b><div class="seg" style="margin:9px 0 16px" role="group" aria-label="الجنس">'
  +'<button class="'+(S.settings.gender==="male"?"on":"")+'" data-act="set-gender" data-v="male" aria-pressed="'+(S.settings.gender==="male")+'">ذكر</button>'
  +'<button class="'+(S.settings.gender==="female"?"on":"")+'" data-act="set-gender" data-v="female" aria-pressed="'+(S.settings.gender==="female")+'">أنثى</button></div>'
- +'<p class="mut small" style="margin:0 0 16px">منستعمل الجنس حتى نخاطبك بالصيغة العربية الصحيحة.</p>'
- +'<b>لغة التعلم</b><div style="margin:9px 0 6px">'+langSegHtml()+'</div>'
- +'<p class="mut small" style="margin:0 0 16px">Velo — المستويات حسب الإطار الأوروبي CEFR متل ما بيستعملوه معهد غوته وtelc وDW. الإنجليزية والألمانية كاملتين من A1 لـ C2، كل وحدة 48 درس. تقدم كل لغة منفصل عن التانية.</p>'
+ +'<b>لغة التعلم</b><div style="margin:9px 0 16px">'+langSegHtml()+'</div>'
  +'<b>الثيمات</b>'
  +'<div class="theme-grid" role="group" aria-label="الثيمات">'
  +THEMES.map(function(th){var on=currentTheme().id===th.id;
