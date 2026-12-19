@@ -9,12 +9,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/plex-ar-400-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/plex-ar-700-arabic.woff2">
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.1.1 -->
-<meta name="velo-version" content="1.1">
-<script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")})}catch(e){}</script>
+<!-- velo-version: 3000.1.2 -->
+<meta name="velo-version" content="1.2">
+<script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")});document.documentElement.style.background=_d?"#101113":"#f5f1e9";document.documentElement.style.colorScheme=_d?"dark":"light"}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#060d21;--surface:#0a1531;--surface2:#0f1e42;--text:#e8ebf2;--dim:#9aa6c4;--border:#1b2b57;--accent:#c9a45c;--accent-soft:#2a2413;--on-accent:#1a1405;--teal:#2dd4bf;--teal-soft:#0d2f2b;--danger:#f87171;--danger-soft:#3a1620;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 16px rgba(0,0,0,.35);--hero-bg:#0a1531;--hero-text:#e8ebf2;--hero-dim:#aeb9d4;--hero-line:#1b2b57;--hero-chip:#0f1e42;--bar-track:#16244a;--deep-bg:#070f28;--deep-text:#e8ebf2;--deep-accent:#e3c888;--star-off:rgba(255,255,255,.22)}}
@@ -1113,6 +1115,20 @@ nav button span{white-space:nowrap}
 .rec-row{display:flex;gap:11px;align-items:center;width:100%;text-align:start;padding:11px 2px;border-bottom:1px dashed var(--border);background:none;border-top:0;border-inline:0;color:var(--text);font:inherit;cursor:pointer}
 .rec-row:last-child{border-bottom:0}
 @media(max-width:560px){.cmp-grid{grid-template-columns:1fr 1fr}.goal-grid{grid-template-columns:1fr}.an-top .big{font-size:25px}}
+
+/* ---- anti-flicker: content must never fade in from invisible ----
+   render() rebuilds #app on every tap/answer/toast/sync. The old
+   viewIn entrance (opacity:0, staggered delays) replayed on every
+   rebuild, so the whole screen flashed to the dark background and
+   back. Page content now appears instantly; only small feedback
+   (answer pulse/shake, stars, modal pop, speaking pulse) animates. */
+html{scroll-behavior:auto}
+body{transition:none}
+button{transition:transform .15s ease}
+#app>*,.dash>*,.tile,.acad-card,.branch,.scen-card,.lesson,.vocab{animation:none}
+/* splash follows the chosen theme instead of always being black */
+#splash{background:radial-gradient(70% 46% at 50% 42%,rgba(214,188,139,.13),transparent 70%),var(--bg)}
+#splash .word{color:var(--text)}
 </style>
 </head>
 <body>
@@ -1309,7 +1325,8 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
 function applyTheme(){var t=S.settings.theme||"auto",r=document.documentElement;
  if(t==="dark"||t==="light")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
  var dark=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
- document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",dark?"#101113":"#f5f1e9")})}
+ document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",dark?"#101113":"#f5f1e9")});
+ r.style.background=dark?"#101113":"#f5f1e9";r.style.colorScheme=dark?"dark":"light"}
 function isDark(){var t=S.settings.theme||"auto";return t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
 function xpForLevel(n){return 50*n*(n-1)}
 function xpLevel(xp){var n=1;while(xpForLevel(n+1)<=xp)n++;return n}
@@ -1624,8 +1641,8 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
 /* Short version shown to the user. The velo-version comment marker at the top
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
-   version as older than a short one. Bump both together (1.1 -> 1.2 ...). */
-var APP_VERSION="1.1";
+   version as older than a short one. Bump both together (1.2 -> 1.3 ...). */
+var APP_VERSION="1.2";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -1659,28 +1676,30 @@ var navKey="";function renderNav(){var t=todayStr(),due=0;CARDS.concat(FLU).forE
  var key=UI.tab+"|"+(UI.lessonId?1:0)+"|"+due;if(key===navKey)return;navKey=key;
  var items=[["home","الرئيسية","home"],["lessons","الدروس","book"],["voice","الصوت","mic"],["cards","كلمات","layers"],["library","المكتبة","hint"],["progress","تقدمي","chart"],["settings","الإعدادات","gear"]];
  navEl.innerHTML='<div class="in">'+items.map(function(it){return '<button data-act="tab" data-v="'+it[0]+'" class="'+(((UI.tab==="skills"?"progress":UI.tab==="scenarios"?"voice":UI.tab)===it[0])&&!UI.lessonId?"on":"")+'" aria-label="'+it[1]+'">'+icon(it[2])+"<span>"+it[1]+"</span>"+(it[0]==="cards"&&due?'<span class="bdg">'+due+"</span>":"")+"</button>"}).join("")+"</div>"}
+var lastRenderHtml=null;
 function render(keepScroll){var sy=keepScroll?window.scrollY:0;stopSpeak();if(listenHandle){listenHandle.stop();listenHandle=null}
- if(UI.lessonId&&UI.quiz)app.innerHTML=viewQuiz();
- else if(UI.lessonId)app.innerHTML=viewLesson();
- else if(UI.tab==="lessons")app.innerHTML=viewLessons();
- else if(UI.tab==="voice")app.innerHTML=viewVoice();
- else if(UI.tab==="cards")app.innerHTML=viewCards();
- else if(UI.tab==="library")app.innerHTML=viewLibrary();
- else if(UI.tab==="skills")app.innerHTML=viewSkills();
- else if(UI.tab==="scenarios")app.innerHTML=UI.conv?viewConv():viewScenarios();
- else if(UI.tab==="progress")app.innerHTML=viewProgress();
- else if(UI.tab==="settings")app.innerHTML=viewSettings();
- else app.innerHTML=viewHome();
+ var html;
+ if(UI.lessonId&&UI.quiz)html=viewQuiz();
+ else if(UI.lessonId)html=viewLesson();
+ else if(UI.tab==="lessons")html=viewLessons();
+ else if(UI.tab==="voice")html=viewVoice();
+ else if(UI.tab==="cards")html=viewCards();
+ else if(UI.tab==="library")html=viewLibrary();
+ else if(UI.tab==="skills")html=viewSkills();
+ else if(UI.tab==="scenarios")html=UI.conv?viewConv():viewScenarios();
+ else if(UI.tab==="progress")html=viewProgress();
+ else if(UI.tab==="settings")html=viewSettings();
+ else html=viewHome();
  if(UI.celebrateQ&&UI.celebrateQ.length){var cb=UI.celebrateQ[0];
-  app.insertAdjacentHTML("beforeend",'<div class="celeb-bg"><div class="celeb pop">'+Array.from({length:14},function(_,i){return '<span class="conf" style="left:'+(4+i*3.7)+'%;background:'+["#d6bc8b","#e8d5ae","#f5f1e8","#b99f6e","#7fbfa8"][i%5]+';animation-delay:'+(i%9)*0.09+'s;transform:rotate('+(i*37%180)+'deg)"></span>'}).join("")
+  html+='<div class="celeb-bg"><div class="celeb pop">'+Array.from({length:14},function(_,i){return '<span class="conf" style="left:'+(4+i*3.7)+'%;background:'+["#d6bc8b","#e8d5ae","#f5f1e8","#b99f6e","#7fbfa8"][i%5]+';animation-delay:'+(i%9)*0.09+'s;transform:rotate('+(i*37%180)+'deg)"></span>'}).join("")
   +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon(cb.kind==="level"?"award":cb.kind==="badge"?"star":"flame",56)+'</div>'
   +'<h1 style="margin:10px 0 6px">'+esc(cb.title)+'</h1><p class="mut" style="margin:0 0 16px">'+esc(cb.sub)+'</p>'
-  +'<button class="btn block" data-act="celebrate-ok">يلا نكمل</button></div></div>')}
+  +'<button class="btn block" data-act="celebrate-ok">يلا نكمل</button></div></div>'}
  if(UI.nameModal||(!S.settings.name&&!S.settings.nameAsked)||(!S.settings.gender&&!S.settings.genderAsked)){
   var editing=!!UI.nameModal;
   if(UI.nameGender===undefined)UI.nameGender=S.settings.gender||"";
   if(UI.nameDraft===undefined)UI.nameDraft=S.settings.name||"";
-  app.insertAdjacentHTML("beforeend",'<div class="name-bg"><div class="name-card pop"><span class="ic">'+icon("award",28)+'</span>'
+  html+='<div class="name-bg"><div class="name-card pop"><span class="ic">'+icon("award",28)+'</span>'
   +'<h1>'+(editing||S.settings.name?"اسمك":"أهلاً فيك!")+'</h1>'
   +'<p class="mut small" style="margin:6px 0 0">شو اسمك؟ '+(UI.nameGender==="female"?"واختاري":"واختر")+' الجنس حتى نخاطبك بالصيغة الصحيحة.</p>'
   +'<input class="name-input" id="name-input" maxlength="24" placeholder="اسمك" aria-label="اسمك" value="'+esc(UI.nameDraft||"")+'">'
@@ -1690,9 +1709,10 @@ function render(keepScroll){var sy=keepScroll?window.scrollY:0;stopSpeak();if(li
   +'<button class="'+(UI.nameGender==="female"?"on":"")+'" data-act="name-gender" data-v="female" aria-pressed="'+(UI.nameGender==="female")+'">أنثى</button></div></div>'
   +(UI.nameGenderErr?'<p class="small bold" style="color:var(--danger);margin:8px 0 0">'+(UI.nameGender==="female"?"اختاري":"اختر")+' ذكر أو أنثى أولاً.</p>':"")
   +'<button class="btn block" data-act="name-save" style="margin-top:14px">'+(editing||S.settings.name?"حفظ":"يلا نبدأ")+'</button>'
-  +'<button class="btn ghost block" data-act="name-skip" style="margin-top:9px">'+(editing?"إلغاء":"تخطي هلق")+'</button></div></div>')}
- if(UI.toast)app.insertAdjacentHTML("beforeend",'<button class="toast pop" data-act="toast-close">'+esc(UI.toast)+'</button>');
- if(isFemale())app.innerHTML=femText(app.innerHTML);
+  +'<button class="btn ghost block" data-act="name-skip" style="margin-top:9px">'+(editing?"إلغاء":"تخطي هلق")+'</button></div></div>'}
+ if(UI.toast)html+='<button class="toast pop" data-act="toast-close">'+esc(UI.toast)+'</button>';
+ html=femText(html);
+ if(html!==lastRenderHtml){app.innerHTML=html;lastRenderHtml=html}
  renderNav();window.scrollTo(0,sy)}
 function speakBtn(text,slow,label,variant){return '<button class="speak'+(slow?" slow":"")+'" data-act="speak" data-text="'+esc(text)+'" data-slow="'+(slow?1:0)+'"'+(variant?' data-variant="'+esc(variant)+'"':"")+' aria-label="'+esc(label||("اسمع: "+text))+'">'+icon("vol",slow?17:20)+(slow?"بطيء":"")+"</button>"}
 /* ---------- home: plan at a glance ---------- */
@@ -4278,6 +4298,7 @@ function accountHtml(){
  return h+"</section>"}
 
 applyTheme();
+try{var _mq=matchMedia("(prefers-color-scheme: dark)");if(_mq.addEventListener)_mq.addEventListener("change",applyTheme)}catch(e){}
 if(!S.seenBadges){S.seenBadges=achievements().filter(function(x){return x[3]}).map(function(x){return x[1]});save()}
 applyLang();render();
 initAccount();
