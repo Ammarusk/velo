@@ -12,8 +12,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>تعلّم الإنجليزية</title>
-<!-- velo-version: 2026.12.19.5 -->
-<meta name="velo-version" content="2026.12.19.5">
+<!-- velo-version: 2026.12.19.6 -->
+<meta name="velo-version" content="2026.12.19.6">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")})}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -839,9 +839,6 @@ button:active{transform:scale(.98)}
 .acc-row{display:flex;align-items:center;gap:12px}
 .acc-ava{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#1a1405;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none;overflow:hidden}
 .acc-ava img{width:100%;height:100%;object-fit:cover}
-.btn.google{background:var(--surface);color:var(--text);border:1.5px solid var(--border);box-shadow:none}
-.acc-or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px;font-weight:800;margin:14px 0}
-.acc-or:before,.acc-or:after{content:"";flex:1;height:1px;background:var(--border)}
 .acc-label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
 input.acc-in{width:100%}
 .acc-link{background:none;color:var(--accent);font-weight:800;font-size:14px;padding:6px 2px;min-height:40px}
@@ -1264,7 +1261,7 @@ function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propo
 /* ---------- UI state + router ---------- */
 var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:""};
 
-var APP_VERSION="2026.12.19.5";
+var APP_VERSION="2026.12.19.6";
 function cmpVersion(a,b){var pa=String(a).split("."),pb=String(b).split(".");
  for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
   if(x!==y)return x>y?1:-1}return 0}
@@ -2131,7 +2128,6 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
   S.settings.name=inp4?inp4.value.trim().slice(0,24):"";S.settings.nameAsked=true;save();render(true)}
  else if(act==="acc-mode"){var em0=document.getElementById("acc-email");if(em0)UI.accEmail=em0.value;UI.accMode=v;ACC.err="";ACC.msg="";render(true)}
  else if(act==="acc-submit"){accEmailSubmit(UI.accMode==="signup"?"signup":"signin")}
- else if(act==="acc-google"){accGoogle()}
  else if(act==="acc-reset"){accReset()}
  else if(act==="acc-signout"){accSignOut()}
  else if(act==="acc-sync"){accSyncNow()}
@@ -2185,7 +2181,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;
  if(e.target.id==="conv-typed")convAnswer(e.target.value);
  if(e.target.id==="acc-pass"||e.target.id==="acc-email"){var ab=document.querySelector('[data-act="acc-submit"]');if(ab)ab.click()}
  if(e.target.id==="name-input"){var b=document.querySelector('[data-act="name-save"]');if(b)b.click()}});
-/* ---------- account linking: Firebase email + Google, cloud sync of progress ----------
+/* ---------- account linking: Firebase email + password, cloud sync of progress ----------
    Local progress stays the offline source of truth; the cloud copy is merged
    (union / max) so linking or syncing can never lose progress. */
 var FB_CONFIG={apiKey:"AIzaSyAHnxbQwlfymM29E962QxJYA99hO4-4lf4",authDomain:"velo-48861.firebaseapp.com",projectId:"velo-48861",storageBucket:"velo-48861.firebasestorage.app",messagingSenderId:"603277034764",appId:"1:603277034764:web:3085b4dcf484218b4db529"};
@@ -2200,19 +2196,14 @@ function accErrAr(e){var c=(e&&e.code)||"";
  "auth/wrong-password":"كلمة السر غلط. جرّب مرة تانية أو اضغط «نسيت كلمة السر؟».",
  "auth/invalid-credential":"الإيميل أو كلمة السر غلط. تأكد منهم وجرّب مرة تانية.",
  "auth/invalid-login-credentials":"الإيميل أو كلمة السر غلط. تأكد منهم وجرّب مرة تانية.",
- "auth/email-already-in-use":"في حساب بهالإيميل من قبل. اختار «تسجيل دخول» وسجّل فيه، أو ادخل بـ Google إذا عملتو فيه.",
+ "auth/email-already-in-use":"في حساب بهالإيميل من قبل. اختار «تسجيل دخول» وسجّل فيه.",
  "auth/weak-password":"كلمة السر قصيرة. اختار كلمة سر من 6 أحرف على الأقل.",
  "auth/network-request-failed":"ما في اتصال بالإنترنت هلق. اتصل وجرّب مرة تانية، وتقدمك محفوظ على الجهاز.",
  "auth/too-many-requests":"محاولات كتيرة ورا بعض. استنى شوي وجرّب مرة تانية.",
  "auth/user-disabled":"هالحساب موقوف. جرّب حساب تاني.",
- "auth/popup-closed-by-user":"سكّرت نافذة Google قبل ما تكمّل. جرّب مرة تانية إذا بدك تربط حسابك.",
- "auth/cancelled-popup-request":"انلغت نافذة Google. جرّب مرة تانية.",
- "auth/popup-blocked":"المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة أو سجّل بالإيميل وكلمة السر.",
  "auth/account-exists-with-different-credential":"في حساب بهالإيميل بس بطريقة دخول تانية. سجّل بالإيميل وكلمة السر.",
- "auth/operation-not-allowed":"طريقة الدخول هاي لسا مو مفعّلة من إعدادات Firebase. فعّل Email/Password وGoogle من Authentication ثم Sign-in method، وبعدها جرّب مرة تانية.",
- "auth/configuration-not-found":"ربط الحساب لسا مو مفعّل من إعدادات Firebase. فعّل Authentication وطريقتي Email/Password وGoogle من لوحة Firebase، وبعدها جرّب مرة تانية.",
- "auth/unauthorized-domain":"هالنطاق مو مضاف بـ Firebase. ضيفو من Authentication ثم Settings ثم Authorized domains، وبعدها جرّب مرة تانية.",
- "auth/operation-not-supported-in-this-environment":"تسجيل Google ما بيشتغل بهالبيئة. سجّل بالإيميل وكلمة السر.",
+ "auth/operation-not-allowed":"تسجيل الإيميل وكلمة السر لسا مو مفعّل من إعدادات Firebase. فعّل Email/Password من Authentication ثم Sign-in method، وبعدها جرّب مرة تانية.",
+ "auth/configuration-not-found":"ربط الحساب لسا مو مفعّل من إعدادات Firebase. فعّل Authentication وطريقة Email/Password من لوحة Firebase، وبعدها جرّب مرة تانية.",
  "permission-denied":"ما قدرنا نوصل لتقدمك بالسحابة. تأكد إنو Firestore مفعّل وإنو قواعد الأمان بتسمح لكل مستخدم يقرأ ويكتب بياناتو هو بس.",
  "unavailable":"خدمة المزامنة مو متاحة هلق. تقدمك محفوظ على الجهاز ورح يتزامن بس ترجع الخدمة.",
  "not-found":"ما لقينا قاعدة البيانات بالسحابة. تأكد إنو Firestore Database منشأة بمشروع Firebase."};
@@ -2237,10 +2228,7 @@ function loadFirebase(){
 function ensureAccount(){
  return loadFirebase().then(function(){
   if(!ACC.listening){ACC.listening=true;
-   firebase.auth().onAuthStateChanged(onAccUser);
-   firebase.auth().getRedirectResult().then(function(r){
-    if(r&&r.user)ACC.msg="تم تسجيل الدخول بـ Google! عم نزامن تقدمك…";
-   }).catch(function(e){if(e&&e.code)ACC.err=accErrAr(e);accRender()})}})}
+   firebase.auth().onAuthStateChanged(onAccUser)}})}
 function initAccount(){
  ensureAccount().catch(function(){
   if(ACC.status==="idle")ACC.status="signedout";accRender()});
@@ -2358,22 +2346,6 @@ function accEmailSubmit(mode){
                          :"تم تسجيل الدخول! عم نزامن تقدمك…";
   accRender();
  }).catch(accFail)}
-function accGoogle(){
- accBusy("google");
- ensureAccount().then(function(){
-  var provider=new firebase.auth.GoogleAuthProvider();
-  return firebase.auth().signInWithPopup(provider);
- }).then(function(){
-  ACC.busy="";ACC.msg="تم تسجيل الدخول بـ Google! عم نزامن تقدمك…";accRender();
- }).catch(function(e){
-  var c=(e&&e.code)||"";
-  if((c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")
-     &&window.self===window.top&&ACC.ready){
-   firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())
-    .catch(accFail);
-   return;
-  }
-  accFail(e)})}
 function accReset(){
  var email=accReadEmail();
  if(!accValidEmail(email)){ACC.err="اكتب إيميلك أولاً، وبعدها اضغط «نسيت كلمة السر؟».";ACC.msg="";accRender();return}
@@ -2401,7 +2373,6 @@ function accSignOut(){
   .catch(accFail)};
  if(ACC.user&&ACC.ready){clearTimeout(ACC.timer);uploadCloud(true).then(done,done)}
  else done()}
-function googleG(){return '<svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'}
 function syncStatusHtml(){
  if(ACC.sync==="syncing")return '<span class="sync-dot wait"></span>عم نزامن تقدمك…';
  if(ACC.sync==="wait")return '<span class="sync-dot wait"></span>بانتظار الإنترنت للمزامنة — تقدمك محفوظ على الجهاز';
@@ -2427,9 +2398,7 @@ function accountHtml(){
  }else{
   var mode=UI.accMode==="signup"?"signup":"signin";
   h+='<b>'+icon("user",17)+' اربط حسابك واحفظ تقدمك</b>'
-   +'<p class="mut small" style="margin:6px 0 14px">اربط حسابك بالإيميل أو Google ليضل تقدمك محفوظ وينتقل معك لأي جهاز. بدون حساب التطبيق بيشتغل عادي وتقدمك محفوظ على هالجهاز بس.</p>'
-   +'<button class="btn google block" data-act="acc-google"'+(ACC.busy?" disabled":"")+'>'+googleG()+(ACC.busy==="google"?"عم نفتح Google…":"المتابعة بـ Google")+'</button>'
-   +'<div class="acc-or">أو بالإيميل</div>'
+   +'<p class="mut small" style="margin:6px 0 14px">اربط حسابك بالإيميل وكلمة السر ليضل تقدمك محفوظ وينتقل معك لأي جهاز. بدون حساب التطبيق بيشتغل عادي وتقدمك محفوظ على هالجهاز بس.</p>'
    +'<div class="seg"><button class="'+(mode==="signin"?"on":"")+'" data-act="acc-mode" data-v="signin">تسجيل دخول</button>'
    +'<button class="'+(mode==="signup"?"on":"")+'" data-act="acc-mode" data-v="signup">حساب جديد</button></div>'
    +'<label class="acc-label" for="acc-email">الإيميل</label>'
