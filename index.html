@@ -132,10 +132,6 @@ input.txt:focus{outline:2px solid var(--gold);border-color:transparent}
 .bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
 .bars .fill{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:var(--gold);min-height:4px}
 .bars .lab{font-size:11px;color:var(--dim);font-weight:800}
-.ach{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--border)}
-.ach:last-child{border-bottom:0}
-.ach .ic{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface2);color:var(--dim)}
-.ach.done .ic{background:var(--accent-soft);color:var(--accent)}
 .pop{animation:pop .35s ease both}
 .celeb-bg{position:fixed;inset:0;background:rgba(8,12,30,.62);z-index:60;display:flex;align-items:center;justify-content:center;padding:22px}
 .celeb{position:relative;overflow:hidden;background:var(--surface);border-radius:24px;padding:28px 22px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
@@ -164,8 +160,7 @@ button:active{transform:scale(.97)}
 .lvl.done{animation:optPulse .5s ease}
 .speak.playing{animation:speakPulse 1s ease-in-out infinite}
 @keyframes speakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-.ach.done .ic{animation:starPop .5s ease both}
-@media(prefers-reduced-motion:reduce){#app>*,.lesson,.vocab,.tile,.opt.right,.opt.wrong,.starbig .st,.ach.done .ic,.speak.playing{animation:none}button{transition:none}.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){#app>*,.lesson,.vocab,.tile,.opt.right,.opt.wrong,.starbig .st,.speak.playing{animation:none}button{transition:none}.bar i{transition:none}}
 @keyframes pop{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .starbig{font-size:52px;letter-spacing:8px;color:var(--gold);direction:ltr;line-height:1.2}
 .starbig .off{color:var(--star-off)}
@@ -273,13 +268,11 @@ h2:before,#app>h1:before{content:"";display:inline-block;width:9px;height:.95em;
 .stat{background:var(--surf2-grad);border:2px solid var(--edge);border-radius:16px;padding:10px 3px 8px;box-shadow:var(--raised-sm)}
 .stats{gap:9px}
 .grid2{gap:12px}.statcards{gap:12px}.chips{gap:10px}.chat{gap:12px}
-.tile .ic,.statcard .ic,.ach .ic,.lvl,.iconbtn,.speak{background:var(--soft-grad);border:2px solid var(--edge-strong);box-shadow:inset 0 1.5px 0 var(--hi),inset 0 -3px 0 var(--inshade),0 3px 0 var(--lip),0 8px 15px -5px var(--shade)}
+.tile .ic,.statcard .ic,.lvl,.iconbtn,.speak{background:var(--soft-grad);border:2px solid var(--edge-strong);box-shadow:inset 0 1.5px 0 var(--hi),inset 0 -3px 0 var(--inshade),0 3px 0 var(--lip),0 8px 15px -5px var(--shade)}
 .tile .ic{width:50px;height:50px;border-radius:16px;margin-bottom:11px}
 .statcard .ic{width:44px;height:44px}
 .lvl{width:56px;height:56px;border-radius:17px}
 .lvl.done{background:var(--teal-soft-grad);border-color:var(--teal)}
-.ach .ic{width:50px;height:50px}
-.ach.done .ic{background:var(--gold-grad);color:#1a1405;border-color:var(--gold-edge)}
 .iconbtn{width:48px;height:48px;border-radius:16px}
 .btn{background:var(--gold-grad);border:2.5px solid var(--gold-edge);border-radius:17px;padding:13px 21px;text-shadow:0 1px 0 rgba(255,255,255,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -4px 0 rgba(119,86,10,.35),0 5px 0 var(--gold-lip),0 16px 28px -8px rgba(150,112,15,.55)}
 .btn:active{transform:translateY(3.5px) scale(.99);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(119,86,10,.35),0 1.5px 0 var(--gold-lip),0 8px 16px -8px rgba(150,112,15,.5)}
@@ -325,7 +318,7 @@ h2:before,#app>h1:before{content:"";display:inline-block;width:9px;height:.95em;
 .mistake{background:var(--danger-soft-grad);border-color:var(--danger)}
 .mistake .good{background:var(--teal-soft-grad);border:2px solid var(--teal);border-radius:13px;padding:9px 13px;box-shadow:inset 0 1px 0 var(--hi)}
 .alert{background:var(--danger-soft-grad);border-color:var(--danger)}
-.ex,.ach{border-bottom:2px dashed var(--edge);padding:13px 0}
+.ex{border-bottom:2px dashed var(--edge);padding:13px 0}
 .checklist li{padding:9px 0;padding-inline-start:38px;border-bottom:2px dashed var(--edge)}
 .checklist li:before{width:25px;height:25px;top:8px;background:var(--teal-soft-grad);border:2px solid var(--teal);box-shadow:0 2.5px 0 var(--teal-edge),inset 0 1px 0 var(--hi)}
 .bub{border:2.5px solid var(--edge);border-radius:20px;padding:14px 17px;box-shadow:var(--raised-sm)}
@@ -479,12 +472,10 @@ h2:before,#app>h1:before{width:4px;height:.92em;border-radius:2px;margin-inline-
 .stat{background:var(--surface2);border:0;border-radius:var(--r-inner);box-shadow:none}
 .grid2,.statcards{gap:var(--gap)}.chips{gap:8px}
 .tile.navy{background:var(--deep-grad);color:var(--deep-text);border-color:transparent}
-.tile .ic,.statcard .ic,.ach .ic,.lvl,.iconbtn,.speak{background:var(--secondary-soft);color:var(--secondary);border:0;box-shadow:none;border-radius:var(--r-inner)}
+.tile .ic,.statcard .ic,.lvl,.iconbtn,.speak{background:var(--secondary-soft);color:var(--secondary);border:0;box-shadow:none;border-radius:var(--r-inner)}
 .tile .ic{width:46px;height:46px;margin-bottom:10px}
 .tile.navy .ic{background:rgba(231,211,161,.16);color:var(--gold2)}
 .statcard .ic{width:40px;height:40px}
-.ach .ic{width:46px;height:46px;background:var(--surface2);color:var(--dim)}
-.ach.done .ic{background:var(--success-soft);color:var(--success)}
 .lvl{width:52px;height:52px}
 .lvl.done{background:var(--success-soft);color:var(--success)}
 .iconbtn{width:44px;height:44px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--raised-sm)}
@@ -528,7 +519,7 @@ h2:before,#app>h1:before{width:4px;height:.92em;border-radius:2px;margin-inline-
 .mistake>b{color:var(--warning)}
 .mistake .good{background:var(--success-soft);border:0;border-radius:var(--r-sm);box-shadow:none}
 .alert{background:var(--warning-soft-grad);border-color:var(--warning)}
-.ex,.ach{border-bottom:1px dashed var(--border)}
+.ex{border-bottom:1px dashed var(--border)}
 .checklist li{border-bottom:1px dashed var(--border)}
 .checklist li:before{background:var(--success-soft);color:var(--success);border:0;box-shadow:none}
 .bub{border:1px solid var(--border);border-radius:18px;padding:14px 16px;box-shadow:none}
@@ -781,7 +772,7 @@ body:before{background:none}
 .btn.teal{background:var(--teal-grad);border-color:var(--teal-edge);color:#f5f1e8;box-shadow:none}
 .chip.on,:root[data-theme="dark"] .chip.on,:root[data-theme="light"] .chip.on,.seg button.on{background:var(--gold);color:var(--on-accent);border-color:var(--gold-edge);box-shadow:none}
 .badge.ink{background:var(--primary);color:var(--gold)}
-.statebadge.cur,.pstep.cur .pnode,.speak.playing,.ach.done .ic{background:var(--gold);color:var(--on-accent);border-color:var(--gold-edge)}
+.statebadge.cur,.pstep.cur .pnode,.speak.playing{background:var(--gold);color:var(--on-accent);border-color:var(--gold-edge)}
 .pstep.cur .pnode{box-shadow:0 0 0 5px var(--frame)}
 .speak.playing{box-shadow:0 0 0 4px var(--frame)}
 .mic{background:var(--gold);border:1px solid var(--gold-edge);color:var(--on-accent);box-shadow:0 12px 26px -12px rgba(169,143,95,.75)}
@@ -825,7 +816,6 @@ button:active{transform:scale(.98)}
 @keyframes optPulse{0%{transform:scale(1)}40%{transform:scale(1.012)}100%{transform:scale(1)}}
 @keyframes optShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-2px)}}
 .starbig .st{animation:starPop .4s cubic-bezier(.2,.9,.3,1) both}
-.ach.done .ic{animation:starPop .4s ease both}
 @keyframes starPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 .speak.playing{animation:speakPulse 1.1s ease-in-out infinite}
 @keyframes speakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
@@ -834,7 +824,7 @@ button:active{transform:scale(.98)}
 .conf{width:7px;height:11px;animation:confFall 1.5s ease-in forwards}
 @keyframes confFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(260px) rotate(200deg)}}
 @media(hover:hover){.tile:hover,.lesson:hover,.step:hover{box-shadow:var(--raised),0 14px 28px -16px var(--shade)}.btn:hover{filter:brightness(1.03)}}
-@media(prefers-reduced-motion:reduce){#app>*,.tile,.pop,.opt.right,.opt.wrong,.starbig .st,.ach.done .ic,.speak.playing,.mic.live,.conf,.btn.spin svg{animation:none}.conf{display:none}button,.bar i,.ringwrap circle.arc,.flip-in{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){#app>*,.tile,.pop,.opt.right,.opt.wrong,.starbig .st,.speak.playing,.mic.live,.conf,.btn.spin svg{animation:none}.conf{display:none}button,.bar i,.ringwrap circle.arc,.flip-in{transition:none}html{scroll-behavior:auto}}
 
 /* ---- account linking ---- */
 .acc-row{display:flex;align-items:center;gap:12px}
@@ -886,8 +876,6 @@ input.acc-in{width:100%}
 .scen-ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);margin-bottom:9px}
 .lvlchip{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:900;font-size:12px;vertical-align:1px}
 /* metallic achievement badges */
-.ach.done .ic{background:linear-gradient(145deg,#f3e2b3,#d6bc8b 45%,#a98f5f 82%,#e8d5ae);color:#2a2008;border:1px solid var(--gold-edge);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -4px 6px rgba(120,92,32,.35),0 6px 14px -6px rgba(120,92,32,.55)}
-.ach .ic{border-radius:50%}
 /* rounded buttons, calm effects */
 .btn{border-radius:16px;box-shadow:0 8px 20px -12px rgba(169,143,95,.65)}
 .btn.ghost{box-shadow:none}
@@ -1088,15 +1076,6 @@ nav button{font-size:11.5px;padding:9px 2px 8px}
 .game-row.done .game-ic{background:var(--success-soft);color:var(--success)}
 .game-reward{flex:none;padding:4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:900;font-size:13px}
 .game-row.done .game-reward{background:var(--success-soft);color:var(--success)}
-.rank-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border)}
-.rank-row:last-child{border-bottom:0}
-.rank-row.me{background:var(--accent-soft);border-radius:14px;padding-inline:10px;border-bottom:0;margin:4px -10px}
-.reward-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:430px){.reward-grid{grid-template-columns:1fr}}
-.reward-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--raised)}
-.reward-card.locked{opacity:.62}
-.reward-card .medal{width:46px;height:46px;font-size:17px;margin-bottom:9px}
-.reward-card.locked .medal{background:var(--surface2);color:var(--dim);border-color:var(--border);box-shadow:none}
 .journey{position:relative;margin-inline-start:8px;padding-inline-start:28px}
 .journey:before{content:"";position:absolute;inset-inline-start:11px;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--border)}
 .journey-step{position:relative;width:100%;text-align:start;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--raised)}
@@ -1227,7 +1206,6 @@ button{transition:transform .15s ease}
 .mic{box-shadow:0 12px 26px -12px var(--accent-shadow)}
 .acc-ava,.dash-ava,.lesson-dot.on{color:var(--on-gold)}
 :root[data-palette]:not([data-palette="midnight"]) .medal,
-:root[data-palette]:not([data-palette="midnight"]) .ach.done .ic{background:linear-gradient(145deg,var(--gold2),var(--gold) 45%,var(--gold-edge) 80%,var(--gold2));color:var(--on-gold)}
 #splash{background:radial-gradient(70% 46% at 50% 42%,var(--splash-glow),transparent 70%),var(--bg)}
 #splash .ring{border-color:var(--edge-strong)}
 #splash .word{color:var(--text)}
@@ -1965,22 +1943,6 @@ h2{color:var(--text)}
 :root[data-palette="ivory"] .lab-title,:root[data-palette="ivory"] .prof-title,
 :root[data-palette="ivory"] .dash-plan-head h2,
 :root[data-palette="ivory"] .set-acc.open .set-acc-title{color:#8a660c}
-/* 7 achievement cards with a metallic sheen: earned ones are brushed
-   gold, locked ones brushed grey; the medal keeps its metal gradient */
-.ach{position:relative;overflow:hidden;padding:14px 16px;margin-bottom:10px;
- border:1px solid var(--border);border-radius:20px;
- background:linear-gradient(135deg,color-mix(in srgb,var(--surface2) 88%,#fff 6%),var(--surface) 55%,color-mix(in srgb,var(--surface2) 80%,transparent));
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent)}
-.ach:last-child{margin-bottom:0;border-bottom:1px solid var(--border)}
-.ach.done{border-color:color-mix(in srgb,var(--gold) 55%,transparent);
- background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 34%,var(--surface)),var(--surface) 52%,color-mix(in srgb,var(--gold) 24%,var(--surface)) 88%,color-mix(in srgb,var(--gold2) 30%,var(--surface)));
- box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 18px -12px color-mix(in srgb,var(--gold) 55%,transparent),0 12px 24px -18px color-mix(in srgb,var(--gold) 70%,transparent)}
-.ach.done:before{content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%)}
-.ach.done .ic{background:linear-gradient(145deg,#f6e7bd,#d6bc8b 42%,#a98f5f 78%,#ecd9ac);color:#2a2008;
- border:1px solid var(--gold-edge);
- box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -4px 6px rgba(120,92,32,.35),0 6px 14px -6px rgba(120,92,32,.55)}
-:root[data-density="compact"] .ach{padding:11px 13px;margin-bottom:8px;border-radius:16px}
 /* password eye: sits at the end of the LTR field, 44px touch target */
 .acc-pass-wrap{position:relative}
 .acc-pass-wrap input.acc-in{width:100%;padding-right:54px}
@@ -2178,8 +2140,8 @@ function addDays(day,n){var d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n)
 /* ---------- saved progress (on this device, works offline) ---------- */
 var KEY="learnEnglish.v1";
 var DAILY_GOAL=100; /* fixed daily goal in points; not user-selectable */
-var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},placement:{en:null,de:null},levelPass:{en:{},de:{}},hearts:{date:"",left:5},dailyDone:{},reviewDone:{},weeklyClaim:{},certs:{},friends:[],lastRemind:"",lessonResume:null,settings:{lang:"en",accent:"en-GB",rate:0.92,goal:100,soundFx:true,vibrateFx:true,fontScale:"m",density:"comfortable",readingMode:false,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0,reminder:{on:false,time:"19:00",at:0},offline:{en:[],de:[]}}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};S.placement=(p.placement&&typeof p.placement==="object")?p.placement:{en:null,de:null};S.levelPass=(p.levelPass&&typeof p.levelPass==="object")?p.levelPass:{en:{},de:{}};S.hearts=(p.hearts&&typeof p.hearts==="object")?p.hearts:{date:"",left:5};S.dailyDone=(p.dailyDone&&typeof p.dailyDone==="object")?p.dailyDone:{};S.reviewDone=(p.reviewDone&&typeof p.reviewDone==="object")?p.reviewDone:{};S.weeklyClaim=(p.weeklyClaim&&typeof p.weeklyClaim==="object")?p.weeklyClaim:{};S.certs=(p.certs&&typeof p.certs==="object")?p.certs:{};S.friends=Array.isArray(p.friends)?p.friends:[];S.lessonResume=(p.lessonResume&&typeof p.lessonResume==="object"&&typeof p.lessonResume.id==="string")?p.lessonResume:null;S.lastRemind=typeof p.lastRemind==="string"?p.lastRemind:"";if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
+var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},placement:{en:null,de:null},levelPass:{en:{},de:{}},hearts:{date:"",left:5},dailyDone:{},reviewDone:{},weeklyClaim:{},certs:{},lastRemind:"",lessonResume:null,settings:{lang:"en",accent:"en-GB",rate:0.92,goal:100,fontScale:"m",density:"comfortable",readingMode:false,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0,reminder:{on:false,time:"19:00",at:0},offline:{en:[],de:[]}}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};S.placement=(p.placement&&typeof p.placement==="object")?p.placement:{en:null,de:null};S.levelPass=(p.levelPass&&typeof p.levelPass==="object")?p.levelPass:{en:{},de:{}};S.hearts=(p.hearts&&typeof p.hearts==="object")?p.hearts:{date:"",left:5};S.dailyDone=(p.dailyDone&&typeof p.dailyDone==="object")?p.dailyDone:{};S.reviewDone=(p.reviewDone&&typeof p.reviewDone==="object")?p.reviewDone:{};S.weeklyClaim=(p.weeklyClaim&&typeof p.weeklyClaim==="object")?p.weeklyClaim:{};S.certs=(p.certs&&typeof p.certs==="object")?p.certs:{};S.lessonResume=(p.lessonResume&&typeof p.lessonResume==="object"&&typeof p.lessonResume.id==="string")?p.lessonResume:null;S.lastRemind=typeof p.lastRemind==="string"?p.lastRemind:"";if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- gender: correct Arabic forms when addressing the user ---------- */
 function isFemale(){return S.settings.gender==="female"}
@@ -2263,7 +2225,6 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
   accent:st.accent==="en-US"?"en-US":"en-GB",
   rate:isFinite(Number(st.rate))?Math.min(1.05,Math.max(0.7,Number(st.rate))):0.92,
   goal:DAILY_GOAL,
-  soundFx:st.soundFx!==false,vibrateFx:st.vibrateFx!==false,
    fontScale:["s","m","l","xl"].indexOf(st.fontScale)>=0?st.fontScale:"m",
    density:st.density==="compact"?"compact":"comfortable",
    readingMode:!!st.readingMode,
@@ -2275,9 +2236,8 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
    genderAsked:!!st.genderAsked,
    photo:typeof st.photo==="string"&&st.photo.length<=200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(st.photo)?st.photo:"",
    photoUpdatedAt:cleanNum(st.photoUpdatedAt,9999999999999),reminder:(function(r){r=isPlainObj(r)?r:{};return{on:!!r.on,time:/^\d{2}:\d{2}$/.test(r.time||"")?r.time:"19:00",at:cleanNum(r.at,9999999999999)}})(st.reminder),offline:(function(o){o=isPlainObj(o)?o:{};function lv(a){return Array.isArray(a)?a.filter(function(x){return /^[A-C][12]$/.test(x)}).slice(0,6):[]}return{en:lv(o.en),de:lv(o.de)}})(st.offline)};
- return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,placement:(function(pl){pl=isPlainObj(pl)?pl:{};function one(x){if(!isPlainObj(x))return null;if(x.v!==2&&x.v!==3&&x.v!==4&&!x.skipped&&x.level&&x.level!=="A1")return null;function band(v){v=Number(v);return isFinite(v)?Math.max(0,Math.min(9,Math.round(v*2)/2)):0}var sec=isPlainObj(x.sections)?x.sections:{};return{level:/^[A-C][12]$/.test(x.level)?x.level:"A1",date:typeof x.date==="string"?x.date.slice(0,10):"",score:cleanNum(x.score,100000),total:cleanNum(x.total,100000),skipped:!!x.skipped,v:x.v===4?4:x.v===3?3:x.v===2?2:1,band:band(x.band),sections:{listening:band(sec.listening),reading:band(sec.reading),use:band(sec.use)}}}return{en:one(pl.en),de:one(pl.de)}})(p.placement),hearts:(function(hh){hh=isPlainObj(hh)?hh:{};return{date:/^\d{4}-\d{2}-\d{2}$/.test(hh.date||"")?hh.date:"",left:Math.min(5,cleanNum(hh.left,5))}})(p.hearts),dailyDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={score:cleanNum(m[k].score,1000),total:cleanNum(m[k].total,1000)}});return out})(p.dailyDone),reviewDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={count:cleanNum(m[k].count,10000),known:cleanNum(m[k].known,10000)}});return out})(p.reviewDone),weeklyClaim:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,200).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.weeklyClaim),certs:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,24).forEach(function(k){if(/^(en|de):[A-C][12]$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.certs),friends:(Array.isArray(p.friends)?p.friends:[]).filter(isPlainObj).slice(0,50).map(function(f){return{name:typeof f.name==="string"?f.name.slice(0,24):"",week:typeof f.week==="string"?f.week.slice(0,10):"",points:cleanNum(f.points,1000000),streak:cleanNum(f.streak,10000),level:/^[A-C][12]$/.test(f.level)?f.level:"A1",lang:f.lang==="de"?"de":"en",added:typeof f.added==="string"?f.added.slice(0,10):""}}).filter(function(f){return f.name}),lastRemind:typeof p.lastRemind==="string"?p.lastRemind.slice(0,10):"",
+ return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,placement:(function(pl){pl=isPlainObj(pl)?pl:{};function one(x){if(!isPlainObj(x))return null;if(x.v!==2&&x.v!==3&&x.v!==4&&!x.skipped&&x.level&&x.level!=="A1")return null;function band(v){v=Number(v);return isFinite(v)?Math.max(0,Math.min(9,Math.round(v*2)/2)):0}var sec=isPlainObj(x.sections)?x.sections:{};return{level:/^[A-C][12]$/.test(x.level)?x.level:"A1",date:typeof x.date==="string"?x.date.slice(0,10):"",score:cleanNum(x.score,100000),total:cleanNum(x.total,100000),skipped:!!x.skipped,v:x.v===4?4:x.v===3?3:x.v===2?2:1,band:band(x.band),sections:{listening:band(sec.listening),reading:band(sec.reading),use:band(sec.use)}}}return{en:one(pl.en),de:one(pl.de)}})(p.placement),hearts:(function(hh){hh=isPlainObj(hh)?hh:{};return{date:/^\d{4}-\d{2}-\d{2}$/.test(hh.date||"")?hh.date:"",left:Math.min(5,cleanNum(hh.left,5))}})(p.hearts),dailyDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={score:cleanNum(m[k].score,1000),total:cleanNum(m[k].total,1000)}});return out})(p.dailyDone),reviewDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={count:cleanNum(m[k].count,10000),known:cleanNum(m[k].known,10000)}});return out})(p.reviewDone),weeklyClaim:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,200).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.weeklyClaim),certs:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,24).forEach(function(k){if(/^(en|de):[A-C][12]$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.certs),lastRemind:typeof p.lastRemind==="string"?p.lastRemind.slice(0,10):"",
   totalPoints:cleanNum(p.totalPoints),voiceCount:cleanNum(p.voiceCount),
-  seenBadges:Array.isArray(p.seenBadges)?p.seenBadges.filter(function(x){return typeof x==="string"}).slice(0,200):null,
   goalBonusDate:typeof p.goalBonusDate==="string"?p.goalBonusDate.slice(0,10):"",
   challengeDate:typeof p.challengeDate==="string"?p.challengeDate.slice(0,10):"",
   missionsDone:(function(){var out={};
@@ -2437,28 +2397,6 @@ function xpLevel(xp){var n=1;while(xpForLevel(n+1)<=xp)n++;return n}
 var XP_TITLES=["","مبتدئ","صاعد","مجتهد","مثابر","متقدم","محترف","خبير","بطل","أسطورة","أسطورة اللغات"];
 var XP_TITLES_F=["","مبتدئة","صاعدة","مجتهدة","مثابرة","متقدمة","محترفة","خبيرة","بطلة","أسطورة","أسطورة اللغات"];
 function xpTitle(n){var t=isFemale()?XP_TITLES_F:XP_TITLES;return t[Math.min(n,t.length-1)]}
-function achievements(){var mastered=0,fluKnown=0;Object.keys(S.cards).forEach(function(k){var b=S.cards[k].box||0;if(b>=4)mastered++;if(k.indexOf("flu:")===0&&b>=1)fluKnown++});
- var st=streak(),cc=completedCount();
- var writingDone=Object.keys(S.writing).filter(function(k){return S.writing[k].done}).length;
- return [["flame","عادة يومية","3 أيام متتالية من التعلم",st>=3,Math.min(st,3)+"/3"],
- ["flame","أسبوع كامل","7 أيام متتالية من التعلم",st>=7,Math.min(st,7)+"/7"],
- ["flame","شهر من الالتزام","30 يوماً متتالياً",st>=30,Math.min(st,30)+"/30"],
- ["book","أول خطوة","خلّص أول درس",cc>=1,Math.min(cc,1)+"/1"],
- ["book","نص الطريق","خلّص نص الدروس",cc>=Math.ceil(LESSONS.length/2),Math.min(cc,Math.ceil(LESSONS.length/2))+"/"+Math.ceil(LESSONS.length/2)],
- ["award","كل المستويات","خلّص كل الدروس",cc>=LESSONS.length,Math.min(cc,LESSONS.length)+"/"+LESSONS.length],
- ["layers","ذاكرة قوية","أتقن 100 كلمة",mastered>=100,Math.min(mastered,100)+"/100"],
- ["layers","قاموس ماشي","أتقن 400 كلمة",mastered>=400,Math.min(mastered,400)+"/400"],
- ["layers","كلمات الطلاقة","تعلّم كلمات طلاقة",fluKnown>=Math.min(500,FLU.length),Math.min(fluKnown,Math.min(500,FLU.length))+"/"+Math.min(500,FLU.length)],
- ["layers","بنك كلمات","أتقن كلمات أكتر",mastered>=Math.min(400,CARDS.length),Math.min(mastered,Math.min(400,CARDS.length))+"/"+Math.min(400,CARDS.length)],
- ["mic","صوت واثق","50 تمريناً صوتياً",S.voiceCount>=50,Math.min(S.voiceCount,50)+"/50"],
- ["mic","متحدث جريء","200 تمرين صوتي",S.voiceCount>=200,Math.min(S.voiceCount,200)+"/200"],
- ["pen","كاتب صاعد","خلّص 5 تمارين كتابة",writingDone>=5,Math.min(writingDone,5)+"/5"],
- ["star","نجم اللغات","اجمع 2500 نقطة",S.totalPoints>=2500,Math.min(S.totalPoints,2500)+"/2500"],
- ["star","أسطورة النقاط","اجمع 10000 نقطة",S.totalPoints>=10000,Math.min(S.totalPoints,10000)+"/10000"],
-  ["flame","بطل الأسبوع","حقّق هدفك الأسبوعي بالنقاط",weeklyStats().points>=weeklyStats().target,
-   Math.min(weeklyStats().points,weeklyStats().target)+"/"+weeklyStats().target],
-  ["grad","الباحث","وصل للقب الباحث بمهاراتك الحقيقية",internalLevel().name!=="Learner",internalLevel().ar],
-  ["award","الخبير","وصل للقب الخبير بمهاراتك الحقيقية",internalLevel().name==="Expert",internalLevel().ar]]}
 /* ---------- gamification: missions, weekly goals, internal levels ----------
    Internal levels come from real skill progress (lessons, mastered words,
    voice practice, overall skill %), never from clicks alone. */
@@ -2494,7 +2432,7 @@ function dailyChallenge(){var d=new Date(),dayNum=Math.floor((d-new Date(d.getFu
 var PRAISE=["صح! أحسنت","رائع! هيك تمام","ممتاز، كمّل هيك","برافو عليك","صح مية بالمية"];
 var ENCOURAGE=["مو تمام، بس قربت","عادي، الغلط بيعلّم","لا توقف، الجاي صح","حاول تتذكرها للمرة الجاية"];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function celebrate(kind,title,sub,sound){UI.celebrateQ=UI.celebrateQ||[];UI.celebrateQ.push({kind:kind,title:title,sub:sub,sound:sound})}
+function celebrate(kind,title,sub){UI.celebrateQ=UI.celebrateQ||[];UI.celebrateQ.push({kind:kind,title:title,sub:sub})}
 function bump(points,lessons,reviews){var beforeLv=xpLevel(S.totalPoints),t=todayStr(),a=S.activity[t]||(S.activity[t]={points:0,lessons:0,reviews:0});
  var beforePts=a.points;a.points+=points||0;a.lessons+=lessons||0;a.reviews+=reviews||0;S.totalPoints+=points||0;
  var goal=DAILY_GOAL;
@@ -2509,7 +2447,6 @@ function bump(points,lessons,reviews){var beforeLv=xpLevel(S.totalPoints),t=toda
    celebrate("goal","مهمة يومية خلصت!","«"+m.title+"» · مكافأة +"+m.reward+" نقطة.")}});
  var afterLv=xpLevel(S.totalPoints);
  if(afterLv>beforeLv)celebrate("level","طلعت لمستوى "+afterLv+"!","لقبك الجديد: "+xpTitle(afterLv)+". كمّل، الطلاقة قربت.");
- if(S.seenBadges){achievements().forEach(function(x,xi){if(x[3]&&S.seenBadges.indexOf(x[1])<0){S.seenBadges.push(x[1]);celebrate("badge","إنجاز جديد: "+x[1],x[2],xi)}})}
  save()}
 function streak(){var t=todayStr(),n=0,d=t;if(!activeDay(d))d=addDays(d,-1);while(activeDay(d)){n++;d=addDays(d,-1)}return n}
 function activeDay(d){var a=S.activity[d];return !!a&&(a.points>0||a.reviews>0||a.lessons>0)}
@@ -2739,35 +2676,14 @@ function applyDensity(){
  document.documentElement.setAttribute("data-density",d);
  if(document.body)document.body.classList.toggle("density-compact",d==="compact")}
 /* ---------- answer feedback: light vibration + generated tones (offline) ----------
-   Vibration is its own setting, independent of sound: a short tap for a
-   correct answer, a double tap for a wrong one, a gentle triple for done. */
-var ACH_SOUNDS=[
- [523.25,[[0,0,.16],[4,.1,.16],[7,.2,.3]]],                 /* عادة يومية: warm major climb */
- [523.25,[[0,0,.14],[4,.09,.14],[7,.18,.14],[12,.27,.34]]], /* أسبوع كامل: full arpeggio */
- [392,[[0,0,.2],[7,.16,.2],[12,.32,.2],[16,.48,.44]]],      /* شهر الالتزام: slow fanfare */
- [659.25,[[0,0,.15],[7,.11,.3]]],                            /* أول خطوة: two bright notes */
- [587.33,[[0,0,.14],[5,.1,.14],[9,.2,.32]]],                 /* نص الطريق: rising fourth */
- [523.25,[[0,0,.16],[4,.1,.16],[7,.2,.16],[12,.3,.2],[16,.44,.5]]], /* كل المستويات: grand */
- [783.99,[[0,0,.12],[3,.08,.12],[7,.16,.12],[10,.24,.3]]],   /* ذاكرة قوية: minor sparkle */
- [698.46,[[0,0,.13],[4,.09,.13],[7,.18,.13],[11,.27,.36]]],  /* قاموس ماشي: maj7 */
- [880,[[0,0,.1],[2,.07,.1],[4,.14,.1],[7,.21,.1],[9,.28,.3]]], /* كلمات الطلاقة: pentatonic run */
- [659.25,[[7,0,.13],[4,.1,.13],[0,.2,.13],[12,.32,.36]]],    /* بنك كلمات: dip and leap */
- [739.99,[[0,0,.16],[12,.13,.34]]],                          /* صوت واثق: octave call */
- [739.99,[[0,0,.12],[7,.1,.12],[12,.2,.16],[19,.34,.4]]],    /* متحدث جريء: bold climb */
- [554.37,[[0,0,.18],[3,.14,.18],[8,.28,.38,"triangle"]]],    /* كاتب صاعد: soft minor */
- [1046.5,[[0,0,.12],[7,.09,.12],[12,.18,.38]]],              /* نجم اللغات: high chime */
- [523.25,[[12,0,.14],[16,.11,.14],[19,.22,.14],[24,.34,.55]]], /* أسطورة النقاط: sky-high */
- [440,[[0,0,.14],[0,.16,.14],[7,.3,.34,"triangle"]]],        /* بطل الأسبوع: drum-like */
- [622.25,[[0,0,.2],[6,.17,.2],[12,.34,.42,"triangle"]]],     /* الباحث: curious tritone resolve */
- [493.88,[[0,0,.16],[4,.12,.16],[7,.24,.16],[11,.36,.2],[14,.52,.55]]] /* الخبير: master cadence */
-];
+   Always on, not a setting: a short tap and a rising tone for a correct
+   answer, a double tap and a falling tone for a wrong one. */
 var fxCtx=null;
-function fx(kind,variant){
+function fx(kind){
  try{
-  if(S.settings.vibrateFx!==false&&navigator.vibrate)
-   navigator.vibrate(kind==="wrong"?[28,40,28]:kind==="done"||kind==="ach"?[16,45,16]:16);
+  if(navigator.vibrate)
+   navigator.vibrate(kind==="wrong"?[28,40,28]:kind==="done"?[16,45,16]:16);
  }catch(e){}
- if(S.settings.soundFx===false)return;
  try{
   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   if(!fxCtx)fxCtx=new AC();
@@ -2783,13 +2699,6 @@ function fx(kind,variant){
   if(kind==="correct"){tone(659.25,0,0.16,"sine",0.16);tone(880,0.1,0.24,"sine",0.16);tone(1318.5,0.1,0.24,"triangle",0.05)}
   else if(kind==="wrong"){tone(233.08,0,0.18,"triangle",0.13);tone(174.61,0.13,0.26,"triangle",0.13)}
    else if(kind==="done"){tone(523.25,0,0.16,"sine",0.15);tone(659.25,0.11,0.16,"sine",0.15);tone(783.99,0.22,0.3,"sine",0.16)}
-   else if(kind==="ach"){
-    /* a different success melody for every achievement (18 of them):
-       [baseHz, [[semitones, startSec, durSec, wave], ...]] */
-    var pat=ACH_SOUNDS[Math.abs(variant||0)%ACH_SOUNDS.length];
-    pat[1].forEach(function(n){
-     tone(pat[0]*Math.pow(2,n[0]/12),n[1],n[2],n[3]||"sine",0.15)});
-    tone(pat[0]*2,pat[1][pat[1].length-1][1],0.34,"triangle",0.045)}
  }catch(e){}
 }
 /* ---------- listening (speech recognition) ---------- */
@@ -2897,7 +2806,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="4.1";
+var APP_VERSION="4.2";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -3003,9 +2912,9 @@ function render(keepScroll){var sy=keepScroll?window.scrollY:0;
  else html=viewHome();
  if(UI.celebrateQ&&UI.celebrateQ.length){var cb=UI.celebrateQ[0];
   if(!cb._sounded){cb._sounded=true;
-   if(cb.kind==="badge"&&cb.sound!=null)fx("ach",cb.sound);else fx("done")}
+   fx("done")}
   html+='<div class="celeb-bg"><div class="celeb pop">'+Array.from({length:14},function(_,i){return '<span class="conf" style="left:'+(4+i*3.7)+'%;background:'+["var(--gold)","var(--gold2)","var(--text)","var(--gold-edge)","var(--success)"][i%5]+';animation-delay:'+(i%9)*0.09+'s;transform:rotate('+(i*37%180)+'deg)"></span>'}).join("")
-  +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon(cb.kind==="level"?"award":cb.kind==="badge"?"star":"flame",56)+'</div>'
+  +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon(cb.kind==="level"?"award":"flame",56)+'</div>'
   +'<h1 style="margin:10px 0 6px">'+esc(cb.title)+'</h1><p class="mut" style="margin:0 0 16px">'+esc(cb.sub)+'</p>'
   +'<button class="btn block" data-act="celebrate-ok">يلا نكمل</button></div></div>'}
  if(UI.nameModal||(!S.settings.name&&!S.settings.nameAsked)||(!S.settings.gender&&!S.settings.genderAsked)){
@@ -3179,7 +3088,7 @@ function quickResultsHtml(){
   {t:"الصوت",sub:"محادثة ونطق ومختبر نطق",ic:"mic",act:"tab",v:"voice",k:"صوت محادثة نطق مختبر استماع speaking listening sprechen horen"},
   {t:"الكلمات",sub:"بطاقات ومراجعة ذكية وكلمات الطلاقة",ic:"layers",act:"tab",v:"cards",k:"كلمات بطاقات مفردات مراجعة طلاقة vocab words worter"},
   {t:"ملفي",sub:"تقدمك والمكتبة والإعدادات",ic:"chart",act:"tab",v:"progress",k:"ملفي حسابي تقدمي صورة اسم profile"},
-  {t:"تقدمي",sub:"إنجازات ومهام وشهادات وهدف الأسبوع",ic:"trend",act:"tab",v:"progressdetail",k:"تقدمي انجازات شارات مهام شهادة شهادات هدف الاسبوع"},
+  {t:"تقدمي",sub:"مهام وشهادات وهدف الأسبوع",ic:"trend",act:"tab",v:"progressdetail",k:"تقدمي مهام شهادة شهادات هدف الاسبوع"},
   {t:"تحليلات التعلم",sub:"مهاراتك الست وتطورك بالأرقام",ic:"chart",act:"tab",v:"skills",k:"تحليلات مهارات احصائيات تطور استماع قراءة كتابة قواعد"},
   {t:"المكتبة",sub:"تعابير وأخطاء شائعة وكتابة",ic:"bookopen",act:"tab",v:"library",k:"مكتبة تعابير اخطاء كتابة"},
   {t:"تعابير وأفعال مركبة",sub:"من المكتبة، مع أمثلة وصوت",ic:"hint",act:"go-lib",v:"idioms",k:"تعابير افعال مركبة idioms phrasal"},
@@ -6729,7 +6638,7 @@ function viewProgress(){
   +'<span class="prof-level-sub">'+LEVEL_AR[cur]+' · <span dir="ltr">'+cur+'</span></span>'
   +'<p class="prof-level-cap" style="text-align:start;margin-top:6px">'+lst.done+' من '+lst.lessons.length+' دروس مكتملة</p></span></div></section>'
   +'<div class="prof-sec"><h2>رحلتي التعليمية</h2><span class="prof-line"></span></div><div class="prof-rows">'
-  +'<button class="prof-row" data-act="tab" data-v="progressdetail"><span class="prof-ic">'+icon("trend",30)+'</span><span class="grow"><span class="prof-row-title">تقدمي</span><span class="prof-row-sub">مستواي وإنجازاتي التعليمية</span></span><span class="prof-chev">'+icon("chev",20)+'</span></button>'
+  +'<button class="prof-row" data-act="tab" data-v="progressdetail"><span class="prof-ic">'+icon("trend",30)+'</span><span class="grow"><span class="prof-row-title">تقدمي</span><span class="prof-row-sub">مستواي وتقدمي التعليمي</span></span><span class="prof-chev">'+icon("chev",20)+'</span></button>'
   +'<button class="prof-row" data-act="tab" data-v="library"><span class="prof-ic">'+icon("bookopen",30)+'</span><span class="grow"><span class="prof-row-title">المكتبة</span><span class="prof-row-sub">محتوى التعلم المحفوظ</span></span><span class="prof-chev">'+icon("chev",20)+'</span></button>'
   +'<button class="prof-row" data-act="tab" data-v="settings"><span class="prof-ic">'+icon("cog",30)+'</span><span class="grow"><span class="prof-row-title">الإعدادات</span><span class="prof-row-sub">تخصيص تجربة التطبيق</span></span><span class="prof-chev">'+icon("chev",20)+'</span></button></div>'
   +(ACC.status==="signedin"&&ACC.user
@@ -6747,7 +6656,6 @@ function viewProgressDetail(){
  var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],last7=[];
  for(var i=6;i>=0;i--){var d=addDays(todayStr(),-i);last7.push({label:i===0?"اليوم":days[new Date(d+"T12:00:00").getDay()],points:(S.activity[d]||{}).points||0})}
  var maxP=Math.max(10,Math.max.apply(null,last7.map(function(x){return x.points})));
- var ach=achievements(),achDone=ach.filter(function(x){return x[3]}).length;
  var sk=skillData(),il=internalLevel(sk),wk=weeklyStats(),missions=dailyMissions();
  var h=backBtnHtml()+quickSearchHtml()+'<h1>تقدمي</h1>'
   +'<section class="hero pop" style="margin-top:14px"><div class="stats">'
@@ -6807,7 +6715,7 @@ function viewProgressDetail(){
   +'<div class="bars" style="margin-top:8px">'
   +last7.map(function(d){return '<div class="col"><span class="small bold mut">'+(d.points||"")+'</span><span class="fill" style="height:'+Math.max(4,d.points/maxP*72)+'%"></span><span class="lab">'+d.label+'</span></div>'}).join("")
   +'</div></section>';
- h+=weeklyFriendsHtml()+certsHtml();
+ h+=weeklyChallengeHtml()+certsHtml();
  /* visual learning journey */
  h+='<h2>رحلة التعلم</h2><div class="journey">'
   +LEVELS.map(function(lv){
@@ -6822,47 +6730,6 @@ function viewProgressDetail(){
     +'<span class="mut small" style="display:block;margin:4px 0 9px">'+st.done+' من '+st.lessons.length+' دروس · '+st.stars+' نجمة</span>'
     +'<span class="bar light" style="display:block"><i style="width:'+st.pct+'%"></i></span></button>'}).join("")
   +'</div>';
- /* honest local leaderboard: you vs your own records, no fake users */
- var bestDay={date:"",points:0};
- Object.keys(S.activity).forEach(function(k){var pts=S.activity[k].points||0;
-  if(pts>bestDay.points)bestDay={date:k,points:pts}});
- var todayPts=(S.activity[todayStr()]||{}).points||0;
- var board=[
-  {label:"هالأسبوع (آخر 7 أيام)",points:wk.points,me:true},
-  {label:"الأسبوع الماضي",points:wk.prev,me:false},
-  {label:"أفضل يوم عندك"+(bestDay.date?" · "+bestDay.date:""),points:bestDay.points,me:false},
-  {label:"اليوم",points:todayPts,me:false}]
-  .sort(function(a,b){return b.points-a.points});
- h+='<h2>لوحة الشرف المحلية</h2><section class="card">'
-  +'<p class="mut small" style="margin:0 0 6px">ما في مستخدمين حقيقيين آخرين بهاللوحة — هاي مقارنة صادقة مع نفسك وأرقامك السابقة بس.</p>'
-  +board.map(function(rw,i){
-    return '<div class="rank-row'+(rw.me?" me":"")+'"><span class="medal">'+(i+1)+'</span>'
-    +'<span class="grow"><b>'+rw.label+'</b>'+(rw.me?' <span class="badge teal">انت هلق</span>':"")+'</span>'
-    +'<b dir="ltr">'+fmtNum(rw.points)+' XP</b></div>'}).join("")
-  +'</section>';
- /* unlockable rewards */
- var rewards=[
-  {icon:"award",title:"شارة برونزية",desc:"خلّص 3 إنجازات",now:achDone,target:3},
-  {icon:"award",title:"شارة فضية",desc:"خلّص 7 إنجازات",now:achDone,target:7},
-  {icon:"star",title:"شارة ذهبية",desc:"خلّص 12 إنجازاً",now:achDone,target:12},
-  {icon:"flame",title:"إطار ذهبي لملفك",desc:"7 أيام متتالية من التعلم — بيظهر حول صورتك بالرئيسية",now:streak(),target:7},
-  {icon:"grad",title:"لقب الباحث",desc:"مهارات 20% و8 دروس و30 كلمة متقنة",now:il.name==="Learner"?0:1,target:1},
-  {icon:"award",title:"لقب الخبير",desc:"مهارات 55% و32 درساً و200 كلمة متقنة و100 تمرين صوتي",now:il.name==="Expert"?1:0,target:1}];
- h+='<h2>مكافآت تنفتح مع تقدمك</h2><div class="reward-grid">'
-  +rewards.map(function(rw){
-    var unlocked=rw.now>=rw.target;
-    return '<div class="reward-card'+(unlocked?"":" locked")+'"><span class="medal">'+icon(unlocked?rw.icon:"lock",22)+'</span>'
-    +'<b style="display:block;font-size:16.5px">'+rw.title+'</b>'
-    +'<div class="mut small" style="margin-top:3px;line-height:1.65">'+rw.desc+'</div>'
-    +'<div class="bar light" style="margin-top:11px;height:8px"><i style="width:'+Math.min(100,rw.target?rw.now/rw.target*100:0)+'%"></i></div>'
-    +'<div class="small bold" style="margin-top:7px;color:'+(unlocked?"var(--success)":"var(--dim)")+'">'
-    +(unlocked?"انفتحت! أحسنت":Math.min(rw.now,rw.target)+" / "+rw.target)+'</div></div>'}).join("")
-  +'</div>';
- /* achievements / badges */
- h+='<h2>الإنجازات والشارات</h2><section class="card">'
-  +'<p class="mut small" style="margin:0 0 8px">حقّقت '+achDone+' من '+ach.length+' إنجاز.</p>'
-  +ach.map(function(a,ai){return '<div class="ach'+(a[3]?" done":"")+'"><span class="ic">'+icon(a[3]?"check":a[0],21)+'</span><div class="grow"><b>'+a[1]+'</b><div class="mut small">'+a[2]+'</div></div>'+(a[3]?'<button class="chip" data-act="ach-sound" data-v="'+ai+'" aria-label="اسمع صوت إنجاز '+a[1]+'">'+icon("vol",15)+' صوتو</button><span class="badge teal">تحقق</span>':'<span class="mut small bold" dir="ltr">'+a[4]+'</span>')+'</div>'}).join("")
-  +'</section>';
  h+='<button class="tile" style="margin-top:14px" data-act="tab" data-v="skills"><span class="row"><span class="ic" style="margin:0">'+icon("chart")+'</span><span class="grow"><span class="bold" style="display:block">التحليلات وبنك الأخطاء</span><span class="small mut">مهاراتك الست، أخطاؤك الأكثر تكراراً، وتوصياتك بـ'+langNameAr()+'</span></span>'+icon("chev",19)+'</span></button>';
  return h}
 /* ---------- settings: its own tab ---------- */
@@ -6916,10 +6783,6 @@ function viewSettings(){
  +'<div class="row" style="justify-content:space-between"><b>سرعة الصوت</b>'+speakBtn(LANG()==="de"?"Hallo! Wie geht es dir? Ich lerne Deutsch.":"Hello! How are you today? I am learning English.")+'</div>'
  +'<input type="range" id="rate" min="0.7" max="1.05" step="0.01" value="'+S.settings.rate+'" aria-label="سرعة الصوت">'
  +'<div class="row" style="justify-content:space-between;margin-top:8px"><b>هدف اليوم</b><span class="badge">'+DAILY_GOAL+' نقطة</span></div>'
- +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>أصوات الصح والغلط</b><span class="mut small" style="display:block">نغمة للجواب الصح ونغمة مختلفة للغلط</span></span>'
-   +'<button class="chip'+(S.settings.soundFx!==false?" on":"")+'" data-act="set-soundfx" aria-pressed="'+(S.settings.soundFx!==false)+'">'+(S.settings.soundFx!==false?"شغالة":"مطفية")+"</button></div>"
-  +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>اهتزاز خفيف</b><span class="mut small" style="display:block">نبضة قصيرة عند الصح ونبضتين عند الغلط، حتى لو الصوت مطفي</span></span>'
-  +'<button class="chip'+(S.settings.vibrateFx!==false?" on":"")+'" data-act="set-vibrate" aria-pressed="'+(S.settings.vibrateFx!==false)+'">'+(S.settings.vibrateFx!==false?"شغال":"مطفي")+"</button></div>"
   +'<div style="margin-top:16px"><b>حجم الخط بكل التطبيق</b><span class="mut small" style="display:block">بيكبّر أو بيصغّر كل الشاشات والقوائم، مو بس الدروس</span>'
   +'<div class="seg" style="margin:9px 0 4px" role="group" aria-label="حجم الخط بكل التطبيق">'
   +[["s","صغير"],["m","عادي"],["l","كبير"],["xl","كبير جداً"]].map(function(o){
@@ -7339,13 +7202,10 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="set-lang"){S.settings.lang=v;save();UI.lessonId=null;UI.quiz=null;UI.cards=null;UI.conv=null;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;UI.levelFilter="all";UI.academyLevel=null;UI.assess=null;UI.lessonFlow=null;UI.lab=null;UI.errTrain=null;UI.errFilter="all";UI.lessonSearch="";UI.flu=null;UI.libLevel="all";UI.libSearch="";applyLang();render()}
  else if(act==="set-palette"){S.settings.palette=THEMES.some(function(th){return th.id===v})?v:"midnight";
   S.settings.appearanceUpdatedAt=Date.now();save();applyTheme();render(true)}
- else if(act==="set-soundfx"){S.settings.soundFx=S.settings.soundFx===false;save();render(true);if(S.settings.soundFx)fx("correct")}
- else if(act==="set-vibrate"){S.settings.vibrateFx=S.settings.vibrateFx===false;save();render(true);if(S.settings.vibrateFx)fx("correct")}
  else if(act==="set-font"){S.settings.fontScale=FONT_SCALES[v]?v:"m";
   S.settings.appearanceUpdatedAt=Date.now();save();applyFontScale();render(true)}
  else if(act==="set-density"){S.settings.density=v==="compact"?"compact":"comfortable";
   S.settings.appearanceUpdatedAt=Date.now();save();applyDensity();render(true)}
- else if(act==="ach-sound"){fx("ach",parseInt(v,10)||0)}
  else if(act==="set-accent"){S.settings.accent=v;save();render();speak("Hello! This is my voice.")}
  else if(act==="name-gender"){var inpG=document.getElementById("name-input");
   if(inpG)UI.nameDraft=inpG.value;UI.nameGender=v;UI.nameGenderErr=false;render(true)}
@@ -7498,9 +7358,6 @@ function mergeStates(a,b){
  var writing=unionMap(a.writing||{},b.writing||{},function(x,y){
   var tx=x.text||"",ty=y.text||"";
   return{text:ty.length>tx.length?ty:tx,done:!!(x.done||y.done)}});
- var badges={},seen=[];
- (a.seenBadges||[]).concat(b.seenBadges||[]).forEach(function(x){
-  if(typeof x==="string"&&!badges[x]){badges[x]=1;seen.push(x)}});
  var st=Object.assign({},hasProgress(a)?a.settings:b.settings);
  var appWin=((b.settings||{}).appearanceUpdatedAt||0)>((a.settings||{}).appearanceUpdatedAt||0)?b.settings:a.settings;
  if(appWin){st.palette=appWin.palette||"midnight";delete st.theme;
@@ -7540,7 +7397,6 @@ function mergeStates(a,b){
   scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,
   totalPoints:Math.max(a.totalPoints||0,b.totalPoints||0),
   voiceCount:Math.max(a.voiceCount||0,b.voiceCount||0),
-  seenBadges:seen.length?seen:null,
   goalBonusDate:(a.goalBonusDate||"")>(b.goalBonusDate||"")?a.goalBonusDate:(b.goalBonusDate||""),
   challengeDate:(a.challengeDate||"")>(b.challengeDate||"")?a.challengeDate:(b.challengeDate||""),
   missionsDone:(function(){var out={};
@@ -7548,7 +7404,7 @@ function mergeStates(a,b){
      out[k]=out[k]||[];(m[k]||[]).forEach(function(x){if(out[k].indexOf(x)<0)out[k].push(x)})})});
     return out})(),
   levelPass:(function(){var out={en:{},de:{}};["en","de"].forEach(function(lg){[a.levelPass,b.levelPass].forEach(function(m){if(m&&m[lg])Object.keys(m[lg]).forEach(function(k){if(!out[lg][k]||(m[lg][k].score||0)>(out[lg][k].score||0))out[lg][k]=m[lg][k]})})});return out})(),
-  placement:(function(){function pick(x,y){if(!x)return y||null;if(!y)return x;if((x.v||0)!==(y.v||0))return (x.v||0)>(y.v||0)?x:y;if(x.skipped&&!y.skipped)return y;if(y.skipped&&!x.skipped)return x;return (y.date||"")>(x.date||"")?y:x}return{en:pick((a.placement||{}).en,(b.placement||{}).en),de:pick((a.placement||{}).de,(b.placement||{}).de)}})(),hearts:(function(){var x=a.hearts||{},y=b.hearts||{};if((y.date||"")>(x.date||""))return y;if((x.date||"")>(y.date||""))return x;return{date:x.date||"",left:Math.max(x.left||0,y.left||0)}})(),dailyDone:Object.assign({},a.dailyDone||{},b.dailyDone||{}),reviewDone:Object.assign({},a.reviewDone||{},b.reviewDone||{}),weeklyClaim:Object.assign({},a.weeklyClaim||{},b.weeklyClaim||{}),certs:Object.assign({},a.certs||{},b.certs||{}),friends:(function(){var seen={},out=[];(a.friends||[]).concat(b.friends||[]).forEach(function(f){if(!f||!f.name)return;var k=f.name;if(seen[k]!=null){if((f.week||"")>(out[seen[k]].week||""))out[seen[k]]=f}else{seen[k]=out.length;out.push(f)}});return out})(),lastRemind:(a.lastRemind||"")>(b.lastRemind||"")?a.lastRemind:(b.lastRemind||""),lessonResume:(((b.lessonResume||{}).at||0)>((a.lessonResume||{}).at||0)?b.lessonResume:a.lessonResume)||null,settings:st})}
+  placement:(function(){function pick(x,y){if(!x)return y||null;if(!y)return x;if((x.v||0)!==(y.v||0))return (x.v||0)>(y.v||0)?x:y;if(x.skipped&&!y.skipped)return y;if(y.skipped&&!x.skipped)return x;return (y.date||"")>(x.date||"")?y:x}return{en:pick((a.placement||{}).en,(b.placement||{}).en),de:pick((a.placement||{}).de,(b.placement||{}).de)}})(),hearts:(function(){var x=a.hearts||{},y=b.hearts||{};if((y.date||"")>(x.date||""))return y;if((x.date||"")>(y.date||""))return x;return{date:x.date||"",left:Math.max(x.left||0,y.left||0)}})(),dailyDone:Object.assign({},a.dailyDone||{},b.dailyDone||{}),reviewDone:Object.assign({},a.reviewDone||{},b.reviewDone||{}),weeklyClaim:Object.assign({},a.weeklyClaim||{},b.weeklyClaim||{}),certs:Object.assign({},a.certs||{},b.certs||{}),lastRemind:(a.lastRemind||"")>(b.lastRemind||"")?a.lastRemind:(b.lastRemind||""),lessonResume:(((b.lessonResume||{}).at||0)>((a.lessonResume||{}).at||0)?b.lessonResume:a.lessonResume)||null,settings:st})}
 function applyRemote(remote){
  if(!remote)return false;
  var merged=mergeStates(S,remote);
@@ -7686,8 +7542,8 @@ function accountHtml(){
 
 /* =====================================================================
    Velo 2.7 — placement test, stepped daily lesson with hearts, smart
-   daily review, weekly challenge + friends leaderboard (local codes,
-   no fake users), reminder notifications, offline level download,
+   daily review, weekly challenge, reminder notifications,
+   offline level download,
    level completion certificates, precise pronunciation coloring.
    ===================================================================== */
 function ensureFeatState(){
@@ -7704,7 +7560,10 @@ function ensureFeatState(){
  if(!S.reviewDone||typeof S.reviewDone!=="object")S.reviewDone={};
  if(!S.weeklyClaim||typeof S.weeklyClaim!=="object")S.weeklyClaim={};
  if(!S.certs||typeof S.certs!=="object")S.certs={};
- if(!Array.isArray(S.friends))S.friends=[];
+ /* retired features: friends ranking, achievements/badges, and the
+    sound/vibration toggles (feedback is always on now) */
+ delete S.friends;delete S.seenBadges;
+ delete S.settings.soundFx;delete S.settings.vibrateFx;
  if(typeof S.lastRemind!=="string")S.lastRemind="";
  if(!S.settings.reminder||typeof S.settings.reminder!=="object")
   S.settings.reminder={on:false,time:"19:00",at:0};
@@ -8885,7 +8744,7 @@ function reviewAdvance(r){
  r.idx++;r.flipped=false;r.picked=null;
  if(r.idx>=r.items.length)finishReview(r);else render()}
 
-/* ---------- 4) weekly challenge + friends leaderboard (local codes) ---------- */
+/* ---------- 4) weekly challenge ---------- */
 var WEEK_TARGET=500,WEEK_REWARD=50;
 function weekKeyOf(d){
  var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
@@ -8917,28 +8776,7 @@ function weeklyStripHtml(){
   +(ready?'<button class="btn block" data-act="weekly-claim" style="margin-top:10px">'
     +icon("award",18)+' استلم مكافأة الأسبوع +'+WEEK_REWARD+'</button>':"")
   +'</section>'}
-function myFriendCode(){
- var wk=weekStats();
- var payload={n:(S.settings.name||"").trim()||"متعلم Velo",w:wk.week,p:wk.points,
-  s:streak(),l:currentLevel(),g:LANG()};
- var b=btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
-  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
- return "VELO1."+b}
-function parseFriendCode(str){
- try{
-  var s=String(str||"").trim();
-  var m=s.match(/VELO1\.([A-Za-z0-9\-_]+)/);if(!m)return null;
-  var b=m[1].replace(/-/g,"+").replace(/_/g,"/");
-  while(b.length%4)b+="=";
-  var o=JSON.parse(decodeURIComponent(escape(atob(b))));
-  if(!o||typeof o!=="object"||!o.n)return null;
-  return{name:String(o.n).slice(0,24),week:String(o.w||"").slice(0,10),
-   points:Math.max(0,Math.min(1000000,o.p|0)),
-   streak:Math.max(0,Math.min(10000,o.s|0)),
-   level:/^[A-C][12]$/.test(o.l)?o.l:"A1",
-   lang:o.g==="de"?"de":"en",added:todayStr()}
- }catch(e){return null}}
-function weeklyFriendsHtml(){
+function weeklyChallengeHtml(){
  ensureFeatState();
  var wk=weekStats();
  var goals=[
@@ -8962,33 +8800,6 @@ function weeklyFriendsHtml(){
   +(wk.points>=wk.target&&!weeklyClaimed(wk.week)
     ?'<button class="btn block" data-act="weekly-claim" style="margin-top:12px">'
      +icon("award",18)+' استلم مكافأة الأسبوع +'+WEEK_REWARD+'</button>':"")
-  +'</section>';
- /* friends: honest local comparison via shared codes, no fake users */
- var me={name:(S.settings.name||"").trim()||"انت",points:wk.points,streak:streak(),
-  level:currentLevel(),week:wk.week,me:true};
- var rows=[me].concat(S.friends.map(function(f,i){
-   return{name:f.name,points:f.points,streak:f.streak,level:f.level,week:f.week,idx:i}}))
-  .sort(function(a,b){return b.points-a.points});
- h+='<h2>ترتيب الأصدقاء</h2><section class="card">'
-  +'<p class="mut small" style="margin:0 0 8px">قارن نقاط أسبوعك مع رفقاتك بكود بسيط: ابعت كودك لرفيقك، وخود كودو وحطو هون. الترتيب بيتحدث بس لما يبعتلك كود جديد — ما في أرقام وهمية.</p>'
-  +rows.map(function(rw,i){
-    var stale=rw.week&&rw.week!==wk.week;
-    return '<div class="rank-row'+(rw.me?" me":"")+'"><span class="medal">'+(i+1)+'</span>'
-     +'<span class="grow"><b>'+esc(rw.name)+'</b>'
-     +(rw.me?' <span class="badge teal">انت</span>':"")
-     +(stale?' <span class="badge">أسبوع سابق</span>':"")
-     +'<span class="mut small" style="display:block">مستوى <span dir="ltr">'+rw.level
-     +'</span> · '+rw.streak+' يوم متواصل</span></span>'
-     +'<b dir="ltr">'+fmtNum(rw.points)+' XP</b>'
-     +(rw.me?"":'<button class="chip" data-act="friend-remove" data-v="'+rw.idx+'" aria-label="احذف '+esc(rw.name)+'">حذف</button>')
-     +'</div>'}).join("")
-  +'<b style="display:block;margin-top:16px">كودك لهالأسبوع</b>'
-  +'<div class="row" style="margin-top:8px"><input class="txt grow" id="my-friend-code" readonly dir="ltr" value="'+esc(myFriendCode())+'" aria-label="كودك">'
-  +'<button class="btn" data-act="friend-copy" style="flex:none">'+icon("send",16)+' انسخ</button></div>'
-  +'<b style="display:block;margin-top:16px">ضيف رفيق</b>'
-  +'<div class="row" style="margin-top:8px"><input class="txt grow" id="friend-code-input" dir="ltr" placeholder="VELO1.…" aria-label="كود الرفيق">'
-  +'<button class="btn ghost" data-act="friend-add" style="flex:none">ضيف</button></div>'
-  +(UI.friendMsg?'<p class="small bold" style="margin:10px 0 0;color:'+(UI.friendErr?"var(--danger)":"var(--success)")+'">'+esc(UI.friendMsg)+'</p>':"")
   +'</section>';
  return h}
 
@@ -9643,31 +9454,6 @@ document.addEventListener("click",function(e){
    celebrate("challenge","خلّصت تحدي الأسبوع!",
     "جمعت "+fmtNum(wk.points)+" نقطة هالأسبوع. مكافأة +"+WEEK_REWARD+" نقطة.");
    bump(WEEK_REWARD,0,0);fx("done");render(true)}}
- else if(act==="friend-copy"){
-  var code=myFriendCode();
-  function copied(){showToast("اننسخ كودك — ابعتو لرفيقك ليضيفك عندو.")}
-  if(navigator.clipboard&&navigator.clipboard.writeText)
-   navigator.clipboard.writeText(code).then(copied).catch(function(){
-    var inp2=document.getElementById("my-friend-code");
-    if(inp2){inp2.select();try{document.execCommand("copy")}catch(e){}}copied()});
-  else{var inp3=document.getElementById("my-friend-code");
-   if(inp3){inp3.select();try{document.execCommand("copy")}catch(e){}}copied()}}
- else if(act==="friend-add"){
-  var inp4=document.getElementById("friend-code-input");
-  var parsed=parseFriendCode(inp4?inp4.value:"");
-  if(!parsed){UI.friendMsg="هالكود مو صحيح. تأكد إنك نسختو كامل من عند رفيقك.";UI.friendErr=true}
-  else{
-   var existing=-1;
-   S.friends.forEach(function(f,i){if(f.name===parsed.name)existing=i});
-   if(existing>=0)S.friends[existing]=parsed;else S.friends.push(parsed);
-   UI.friendMsg="انضاف "+parsed.name+" لترتيب الأصدقاء.";UI.friendErr=false;
-   save();fx("correct")}
-  render(true)}
- else if(act==="friend-remove"){
-  var idx=parseInt(v,10);
-  if(S.friends[idx]){var nm=S.friends[idx].name;
-   S.friends.splice(idx,1);save();
-   UI.friendMsg="انحذف "+nm+" من الترتيب.";UI.friendErr=false;render(true)}}
  else if(act==="reminder-toggle"){
   var cfg=reminderCfg();
   cfg.on=!cfg.on;cfg.at=Date.now();save();
@@ -9718,8 +9504,7 @@ document.addEventListener("keydown",function(e){
  if(e.key!=="Enter")return;
  if(e.target&&e.target.id==="daily-pron-typed"&&e.target.value.trim())
   checkDailyPron(e.target.value.trim(),[]);
- if(e.target&&e.target.id==="friend-code-input"){
-  var b=document.querySelector('[data-act="friend-add"]');if(b)b.click()}});
+});
 document.addEventListener("visibilitychange",function(){
  if(!document.hidden){checkMissedReminder();scheduleReminder()}});
 window.addEventListener("pageshow",function(){
@@ -9731,7 +9516,6 @@ checkMissedReminder();
 loadOfflineBlobs();
 
 applyTheme();applyFontScale();
-if(!S.seenBadges){S.seenBadges=achievements().filter(function(x){return x[3]}).map(function(x){return x[1]});save()}
 applyLang();render();
 initAccount();
 </script>
