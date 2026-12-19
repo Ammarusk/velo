@@ -759,6 +759,58 @@ var KEY="learnEnglish.v1";
 var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:50,soundFx:true,theme:"auto",name:"",nameAsked:false}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";if(p.settings)S.settings=Object.assign(S.settings,p.settings)}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* ---------- backup: export / restore all progress (both languages) as a code ---------- */
+function b64uEncode(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64uDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+function backupChecksum(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("0000000"+h.toString(16)).slice(-8)}
+function makeBackupCode(){var body=b64uEncode(JSON.stringify({app:"velo",v:1,at:Date.now(),data:S}));
+ return "VELO1."+body+"."+backupChecksum(body)}
+function isPlainObj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
+function cleanNum(x,max){x=Number(x);if(!isFinite(x)||x<0)return 0;return Math.min(Math.floor(x),max||10000000)}
+function cleanMap(m,fn){if(m==null)return {};if(!isPlainObj(m))return null;var out={},ks=Object.keys(m);
+ if(ks.length>30000)return null;
+ for(var i=0;i<ks.length;i++){var v=m[ks[i]];if(!isPlainObj(v))continue;var c=fn(ks[i],v);if(c)out[ks[i]]=c}
+ return out}
+function sanitizeState(p){if(!isPlainObj(p))return null;
+ var lessons=cleanMap(p.lessons,function(k,v){return{bestScore:cleanNum(v.bestScore,100000),stars:Math.min(3,cleanNum(v.stars,3)),completed:!!v.completed,attempts:cleanNum(v.attempts,100000)}});
+ var cards=cleanMap(p.cards,function(k,v){return{box:Math.min(10,cleanNum(v.box,10)),due:typeof v.due==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.due)?v.due:"",reviews:cleanNum(v.reviews,1000000)}});
+ var activity=cleanMap(p.activity,function(k,v){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return null;
+  return{points:cleanNum(v.points),lessons:cleanNum(v.lessons,100000),reviews:cleanNum(v.reviews,1000000)}});
+ var writing=cleanMap(p.writing,function(k,v){return{text:typeof v.text==="string"?v.text.slice(0,20000):"",done:!!v.done}});
+ if(!lessons||!cards||!activity||!writing)return null;
+ if(p.totalPoints!=null&&!isFinite(Number(p.totalPoints)))return null;
+ if(p.voiceCount!=null&&!isFinite(Number(p.voiceCount)))return null;
+ var st=isPlainObj(p.settings)?p.settings:{};
+ var settings={lang:st.lang==="de"?"de":"en",
+  accent:st.accent==="en-US"?"en-US":"en-GB",
+  rate:isFinite(Number(st.rate))?Math.min(1.05,Math.max(0.7,Number(st.rate))):0.92,
+  goal:[30,50,80,120].indexOf(st.goal)>=0?st.goal:50,
+  soundFx:st.soundFx!==false,
+  theme:st.theme==="dark"||st.theme==="light"?st.theme:"auto",
+  name:typeof st.name==="string"?st.name.slice(0,24):"",
+  nameAsked:!!st.nameAsked};
+ return{lessons:lessons,cards:cards,activity:activity,writing:writing,
+  totalPoints:cleanNum(p.totalPoints),voiceCount:cleanNum(p.voiceCount),
+  seenBadges:Array.isArray(p.seenBadges)?p.seenBadges.filter(function(x){return typeof x==="string"}).slice(0,200):null,
+  goalBonusDate:typeof p.goalBonusDate==="string"?p.goalBonusDate.slice(0,10):"",
+  challengeDate:typeof p.challengeDate==="string"?p.challengeDate.slice(0,10):"",
+  settings:settings}}
+function parseBackupCode(raw){var code=String(raw||"").replace(/\s+/g,"");
+ if(!code)return{err:"الصق كود النسخة الاحتياطية أولاً."};
+ if(code.length>2000000)return{err:"الكود طويل زيادة عن اللزوم، هاد مو كود نسخة احتياطية من Velo."};
+ var m=/^VELO1\.([A-Za-z0-9\-_]+)\.([0-9a-fA-F]{8})$/i.exec(code);
+ if(!m)return{err:"الكود مو صحيح. تأكد إنك نسختو كامل من أول VELO1 لآخر حرف، بلا ما ينقص منو شي."};
+ if(backupChecksum(m[1])!==m[2].toLowerCase())return{err:"الكود ناقص أو تغيّر أثناء النسخ. انسخو من جديد كامل وحاول مرة تانية."};
+ var payload;try{payload=JSON.parse(b64uDecode(m[1]))}catch(e){return{err:"ما قدرنا نقرأ الكود. تأكد إنك نسختو كامل وحاول مرة تانية."}}
+ if(!isPlainObj(payload)||payload.app!=="velo")return{err:"هاد الكود مو من Velo."};
+ if(payload.v!==1)return{err:"هالكود من نسخة أحدث من التطبيق. حدّث Velo وحاول مرة تانية."};
+ var data=sanitizeState(payload.data);
+ if(!data)return{err:"الكود تالف وما فيه تقدم صالح للاسترجاع."};
+ return{data:data,at:isFinite(Number(payload.at))?Number(payload.at):0}}
+function backupSummary(d){var en=0,de=0;Object.keys(d.lessons).forEach(function(k){
+  if(d.lessons[k].completed){if(k.indexOf("de-")===0)de++;else en++}});
+ return{en:en,de:de,points:d.totalPoints,cards:Object.keys(d.cards).length,
+  writing:Object.keys(d.writing).filter(function(k){return d.writing[k].done}).length}}
 function applyTheme(){var t=S.settings.theme||"auto",r=document.documentElement;
  if(t==="dark"||t==="light")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
  var dark=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
@@ -1033,7 +1085,7 @@ var DE_CORRECTIONS=[
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
 function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(said);var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS;for(var i=0;i<list.length;i++){var c=list[i];if(subj&&c[0].source.indexOf("(go|come")>=0)continue;if(c[0].test(said))return{fixed:c[1](said),noteAr:c[2]}}return null}
 /* ---------- UI state + router ---------- */
-var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,confirmReset:false,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null};
+var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,confirmReset:false,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null};
 var app=document.getElementById("app"),navEl=document.getElementById("nav");
 var navKey="";function renderNav(){var t=todayStr(),due=0;CARDS.concat(FLU).forEach(function(cd){var st=S.cards[cd.id];if(st&&st.due<=t)due++});
  var key=UI.tab+"|"+(UI.lessonId?1:0)+"|"+due;if(key===navKey)return;navKey=key;
@@ -1601,6 +1653,15 @@ function convNext(){var c=UI.conv;if(!c)return;c.feedback=null;c.showHint=false;
   render(true);speak(t.partner,false,variant,null,1000)}}
 
 /* ---------- progress + settings ---------- */
+function backupConfirmHtml(){var p=UI.pendingImport,s=backupSummary(p.data);
+ var when=p.at?new Date(p.at):null;
+ var whenTxt=when&&!isNaN(when)?" انعملت بتاريخ "+when.getDate()+"/"+(when.getMonth()+1)+"/"+when.getFullYear()+".":"";
+ return '<div class="alert" style="margin-top:12px;background:var(--teal-soft);border-color:var(--teal)">'
+ +'<p class="bold" style="margin:0 0 6px">لقينا نسخة احتياطية صالحة.'+whenTxt+'</p>'
+ +'<p class="small" style="margin:0 0 6px">فيها '+s.en+' درس إنجليزي و'+s.de+' درس ألماني خلصانين، '+s.points+' نقطة، '+s.cards+' كلمة بالمراجعة، و'+s.writing+' تمرين كتابة منجز.</p>'
+ +'<p class="small bold" style="margin:0">الاسترجاع رح يستبدل تقدمك الحالي كلو بهالنسخة. متأكد؟</p>'
+ +'<div class="grid2" style="margin-top:12px"><button class="btn ghost" data-act="backup-cancel">لا، خلّي الحالي</button>'
+ +'<button class="btn" data-act="backup-confirm">إي، استرجعها</button></div></div>'}
 function viewProgress(){var mastered=CARDS.filter(function(x){return((S.cards[x.id]||{}).box||0)>=4}).length;
  var reviewed=Object.keys(S.cards).reduce(function(s,k){return s+(S.cards[k].reviews||0)},0);
  var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],last7=[];
@@ -1637,6 +1698,21 @@ function viewProgress(){var mastered=CARDS.filter(function(x){return((S.cards[x.
  +[30,50,80,120].map(function(g){return '<option value="'+g+'"'+(S.settings.goal===g?" selected":"")+">"+g+" نقطة</option>"}).join("")+"</select></div>"
  +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>أصوات الصح والغلط</b><span class="mut small" style="display:block">نغمة للجواب الصح ونغمة مختلفة للغلط</span></span>'
   +'<button class="chip'+(S.settings.soundFx!==false?" on":"")+'" data-act="set-soundfx" aria-pressed="'+(S.settings.soundFx!==false)+'">'+(S.settings.soundFx!==false?"شغالة":"مطفية")+"</button></div>"
+  +'<div style="border-top:1px dashed var(--border);margin-top:17px;padding-top:15px">'
+ +'<b>'+icon("shield",17)+' نسخة احتياطية لتقدمك</b>'
+ +'<p class="mut small" style="margin:6px 0 12px">اعمل كود نسخة احتياطية واحفظو عندك بملاحظة أو رسالة. إذا غيّرت موبايلك أو انمسح التطبيق، الصق الكود هون وبيرجع كل تقدمك بالإنجليزية والألمانية.</p>'
+ +(UI.backupCode
+   ?'<textarea class="txt" id="backup-code" readonly rows="4" dir="ltr" aria-label="كود النسخة الاحتياطية" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;word-break:break-all">'+esc(UI.backupCode)+'</textarea>'
+    +'<div class="grid2" style="margin-top:10px"><button class="btn" data-act="backup-copy">انسخ الكود</button><button class="btn ghost" data-act="backup-make">اعمل كود جديد</button></div>'
+   :'<button class="btn block" data-act="backup-make">اعمل كود النسخة الاحتياطية</button>')
+ +(UI.backupMsg?'<p class="small bold" style="color:var(--teal,#0a7d6c);margin:12px 0 0">'+esc(UI.backupMsg)+'</p>':"")
+ +(UI.backupErr?'<div class="alert" style="margin-top:12px">'+esc(UI.backupErr)+'</div>':"")
+ +'<b style="display:block;margin-top:18px">استرجاع تقدمك</b>'
+ +'<p class="mut small" style="margin:6px 0 10px">عندك كود نسخة احتياطية من قبل؟ الصقو هون واسترجع تقدمك.</p>'
+ +'<textarea class="txt" id="backup-import" rows="4" dir="ltr" placeholder="VELO1.…" aria-label="الصق كود النسخة الاحتياطية" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;word-break:break-all">'+esc(UI.importText)+'</textarea>'
+ +(UI.pendingImport?backupConfirmHtml()
+   :'<button class="btn ghost block" data-act="backup-restore" style="margin-top:10px">استرجع التقدم من الكود</button>')
+ +"</div>"
   +'<div style="border-top:1px dashed var(--border);margin-top:17px;padding-top:15px">'
  +(UI.confirmReset?'<p class="bold" style="color:var(--danger);margin-top:0">متأكد؟ رح ينمسح كل تقدمك.</p><div class="grid2"><button class="btn ghost" data-act="reset-no">لا، خلّيه</button><button class="btn" data-act="reset-yes" style="background:var(--danger);color:#fff;box-shadow:none">إي، امسح الكل</button></div>'
   :'<button class="btn ghost block" data-act="reset-ask" style="color:var(--danger)">مسح التقدم والبدء من جديد</button>')
@@ -1855,6 +1931,37 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="reset-ask"){UI.confirmReset=true;render()}
  else if(act==="reset-no"){UI.confirmReset=false;render()}
  else if(act==="reset-yes"){S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},seenBadges:[],goalBonusDate:"",challengeDate:"",settings:S.settings};UI.confirmReset=false;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;save();render()}
+ else if(act==="backup-make"){UI.backupCode=makeBackupCode();UI.backupErr="";UI.backupMsg="الكود جاهز. انسخو واحفظو بمكان آمن برا التطبيق.";render(true);
+  var bc=document.getElementById("backup-code");if(bc){bc.focus();bc.select()}}
+ else if(act==="backup-copy"){var code=UI.backupCode,ta3=document.getElementById("backup-code");
+  var doneCopy=function(){UI.backupErr="";UI.backupMsg="اننسخ الكود. الصقو بملاحظة أو ابعتو لحالك لتحفظو.";render(true)};
+  var failCopy=function(){if(ta3){ta3.focus();ta3.select()}
+   UI.backupMsg="";UI.backupErr="ما قدرنا ننسخ لحالنا. الكود محدد هلق، انسخو يدوياً واحفظو.";render(true);
+   var bc2=document.getElementById("backup-code");if(bc2){bc2.focus();bc2.select()}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(code).then(doneCopy,function(){
+    var ok=false;try{if(ta3){ta3.focus();ta3.select()}ok=document.execCommand("copy")}catch(e){}
+    if(ok)doneCopy();else failCopy()})}
+  else{var ok2=false;try{if(ta3){ta3.focus();ta3.select()}ok2=document.execCommand("copy")}catch(e){}
+   if(ok2)doneCopy();else failCopy()}}
+ else if(act==="backup-restore"){var ta4=document.getElementById("backup-import");
+  UI.importText=ta4?ta4.value:"";var res=parseBackupCode(UI.importText);
+  if(res.err){UI.pendingImport=null;UI.backupMsg="";UI.backupErr=res.err}
+  else{UI.pendingImport=res;UI.backupMsg="";UI.backupErr=""}
+  render(true)}
+ else if(act==="backup-cancel"){UI.pendingImport=null;UI.backupErr="";render(true)}
+ else if(act==="backup-confirm"){var ta5=document.getElementById("backup-import");
+  UI.importText=ta5?ta5.value:UI.importText;var res2=parseBackupCode(UI.importText);
+  if(res2.err){UI.pendingImport=null;UI.backupMsg="";UI.backupErr=res2.err;render(true)}
+  else if(!UI.pendingImport||JSON.stringify(res2.data)!==JSON.stringify(UI.pendingImport.data)){
+   UI.pendingImport=res2;UI.backupMsg="";UI.backupErr="تغيّر الكود بعد التأكيد الأول. راجع ملخص النسخة تحت وأكّد مرة تانية.";render(true)}
+  else{S=res2.data;UI.pendingImport=null;UI.importText="";UI.backupCode="";
+   UI.backupErr="";UI.backupMsg="رجع تقدمك بنجاح! الإنجليزية والألمانية متل ما كانوا بالنسخة.";
+   UI.lessonId=null;UI.quiz=null;UI.cards=null;UI.conv=null;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;
+   UI.levelFilter="all";UI.lessonSearch="";UI.confirmReset=false;
+   save();applyTheme();applyLang();
+   if(!S.seenBadges){S.seenBadges=achievements().filter(function(x){return x[3]}).map(function(x){return x[1]});save()}
+   render(true);fx("done")}}
 });
 var searchT=null;
 document.addEventListener("input",function(e){
