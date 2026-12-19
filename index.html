@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.1.5 -->
-<meta name="velo-version" content="1.5">
+<!-- velo-version: 3000.1.6 -->
+<meta name="velo-version" content="1.6">
 <script>try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}),_t=_s.theme,_p=_s.palette,_P={navy:["#101a2b",1],emerald:["#10231f",1],burgundy:["#29151d",1],ivory:["#f5f2ea",0]};if(_p!=="midnight"&&!_P[_p])_p="midnight";var _f=_P[_p],_d=_f?!!_f[1]:(_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)),_bg=_f?_f[0]:(_d?"#101113":"#f5f1e9"),_r=document.documentElement;_r.setAttribute("data-palette",_p);if(_f||_t==="dark"||_t==="light")_r.setAttribute("data-theme",_d?"dark":"light");document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_bg)});var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_bg;_r.style.colorScheme=_d?"dark":"light"}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1215,6 +1215,14 @@ button{transition:transform .15s ease}
 .theme-name{display:block;font-weight:900;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
 .theme-desc{display:block;color:var(--dim);font-size:12.5px;font-weight:800;line-height:1.5;margin-top:1px}
 .theme-check{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--on-gold)}
+/* profile picture: next to the name on Home, editable in Settings */
+.dash-ava-wrap{position:relative;flex:none}
+button.dash-ava{border:0;padding:0;cursor:pointer;font:inherit;overflow:hidden}
+.dash-ava img,.photo-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ava-badge{position:absolute;bottom:-2px;inset-inline-end:-2px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--dim);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.photo-row{display:flex;align-items:center;gap:14px;margin:9px 0 16px}
+.photo-ava{width:64px;height:64px;flex:none;border-radius:50%;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;overflow:hidden}
+.photo-btns{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
@@ -1251,6 +1259,7 @@ button{transition:transform .15s ease}
 <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9z"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><path d="M12 17.2h.01"/></symbol>
@@ -1306,7 +1315,7 @@ function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMont
 function addDays(day,n){var d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n);return todayStr(d)}
 /* ---------- saved progress (on this device, works offline) ---------- */
 var KEY="learnEnglish.v1";
-var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:50,soundFx:true,theme:"auto",palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false}};
+var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:50,soundFx:true,theme:"auto",palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- gender: correct Arabic forms when addressing the user ---------- */
@@ -1398,7 +1407,9 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
   name:typeof st.name==="string"?st.name.slice(0,24):"",
    nameAsked:!!st.nameAsked,
    gender:st.gender==="female"?"female":st.gender==="male"?"male":"",
-   genderAsked:!!st.genderAsked};
+   genderAsked:!!st.genderAsked,
+   photo:typeof st.photo==="string"&&st.photo.length<=200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(st.photo)?st.photo:"",
+   photoUpdatedAt:cleanNum(st.photoUpdatedAt,9999999999999)};
  return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,
   totalPoints:cleanNum(p.totalPoints),voiceCount:cleanNum(p.voiceCount),
   seenBadges:Array.isArray(p.seenBadges)?p.seenBadges.filter(function(x){return typeof x==="string"}).slice(0,200):null,
@@ -1432,6 +1443,42 @@ function applyTheme(){var th=currentTheme(),t=S.settings.theme||"auto",r=documen
  var ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
  if(ab)ab.setAttribute("content",dark?"black-translucent":"default");
  r.style.background=bg;r.style.colorScheme=dark?"dark":"light"}
+/* ---------- profile picture (saved in settings, editable in Settings) ---------- */
+function profilePhoto(){var p=S.settings.photo;
+ return typeof p==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(p)?p:""}
+function avatarInner(){var p=profilePhoto(),name=(S.settings.name||"").trim();
+ return p?'<img src="'+p+'" alt="">':esc(name?name.charAt(0).toUpperCase():"V")}
+function showToast(msg){UI.toast=msg;render(true);
+ clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3000)}
+function pickPhoto(){
+ var inp=document.getElementById("photo-input");
+ if(!inp){inp=document.createElement("input");inp.type="file";inp.id="photo-input";
+  inp.accept="image/*";inp.style.display="none";document.body.appendChild(inp);
+  inp.addEventListener("change",function(){
+   var f=inp.files&&inp.files[0];inp.value="";if(f)handlePhotoFile(f)})}
+ inp.click()}
+function handlePhotoFile(file){
+ if(!file||(file.type&&file.type.indexOf("image/")!==0)){
+  showToast("اختار صورة من جهازك.");return}
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){
+  try{
+   var side=Math.min(img.naturalWidth,img.naturalHeight);
+   if(!side)throw new Error("empty");
+   var sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;
+   function shot(size,q){var c=document.createElement("canvas");
+    c.width=size;c.height=size;
+    c.getContext("2d").drawImage(img,sx,sy,side,side,0,0,size,size);
+    return c.toDataURL("image/jpeg",q)}
+   var data=shot(256,0.82);
+   if(data.length>170000)data=shot(192,0.72);
+   S.settings.photo=data;S.settings.photoUpdatedAt=Date.now();save();
+   showToast("انحفظت صورتك الشخصية ✓");
+  }catch(e){showToast("ما قدرنا نقرأ هالصورة، جرّب صورة تانية.")}
+  URL.revokeObjectURL(url)};
+ img.onerror=function(){URL.revokeObjectURL(url);
+  showToast("ما قدرنا نقرأ هالصورة، جرّب صورة تانية.")};
+ img.src=url}
 function xpForLevel(n){return 50*n*(n-1)}
 function xpLevel(xp){var n=1;while(xpForLevel(n+1)<=xp)n++;return n}
 var XP_TITLES=["","مبتدئ","صاعد","مجتهد","مثابر","متقدم","محترف","خبير","بطل","أسطورة","أسطورة اللغات"];
@@ -1745,8 +1792,8 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
 /* Short version shown to the user. The velo-version comment marker at the top
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
-   version as older than a short one. Bump both together (1.5 -> 1.6 ...). */
-var APP_VERSION="1.5";
+   version as older than a short one. Bump both together (1.6 -> 1.7 ...). */
+var APP_VERSION="1.6";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -1871,10 +1918,10 @@ function viewHome(){
  var sug=aiSuggestion(sk,next,sr);
  var h='<div class="dash">';
  /* user + today's goal */
- h+='<div class="dash-head"><span class="dash-ava'+(streak()>=7?" gold-ring":"")+'" aria-hidden="true">'+esc(name?name.charAt(0).toUpperCase():"V")+'</span>'
+ h+='<div class="dash-head"><span class="dash-ava-wrap"><button class="dash-ava'+(streak()>=7?" gold-ring":"")+'" data-act="pick-photo" aria-label="'+(profilePhoto()?"غيّر صورتك الشخصية":"ضيف صورتك الشخصية")+'">'+avatarInner()+'</button><span class="ava-badge" aria-hidden="true">'+icon("camera",11)+'</span></span>'
   +'<div class="grow"><div class="dash-name">'+(name?esc(name):'<span class="en">Velo</span>')+'</div>'
   +'<div class="dash-sub">'+langNameAr()+' · مستوى <span dir="ltr">'+cur+'</span> · هدف اليوم '+pts+' من '+goal+' نقطة</div></div>'
-  +'<button class="iconbtn" data-act="toggle-theme" aria-label="بدّل الوضع الليلي والنهاري">'+icon(isDark()?"sun":"moon",20)+'</button></div>';
+  +'</div>';
  /* current level + progress toward the next one */
  h+='<section class="card dash-level"><div class="dash-lvl-top"><span class="dash-lvl-label">مستواك الحالي</span>'
   +'<span class="dash-lvl-badge"><span dir="ltr">'+cur+'</span> · '+(lvlNames[cur]||"")+'</span></div>'
@@ -3715,13 +3762,17 @@ function viewProgress(){
 function viewSettings(){
  var h='<h1>الإعدادات</h1>'+accountHtml()+'<h2>عام</h2><section class="card">'
  +'<b>اسمك</b><div class="row" style="margin:9px 0 16px"><input class="txt" id="settings-name" maxlength="24" style="direction:rtl;text-align:start" placeholder="اسمك" aria-label="اسمك" value="'+esc(S.settings.name||"")+'"><button class="btn" data-act="save-settings-name" style="flex:none">حفظ</button></div>'
+ +'<b>الصورة الشخصية</b><div class="photo-row"><span class="photo-ava" aria-hidden="true">'+avatarInner()+'</span>'
+ +'<span class="grow"><span class="photo-btns"><button class="btn" data-act="pick-photo">'+icon("camera",17)+(profilePhoto()?"غيّر الصورة":"اختر صورة")+'</button>'
+ +(profilePhoto()?'<button class="btn ghost" data-act="remove-photo">احذف الصورة</button>':"")+'</span>'
+ +'<span class="mut small" style="display:block;margin-top:7px">بتظهر جنب اسمك بالصفحة الرئيسية وبتضل محفوظة.</span></span></div>'
  +'<b>الجنس</b><div class="seg" style="margin:9px 0 6px" role="group" aria-label="الجنس">'
  +'<button class="'+(S.settings.gender==="male"?"on":"")+'" data-act="set-gender" data-v="male" aria-pressed="'+(S.settings.gender==="male")+'">ذكر</button>'
  +'<button class="'+(S.settings.gender==="female"?"on":"")+'" data-act="set-gender" data-v="female" aria-pressed="'+(S.settings.gender==="female")+'">أنثى</button></div>'
  +'<p class="mut small" style="margin:0 0 16px">منستعمل الجنس حتى نخاطبك بالصيغة العربية الصحيحة.</p>'
  +'<b>لغة التعلم</b><div style="margin:9px 0 6px">'+langSegHtml()+'</div>'
  +'<p class="mut small" style="margin:0 0 16px">Velo — المستويات حسب الإطار الأوروبي CEFR متل ما بيستعملوه معهد غوته وtelc وDW. الإنجليزية والألمانية كاملتين من A1 لـ C2، كل وحدة 48 درس. تقدم كل لغة منفصل عن التانية.</p>'
- +'<b>الثيمات</b><p class="mut small" style="margin:5px 0 0">اختار منظر التطبيق متل ما بتحب، وبيتطبق على كل الشاشات.</p>'
+ +'<b>الثيمات</b>'
  +'<div class="theme-grid" role="group" aria-label="الثيمات">'
  +THEMES.map(function(th){var on=currentTheme().id===th.id;
    return '<button class="theme-card'+(on?" on":"")+'" data-act="set-palette" data-v="'+th.id+'" aria-pressed="'+on+'" aria-label="ثيم '+th.name+'">'
@@ -4118,8 +4169,6 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="set-palette"){S.settings.palette=THEMES.some(function(th){return th.id===v})?v:"midnight";
   S.settings.appearanceUpdatedAt=Date.now();save();applyTheme();render(true)}
  else if(act==="set-theme"){S.settings.theme=v;S.settings.appearanceUpdatedAt=Date.now();save();applyTheme();render(true)}
- else if(act==="toggle-theme"){var wasDark=isDark();S.settings.palette="midnight";
-  S.settings.theme=wasDark?"light":"dark";S.settings.appearanceUpdatedAt=Date.now();save();applyTheme();render(true)}
  else if(act==="set-soundfx"){S.settings.soundFx=S.settings.soundFx===false;save();render(true);if(S.settings.soundFx)fx("correct")}
  else if(act==="set-accent"){S.settings.accent=v;save();render();speak("Hello! This is my voice.")}
  else if(act==="name-gender"){var inpG=document.getElementById("name-input");
@@ -4136,6 +4185,9 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="toast-close"){UI.toast="";render(true)}
  else if(act==="save-settings-name"){var inp4=document.getElementById("settings-name");
   S.settings.name=inp4?inp4.value.trim().slice(0,24):"";S.settings.nameAsked=true;save();render(true)}
+ else if(act==="pick-photo"){pickPhoto()}
+ else if(act==="remove-photo"){S.settings.photo="";S.settings.photoUpdatedAt=Date.now();save();
+  showToast("انحذفت الصورة الشخصية.")}
  else if(act==="acc-mode"){var em0=document.getElementById("acc-email");if(em0)UI.accEmail=em0.value;UI.accMode=v;ACC.err="";ACC.msg="";render(true)}
  else if(act==="acc-submit"){accEmailSubmit(UI.accMode==="signup"?"signup":"signin")}
  else if(act==="acc-reset"){accReset()}
@@ -4261,6 +4313,8 @@ function mergeStates(a,b){
  st.nameAsked=!!(a.settings.nameAsked||b.settings.nameAsked);
   if(!st.gender)st.gender=a.settings.gender||b.settings.gender||"";
   st.genderAsked=!!(a.settings.genderAsked||b.settings.genderAsked||st.gender);
+ var photoWin=((b.settings||{}).photoUpdatedAt||0)>((a.settings||{}).photoUpdatedAt||0)?b.settings:a.settings;
+ st.photo=photoWin.photo||"";st.photoUpdatedAt=photoWin.photoUpdatedAt||0;
  var scenDone=unionMap(a.scenDone||{},b.scenDone||{},function(x,y){return{
    n:Math.max(x.n||0,y.n||0),best:Math.max(x.best||0,y.best||0)}});
   function mergeVoice(x,y){x=x||{};y=y||{};return{
