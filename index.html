@@ -12,8 +12,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 2026.12.19.13 -->
-<meta name="velo-version" content="2026.12.19.13">
+<!-- velo-version: 2026.12.19.14 -->
+<meta name="velo-version" content="2026.12.19.14">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")})}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1067,6 +1067,48 @@ nav button span{white-space:nowrap}
 .journey-step.cur:before{background:var(--gold);border-color:var(--gold)}
 .journey-step.done:before{background:var(--success);border-color:var(--success)}
 .dash-ava.gold-ring{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gold)}
+
+/* analytics + error bank + level goals */
+.an-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.an-top .card{padding:16px}
+.an-top .lab{color:var(--dim);font-size:14px;font-weight:700}
+.an-top .big{font-size:30px;font-weight:900;margin-top:6px}
+.an-top .sub{color:var(--dim);font-size:12.5px;margin-top:3px}
+.skill-bar{padding:9px 0}
+.skill-bar .row{justify-content:space-between;align-items:baseline}
+.skill-bar .nm{font-size:17px;font-weight:800}
+.skill-bar .pc{color:var(--accent);font-weight:900}
+.skill-bar .bar{margin-top:7px;height:10px}
+.insight{background:var(--deep-bg);border:1px solid var(--edge);border-radius:20px;padding:17px 18px;margin-top:14px}
+.insight h3{margin:0 0 7px;color:var(--deep-accent)}
+.insight p{margin:0;line-height:1.85;font-size:16px}
+.cmp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cmp{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px 8px;text-align:center}
+.cmp b{display:block;font-size:19px}
+.cmp span{color:var(--dim);font-size:12px;font-weight:700}
+.cmp .delta{font-size:12.5px;font-weight:900;margin-top:3px}
+.delta.up{color:var(--teal)}.delta.down{color:var(--danger)}.delta.flat{color:var(--dim)}
+.test-row,.err-row{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--border)}
+.test-row:last-child,.err-row:last-child{border-bottom:0}
+.err-wrong{color:var(--danger);text-decoration:line-through;font-weight:700}
+.err-right{color:var(--teal);font-weight:800}
+.word-chips{display:flex;flex-wrap:wrap;gap:8px}
+.word-chip{border:1px solid var(--border);background:var(--surface2);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:700;color:var(--text)}
+.word-chip small{color:var(--dim);font-weight:600}
+.word-chip.weak{border-color:var(--danger);background:var(--danger-soft)}
+.cat-bars .skill-bar{padding:6px 0}
+.err-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.goal-lvl{border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:14px 16px;margin-top:10px}
+.goal-lvl summary{cursor:pointer;list-style:none;display:flex;gap:11px;align-items:center}
+.goal-lvl summary::-webkit-details-marker{display:none}
+.goal-lvl.cur{border-color:var(--gold);box-shadow:var(--shadow)}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.goal-cell{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px 13px}
+.goal-cell b{display:block;margin-bottom:3px}
+.goal-cell span{color:var(--dim);font-size:13.5px;line-height:1.7}
+.rec-row{display:flex;gap:11px;align-items:center;width:100%;text-align:start;padding:11px 2px;border-bottom:1px dashed var(--border);background:none;border-top:0;border-inline:0;color:var(--text);font:inherit;cursor:pointer}
+.rec-row:last-child{border-bottom:0}
+@media(max-width:560px){.cmp-grid{grid-template-columns:1fr 1fr}.goal-grid{grid-template-columns:1fr}.an-top .big{font-size:25px}}
 </style>
 </head>
 <body>
@@ -1158,8 +1200,8 @@ function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMont
 function addDays(day,n){var d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n);return todayStr(d)}
 /* ---------- saved progress (on this device, works offline) ---------- */
 var KEY="learnEnglish.v1";
-var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:50,soundFx:true,theme:"auto",name:"",nameAsked:false}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
+var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:50,soundFx:true,theme:"auto",name:"",nameAsked:false}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- state sanitize (cloud sync) ---------- */
 function isPlainObj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
@@ -1179,6 +1221,19 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
  function cleanVoice(x){x=isPlainObj(x)?x:{};return{total:cleanNum(x.total,1000000),conv:cleanNum(x.conv,1000000),pron:cleanNum(x.pron,1000000)}}
  var vb=isPlainObj(p.voiceByLang)?p.voiceByLang:{};
  var voiceByLang={en:cleanVoice(vb.en),de:cleanVoice(vb.de)};
+ var ERR_CATS=["grammar","vocabulary","pronunciation","spelling","sentence"];
+ var errorBank=(Array.isArray(p.errorBank)?p.errorBank:[]).filter(isPlainObj).slice(-300).map(function(e){return{
+  id:typeof e.id==="string"?e.id.slice(0,220):"",lang:e.lang==="de"?"de":"en",
+  cat:ERR_CATS.indexOf(e.cat)>=0?e.cat:"grammar",
+  wrong:typeof e.wrong==="string"?e.wrong.slice(0,220):"",right:typeof e.right==="string"?e.right.slice(0,220):"",
+  note:typeof e.note==="string"?e.note.slice(0,300):"",src:typeof e.src==="string"?e.src.slice(0,80):"",
+  count:cleanNum(e.count,100000)||1,fixed:!!e.fixed,
+  first:typeof e.first==="string"?e.first.slice(0,10):"",last:typeof e.last==="string"?e.last.slice(0,10):""}}).filter(function(e){return e.id&&(e.wrong||e.right)});
+ var testHistory=(Array.isArray(p.testHistory)?p.testHistory:[]).filter(isPlainObj).slice(-100).map(function(t){return{
+  lang:t.lang==="de"?"de":"en",kind:typeof t.kind==="string"?t.kind.slice(0,30):"quiz",
+  label:typeof t.label==="string"?t.label.slice(0,90):"",level:typeof t.level==="string"?t.level.slice(0,4):"",
+  score:cleanNum(t.score,100000),total:cleanNum(t.total,100000),
+  date:typeof t.date==="string"?t.date.slice(0,10):""}}).filter(function(t){return t.total>0});
  if(!lessons||!cards||!activity||!writing)return null;
  if(p.totalPoints!=null&&!isFinite(Number(p.totalPoints)))return null;
  if(p.voiceCount!=null&&!isFinite(Number(p.voiceCount)))return null;
@@ -1191,7 +1246,7 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
   theme:st.theme==="dark"||st.theme==="light"?st.theme:"auto",
   name:typeof st.name==="string"?st.name.slice(0,24):"",
   nameAsked:!!st.nameAsked};
- return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,voiceByLang:voiceByLang,
+ return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,
   totalPoints:cleanNum(p.totalPoints),voiceCount:cleanNum(p.voiceCount),
   seenBadges:Array.isArray(p.seenBadges)?p.seenBadges.filter(function(x){return typeof x==="string"}).slice(0,200):null,
   goalBonusDate:typeof p.goalBonusDate==="string"?p.goalBonusDate.slice(0,10):"",
@@ -1516,7 +1571,7 @@ function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propo
 /* ---------- UI state + router ---------- */
 var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:null,lab:null,lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:""};
 
-var APP_VERSION="2026.12.19.13";
+var APP_VERSION="2026.12.19.14";
 function cmpVersion(a,b){var pa=String(a).split("."),pb=String(b).split(".");
  for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
   if(x!==y)return x>y?1:-1}return 0}
@@ -2059,7 +2114,8 @@ function checkLessonPron(heard,alts){
  (alts||[]).forEach(function(a){var s=scorePron(f.pronTarget.text,a);if(s.score>best.score)best=s});
  var points=best.score>=90?10:best.score>=70?7:best.score>=50?4:2;
  S.voiceCount++;bumpVoice("pron");bump(points,0,1);
- f.pronResult={score:best.score,heard:heard,points:points,correction:findCorrection(heard)};
+  f.pronResult={score:best.score,heard:heard,points:points,correction:findCorrection(heard)};
+ if(best.score<70)recordError("pronunciation",heard||"ما انسمعت كلمات واضحة",f.pronTarget.text,"نتيجتك "+best.score+"% — اسمع النموذج وكرّر ببطء.","نطق درس "+l.titleAr);
  f.pronListening=false;f.pronInterim="";
  if(best.score>=50)f.done.pron=true;
  fx(best.score>=50?"correct":"wrong");render(true)}
@@ -2114,7 +2170,8 @@ function finishQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId})
   else if(passed)points=5;
   S.lessons[l.id]={bestScore:Math.max(prevBest,q.score),stars:Math.max(prev?prev.stars:0,stars),completed:!!(prev&&prev.completed)||passed,attempts:(prev?prev.attempts:0)+1};
  }
- bump(points,passed&&!(prev&&prev.completed)?1:0,0);
+  bump(points,passed&&!(prev&&prev.completed)?1:0,0);
+ if(!q.retry)recordTest("quiz","اختبار درس: "+l.titleAr,l.level,q.score,total);
  q.finished={stars:stars,points:points,retry:!!q.retry};if(passed)fx("done")}
 /* ---------- flashcards (spaced repetition) ---------- */
 var INTERVALS=[0,1,2,4,7,15,30];
@@ -2250,7 +2307,8 @@ function checkPron(heard,alts){var p=ensurePron(),item=p.items[p.idx%p.items.len
  var best=scorePron(item.text,heard);(alts||[]).forEach(function(a){var s=scorePron(item.text,a);if(s.score>best.score)best=s});
  var points=best.score>=90?10:best.score>=70?7:best.score>=50?4:2;
  S.voiceCount++;bumpVoice("pron");bump(points,0,1);
- p.result={score:best.score,matched:best.matched,heard:heard,points:points,correction:findCorrection(heard)};p.error="";fx(best.score>=70?"correct":best.score<50?"wrong":"done");render(true)}
+  p.result={score:best.score,matched:best.matched,heard:heard,points:points,correction:findCorrection(heard)};p.error="";
+ if(best.score<70)recordError("pronunciation",heard||"ما انسمعت كلمات واضحة",item.text,"نتيجتك "+best.score+"% — اسمع النموذج وكرّر ببطء.","تمرين نطق");fx(best.score>=70?"correct":best.score<50?"wrong":"done");render(true)}
 /* ---------- Speaking & Pronunciation Lab ----------
    Honest limit: scores come from speech recognition + word matching against
    the model sentence, not from acoustic analysis of individual sounds. */
@@ -2400,13 +2458,15 @@ function checkLab(heard,alts){
  var r=labScore(item.text,heard,alts);
  r.points=r.score>=90?10:r.score>=70?7:r.score>=50?4:2;
  S.voiceCount++;bumpVoice("pron");bump(r.points,0,1);
- lab.result=r;lab.listening=false;lab.interim="";lab.error="";
+  lab.result=r;lab.listening=false;lab.interim="";lab.error="";
+ if(r.score<70)recordError("pronunciation",r.heard||heard||"ما انسمعت كلمات واضحة",item.text,"نتيجتك "+r.score+"% بمختبر النطق — ركّز على الكلمات الناقصة.","مختبر النطق");
  fx(r.score>=50?"correct":"wrong");render(true)}
 function checkLabWord(word,heard,alts){
  var lab=ensureLab(),r=labScore(word,heard,alts);
  var points=r.score>=70?3:1;
  S.voiceCount++;bumpVoice("pron");bump(points,0,1);
- lab.wordResult={word:word,score:r.score,heard:r.heard};lab.wordListening="";
+  lab.wordResult={word:word,score:r.score,heard:r.heard};lab.wordListening="";
+ if(r.score<70)recordError("pronunciation",r.heard||heard||"ما انسمعت الكلمة",word,"نتيجتك "+r.score+"% — اسمع الكلمة وكرّرها.","أصوات صعبة");
  fx(r.score>=70?"correct":"wrong");render(true)}
 function viewConv(){var c=UI.conv;
  if(!c||!c.scenario){var h='<p class="mut" style="margin-top:0">اختر موقفاً، اسمع السؤال، وجاوب بصوتك بـ'+langNameAr()+'. رح نصحّحلك ونكمّل المحادثة معك خطوة بخطوة.</p>';
@@ -2621,7 +2681,8 @@ function convAnswer(saidRaw){var c=UI.conv;if(!c||c.finished||c.feedback)return;
  var tip="";
  if(hit&&a.words.length<=3&&!correction)tip=LANG()==="de"?"جواب صح! المرة الجاية زيد سبب صغير بـweil لتكون جملتك أغنى.":"جواب صح! المرة الجاية زيد سبب صغير بـbecause لتكون جملتك أغنى.";
  else if(!hit&&!correction)tip="قارن جوابك بالنموذجي تحت، وحاول تستعمل نفس التركيب بالسؤال الجاي.";
- c.stats.answers++;if(hit)c.stats.hits++;if(correction)c.stats.corrections++;
+  c.stats.answers++;if(hit)c.stats.hits++;if(correction)c.stats.corrections++;
+ if(correction)recordError("grammar",said,correction.fixed,correction.noteAr,"محادثة: "+c.scenario.titleAr);
  c.feedback={praise:hit&&!correction,correction:correction,model:turn.model,tipAr:tip,memoryAr:memoryNoteAr(c)};
  S.voiceCount++;bumpVoice("conv");bump(hit?5:3,0,1);fx(hit&&!correction?"correct":correction?"wrong":"done");
  render(true);speak(react[0],false,partnerVariant(c.scenario.partnerName),null,600)}
@@ -2708,6 +2769,46 @@ function bumpVoice(kind){
  v.total=(v.total||0)+1;v[kind]=(v[kind]||0)+1;
  var t=todayStr(),a=S.activity[t]||(S.activity[t]={points:0,lessons:0,reviews:0});
  a.voice=(a.voice||0)+1}
+
+/* ---------- Personal Error Bank + test history (recorded from real answers) ---------- */
+var ERR_CATS=[
+ {id:"grammar",en:"Grammar",ar:"قواعد",icon:"type"},
+ {id:"vocabulary",en:"Vocabulary",ar:"مفردات",icon:"layers"},
+ {id:"pronunciation",en:"Pronunciation",ar:"نطق",icon:"mic"},
+ {id:"spelling",en:"Spelling",ar:"إملاء",icon:"pen"},
+ {id:"sentence",en:"Sentence Structure",ar:"بناء الجملة",icon:"shuffle"}];
+function errCat(id){return ERR_CATS.find(function(c){return c.id===id})||ERR_CATS[0]}
+function recordError(cat,wrong,right,note,src){
+ wrong=String(wrong==null?"":wrong).trim().slice(0,220);
+ right=String(right==null?"":right).trim().slice(0,220);
+ if(!wrong&&!right)return;
+ if(!Array.isArray(S.errorBank))S.errorBank=[];
+ var id=LANG()+":"+cat+":"+(wrong||right).toLowerCase().replace(/\s+/g," ").slice(0,160);
+ var ex=S.errorBank.find(function(e){return e.id===id}),t=todayStr();
+ if(ex){ex.count=(ex.count||1)+1;ex.last=t;ex.fixed=false;
+  if(right)ex.right=right;if(note)ex.note=String(note).slice(0,300);if(src)ex.src=src}
+ else S.errorBank.push({id:id,lang:LANG(),cat:cat,wrong:wrong,right:right,
+  note:String(note||"").slice(0,300),src:src||"",count:1,fixed:false,first:t,last:t});
+ if(S.errorBank.length>300)S.errorBank=S.errorBank.slice(-300);
+ save()}
+function recordTest(kind,label,level,score,total){
+ if(!total)return;
+ if(!Array.isArray(S.testHistory))S.testHistory=[];
+ S.testHistory.push({lang:LANG(),kind:kind,label:String(label||"").slice(0,90),
+  level:level||"",score:score,total:total,date:todayStr()});
+ if(S.testHistory.length>100)S.testHistory=S.testHistory.slice(-100);
+ save()}
+function quizErrCat(q){return q.kind==="vocab"?"vocabulary":q.kind==="listening"?"pronunciation":q.kind==="reading"?"vocabulary":"grammar"}
+function levDist(a,b){a=String(a);b=String(b);var m=a.length,n=b.length;
+ if(Math.abs(m-n)>3)return 9;var d=[],i,j;
+ for(i=0;i<=m;i++){d[i]=[i]}for(j=0;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++)
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return d[m][n]}
+function errBankLang(){return (S.errorBank||[]).filter(function(e){return e.lang===LANG()})}
+function errTopCat(){var by={};errBankLang().forEach(function(e){if(!e.fixed)by[e.cat]=(by[e.cat]||0)+(e.count||1)});
+ var best=null;Object.keys(by).forEach(function(k){if(!best||by[k]>by[best])best=k});
+ return best?{cat:best,n:by[best]}:null}
 function mistKey(m){return (LANG()==="de"?"de:":"en:")+String(m.wrong||"").toLowerCase().replace(/\s+/g," ").slice(0,120)}
 function mistDueCount(){var t=todayStr();
  return MISTAKES.filter(function(m){var st=S.mistSrs[mistKey(m)];return st&&st.due&&st.due<=t}).length}
@@ -2833,7 +2934,293 @@ function branchHtml(b,i){
    ?"الهدف الجاي: <b>"+b.nextThr+" "+b.unit+"</b> — ضل "+(b.nextThr-b.value)
    :"وصلت لأعلى مستوى بهالفرع، أحسنت!")
  +'</span><button class="chip" data-act="'+b.act+'" data-v="'+b.v+'">'+b.cta+'</button></div></section>'}
+
+/* ---------- Analytics & Progress sections + level goals ---------- */
+var LEVEL_GOALS=[
+ {code:"A1",content:"الحروف، التعارف، الأساسيات",goal:"بناء القاعدة",g:{
+  listening:"يفهم تعليمات وأسئلة قصيرة وبطيئة، وينجح بـ8 من 10 بأسئلة استماع A1.",
+  speaking:"يعرّف عن حاله بـ5 جمل واضحة: الاسم والبلد والشغل والهواية.",
+  reading:"يقرأ نصاً من 80 كلمة عن الحياة اليومية ويجاوب 4 من 5 أسئلة فهم.",
+  writing:"يكتب 50 كلمة عن حاله ويومه بجمل بسيطة وصحيحة غالباً.",
+  interaction:"يسأل ويجاوب بتبادلين قصيرين: تعارف، طلب أكل، وسؤال عن السعر."}},
+ {code:"A2",content:"الحياة اليومية، الأزمنة الأساسية",goal:"التواصل البسيط",g:{
+  listening:"يفهم حواراً يومياً قصيراً (تسوق، طريق، موعد) ويلتقط الفكرة والتفاصيل الأساسية بـ80%.",
+  speaking:"يحكي عن يومه وخططه والماضي القريب بدقيقة كاملة بدون توقف طويل.",
+  reading:"يقرأ نصاً من 150 كلمة ورسائل قصيرة ويستخرج المعلومات المطلوبة بدقة.",
+  writing:"يكتب 80–100 كلمة: رسالة أو وصف يوم، مع ربط بسيط بين الجمل.",
+  interaction:"يتصرّف بموقف حقيقي كامل: مطعم أو فندق أو تسوق، من التحية للدفع."}},
+ {code:"B1",content:"المحادثات والنصوص المتوسطة",goal:"الاستقلال اللغوي",g:{
+  listening:"يتابع حواراً أو قصة بسرعة طبيعية ويفهم الفكرة العامة وأغلب التفاصيل.",
+  speaking:"يحكي قصة أو تجربة بدقيقتين، ويعبّر عن رأيه مع سبب واحد على الأقل.",
+  reading:"يقرأ نصاً من 300 كلمة ويجاوب 80% من أسئلة الفهم والاستنتاج البسيط.",
+  writing:"يكتب 150 كلمة منظمة بفقرات: رأي أو قصة أو رسالة شبه رسمية.",
+  interaction:"يدير محادثة 3 دقائق: يطلب توضيحاً، يقترح حلاً، ويتعامل مع مشكلة بسيطة."}},
+ {code:"B2",content:"النقاش والتعبير المتقدم",goal:"الطلاقة العملية",g:{
+  listening:"يفهم نقاشاً أو مقابلة بسرعة طبيعية ويمّيز المواقف والحجج الرئيسية.",
+  speaking:"يناقش موضوعاً 3–4 دقائق بحجج مرتبة وأمثلة، وبأخطاء لا تعيق الفهم.",
+  reading:"يقرأ مقالاً من 500 كلمة ويلخّص الفكرة والحجج بدقة 80% فأكثر.",
+  writing:"يكتب 200–250 كلمة: مقال رأي أو تقرير، بربط واضح وأسلوب مناسب.",
+  interaction:"يتفاوض ويقنع بموقف عمل أو دراسة، ويرد على الاعتراضات بثقة."}},
+ {code:"C1",content:"اللغة الأكاديمية والمهنية",goal:"الدقة والمرونة",g:{
+  listening:"يفهم محاضرة أو اجتماعاً متخصصاً ويلتقط النبرة والتلميحات الدقيقة.",
+  speaking:"يقدّم عرضاً من 5 دقائق بموضوع معقد، بطلاقة ودقة واختيار كلمات راقٍ.",
+  reading:"يقرأ نصاً أكاديمياً طويلاً ويحلّل الحجج والأسلوب والغرض من الكتابة.",
+  writing:"يكتب 300 كلمة أكاديمية أو مهنية مقنعة، بتنظيم محكم وتنويع تراكيب.",
+  interaction:"يشارك بنقاش مهني: يقاطع بأدب، يعيد الصياغة، ويدافع عن موقفه بدقة."}},
+ {code:"C2",content:"الاستخدام المتقدم والدقيق",goal:"إتقان اللغة",g:{
+  listening:"يفهم أي محتوى تقريباً، بما فيه اللهجات والسخرية والتعبيرات الاصطلاحية.",
+  speaking:"يتكلم بطلاقة قريبة من الناطقين، ويبدّل الأسلوب حسب الموقف والجمهور.",
+  reading:"يقرأ الأدب والنصوص الدقيقة ويفهم الفروق الخفيفة بالمعنى والنبرة.",
+  writing:"يكتب نصاً دقيقاً بأسلوب مميز، خالياً تقريباً من الأخطاء، لأي غرض.",
+  interaction:"يدير أي موقف اجتماعي أو مهني بثقة كاملة، حتى بالمواضيع الحساسة."}}];
+function periodStats(startAgo,endAgo){var t=todayStr(),o={points:0,lessons:0,reviews:0,voice:0,active:0};
+ for(var i=startAgo;i<=endAgo;i++){var d=addDays(t,-i),a=S.activity[d]||{};
+  o.points+=a.points||0;o.lessons+=a.lessons||0;o.reviews+=a.reviews||0;o.voice+=a.voice||0;
+  if(activeDay(d))o.active++}
+ return o}
+function fmtHM(m){if(m<60)return m+"m";return Math.floor(m/60)+"h "+(m%60)+"m"}
+function deltaHtml(now,prev){var d=now-prev;
+ if(!now&&!prev)return '<div class="delta flat">لسا ما في بيانات</div>';
+ if(d>0)return '<div class="delta up">▲ +'+d+' عن الفترة الماضية</div>';
+ if(d<0)return '<div class="delta down">▼ '+d+' عن الفترة الماضية</div>';
+ return '<div class="delta flat">نفس الفترة الماضية</div>'}
+function errRowHtml(e,showCat){
+ return '<div class="err-row"><span class="ic">'+icon(errCat(e.cat).icon,19)+'</span>'
+ +'<div class="grow"><div class="en err-wrong" dir="ltr" style="text-align:start">'+esc(e.wrong)+'</div>'
+ +(e.right?'<div class="en err-right" dir="ltr" style="text-align:start">'+esc(e.right)+'</div>':"")
+ +(e.note?'<div class="mut small" style="margin-top:2px">'+rich(e.note)+'</div>':"")
+ +'<div class="mut small">'+(showCat?'<span class="en">'+errCat(e.cat).en+'</span> · '+errCat(e.cat).ar+" · ":"")
+ +esc(e.src||"")+(e.last?" · آخر مرة "+e.last:"")+'</div></div>'
+ +'<span style="text-align:center;flex:none">'+(e.fixed
+   ?'<span class="badge teal">تصلّح</span>'
+   :'<span class="badge" dir="ltr">×'+(e.count||1)+'</span>')+'</span></div>'}
+function analyticsExtraHtml(sk,sorted,sr){
+ var h="",t=todayStr();
+ /* period comparison */
+ var wk=periodStats(0,6),pw=periodStats(7,13),mo=periodStats(0,29),pm=periodStats(30,59);
+ h+='<h2>مقارنة الأداء بالفترات السابقة</h2><section class="card">'
+ +'<p class="mut small" style="margin-top:0">آخر 7 أيام مقابل الـ7 أيام اللي قبلها، من نشاطك الحقيقي.</p>'
+ +'<div class="cmp-grid">'
+ +[["نقطة XP",wk.points,pw.points],["درس مكتمل",wk.lessons,pw.lessons],
+   ["مراجعة",wk.reviews,pw.reviews],["تمرين صوتي",wk.voice,pw.voice]].map(function(r){
+   return '<div class="cmp"><b dir="ltr">'+r[1]+'</b><span>'+r[0]+'</span>'+deltaHtml(r[1],r[2])+'</div>'}).join("")
+ +'</div><p class="mut small" style="margin:12px 0 0">أيام نشطة هالأسبوع: <b>'+wk.active+' من 7</b> (الأسبوع الماضي '+pw.active+').'
+ +' وآخر 30 يوم جمعت <b dir="ltr">'+mo.points+' XP</b> مقابل <b dir="ltr">'+pm.points+' XP</b> بالـ30 يوم اللي قبلها.</p></section>';
+ /* past test results */
+ var hist=(S.testHistory||[]).filter(function(x){return x.lang===LANG()}).slice().reverse();
+ h+='<h2>نتائج الاختبارات السابقة</h2><section class="card">';
+ if(hist.length){
+  var avg=Math.round(hist.reduce(function(a,x){return a+x.score/x.total},0)/hist.length*100);
+  h+='<p class="mut small" style="margin-top:0">معدّل نتائجك المسجلة: <b dir="ltr">'+avg+'%</b> من '+hist.length+' اختبار.</p>'
+  +hist.slice(0,8).map(function(x){var pc=Math.round(x.score/x.total*100);
+   return '<div class="test-row"><span class="ic">'+icon("target",19)+'</span>'
+   +'<div class="grow"><b>'+esc(x.label)+'</b><div class="mut small">'+x.date
+   +(x.level?' · مستوى <span dir="ltr">'+x.level+'</span>':"")+'</div>'
+   +'<div class="bar light" style="margin-top:6px;height:7px"><i style="width:'+pc+'%"></i></div></div>'
+   +'<b dir="ltr" style="color:var(--accent)">'+x.score+"/"+x.total+" · "+pc+'%</b></div>'}).join("");
+ }else{
+  var done=LESSONS.filter(function(l){var r=S.lessons[l.id];return r&&r.attempts});
+  if(done.length)h+='<p class="mut small" style="margin-top:0">أفضل نتيجة وصلتلها بكل درس جرّبته:</p>'
+   +done.slice(-8).reverse().map(function(l){var r=S.lessons[l.id],pc=Math.round(r.bestScore/l.quiz.length*100);
+    return '<div class="test-row"><span class="ic">'+icon("target",19)+'</span>'
+    +'<div class="grow"><b>'+esc(l.titleAr)+'</b><div class="mut small">مستوى <span dir="ltr">'+l.level+'</span> · '+r.attempts+' محاولة</div></div>'
+    +starsHtml(r.stars,14)+'<b dir="ltr" style="color:var(--accent)">'+r.bestScore+"/"+l.quiz.length+" · "+pc+'%</b></div>'}).join("");
+  else h+='<p class="mut small" style="margin:0">لسا ما في نتائج. خلّص اختبار درس أو اختبار مستوى ورح تظهر نتيجتك هون مع تاريخها.</p>';
+ }
+ h+='</section>';
+ /* most repeated errors + category summary */
+ var bank=errBankLang(),open=bank.filter(function(e){return !e.fixed});
+ var top=open.slice().sort(function(a,b){return (b.count||1)-(a.count||1)}).slice(0,5);
+ var catN={};bank.forEach(function(e){catN[e.cat]=(catN[e.cat]||0)+(e.count||1)});
+ var maxCat=Math.max(1,Math.max.apply(null,ERR_CATS.map(function(c){return catN[c.id]||0})));
+ h+='<h2>الأخطاء الأكثر تكراراً</h2><section class="card">';
+ if(bank.length){
+  h+='<div class="cat-bars">'+ERR_CATS.map(function(c){var n=catN[c.id]||0;
+   return '<div class="skill-bar"><div class="row"><span class="nm" style="font-size:15px"><span class="en">'+c.en+'</span> · '+c.ar+'</span>'
+   +'<span class="pc" dir="ltr">'+n+'</span></div><div class="bar light"><i style="width:'+Math.round(n/maxCat*100)+'%"></i></div></div>'}).join("")+'</div>'
+  +(top.length?'<div style="border-top:1px solid var(--border);margin-top:8px;padding-top:4px">'
+    +top.map(function(e){return errRowHtml(e,true)}).join("")+'</div>'
+    :'<p class="mut small">كل أخطائك المسجلة تصلّحت بالتدريب. أحسنت!</p>');
+ }else h+='<p class="mut small" style="margin:0">لسا ما تسجّل عندك أخطاء. أي غلط بالدروس أو النطق أو الكتابة أو المحادثة بيتصنّف وبيظهر هون لحاله.</p>';
+ h+='</section>';
+ /* Personal Error Bank */
+ var filter=UI.errFilter||"all";
+ var list=bank.filter(function(e){return filter==="all"||e.cat===filter})
+  .sort(function(a,b){return (a.fixed-b.fixed)||((b.count||1)-(a.count||1))});
+ h+='<h2><span class="en">Personal Error Bank</span> · بنك أخطائك الشخصي</h2><section class="card">'
+ +'<p class="mut small" style="margin-top:0">كل غلط بتعمله بينسجّل هون وبيتصنّف: قواعد، مفردات، نطق، إملاء، أو بناء جملة. '
+ +open.length+' غلط لسا بده شغل، و'+(bank.length-open.length)+' تصلّح.</p>'
+ +'<div class="err-filters"><button class="chip'+(filter==="all"?" on":"")+'" data-act="err-filter" data-v="all">الكل ('+bank.length+')</button>'
+ +ERR_CATS.map(function(c){var n=bank.filter(function(e){return e.cat===c.id}).length;
+   return '<button class="chip'+(filter===c.id?" on":"")+'" data-act="err-filter" data-v="'+c.id+'"><span class="en">'+c.en+'</span> ('+n+')</button>'}).join("")
+ +'</div>';
+ if(open.length)h+='<button class="btn block" style="margin:10px 0 4px" data-act="err-train-start" data-v="'+filter+'">'
+  +icon("target",18)+' تدريب مخصص على أخطائي'+(filter!=="all"?" ("+errCat(filter).ar+")":"")+'</button>';
+ if(list.length)h+=list.slice(0,30).map(function(e){return errRowHtml(e,filter==="all")}).join("")
+  +(list.length>30?'<p class="mut small">وعندك '+(list.length-30)+' غلط تاني بهالتصنيف — التدريب بيبلّش بالأكتر تكراراً.</p>':"");
+ else h+='<p class="mut small">ما في أخطاء بهالتصنيف هلق.</p>';
+ if(bank.some(function(e){return e.fixed}))
+  h+='<button class="btn ghost block" style="margin-top:12px" data-act="err-clear-fixed">احذف الأخطاء المصلّحة من السجل</button>';
+ h+='</section>';
+ /* mastered + review words */
+ var allCards=CARDS.concat(FLU);
+ var mastered=allCards.filter(function(c){return ((S.cards[c.id]||{}).box||0)>=4})
+  .sort(function(a,b){return ((S.cards[b.id]||{}).reviews||0)-((S.cards[a.id]||{}).reviews||0)});
+ var review=allCards.filter(function(c){var st=S.cards[c.id];return st&&((st.due&&st.due<=t)||(st.box||0)<=1)})
+  .sort(function(a,b){var x=S.cards[a.id],y=S.cards[b.id];
+   return ((x.due||"9999")<(y.due||"9999")?-1:1)||((x.box||0)-(y.box||0))});
+ function wordChips(arr,weak){return '<div class="word-chips">'+arr.slice(0,24).map(function(c){
+   return '<button class="word-chip'+(weak?" weak":"")+'" data-act="speak" data-text="'+esc(c.word)+'" aria-label="اسمع '+esc(c.word)+'">'
+   +'<span class="en" dir="ltr">'+esc(c.word)+'</span> <small>'+esc(c.ar)+'</small></button>'}).join("")+'</div>'}
+ h+='<div class="grid2" style="margin-top:12px">'
+ +'<section class="card"><h3>كلمات أتقنتها ('+mastered.length+')</h3>'
+ +(mastered.length?wordChips(mastered,false)
+   +(mastered.length>24?'<p class="mut small">و'+(mastered.length-24)+' كلمة متقنة تانية.</p>':"")
+   :'<p class="mut small" style="margin:0">الكلمة بتصير متقنة بعد ما تراجعها صح كم مرة متباعدة. بلّش بالبطاقات.</p>')
+ +'</section>'
+ +'<section class="card"><h3>كلمات تحتاج مراجعة ('+review.length+')</h3>'
+ +(review.length?wordChips(review,true)
+   +'<button class="btn block" style="margin-top:13px" data-act="tab" data-v="cards">'+icon("repeat",18)+' راجعها بالمراجعة الذكية</button>'
+   :'<p class="mut small" style="margin:0">ما في كلمات ضعيفة أو مستحقة هلق. وضعك ممتاز!</p>')
+ +'</section></div>';
+ /* recommendations */
+ var recs=[],weakest=sorted[sorted.length-1],tc=errTopCat(),next=nextLesson();
+ if(tc)recs.push({icon:errCat(tc.cat).icon,act:"err-train-start",v:tc.cat,
+  title:"درّب أخطاء "+errCat(tc.cat).ar+" عندك ("+tc.n+" مرة)",
+  sub:"تدريب مخصص مبني على أغلاطك الحقيقية، مو أسئلة عامة."});
+ if(sr.dueWords)recs.push({icon:"layers",act:"tab",v:"cards",
+  title:"راجع "+sr.dueWords+" كلمة مستحقة اليوم",
+  sub:"المراجعة بوقتها هي اللي بتثبّت الكلمة بذاكرتك الطويلة."});
+ if(weakest&&sk.overall>0&&weakest.pct<100)recs.push({icon:weakest.icon,act:weakest.act,v:weakest.v,
+  title:"قوّي مهارة "+weakest.ar+" ("+weakest.pct+"%)",
+  sub:weakest.nextThr?"ضل "+(weakest.nextThr-weakest.value)+" "+weakest.unit+" للهدف الجاي.":""});
+ var oneStar=LESSONS.find(function(l){var r=S.lessons[l.id];return r&&r.completed&&r.stars<=1});
+ if(oneStar)recs.push({icon:"star",act:"open-lesson",v:oneStar.id,
+  title:"أعد درس «"+oneStar.titleAr+"»",
+  sub:"خلّصته بنجمة وحدة — إعادته بترفع نتيجتك وبتثبّت قواعده."});
+ if(wk.points<pw.points&&pw.points>0)recs.push({icon:"flame",act:"tab",v:"lessons",
+  title:"ارجع لإيقاع الأسبوع الماضي",
+  sub:"جمعت "+wk.points+" نقطة هالأسبوع مقابل "+pw.points+" قبله. درس واحد اليوم بيقرّبك."});
+ if(next&&!recs.length)recs.push({icon:"book",act:"open-lesson",v:next.id,
+  title:"بلّش درس «"+next.titleAr+"»",sub:"أول خطوة بتفتح تحليلاتك وتوصياتك الشخصية."});
+ h+='<h2>توصيات مبنية على نتائجك</h2><section class="card">'
+ +(recs.length?recs.slice(0,4).map(function(r){
+   return '<button class="rec-row" data-act="'+r.act+'" data-v="'+r.v+'"><span class="ic">'+icon(r.icon,19)+'</span>'
+   +'<span class="grow"><b style="display:block">'+esc(r.title)+'</b>'
+   +(r.sub?'<span class="mut small">'+esc(r.sub)+'</span>':"")+'</span>'+icon("chev",17)+'</button>'}).join("")
+  :'<p class="mut small" style="margin:0">ما في توصيات عاجلة — كمّل درسك التالي وحافظ على إيقاعك.</p>')
+ +'</section>';
+ /* measurable level goals A1-C2 */
+ var cur=currentLevel();
+ h+='<h2>أهداف المستويات A1–C2 القابلة للقياس</h2>'
+ +'<p class="mut small" style="margin:0 0 4px">كل مستوى إلو محتوى وهدف عام، وأهداف محددة بالاستماع والتحدث والقراءة والكتابة والتفاعل — مو قواعد ومفردات بس.</p>'
+ +LEVEL_GOALS.map(function(L){var st=levelStats(L.code),isCur=L.code===cur;
+   var cells=[["الاستماع","Listening",L.g.listening],["التحدث","Speaking",L.g.speaking],
+    ["القراءة","Reading",L.g.reading],["الكتابة","Writing",L.g.writing],
+    ["التفاعل اللغوي","Interaction",L.g.interaction]];
+   return '<details class="goal-lvl'+(isCur?" cur":"")+'"'+(isCur?" open":"")+'>'
+   +'<summary><span class="acad-badge en" dir="ltr">'+L.code+'</span>'
+   +'<span class="grow"><b style="display:block">'+L.content+'</b>'
+   +'<span class="mut small">الهدف: '+L.goal+' · خلّصت '+st.done+' من '+st.lessons.length+' دروس</span></span>'
+   +(isCur?'<span class="badge">مستواك الحالي</span>':'<span class="bold" dir="ltr" style="color:var(--accent)">'+st.pct+'%</span>')
+   +'</summary>'
+   +'<div class="bar light" style="margin-top:11px"><i style="width:'+st.pct+'%"></i></div>'
+   +'<div class="goal-grid">'+cells.map(function(c){
+     return '<div class="goal-cell"><b>'+c[0]+' · <span class="en">'+c[1]+'</span></b><span>'+c[2]+'</span></div>'}).join("")
+   +'</div></details>'}).join("");
+ return h}
+/* ---- custom training built from the error bank ---- */
+function errTrainOptions(e){
+ var opts=[e.right];
+ if(e.wrong&&e.wrong!==e.right&&e.cat!=="vocabulary")opts.push(e.wrong);
+ var pool=[];
+ if(e.cat==="vocabulary"){
+  var ar=e.right.indexOf(" = ")>=0?e.right.split(" = ").slice(1).join(" = "):"";
+  if(ar){opts=[ar];pool=shuffle(CARDS.concat(FLU)).map(function(c){return c.ar})}
+  else pool=shuffle(CARDS.concat(FLU)).map(function(c){return c.word+" = "+c.ar});
+ }else if(e.cat==="spelling"){
+  pool=shuffle(CARDS).map(function(c){return c.word});
+ }else{
+  pool=shuffle(MISTAKES).map(function(m){return m.wrong});
+ }
+ for(var i=0;i<pool.length&&opts.length<3;i++)
+  if(pool[i]&&opts.indexOf(pool[i])<0)opts.push(pool[i]);
+ return shuffle(opts)}
+function startErrTrain(cat){
+ var pool=errBankLang().filter(function(e){return !e.fixed&&(cat==="all"||!cat||e.cat===cat)})
+  .sort(function(a,b){return (b.count||1)-(a.count||1)}).slice(0,10);
+ if(!pool.length){UI.toast="ما في أخطاء بهالتصنيف للتدريب هلق.";render(true);
+  clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3000);return}
+ UI.errTrain={cat:cat||"all",items:pool.map(function(e){
+   return{id:e.id,cat:e.cat,opts:e.cat==="pronunciation"?null:errTrainOptions(e),
+    answer:e.cat==="vocabulary"&&e.right.indexOf(" = ")>=0
+      ?e.right.split(" = ").slice(1).join(" = "):e.right}}),
+  idx:0,picked:null,score:0,result:null,listening:false,error:"",finished:null}}
+function errEntry(id){return (S.errorBank||[]).find(function(e){return e.id===id})}
+function errTrainMark(ok){
+ var tr=UI.errTrain,item=tr.items[tr.idx],e=errEntry(item.id);if(!e)return;
+ if(ok){e.fixed=true;tr.score++}else{e.count=(e.count||1)+1;e.last=todayStr();e.fixed=false}
+ save()}
+function checkErrPron(heard){
+ var tr=UI.errTrain;if(!tr)return;
+ var item=tr.items[tr.idx],e=errEntry(item.id);if(!e||tr.result)return;
+ var r=scorePron(e.right,heard),ok=r.score>=70;
+ tr.result={score:r.score,heard:heard,ok:ok};tr.listening=false;tr.error="";
+ S.voiceCount++;bumpVoice("pron");errTrainMark(ok);
+ fx(ok?"correct":"wrong");render(true)}
+function viewErrTrain(){
+ var tr=UI.errTrain;
+ if(tr.finished){var f=tr.finished;
+  return '<section class="hero pop" style="text-align:center;padding:30px 20px">'
+  +'<div style="color:var(--gold2);display:flex;justify-content:center">'+icon("award",50)+'</div>'
+  +'<h1 style="margin-top:10px">'+(f.score===tr.items.length?"صلّحت كل أخطائك!":f.score>=tr.items.length/2?"أحسنت! أخطائك عم تقل":"منيح إنك واجهتها — رح ترجعلك")+'</h1>'
+  +'<p style="color:var(--hero-dim)">نتيجتك <b dir="ltr">'+f.score+" / "+tr.items.length+'</b>'
+  +(f.points?' · كسبت <b style="color:var(--gold2)">+'+f.points+' نقطة</b>':"")
+  +'<br>اللي صلّحته طلع من قائمة الشغل، واللي غلطت فيه ضل ببنك أخطائك ليرجعلك.</p>'
+  +'<button class="btn block" data-act="err-train-start" data-v="'+tr.cat+'" style="margin-top:10px">'+icon("repeat",18)+' تدريب تاني على أخطائي</button>'
+  +'<button class="btn ghost block" data-act="err-exit" style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">ارجع للتحليلات</button></section>'}
+ var item=tr.items[tr.idx],e=errEntry(item.id);
+ if(!e){tr.idx++;if(tr.idx>=tr.items.length){UI.errTrain=null;return viewSkills()}return viewErrTrain()}
+ var c=errCat(e.cat);
+ var h='<button class="back" data-act="err-exit">'+icon("chev",18)+' بنك أخطائك</button>'
+ +'<div class="row" style="justify-content:space-between"><span class="badge"><span class="en">'+c.en+'</span> · '+c.ar+'</span>'
+ +'<span class="mut small bold">غلط '+(tr.idx+1)+' من '+tr.items.length+' · تكرر ×'+(e.count||1)+'</span></div>'
+ +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'+(tr.idx/tr.items.length*100)+'%"></i></div>'
+ +'<section class="card pop">';
+ if(e.cat==="pronunciation"){
+  h+='<p class="mut small" style="margin-top:0">اسمع الجملة النموذجية وكرّرها بصوتك:</p>'
+  +'<div class="row" style="gap:10px;align-items:flex-start"><div class="en bold grow" dir="ltr" style="font-size:21px;text-align:start">'+esc(e.right)+'</div>'
+  +speakBtn(e.right)+speakBtn(e.right,true)+'</div>'
+  +'<div class="row" style="gap:10px;margin-top:16px;flex-wrap:wrap">'
+  +'<button class="btn" data-act="err-mic">'+icon("mic",18)+(tr.listening?" عم يسمعك… اضغط للإيقاف":" سجّل صوتك")+'</button></div>'
+  +'<div class="row" style="gap:9px;margin-top:13px"><input class="txt grow" id="err-typed" dir="ltr" placeholder="أو اكتبها متل ما بتنطقها…" aria-label="اكتب الجملة">'
+  +'<button class="btn ghost" data-act="err-typed" style="flex:none">تحقق</button></div>';
+  if(tr.error)h+='<div class="alert" style="margin-top:13px">'+esc(tr.error)+'</div>';
+  if(tr.result)h+='<div class="why pop"><b style="color:'+(tr.result.ok?"var(--teal)":"var(--danger)")+'">'
+   +(tr.result.ok?"نطق واضح، تصلّح هالغلط!":"لسا بده شغل — نتيجتك "+tr.result.score+"%")+'</b>'
+   +'<div class="mut small" style="margin-top:4px">سمعنا: <span class="en" dir="ltr">'+esc(tr.result.heard||"—")+'</span></div></div>'
+   +'<button class="btn block" data-act="err-next" style="margin-top:14px">'+(tr.idx+1>=tr.items.length?"شوف النتيجة":"الغلط اللي بعده")+'</button>';
+ }else{
+  var prompt=e.cat==="vocabulary"&&e.right.indexOf(" = ")>=0
+    ?'شو معنى <span class="en" dir="ltr">'+esc(e.right.split(" = ")[0])+'</span>؟'
+    :e.cat==="spelling"?"اختر الإملاء الصحيح:"
+    :"اختر الصيغة الصحيحة:";
+  h+='<h1 style="font-size:19px">'+prompt+'</h1>'
+  +(e.wrong&&e.cat!=="vocabulary"?'<p class="mut small">غلطك قبل: <span class="en err-wrong" dir="ltr">'+esc(e.wrong)+'</span></p>':"")
+  +'<div style="margin-top:14px">'+item.opts.map(function(o,i){var cls="";
+    if(tr.picked!=null){if(o===item.answer)cls=" right";else if(i===tr.picked)cls=" wrong"}
+    var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
+    return '<button class="opt'+(enOpt?" en":"")+cls+'"'+(enOpt?' dir="ltr" lang="'+LANG()+'"':"")
+    +' data-act="err-pick" data-v="'+i+'" '+(tr.picked!=null?"disabled":"")+">"+esc(o)+"</button>"}).join("")+"</div>";
+  if(tr.picked!=null){var ok=item.opts[tr.picked]===item.answer;
+   h+='<div class="why pop"><b style="color:'+(ok?"var(--teal)":"var(--danger)")+'">'
+   +(ok?"صح، تصلّح هالغلط!":"مو تمام، رح يرجعلك هالغلط")+'</b>'
+   +(e.note?" — "+rich(e.note):"")+'</div>'
+   +'<button class="btn block" data-act="err-next" style="margin-top:14px">'+(tr.idx+1>=tr.items.length?"شوف النتيجة":"الغلط اللي بعده")+'</button>'}
+ }
+ return h+"</section>"}
 function viewSkills(){
+ if(UI.errTrain)return viewErrTrain();
  var sk=skillData(),lv=currentLevel();
  var lvlMeta=LEVELS.find(function(x){return x[0]===lv})||LEVELS[0];
  var lvlLessons=LESSONS.filter(function(l){return l.level===lv});
@@ -2842,10 +3229,36 @@ function viewSkills(){
  var maxP=Math.max(10,Math.max.apply(null,sk.last7.map(function(x){return x.points})));
  var sorted=sk.branches.slice().sort(function(a,b){return b.pct-a.pct});
  var sr=srsStats();
- var h='<h1>شجرة المهارات</h1><p class="mut small" style="margin:4px 0 14px">ستة فروع بتكبر من تقدمك الحقيقي بـ'+langNameAr()+'، وكل فرع بيفتح مستويات جديدة من A1 لـ C2 كلما تقدمت.</p>'
- +langSegHtml();
+  var wkNow=periodStats(0,6);
+ var order6=["vocab","grammar","listening","speaking","reading","writing"];
+ var six=order6.map(function(id){return sk.branches.find(function(b){return b.id===id})});
+ var strongest=sorted[0],weakest6=sorted[sorted.length-1];
+ var insight=sk.overall===0
+  ?"لسا ما بلّشت بـ"+langNameAr()+". خلّص أول درس اليوم ورح تظهر مهاراتك وتوصياتك هون من نتائجك الحقيقية."
+  :"أداء "+strongest.ar+" هو الأقوى عندك ("+strongest.pct+"%)، لكن مهارة "+weakest6.ar+" تحتاج إلى مزيد من التدريب ("+weakest6.pct+"%). نقترح 10 دقائق يومياً من "+weakest6.ar+" لتتوازن مهاراتك الست.";
+ var h='<h1 class="en" style="margin-bottom:2px">Learning Analytics</h1>'
+ +'<p class="mut" style="margin:0 0 6px">ملخص الأداء خلال آخر 7 أيام بـ'+langNameAr()+' — تطورك ملموساً بالأرقام.</p>'
+ +langSegHtml()
+ +'<div class="an-top">'
+ +'<section class="card"><div class="lab">'+icon("clock",16)+' وقت التعلم</div>'
+ +'<div class="big en" dir="ltr">'+fmtHM(sk.minutesEst)+'</div>'
+ +'<div class="sub">تقديري من دروسك وتمارينك ومراجعاتك</div></section>'
+ +'<section class="card"><div class="lab">'+icon("book",16)+' الدروس المكتملة</div>'
+ +'<div class="big" dir="ltr">'+wkNow.lessons+'</div>'
+ +'<div class="sub">آخر 7 أيام · المجموع '+sk.lessonsDone+' من '+LESSONS.length+' درس</div></section>'
+ +'</div>'
+ +'<h2 style="margin-top:4px">تطور المهارات الست</h2><section class="card">'
+ +six.map(function(b){
+   return '<div class="skill-bar"><div class="row"><span class="nm"><span class="en">'+b.en+'</span> · '+b.ar+'</span>'
+   +'<span class="pc" dir="ltr">'+b.pct+'%</span></div>'
+   +'<div class="bar light"><i style="width:'+b.pct+'%"></i></div>'
+   +'<div class="mut small" style="margin-top:4px">'+esc(b.detail)+'</div></div>'}).join("")
+ +'</section>'
+ +'<div class="insight"><h3>'+icon("sparkles",18)+' <span class="en">AI Insight</span></h3><p>'+insight+'</p>'
+ +(sk.overall>0?'<button class="chip" style="margin-top:11px" data-act="'+weakest6.act+'" data-v="'+weakest6.v+'">'+weakest6.cta+'</button>':"")
+ +'</div>';
  /* ---- personal learning analytics ---- */
- h+='<h2 style="margin-top:2px">تحليلات التعلم الشخصية</h2><section class="card">'
+  h+='<h2>نظرة شاملة على تقدمك</h2><section class="card">'
  +'<div class="row" style="gap:16px;align-items:center">'+ringHtml(sk.overall,"تقدمك الكلي")
  +'<div class="grow"><span class="badge ink">مستواك الحالي · <span dir="ltr">'+lv+'</span></span>'
  +'<div class="bold" style="font-size:19px;margin-top:8px">'+esc(lvlMeta[1])+'</div>'
@@ -2900,8 +3313,9 @@ function viewSkills(){
    +'</span>'+icon("chev",17)+'</button>'}).join("")
   :'<p class="mut small" style="margin:6px 0">ما في نقاط ضعف واضحة هلق. بلّش درس أو راجع كلماتك ورح تظهر تحليلاتك هون.</p>')
  +'</section></div>';
+  h+=analyticsExtraHtml(sk,sorted,sr);
  /* ---- the tree ---- */
- h+='<h2>فروع المهارات</h2>'
+ h+='<h2>شجرة المهارات</h2><p class="mut small" style="margin:0 0 12px">ستة فروع بتكبر من تقدمك الحقيقي، وكل فرع بيفتح مستويات جديدة من A1 لـ C2 كلما تقدمت.</p>'
  +sk.branches.map(function(b,i){return branchHtml(b,i)}).join("");
  return h}
 
@@ -3026,7 +3440,7 @@ function viewProgress(){
   +'<p class="mut small" style="margin:0 0 8px">حقّقت '+achDone+' من '+ach.length+' إنجاز.</p>'
   +ach.map(function(a){return '<div class="ach'+(a[3]?" done":"")+'"><span class="ic">'+icon(a[3]?"check":a[0],21)+'</span><div class="grow"><b>'+a[1]+'</b><div class="mut small">'+a[2]+'</div></div>'+(a[3]?'<span class="badge teal">تحقق</span>':'<span class="mut small bold" dir="ltr">'+a[4]+'</span>')+'</div>'}).join("")
   +'</section>';
- h+='<button class="tile" style="margin-top:14px" data-act="tab" data-v="skills"><span class="row"><span class="ic" style="margin:0">'+icon("chart")+'</span><span class="grow"><span class="bold" style="display:block">شجرة المهارات والتحليلات</span><span class="small mut">مهاراتك الست، نقاط ضعفك، وتقدمك الأسبوعي بـ'+langNameAr()+'</span></span>'+icon("chev",19)+'</span></button>';
+ h+='<button class="tile" style="margin-top:14px" data-act="tab" data-v="skills"><span class="row"><span class="ic" style="margin:0">'+icon("chart")+'</span><span class="grow"><span class="bold" style="display:block">التحليلات وبنك الأخطاء</span><span class="small mut">مهاراتك الست، أخطاؤك الأكثر تكراراً، وتوصياتك بـ'+langNameAr()+'</span></span>'+icon("chev",19)+'</span></button>';
  h+='<button class="btn ghost block" data-act="tab" data-v="settings" style="margin-top:14px">'+icon("gear",18)+' الإعدادات</button>';
  return h}
 /* ---------- settings: its own tab ---------- */
@@ -3162,6 +3576,9 @@ function checkWriting(){var w=WRITING.find(function(x){return x.id===UI.writeId}
  lines.push(n>=w.target?"عدد الكلمات ممتاز ("+n+").":n>=w.target*0.6?"عدد الكلمات منيح ("+n+")، زيد شوية لتقرب من "+w.target+".":"لسا قصيرة ("+n+" كلمة)؛ حاول توصل لحوالي "+w.target+".");
  lines.push(sentences>=3?"عندك "+sentences+" جمل، ترتيب واضح.":"قسّم كتابتك لجمل أكتر بنقط وفواصل.");
  lines.push(used>=2?"استعملت "+used+" من العبارات المساعدة، أحسنت!":used===1?"استعملت عبارة مساعدة وحدة، جرّب تزيد وحدة تانية.":"جرّب تستعمل عبارتين من العبارات المساعدة فوق.");
+  var wcorr=findCorrection(text);
+ if(wcorr)recordError("grammar",text.slice(0,160),wcorr.fixed,wcorr.noteAr,"كتابة: "+w.titleAr);
+ else if(n>0&&n<w.target*0.6)recordError("sentence",text.slice(0,160),"حوالي "+w.target+" كلمة بجمل كاملة","كتابتك قصيرة ("+n+" كلمة) — وسّع كل فكرة بجملة وسبب.","كتابة: "+w.titleAr);
  UI.writeFeedback=lines.map(function(l){return '<div style="padding:3px 0">'+icon("check",15)+' '+esc(l)+'</div>'}).join("");
  saveDraft();render(true)}
 var draftT=null;function saveDraft(){clearTimeout(draftT);var ta=document.getElementById("write-text");if(!ta||!UI.writeId)return;
@@ -3192,10 +3609,14 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="assess-start"){startAssessment(v);render()}
  else if(act==="assess-exit"){UI.assess=null;render()}
  else if(act==="assess-pick"){var as=UI.assess;if(!as||as.picked!=null)return;as.picked=parseInt(v,10);
-  var aok=as.picked===as.items[as.idx].q.answer;if(aok)as.score++;fx(aok?"correct":"wrong");render(true)}
+    var aq=as.items[as.idx].q,aok=as.picked===aq.answer;if(aok)as.score++;
+  else recordError(quizErrCat(aq),aq.options[as.picked],aq.options[aq.answer],aq.why,"اختبار مستوى "+as.level);
+  fx(aok?"correct":"wrong");render(true)}
  else if(act==="assess-next"){var as2=UI.assess;if(!as2)return;
   if(as2.idx+1>=as2.items.length){var apts=as2.score*5;bump(apts,0,1);
-   as2.finished={stars:starsFor(as2.score,as2.items.length),points:apts};if(as2.score)fx("done")}
+      as2.finished={stars:starsFor(as2.score,as2.items.length),points:apts};
+   recordTest("assessment","اختبار مستوى "+as2.level,as2.level,as2.score,as2.items.length);
+   if(as2.score)fx("done")}
   else{as2.idx++;as2.picked=null}render()}
  else if(act==="back-lesson"){UI.quiz=null;if(UI.lessonFlow)UI.lessonFlow.step=LESSON_STEPS.length-1;render()}
  else if(act==="lesson-next"){var lf=UI.lessonFlow;if(lf&&lf.step<LESSON_STEPS.length-1){if(lf.step===0)lf.done.teach=true;lf.step++;render()}}
@@ -3207,12 +3628,15 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="vocab-pick"){var lf6=UI.lessonFlow,ll6=LESSONS.find(function(x){return x.id===UI.lessonId});
   if(lf6&&ll6&&lf6.vocabPick[lf6.vocabIdx]==null){lf6.vocabPick[lf6.vocabIdx]=parseInt(v,10);
    var vok=lf6.vocabOpts[lf6.vocabIdx][lf6.vocabPick[lf6.vocabIdx]]===ll6.vocab[lf6.vocabIdx].ar;
-   if(vok&&Object.keys(lf6.vocabPick).length>=Math.min(3,ll6.vocab.length))lf6.done.vocab=true;
+      if(vok&&Object.keys(lf6.vocabPick).length>=Math.min(3,ll6.vocab.length))lf6.done.vocab=true;
+    if(!vok)recordError("vocabulary",ll6.vocab[lf6.vocabIdx].word+" = "+lf6.vocabOpts[lf6.vocabIdx][lf6.vocabPick[lf6.vocabIdx]],ll6.vocab[lf6.vocabIdx].word+" = "+ll6.vocab[lf6.vocabIdx].ar,"","مفردات درس "+ll6.titleAr);
    fx(vok?"correct":"wrong");render(true)}}
  else if(act==="listen-pick"){var lf7=UI.lessonFlow;
   if(lf7&&lf7.listenPick==null){lf7.listenPick=parseInt(v,10);
    var lok=lf7.listenOpts[lf7.listenPick]===lf7.listenLine.ar;
-   if(lok)lf7.done.listening=true;fx(lok?"correct":"wrong");render(true)}}
+      if(lok)lf7.done.listening=true;
+    else recordError("pronunciation",lf7.listenOpts[lf7.listenPick],lf7.listenLine.en+" = "+lf7.listenLine.ar,"اسمع الجملة مرة تانية واربط الصوت بالمعنى.","استماع بالدرس");
+    fx(lok?"correct":"wrong");render(true)}}
  else if(act==="lesson-pron-mic"){var lf8=UI.lessonFlow;if(!lf8)return;
   if(lf8.pronListening){if(listenHandle)listenHandle.stop();return}
   lf8.pronError="";lf8.pronInterim="";lf8.pronListening=true;render(true);
@@ -3232,21 +3656,31 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="order-check"){var lf13=UI.lessonFlow;
   if(lf13){var builtStr=lf13.orderPicked.map(function(i){return lf13.orderWords[i]}).join(" ");
    lf13.orderChecked=normWords(builtStr).join(" ")===normWords(lf13.orderSrc.en).join(" ");
-   if(lf13.orderChecked)lf13.done.order=true;fx(lf13.orderChecked?"correct":"wrong");render(true)}}
+      if(lf13.orderChecked)lf13.done.order=true;
+    else recordError("sentence",builtStr,lf13.orderSrc.en,"رتّب: فاعل + فعل + بقية الجملة.","ترتيب جملة بالدرس");
+    fx(lf13.orderChecked?"correct":"wrong");render(true)}}
  else if(act==="lesson-write-check"){var lf14=UI.lessonFlow,inpW=document.getElementById("lesson-write");
   if(lf14&&inpW){lf14.writeText=inpW.value;
    var wWords=normWords(inpW.value),target=normWords(lf14.writeVocab.word);
    var targetWord=target[target.length-1]||"";
    lf14.writeChecked=wWords.length>=4&&wWords.indexOf(targetWord)>=0;
-   if(lf14.writeChecked)lf14.done.writing=true;fx(lf14.writeChecked?"correct":"wrong");render(true)}}
+      if(lf14.writeChecked)lf14.done.writing=true;
+    else{var near=wWords.find(function(w){return w!==targetWord&&levDist(w,targetWord)<=2});
+     if(near)recordError("spelling",near,lf14.writeVocab.word,"انتبه لإملاء الكلمة: "+lf14.writeVocab.word,"كتابة بالدرس");
+     else recordError("sentence",inpW.value,"جملة كاملة فيها كلمة "+lf14.writeVocab.word,"اكتب جملة من 4 كلمات على الأقل وفيها الكلمة المطلوبة.","كتابة بالدرس")}
+    fx(lf14.writeChecked?"correct":"wrong");render(true)}}
  else if(act==="read-pick"){var lf15=UI.lessonFlow;
   if(lf15&&lf15.readPick==null){lf15.readPick=parseInt(v,10);
    var rok=lf15.readPick===lf15.readQ.answer;
-   if(rok)lf15.done.reading=true;fx(rok?"correct":"wrong");render(true)}}
+      if(rok)lf15.done.reading=true;
+    else recordError(quizErrCat(lf15.readQ),lf15.readQ.options[lf15.readPick],lf15.readQ.options[lf15.readQ.answer],lf15.readQ.why,"قراءة بالدرس");
+    fx(rok?"correct":"wrong");render(true)}}
  else if(act==="conv-pick"){var lf16=UI.lessonFlow;
   if(lf16&&lf16.convPick==null){lf16.convPick=parseInt(v,10);
    var cok=lf16.convOpts[lf16.convPick]===lf16.convCorrect.en;
-   if(cok)lf16.done.conv=true;fx(cok?"correct":"wrong");render(true)}}
+      if(cok)lf16.done.conv=true;
+    else recordError("sentence",lf16.convOpts[lf16.convPick],lf16.convCorrect.en,"هاد هو الرد الطبيعي على السؤال بالحوار.","محادثة بالدرس");
+    fx(cok?"correct":"wrong");render(true)}}
  else if(act==="speak-dialogue"){if(el.classList.contains("playing")){stopSpeak();return}var l=LESSONS.find(function(x){return x.id===UI.lessonId});if(l){speakDialogue(l.dialogue.lines);speakBtnEl=el;el.classList.add("playing")}}
  else if(act==="start-quiz"){var les0=LESSONS.find(function(x){return x.id===UI.lessonId});
   UI.quiz={idx:0,pos:0,order:les0.quiz.map(function(_,i){return i}),wrong:[],retry:false,score:0,picked:null,finished:null};render()}
@@ -3254,7 +3688,8 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
    qr.order=qr.wrong.slice();qr.wrong=[];qr.pos=0;qr.idx=qr.order[0];qr.picked=null;qr.finished=null;qr.retry=true}render()}
  else if(act==="quiz-pick"){var q=UI.quiz,les=LESSONS.find(function(x){return x.id===UI.lessonId});
   if(q.picked!=null)return;q.picked=parseInt(v,10);var qok=q.picked===les.quiz[q.idx].answer;
-  if(qok)q.score++;else if(q.wrong.indexOf(q.idx)<0)q.wrong.push(q.idx);
+     if(qok)q.score++;else{if(q.wrong.indexOf(q.idx)<0)q.wrong.push(q.idx);
+    var qq=les.quiz[q.idx];recordError(quizErrCat(qq),qq.options[q.picked],qq.options[qq.answer],qq.why,"اختبار درس "+les.titleAr)}
   fx(qok?"correct":"wrong");render(true)}
  else if(act==="quiz-next"){var q2=UI.quiz;
   if(q2.pos+1>=q2.order.length)finishQuiz();else{q2.pos++;q2.idx=q2.order[q2.pos];q2.picked=null}render()}
@@ -3269,7 +3704,9 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="card-answer"){var c=UI.cards,card=c.queue[c.idx],known=v==="1",prev=S.cards[card.id];
   var box=known?Math.min((prev?prev.box:0)+1,INTERVALS.length-1):0;
   S.cards[card.id]={box:box,due:addDays(todayStr(),INTERVALS[box]),reviews:(prev?prev.reviews:0)+1};
-  if(known)c.known++;bump(known?2:0,0,1);fx(known?"correct":"wrong");
+     if(known)c.known++;bump(known?2:0,0,1);fx(known?"correct":"wrong");
+   c.errRec=c.errRec||{};if(!known&&!c.errRec[card.id]){c.errRec[card.id]=1;
+    recordError("vocabulary","ما تذكّرت: "+card.word,card.word+" = "+card.ar,card.ex||"","بطاقات الكلمات")}
   c.requeued=c.requeued||{};
   if(!known&&!c.requeued[card.id]&&c.queue.length<32){c.requeued[card.id]=1;c.queue.push(card)}
   c.idx++;c.flipped=false;if(c.idx>=c.queue.length)c.done=true;render()}
@@ -3294,7 +3731,9 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
   speak(pair5[lab5.pairTarget],false,null,el)}
  else if(act==="lab-pair-pick"){var lab6=ensureLab();
   if(lab6.pairPick==null){lab6.pairPick=parseInt(v,10);lab6.pairTotal++;
-   var pok=lab6.pairPick===lab6.pairTarget;if(pok){lab6.pairScore++;bump(2,0,1)}
+       var pok=lab6.pairPick===lab6.pairTarget;if(pok){lab6.pairScore++;bump(2,0,1)}
+    else{var snd6=labSound(),pair6=snd6.pairs[lab6.pairIdx%snd6.pairs.length];
+     recordError("pronunciation",pair6[lab6.pairPick],pair6[lab6.pairTarget],"ميّز صوت "+snd6.label+": "+pair6[0]+" ≠ "+pair6[1],"تمييز أصوات متشابهة")}
    fx(pok?"correct":"wrong");render(true)}}
  else if(act==="lab-pair-next"){var lab7=ensureLab();lab7.pairIdx++;lab7.pairPick=null;
   lab7.pairTarget=Math.random()<0.5?0:1;render(true)}
@@ -3327,12 +3766,14 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="mist-pick"){var mq=UI.mistQuiz;if(!mq||mq.picked!=null)return;mq.picked=parseInt(v,10);
   var mok=mq.picked===mq.items[mq.idx].answer;
   mq.recorded=mq.recorded||{};if(!mq.recorded[mq.idx]){mq.recorded[mq.idx]=1;recordMist(mq.items[mq.idx].m,mok)}
-  if(mok)mq.score++;else if(mq.wrong.indexOf(mq.idx)<0)mq.wrong.push(mq.idx);
+     if(mok)mq.score++;else{if(mq.wrong.indexOf(mq.idx)<0)mq.wrong.push(mq.idx);
+    var mm=mq.items[mq.idx].m;recordError("grammar",mm.wrong,mm.right,mm.noteAr,"أخطاء شائعة")}
   fx(mok?"correct":"wrong");render(true)}
  else if(act==="mist-next"){var mq2=UI.mistQuiz;
   if(mq2.pos+1>=mq2.order.length){mq2.finished=true;
    mq2.points=Math.max(0,(mq2.score-mq2.awarded)*2);mq2.awarded=mq2.score;
-   bump(mq2.points,0,1);fx(mq2.score>=mq2.items.length/2?"done":"wrong")}
+       bump(mq2.points,0,1);if(!mq2.retry)recordTest("mistakes","اختبار الأخطاء الشائعة",currentLevel(),mq2.score,mq2.items.length);
+    fx(mq2.score>=mq2.items.length/2?"done":"wrong")}
   else{mq2.pos++;mq2.idx=mq2.order[mq2.pos];mq2.picked=null}render()}
  else if(act==="write-open"){UI.writeId=v;UI.showModel=false;UI.writeFeedback="";render()}
  else if(act==="write-back"){saveDraft();UI.writeId=null;UI.writeFeedback="";render()}
@@ -3345,7 +3786,31 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
   UI.writeFeedback=pts?"أحسنت! خلّصت التمرين وكسبت +"+pts+" نقطة. قارن كتابتك مع النموذج لتتعلم أكتر."
    :wc<((ww?ww.target:50)*0.6)?"حفظنا كتابتك كمنجزة، بس جرّب تطوّلها شوية لتكسب النقاط المرة الجاية."
    :"أحسنت! التمرين منجز. قارن مع النموذج لتطوّر أسلوبك.";render()}
- else if(act==="set-lang"){S.settings.lang=v;save();UI.lessonId=null;UI.quiz=null;UI.cards=null;UI.conv=null;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;UI.levelFilter="all";UI.academyLevel=null;UI.assess=null;UI.lessonFlow=null;UI.lab=null;UI.lessonSearch="";applyLang();render()}
+  else if(act==="err-filter"){UI.errFilter=v;render(true)}
+ else if(act==="err-train-start"){startErrTrain(v);render()}
+ else if(act==="err-exit"){UI.errTrain=null;render()}
+ else if(act==="err-pick"){var et=UI.errTrain;if(!et||et.picked!=null)return;
+  et.picked=parseInt(v,10);var eok=et.items[et.idx].opts[et.picked]===et.items[et.idx].answer;
+  errTrainMark(eok);fx(eok?"correct":"wrong");render(true)}
+ else if(act==="err-next"){var et2=UI.errTrain;if(!et2)return;
+  if(et2.idx+1>=et2.items.length){var epts=et2.score*3;
+   et2.finished={score:et2.score,points:epts};
+   recordTest("error-bank","تدريب بنك الأخطاء",currentLevel(),et2.score,et2.items.length);
+   bump(epts,0,1);if(et2.score)fx("done")}
+  else{et2.idx++;et2.picked=null;et2.result=null;et2.error=""}render(true)}
+ else if(act==="err-mic"){var et3=UI.errTrain;if(!et3||et3.result)return;
+  if(et3.listening){if(listenHandle)listenHandle.stop();return}
+  et3.error="";et3.listening=true;render(true);
+  var elh=listenOnce({onInterim:function(){},
+   onFinal:function(tx){checkErrPron(tx)},
+   onError:function(msg){et3.listening=false;et3.error=msg;render(true)}});
+  if(!elh)et3.listening=false}
+ else if(act==="err-typed"){var einp=document.getElementById("err-typed");
+  if(einp&&einp.value.trim())checkErrPron(einp.value.trim())}
+ else if(act==="err-clear-fixed"){S.errorBank=(S.errorBank||[]).filter(function(e){return !e.fixed});
+  save();UI.toast="انحذفت الأخطاء المصلّحة من السجل.";render(true);
+  clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3000)}
+ else if(act==="set-lang"){S.settings.lang=v;save();UI.lessonId=null;UI.quiz=null;UI.cards=null;UI.conv=null;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;UI.levelFilter="all";UI.academyLevel=null;UI.assess=null;UI.lessonFlow=null;UI.lab=null;UI.errTrain=null;UI.errFilter="all";UI.lessonSearch="";applyLang();render()}
  else if(act==="set-theme"){S.settings.theme=v;save();applyTheme();render(true)}
  else if(act==="toggle-theme"){S.settings.theme=isDark()?"light":"dark";save();applyTheme();render(true)}
  else if(act==="set-soundfx"){S.settings.soundFx=S.settings.soundFx===false;save();render(true);if(S.settings.soundFx)fx("correct")}
@@ -3486,11 +3951,24 @@ function mergeStates(a,b){
   var mistSrs=unionMap(a.mistSrs||{},b.mistSrs||{},function(x,y){
    var win=(y.reviews||0)>(x.reviews||0)?y:x;
    return{box:win.box||0,due:win.due||"",reviews:Math.max(x.reviews||0,y.reviews||0),wrong:Math.max(x.wrong||0,y.wrong||0)}});
-  var voiceByLang={en:mergeVoice((a.voiceByLang||{}).en,(b.voiceByLang||{}).en),
+  var errMap={};(a.errorBank||[]).concat(b.errorBank||[]).forEach(function(e){if(!e||!e.id)return;
+   var x=errMap[e.id];if(!x){errMap[e.id]=e;return}
+   errMap[e.id]={id:e.id,lang:e.lang,cat:e.cat,wrong:x.wrong||e.wrong,right:x.right||e.right,
+    note:x.note||e.note,src:x.src||e.src,count:Math.max(x.count||1,e.count||1),
+    fixed:!!(x.fixed&&e.fixed),first:(x.first||"")<(e.first||"")?(x.first||e.first):(e.first||x.first),
+    last:(x.last||"")>(e.last||"")?x.last:e.last}});
+ var errorBank=Object.keys(errMap).map(function(k){return errMap[k]})
+   .sort(function(x,y){return (x.last||"")<(y.last||"")?-1:1}).slice(-300);
+ var testSeen={},testHistory=[];
+ (a.testHistory||[]).concat(b.testHistory||[]).forEach(function(t){if(!t)return;
+   var k=[t.lang,t.kind,t.label,t.date,t.score,t.total].join("|");
+   if(!testSeen[k]){testSeen[k]=1;testHistory.push(t)}});
+ testHistory.sort(function(x,y){return (x.date||"")<(y.date||"")?-1:1});testHistory=testHistory.slice(-100);
+ var voiceByLang={en:mergeVoice((a.voiceByLang||{}).en,(b.voiceByLang||{}).en),
    de:mergeVoice((a.voiceByLang||{}).de,(b.voiceByLang||{}).de)};
   return sanitizeState({
    lessons:lessons,cards:cards,activity:activity,writing:writing,
-  scenDone:scenDone,mistSrs:mistSrs,voiceByLang:voiceByLang,
+  scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,
   totalPoints:Math.max(a.totalPoints||0,b.totalPoints||0),
   voiceCount:Math.max(a.voiceCount||0,b.voiceCount||0),
   seenBadges:seen.length?seen:null,
