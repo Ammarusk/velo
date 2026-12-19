@@ -13,8 +13,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.2.6 -->
-<meta name="velo-version" content="2.6">
+<!-- velo-version: 3000.2.7 -->
+<meta name="velo-version" content="2.7">
 <script>(function(){var _p="midnight",_P={midnight:["#101113",1],navy:["#101a2b",1],emerald:["#10231f",1],burgundy:["#29151d",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light"})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1312,6 +1312,30 @@ input.photo-overlay::file-selector-button{width:100%;height:100%;cursor:pointer}
 .back-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 13px;margin:0 0 14px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--accent);font-weight:900;font-size:15px;box-shadow:var(--raised-sm)}
 .back-btn:active{transform:translateY(1px)}
 .back-btn svg{flex:none}
+/* ---- Velo 2.7 features: hearts, daily, review, weekly, cert, pron ---- */
+.hearts{display:inline-flex;gap:2px;flex:none;align-items:center}
+.heart{display:inline-flex;color:var(--border)}
+.heart.on{color:var(--danger)}
+.heart svg{fill:currentColor}
+.feat-daily{margin-top:20px;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--raised-sm)}
+.feat-ic{width:46px;height:46px;flex:none;border-radius:15px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.feat-row{display:flex;align-items:center;gap:13px;width:100%;text-align:start;margin-top:12px;padding:14px 16px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:var(--raised-sm)}
+.feat-row:active{transform:translateY(1px)}
+.feat-row .dash-chev{color:var(--dim);display:flex;flex:none}
+.feat-week{margin-top:12px;padding:14px 16px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--raised-sm)}
+.place-code{font-size:72px;font-weight:900;line-height:1.1;color:var(--gold2)}
+.cert-card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:26px;padding:22px 20px;max-width:560px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);max-height:92dvh;overflow:auto}
+.cert-img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border);display:block}
+.pron-words{font-size:21px;line-height:2;text-align:center;margin-top:10px}
+.pron-legend{text-align:center;margin:8px 0 0;line-height:1.9}
+.word-tap{font:inherit;font-weight:700;padding:1px 3px;margin:0 1px;border-radius:7px;min-height:0;background:none}
+.word-tap:active{background:var(--surface2)}
+.wnear{color:var(--accent);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px}
+.lab-word.near{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button.lab-word{cursor:pointer;font:inherit}
+.remind-banner{position:fixed;inset-inline:14px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:65;display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:18px;background:var(--surface);border:1px solid var(--gold);box-shadow:0 18px 44px -12px rgba(0,0,0,.5);color:var(--text);max-width:640px;margin:0 auto}
+.remind-banner .ic{color:var(--accent);display:flex;flex:none}
+@media(max-width:430px){.place-code{font-size:58px}.feat-daily{padding:14px}.pron-words{font-size:19px}}
 </style>
 </head>
 <body>
@@ -1409,8 +1433,8 @@ function addDays(day,n){var d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n)
 /* ---------- saved progress (on this device, works offline) ---------- */
 var KEY="learnEnglish.v1";
 var DAILY_GOAL=100; /* fixed daily goal in points; not user-selectable */
-var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:100,soundFx:true,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
+var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},placement:{en:null,de:null},hearts:{date:"",left:5},dailyDone:{},reviewDone:{},weeklyClaim:{},certs:{},friends:[],lastRemind:"",settings:{lang:"en",accent:"en-GB",rate:0.92,goal:100,soundFx:true,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0,reminder:{on:false,time:"19:00",at:0},offline:{en:[],de:[]}}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};S.placement=(p.placement&&typeof p.placement==="object")?p.placement:{en:null,de:null};S.hearts=(p.hearts&&typeof p.hearts==="object")?p.hearts:{date:"",left:5};S.dailyDone=(p.dailyDone&&typeof p.dailyDone==="object")?p.dailyDone:{};S.reviewDone=(p.reviewDone&&typeof p.reviewDone==="object")?p.reviewDone:{};S.weeklyClaim=(p.weeklyClaim&&typeof p.weeklyClaim==="object")?p.weeklyClaim:{};S.certs=(p.certs&&typeof p.certs==="object")?p.certs:{};S.friends=Array.isArray(p.friends)?p.friends:[];S.lastRemind=typeof p.lastRemind==="string"?p.lastRemind:"";if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- gender: correct Arabic forms when addressing the user ---------- */
 function isFemale(){return S.settings.gender==="female"}
@@ -1463,7 +1487,7 @@ function cleanMap(m,fn){if(m==null)return {};if(!isPlainObj(m))return null;var o
  for(var i=0;i<ks.length;i++){var v=m[ks[i]];if(!isPlainObj(v))continue;var c=fn(ks[i],v);if(c)out[ks[i]]=c}
  return out}
 function sanitizeState(p){if(!isPlainObj(p))return null;
- var lessons=cleanMap(p.lessons,function(k,v){return{bestScore:cleanNum(v.bestScore,100000),stars:Math.min(3,cleanNum(v.stars,3)),completed:!!v.completed,attempts:cleanNum(v.attempts,100000)}});
+ var lessons=cleanMap(p.lessons,function(k,v){return{bestScore:cleanNum(v.bestScore,100000),stars:Math.min(3,cleanNum(v.stars,3)),completed:!!v.completed,attempts:cleanNum(v.attempts,100000),placed:!!v.placed}});
  var cards=cleanMap(p.cards,function(k,v){return{box:Math.min(10,cleanNum(v.box,10)),due:typeof v.due==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.due)?v.due:"",reviews:cleanNum(v.reviews,1000000)}});
  var activity=cleanMap(p.activity,function(k,v){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return null;
   return{points:cleanNum(v.points),lessons:cleanNum(v.lessons,100000),reviews:cleanNum(v.reviews,1000000),voice:cleanNum(v.voice,1000000)}});
@@ -1502,8 +1526,8 @@ function sanitizeState(p){if(!isPlainObj(p))return null;
    gender:st.gender==="female"?"female":st.gender==="male"?"male":"",
    genderAsked:!!st.genderAsked,
    photo:typeof st.photo==="string"&&st.photo.length<=200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(st.photo)?st.photo:"",
-   photoUpdatedAt:cleanNum(st.photoUpdatedAt,9999999999999)};
- return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,
+   photoUpdatedAt:cleanNum(st.photoUpdatedAt,9999999999999),reminder:(function(r){r=isPlainObj(r)?r:{};return{on:!!r.on,time:/^\d{2}:\d{2}$/.test(r.time||"")?r.time:"19:00",at:cleanNum(r.at,9999999999999)}})(st.reminder),offline:(function(o){o=isPlainObj(o)?o:{};function lv(a){return Array.isArray(a)?a.filter(function(x){return /^[A-C][12]$/.test(x)}).slice(0,6):[]}return{en:lv(o.en),de:lv(o.de)}})(st.offline)};
+ return{lessons:lessons,cards:cards,activity:activity,writing:writing,scenDone:scenDone,mistSrs:mistSrs,errorBank:errorBank,testHistory:testHistory,voiceByLang:voiceByLang,placement:(function(pl){pl=isPlainObj(pl)?pl:{};function one(x){if(!isPlainObj(x))return null;return{level:/^[A-C][12]$/.test(x.level)?x.level:"A1",date:typeof x.date==="string"?x.date.slice(0,10):"",score:cleanNum(x.score,100000),total:cleanNum(x.total,100000),skipped:!!x.skipped}}return{en:one(pl.en),de:one(pl.de)}})(p.placement),hearts:(function(hh){hh=isPlainObj(hh)?hh:{};return{date:/^\d{4}-\d{2}-\d{2}$/.test(hh.date||"")?hh.date:"",left:Math.min(5,cleanNum(hh.left,5))}})(p.hearts),dailyDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={score:cleanNum(m[k].score,1000),total:cleanNum(m[k].total,1000)}});return out})(p.dailyDone),reviewDone:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,400).forEach(function(k){if(/^(en|de):\d{4}-\d{2}-\d{2}$/.test(k)&&isPlainObj(m[k]))out[k]={count:cleanNum(m[k].count,10000),known:cleanNum(m[k].known,10000)}});return out})(p.reviewDone),weeklyClaim:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,200).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.weeklyClaim),certs:(function(m){var out={};if(isPlainObj(m))Object.keys(m).slice(0,24).forEach(function(k){if(/^(en|de):[A-C][12]$/.test(k))out[k]=typeof m[k]==="string"?m[k].slice(0,10):""});return out})(p.certs),friends:(Array.isArray(p.friends)?p.friends:[]).filter(isPlainObj).slice(0,50).map(function(f){return{name:typeof f.name==="string"?f.name.slice(0,24):"",week:typeof f.week==="string"?f.week.slice(0,10):"",points:cleanNum(f.points,1000000),streak:cleanNum(f.streak,10000),level:/^[A-C][12]$/.test(f.level)?f.level:"A1",lang:f.lang==="de"?"de":"en",added:typeof f.added==="string"?f.added.slice(0,10):""}}).filter(function(f){return f.name}),lastRemind:typeof p.lastRemind==="string"?p.lastRemind.slice(0,10):"",
   totalPoints:cleanNum(p.totalPoints),voiceCount:cleanNum(p.voiceCount),
   seenBadges:Array.isArray(p.seenBadges)?p.seenBadges.filter(function(x){return typeof x==="string"}).slice(0,200):null,
   goalBonusDate:typeof p.goalBonusDate==="string"?p.goalBonusDate.slice(0,10):"",
@@ -1801,7 +1825,7 @@ var AUDIO_INDEX={"a0000":[0,0.0,2.8],"a0001":[0,3.15,2.475],"a0002":[0,5.975,1.0
      from the real position, so a stall can never cut the tail either */
 var spriteEls={},curAudio=null,activeAudioFin=null;
 function spriteEl(n){var a=spriteEls[n];
- if(!a){a=new Audio();a.preload="auto";a.src="assets/audio/sprite"+n+".ogg";spriteEls[n]=a}
+ if(!a){a=new Audio();a.preload="auto";a.src=(window.__veloSpriteBlob&&window.__veloSpriteBlob[n])||"assets/audio/sprite"+n+".ogg";spriteEls[n]=a}
  return a}
 function preloadRecorded(text,variant){var f=recordedFor(text,variant),seg=f&&AUDIO_INDEX[f];
  if(seg)spriteEl(seg[0])}
@@ -1942,12 +1966,35 @@ function listenOnce(cb){var C=recCtor();if(!C){cb.onError("الميكروفون 
 /* ---------- pronunciation scoring + corrections ---------- */
 var CONTR={"i'm":"i am","you're":"you are","he's":"he is","she's":"she is","it's":"it is","we're":"we are","they're":"they are","i've":"i have","we've":"we have","they've":"they have","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","won't":"will not","isn't":"is not","aren't":"are not","haven't":"have not","hasn't":"has not","i'd":"i would","i'll":"i will","let's":"let us","that's":"that is","what's":"what is","there's":"there is"};
 function normWords(t){return String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9äöüß'\s-]/g," ").split(/\s+/).filter(Boolean).reduce(function(a,w){return a.concat((CONTR[w]||w).split(" "))},[])}
-function scorePron(target,heard){var t=normWords(target),h=normWords(heard);if(!t.length)return{score:0,matched:[]};
+function pronFold(w){return String(w).replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")}
+function pronNear(a,b){a=pronFold(a);b=pronFold(b);if(a===b)return true;
+ var d=levDist(a,b),mx=Math.max(a.length,b.length);
+ if(d<=1&&mx<=6)return true;
+ if(d<=2&&mx>=7)return true;
+ if(mx>=4&&(a.indexOf(b)===0||b.indexOf(a)===0)&&Math.abs(a.length-b.length)<=2)return true;
+ return mx>=5&&1-d/mx>=0.66}
+function scorePron(target,heard){var t=normWords(target),h=normWords(heard);
+ if(!t.length)return{score:0,matched:[],states:[],extra:h};
+ /* word alignment: exact = 2, near-miss = 1, so a close word is told
+    apart from a missing/wrong one instead of both just being "wrong" */
+ function pairScore(i,j){if(pronFold(t[i])===pronFold(h[j]))return 2;
+  return pronNear(t[i],h[j])?1:0}
  var dp=[];for(var i=0;i<=t.length;i++){dp.push(new Array(h.length+1).fill(0))}
- for(i=t.length-1;i>=0;i--)for(var j=h.length-1;j>=0;j--)dp[i][j]=t[i]===h[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
- var matched=new Array(t.length).fill(false);i=0;j=0;
- while(i<t.length&&j<h.length){if(t[i]===h[j]){matched[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
- return{score:Math.round(matched.filter(Boolean).length/t.length*100),matched:matched}}
+ for(i=t.length-1;i>=0;i--)for(var j=h.length-1;j>=0;j--){
+  var take=pairScore(i,j)?pairScore(i,j)+dp[i+1][j+1]:-1;
+  dp[i][j]=Math.max(take,dp[i+1][j],dp[i][j+1])}
+ var matched=new Array(t.length).fill(false);
+ var states=new Array(t.length).fill("miss");
+ var usedH=new Array(h.length).fill(false);
+ i=0;j=0;
+ while(i<t.length&&j<h.length){
+  var ps=pairScore(i,j);
+  if(ps&&ps+dp[i+1][j+1]>=dp[i][j]){states[i]=ps===2?"ok":"near";
+   matched[i]=ps===2;usedH[j]=true;i++;j++}
+  else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+ var pts=states.reduce(function(s,x){return s+(x==="ok"?2:x==="near"?1:0)},0);
+ var extra=h.filter(function(_,k){return !usedH[k]});
+ return{score:Math.round(pts/(t.length*2)*100),matched:matched,states:states,extra:extra}}
 var CORRECTIONS=[
 [/\bi am agree\b/i,function(s){return s.replace(/i am agree/i,"I agree")},"agree فعل، ما بيحتاج am قبلها. منقول I agree."],
 [/\bi very like\b/i,function(s){return s.replace(/i very like/i,"I really like")},"very ما بتجي قبل الفعل. منقول I really like."],
@@ -2007,7 +2054,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="2.6";
+var APP_VERSION="2.7";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -2045,8 +2092,8 @@ var navKey="";/* ---------- back navigation ----------
    level. Entering a sub-screen also pushes a history entry so the
    phone/browser back button steps back inside the app instead of
    leaving it. */
-var SUB_TABS={progressdetail:"progress",library:"progress",settings:"progress",skills:"progressdetail",scenarios:"voice"};
-var TAB_NAMES={home:"الرئيسية",lessons:"الدروس",voice:"الصوت",cards:"الكلمات",progress:"ملفي",progressdetail:"تقدمي",library:"المكتبة",settings:"الإعدادات",skills:"التحليلات",scenarios:"المواقف"};
+var SUB_TABS={progressdetail:"progress",library:"progress",settings:"progress",skills:"progressdetail",scenarios:"voice",daily:"home",review:"cards",placement:"home"};
+var TAB_NAMES={home:"الرئيسية",lessons:"الدروس",voice:"الصوت",cards:"الكلمات",progress:"ملفي",progressdetail:"تقدمي",library:"المكتبة",settings:"الإعدادات",skills:"التحليلات",scenarios:"المواقف",daily:"درس اليوم السريع",review:"مراجعة اليوم الذكية",placement:"اختبار تحديد المستوى"};
 function backDest(){var d=UI.backTo;if(!d||d===UI.tab||!TAB_NAMES[d])d=SUB_TABS[UI.tab]||"home";return d}
 function backBtnHtml(){var d=backDest();
  return '<button class="back-btn" data-act="go-back" aria-label="رجوع إلى '+TAB_NAMES[d]+'">'+icon("chev",18)+'رجوع<span class="mut" style="font-weight:800">· '+TAB_NAMES[d]+'</span></button>'}
@@ -2059,6 +2106,8 @@ function goBackOne(){
  else if(UI.mistQuiz){UI.mistQuiz=null}
  else if(UI.writeId){UI.writeId=null;UI.writeFeedback=""}
  else if(UI.cards){UI.cards=null}
+ else if(UI.tab==="daily"||UI.tab==="placement"){UI.tab="home"}
+ else if(UI.tab==="review"){UI.tab="cards"}
  else if(UI.tab==="lessons"&&UI.academyLevel){UI.academyLevel=null}
  else if(SUB_TABS[UI.tab]){UI.tab=backDest();UI.backTo=null}
  else return false;
@@ -2072,6 +2121,9 @@ function subScreenKey(){
  if(UI.mistQuiz)return "mistquiz";
  if(UI.writeId)return "write:"+UI.writeId;
  if(UI.cards)return "cards-session";
+ if(UI.tab==="daily")return "daily";
+ if(UI.tab==="review")return "review";
+ if(UI.tab==="placement")return "placement";
  if(UI.tab==="lessons"&&UI.academyLevel)return "level:"+UI.academyLevel;
  if(SUB_TABS[UI.tab])return "tab:"+UI.tab;
  return ""}
@@ -2079,7 +2131,7 @@ window.addEventListener("popstate",function(){fromPop=true;try{goBackOne()}final
 function renderNav(){var t=todayStr(),due=0;CARDS.concat(FLU).forEach(function(cd){if(levelLocked(cd.level))return;var st=S.cards[cd.id];if(st&&st.due<=t)due++});due+=mistDueCount();
  var key=UI.tab+"|"+(UI.lessonId?1:0)+"|"+due;if(key===navKey)return;navKey=key;
  var items=[["home","الرئيسية","home"],["lessons","الدروس","book"],["voice","الصوت","mic"],["cards","كلمات","layers"],["progress","ملفي","chart"]];
- navEl.innerHTML='<div class="in">'+items.map(function(it){return '<button data-act="tab" data-v="'+it[0]+'" class="'+((((UI.tab==="skills"||UI.tab==="library"||UI.tab==="settings"||UI.tab==="progressdetail")?"progress":UI.tab==="scenarios"?"voice":UI.tab)===it[0])&&!UI.lessonId?"on":"")+'" aria-label="'+it[1]+'">'+icon(it[2])+"<span>"+it[1]+"</span>"+(it[0]==="cards"&&due?'<span class="bdg">'+due+"</span>":"")+"</button>"}).join("")+"</div>"}
+ navEl.innerHTML='<div class="in">'+items.map(function(it){return '<button data-act="tab" data-v="'+it[0]+'" class="'+((((UI.tab==="skills"||UI.tab==="library"||UI.tab==="settings"||UI.tab==="progressdetail")?"progress":UI.tab==="scenarios"?"voice":UI.tab==="daily"||UI.tab==="placement"?"home":UI.tab==="review"?"cards":UI.tab)===it[0])&&!UI.lessonId?"on":"")+'" aria-label="'+it[1]+'">'+icon(it[2])+"<span>"+it[1]+"</span>"+(it[0]==="cards"&&due?'<span class="bdg">'+due+"</span>":"")+"</button>"}).join("")+"</div>"}
 var lastRenderHtml=null;
 var lastScreenKey=null;
 function render(keepScroll){var sy=keepScroll?window.scrollY:0;
@@ -2100,6 +2152,9 @@ function render(keepScroll){var sy=keepScroll?window.scrollY:0;
  else if(UI.tab==="progress")html=viewProgress();
  else if(UI.tab==="progressdetail")html=viewProgressDetail();
  else if(UI.tab==="settings")html=viewSettings();
+ else if(UI.tab==="daily")html=viewDaily();
+ else if(UI.tab==="review")html=viewReview();
+ else if(UI.tab==="placement")html=viewPlacement();
  else html=viewHome();
  if(UI.celebrateQ&&UI.celebrateQ.length){var cb=UI.celebrateQ[0];
   html+='<div class="celeb-bg"><div class="celeb pop">'+Array.from({length:14},function(_,i){return '<span class="conf" style="left:'+(4+i*3.7)+'%;background:'+["var(--gold)","var(--gold2)","var(--text)","var(--gold-edge)","var(--success)"][i%5]+';animation-delay:'+(i%9)*0.09+'s;transform:rotate('+(i*37%180)+'deg)"></span>'}).join("")
@@ -2121,6 +2176,7 @@ function render(keepScroll){var sy=keepScroll?window.scrollY:0;
   +(UI.nameGenderErr?'<p class="small bold" style="color:var(--danger);margin:8px 0 0">'+(UI.nameGender==="female"?"اختاري":"اختر")+' ذكر أو أنثى أولاً.</p>':"")
   +'<button class="btn block" data-act="name-save" style="margin-top:14px">'+(editing||S.settings.name?"حفظ":"يلا نبدأ")+'</button>'
   +'<button class="btn ghost block" data-act="name-skip" style="margin-top:9px">'+(editing?"إلغاء":"تخطي هلق")+'</button></div></div>'}
+ html+=placementPromptHtml()+certModalHtml()+remindBannerHtml();
  if(UI.toast)html+='<button class="toast pop" data-act="toast-close">'+esc(UI.toast)+'</button>';
  html=femText(html);
  if(html!==lastRenderHtml){app.innerHTML=html;lastRenderHtml=html}
@@ -2164,7 +2220,7 @@ function viewHome(){
  var name=(S.settings.name||"").trim();
  var rev=a.reviews||0,les=a.lessons||0,voice=a.voice||0;
  var tasks=[
-  {title:"مراجعة المفردات",done:rev>=10,act:"tab",v:"cards",
+  {title:"مراجعة اليوم الذكية",done:rev>=10,act:"review-start",v:"",
    sub:rev>=10?"خلّصت مراجعة اليوم":Math.min(rev,10)+" من 10 كلمات"+(sr.dueWords?" · "+sr.dueWords+" مستحقة اليوم":"")},
   {title:"درس اليوم",done:les>=1||!next,act:next?"open-lesson":"tab",v:next?next.id:"lessons",
    sub:les>=1?"خلّصت درس اليوم، أحسنت":next?next.titleAr+" · "+next.minutes+" دقائق":"كل الدروس مكتملة"},
@@ -2207,6 +2263,7 @@ function viewHome(){
   +'<div class="dash-stat"><span class="ic">'+icon("award",19)+'</span><b dir="ltr">'+fmtNum(S.totalPoints)+'</b><span>نقاط XP</span></div>'
   +'<div class="dash-stat"><span class="ic">'+icon("book",19)+'</span><b dir="ltr">'+fmtNum(sk.known)+'</b><span>كلمة مكتسبة</span></div></div>';
  /* today's plan */
+ h+=homeFeatHtml();
  h+='<div class="dash-plan-head"><h2>خطة اليوم</h2><span class="dash-plan-count">'+doneN+' من '+tasks.length+' مكتملة</span></div>';
  h+='<div class="dash-plan">'+tasks.map(function(x){
   return '<button class="dash-task'+(x.done?" done":"")+'" data-act="'+x.act+'" data-v="'+x.v+'">'
@@ -2301,6 +2358,7 @@ function viewAcademyLevel(code){
     +'<span><b>'+st.words+'</b> كلمة</span><span><b>'+st.minutes+'</b> دقيقة</span></div>')
   +'</section>';
  if(locked)return h;
+ h+=academyFeatHtml(code);
  h+='<div class="acad-jumps">'
   +[["acad-units","الوحدات"],["acad-lessons","الدروس"],["acad-practice","التدريب"],["acad-assess","التقييم"],["acad-review","المراجعة"]]
    .map(function(s){return '<button class="chip" data-act="academy-jump" data-v="'+s[0]+'">'+s[1]+'</button>'}).join("")
@@ -2558,6 +2616,7 @@ function viewLesson(){
    h+='<div class="score" style="color:'+(pr.score>=80?"var(--teal)":pr.score>=50?"var(--accent)":"var(--danger)")+'" dir="ltr">'+pr.score+'%</div>'
     +'<p class="bold" style="margin:4px 0">'+(pr.score>=90?"نطق ممتاز!":pr.score>=70?"منيح كتير، قربت":pr.score>=50?"محاولة منيحة، كمّل":"اسمعها مرة تانية وكرّر ببطء")
     +(pr.points?' <span style="color:var(--accent)">+'+pr.points+' نقطة</span>':"")+'</p>'
+    +pronWordsHtml(f.pronTarget.text,pr)
     +'<p class="mut small">سمعناك بتقول: <span class="en">'+esc(pr.heard)+'</span></p>'
     +(pr.correction?'<div class="why" style="text-align:start"><b>تصحيح:</b> <span class="en bold">'+esc(pr.correction.fixed)+'</span><br>'+rich(pr.correction.noteAr)+'</div>':"")
     +'<button class="btn ghost" data-act="lesson-pron-retry" style="margin-top:13px">حاول مرة تانية</button>'}
@@ -2659,7 +2718,7 @@ function checkLessonPron(heard,alts){
  (alts||[]).forEach(function(a){var s=scorePron(f.pronTarget.text,a);if(s.score>best.score)best=s});
  var points=best.score>=90?10:best.score>=70?7:best.score>=50?4:2;
  S.voiceCount++;bumpVoice("pron");bump(points,0,1);
-  f.pronResult={score:best.score,heard:heard,points:points,correction:findCorrection(heard)};
+  f.pronResult={score:best.score,matched:best.matched,states:best.states,heard:heard,points:points,correction:findCorrection(heard)};
  if(best.score<70)recordError("pronunciation",heard||"ما انسمعت كلمات واضحة",f.pronTarget.text,"نتيجتك "+best.score+"% — اسمع النموذج وكرّر ببطء.","نطق درس "+l.titleAr);
  f.pronListening=false;f.pronInterim="";
  if(best.score>=50)f.done.pron=true;
@@ -2687,6 +2746,7 @@ function viewQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId}),q
    +(wrongN?'<button class="btn block" data-act="quiz-retry-wrong" style="margin-top:10px">'+icon("play",18)+" أعد الغلط بس ("+wrongN+(wrongN===1?" سؤال":" أسئلة")+")</button>":"")
    +(f.stars===0?'<button class="btn '+(wrongN?"ghost":"")+' block" data-act="back-lesson" style="margin-top:10px">راجع الدرس</button>':"")
    +'<button class="btn ghost block" data-act="start-quiz" style="margin-top:10px">أعد الاختبار كامل</button>'
+   +(levelComplete(l.level)?'<button class="btn block" data-act="cert-open" data-v="'+l.level+'" style="margin-top:10px">'+icon("award",18)+' شهادة إتمام مستوى '+l.level+'</button>':"")
    +'<button class="btn ghost block" data-act="back-lessons" style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">كل الدروس</button></section>'}
  var item=l.quiz[q.idx],kindAr={grammar:"قواعد",vocab:"كلمات",reading:"قراءة",listening:"استماع"}[item.kind]||"";
  var h='<button class="back" data-act="back-lesson">'+icon("chev",18)+" رجوع · "+esc(l.titleAr)+"</button>"
@@ -2717,7 +2777,7 @@ function finishQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId})
  }
   bump(points,passed&&!(prev&&prev.completed)?1:0,0);
  if(!q.retry)recordTest("quiz","اختبار درس: "+l.titleAr,l.level,q.score,total);
- q.finished={stars:stars,points:points,retry:!!q.retry};if(passed)fx("done")}
+ q.finished={stars:stars,points:points,retry:!!q.retry};if(passed)fx("done");noteCertIfComplete(l.level)}
 /* ---------- flashcards (spaced repetition) ---------- */
 var INTERVALS=[0,1,2,4,7,15,30];
 function fluListHtml(){var f=UI.flu||(UI.flu={level:"ALL",q:"",shown:50});
@@ -2796,7 +2856,8 @@ function viewCards(){var c=UI.cards;
     ?'عندك <b>'+sr.dueWords+' كلمة</b> و<b>'+sr.dueMist+' غلط</b> مستحقين اليوم. منرتبهم من الأقدم والأضعف أولاً، والكلمة اللي بتغلط فيها بترجع بنفس الجلسة.'
     :'ما في شي مستحق اليوم — أحسنت!'+(sr.nextDue?' مراجعتك الجاية بتاريخ <span dir="ltr">'+sr.nextDue+'</span>.':'')+' فيك تبلّش كلمات جديدة على مهلك.')
   +'</p></div></div>'
-  +'<div class="grid2" style="margin-top:13px"><button class="btn" data-act="cards-start">'+icon("play",18)+' راجع الكلمات</button>'
+  +'<button class="btn block" data-act="review-start" style="margin-top:13px">'+icon("repeat",18)+' مراجعة اليوم الذكية (كلمات وأخطاء مستحقة)</button>'
+  +'<div class="grid2" style="margin-top:10px"><button class="btn ghost" data-act="cards-start">'+icon("play",18)+' راجع الكلمات</button>'
   +'<button class="btn ghost" data-act="smart-mist">'+icon("alert",18)+' راجع الأخطاء'+(sr.dueMist?' ('+sr.dueMist+')':'')+'</button></div></section>'
   +'<p class="mut small" style="margin:14px 0 15px">'+openCards.length+' كلمة مفتوحة إلك هلق من دروس مستواك والمستويات اللي خلّصتها، بترجعلك بوقتها المناسب قبل ما تنساها.</p>'
  +'<section class="card"><div class="stats" style="color:var(--text)">'
@@ -2846,7 +2907,7 @@ function viewPron(){var p=ensurePron(),item=p.items[p.idx%p.items.length];
   var norm=normWords(item.text);
   h+='<div class="score" style="color:'+(r.score>=80?"var(--teal)":r.score>=50?"var(--accent)":"var(--danger)")+';margin-top:14px" dir="ltr">'+r.score+'%</div>'
   +'<p class="bold" style="margin:4px 0">'+(r.score>=90?"نطق ممتاز!":r.score>=70?"منيح كتير، قربت":r.score>=50?"محاولة منيحة، كمّل":"اسمعها مرة تانية وكرّر ببطء")+(r.points?' <span style="color:var(--accent)">+'+r.points+" نقطة</span>":"")+"</p>"
-  +'<div class="en" style="font-size:20px;line-height:1.9">'+norm.map(function(w,i){return '<span class="'+(r.matched[i]?"wok":"wbad")+'">'+esc(w)+"</span>"}).join(" ")+"</div>"
+  +pronWordsHtml(item.text,r)
   +'<p class="mut small">سمعناك بتقول: <span class="en">'+esc(r.heard)+"</span></p>";
   if(r.correction)h+='<div class="why" style="text-align:start"><b>تصحيح:</b> <span class="en bold">'+esc(r.correction.fixed)+"</span><br>"+rich(r.correction.noteAr)+"</div>";
   h+='<div style="display:flex;gap:9px;justify-content:center;margin-top:15px;flex-wrap:wrap">'+speakBtn(item.text)+speakBtn(item.text,true)
@@ -2866,7 +2927,7 @@ function checkPron(heard,alts){var p=ensurePron(),item=p.items[p.idx%p.items.len
  var best=scorePron(item.text,heard);(alts||[]).forEach(function(a){var s=scorePron(item.text,a);if(s.score>best.score)best=s});
  var points=best.score>=90?10:best.score>=70?7:best.score>=50?4:2;
  S.voiceCount++;bumpVoice("pron");bump(points,0,1);
-  p.result={score:best.score,matched:best.matched,heard:heard,points:points,correction:findCorrection(heard)};p.error="";
+  p.result={score:best.score,matched:best.matched,states:best.states,heard:heard,points:points,correction:findCorrection(heard)};p.error="";
  if(best.score<70)recordError("pronunciation",heard||"ما انسمعت كلمات واضحة",item.text,"نتيجتك "+best.score+"% — اسمع النموذج وكرّر ببطء.","تمرين نطق");fx(best.score>=70?"correct":best.score<50?"wrong":"done");render(true)}
 /* ---------- Speaking & Pronunciation Lab ----------
    Honest limit: scores come from speech recognition + word matching against
@@ -2928,7 +2989,7 @@ function labScore(target,heard,alts){
  var fnDe=["der","die","das","ein","eine","ist","sind","ich","du","er","sie","es","wir","und","oder","in","im","am","zu","von","mit","mein","meine","bitte","kann","habe","hat"];
  var fn=LANG()==="de"?fnDe:fnEn,keyTotal=0,keyHit=0;
  tw.forEach(function(w,i){if(fn.indexOf(w)<0&&w.length>2){keyTotal++;if(best.matched[i])keyHit++}});
- return{score:best.score,matched:best.matched,heard:bestHeard,clarity:clarity,
+ return{score:best.score,matched:best.matched,states:best.states,heard:bestHeard,clarity:clarity,
   accuracy:accuracy,rhythm:rhythm,keyTotal:keyTotal,keyHit:keyHit,
   correction:findCorrection(bestHeard)}}
 function stressHtml(text){
@@ -2970,7 +3031,9 @@ function viewLab(){
    +labMetric("دقة النطق",r.accuracy,"مطابقة الكلمات المسموعة مع النموذج، مع خصم الكلمات الزايدة")
    +labMetric("الإيقاع",r.rhythm,"تقدير من عدد الكلمات وترتيبها، مو قياس نبرة صوتي")
    +'<div class="lab-words" dir="ltr">'+tw.map(function(w,i){
-     return '<span class="lab-word en '+(r.matched[i]?"ok":"miss")+'">'+esc(w)+'</span>'}).join("")+'</div>'
+     var lst=(r.states&&r.states[i])||(r.matched[i]?"ok":"miss");
+     return '<button class="lab-word en '+lst+'" data-act="speak" data-text="'+esc(w)+'" data-slow="1" aria-label="اسمع كلمة '+esc(w)+' ببطء">'+esc(w)+'</button>'}).join("")+'</div>'
+   +'<p class="mut small" style="margin:8px 0 0">أخضر: وصلت صح · ذهبي: قريبة · أحمر: ناقصة أو غلط. اضغط أي كلمة لتسمعها ببطء.</p>'
    +'<p class="mut small" style="margin:11px 0 0">سمعناك بتقول: <span class="en">'+esc(r.heard)+'</span>'
    +(r.points?' · <b style="color:var(--accent)">+'+r.points+' نقطة</b>':"")+'</p>'
    +(r.keyTotal?'<p class="small" style="margin:7px 0 0"><b>النبرة:</b> وصلت '+r.keyHit+' من '+r.keyTotal+' كلمات مفتاحية. '
@@ -3722,7 +3785,7 @@ function checkErrPron(heard){
  var tr=UI.errTrain;if(!tr)return;
  var item=tr.items[tr.idx],e=errEntry(item.id);if(!e||tr.result)return;
  var r=scorePron(e.right,heard),ok=r.score>=70;
- tr.result={score:r.score,heard:heard,ok:ok};tr.listening=false;tr.error="";
+ tr.result={score:r.score,matched:r.matched,states:r.states,heard:heard,ok:ok};tr.listening=false;tr.error="";
  S.voiceCount++;bumpVoice("pron");errTrainMark(ok);
  fx(ok?"correct":"wrong");render(true)}
 function viewErrTrain(){
@@ -3755,7 +3818,8 @@ function viewErrTrain(){
   if(tr.error)h+='<div class="alert" style="margin-top:13px">'+esc(tr.error)+'</div>';
   if(tr.result)h+='<div class="why pop"><b style="color:'+(tr.result.ok?"var(--teal)":"var(--danger)")+'">'
    +(tr.result.ok?"نطق واضح، تصلّح هالغلط!":"لسا بده شغل — نتيجتك "+tr.result.score+"%")+'</b>'
-   +'<div class="mut small" style="margin-top:4px">سمعنا: <span class="en" dir="ltr">'+esc(tr.result.heard||"—")+'</span></div></div>'
+   +'<div class="mut small" style="margin-top:4px">سمعنا: <span class="en" dir="ltr">'+esc(tr.result.heard||"—")+'</span></div>'
+   +pronWordsHtml(e.right,tr.result)+'</div>'
    +'<button class="btn block" data-act="err-next" style="margin-top:14px">'+(tr.idx+1>=tr.items.length?"شوف النتيجة":"الغلط اللي بعده")+'</button>';
  }else{
   var prompt=e.cat==="vocabulary"&&e.right.indexOf(" = ")>=0
@@ -3969,6 +4033,7 @@ function viewProgressDetail(){
   +'<div class="bars" style="margin-top:8px">'
   +last7.map(function(d){return '<div class="col"><span class="small bold mut">'+(d.points||"")+'</span><span class="fill" style="height:'+Math.max(4,d.points/maxP*72)+'%"></span><span class="lab">'+d.label+'</span></div>'}).join("")
   +'</div></section>';
+ h+=weeklyFriendsHtml()+certsHtml();
  /* visual learning journey */
  h+='<h2>رحلة التعلم</h2><div class="journey">'
   +LEVELS.map(function(lv){
@@ -4057,7 +4122,7 @@ function viewSettings(){
  +'<div class="row" style="justify-content:space-between;margin-top:8px"><b>هدف اليوم</b><span class="badge">'+DAILY_GOAL+' نقطة</span></div>'
  +'<div class="row" style="justify-content:space-between;margin-top:14px"><span><b>أصوات الصح والغلط</b><span class="mut small" style="display:block">نغمة للجواب الصح ونغمة مختلفة للغلط</span></span>'
   +'<button class="chip'+(S.settings.soundFx!==false?" on":"")+'" data-act="set-soundfx" aria-pressed="'+(S.settings.soundFx!==false)+'">'+(S.settings.soundFx!==false?"شغالة":"مطفية")+"</button></div>"
-  +'</section><h2>التحديثات</h2><section class="card">'
+  +'</section>'+settingsFeatHtml()+'<h2>التحديثات</h2><section class="card">'
  +'<div class="row" style="justify-content:space-between"><b>نسخة التطبيق</b><span class="badge" dir="ltr">'+APP_VERSION+'</span></div>'
  +'<p class="mut small" style="margin:8px 0 13px">اضغط الزر لنتحقق إذا في نسخة أجدد من Velo. إذا في تحديث، رح يتحمّل لحالو وتقدّمك بيضل محفوظ متل ما هو.</p>'
  +'<button class="btn block'+(UI.checkingUpdate?" spin":"")+'" data-act="check-update"'+(UI.checkingUpdate?" disabled":"")+'>'+icon("refresh",18)+(UI.checkingUpdate?"عم نتحقق من التحديثات…":"تحقق من التحديثات")+'</button>'
@@ -4552,7 +4617,7 @@ function mergeStates(a,b){
  var lessons=unionMap(a.lessons||{},b.lessons||{},function(x,y){return{
   bestScore:Math.max(x.bestScore||0,y.bestScore||0),
   stars:Math.max(x.stars||0,y.stars||0),
-  completed:!!(x.completed||y.completed),
+  completed:!!(x.completed||y.completed),placed:!!(x.placed||y.placed),
   attempts:Math.max(x.attempts||0,y.attempts||0)}});
  var cards=unionMap(a.cards||{},b.cards||{},function(x,y){
   var win=(y.box||0)>(x.box||0)||((y.box||0)===(x.box||0)&&(y.due||"")>(x.due||""))?y:x;
@@ -4577,7 +4642,7 @@ function mergeStates(a,b){
   if(!st.gender)st.gender=a.settings.gender||b.settings.gender||"";
   st.genderAsked=!!(a.settings.genderAsked||b.settings.genderAsked||st.gender);
  var photoWin=((b.settings||{}).photoUpdatedAt||0)>((a.settings||{}).photoUpdatedAt||0)?b.settings:a.settings;
- st.photo=photoWin.photo||"";st.photoUpdatedAt=photoWin.photoUpdatedAt||0;
+ st.photo=photoWin.photo||"";st.photoUpdatedAt=photoWin.photoUpdatedAt||0;var remWin=(((b.settings||{}).reminder||{}).at||0)>(((a.settings||{}).reminder||{}).at||0)?b.settings:a.settings;st.reminder=(remWin&&remWin.reminder)||{on:false,time:"19:00",at:0};st.offline={en:[],de:[]};["en","de"].forEach(function(lg){((a.settings.offline||{})[lg]||[]).concat((b.settings.offline||{})[lg]||[]).forEach(function(c){if(st.offline[lg].indexOf(c)<0)st.offline[lg].push(c)})});
  var scenDone=unionMap(a.scenDone||{},b.scenDone||{},function(x,y){return{
    n:Math.max(x.n||0,y.n||0),best:Math.max(x.best||0,y.best||0)}});
   function mergeVoice(x,y){x=x||{};y=y||{};return{
@@ -4613,7 +4678,7 @@ function mergeStates(a,b){
     [a.missionsDone||{},b.missionsDone||{}].forEach(function(m){Object.keys(m).forEach(function(k){
      out[k]=out[k]||[];(m[k]||[]).forEach(function(x){if(out[k].indexOf(x)<0)out[k].push(x)})})});
     return out})(),
-  settings:st})}
+  placement:(function(){function pick(x,y){if(!x)return y||null;if(!y)return x;if(x.skipped&&!y.skipped)return y;if(y.skipped&&!x.skipped)return x;return (y.date||"")>(x.date||"")?y:x}return{en:pick((a.placement||{}).en,(b.placement||{}).en),de:pick((a.placement||{}).de,(b.placement||{}).de)}})(),hearts:(function(){var x=a.hearts||{},y=b.hearts||{};if((y.date||"")>(x.date||""))return y;if((x.date||"")>(y.date||""))return x;return{date:x.date||"",left:Math.max(x.left||0,y.left||0)}})(),dailyDone:Object.assign({},a.dailyDone||{},b.dailyDone||{}),reviewDone:Object.assign({},a.reviewDone||{},b.reviewDone||{}),weeklyClaim:Object.assign({},a.weeklyClaim||{},b.weeklyClaim||{}),certs:Object.assign({},a.certs||{},b.certs||{}),friends:(function(){var seen={},out=[];(a.friends||[]).concat(b.friends||[]).forEach(function(f){if(!f||!f.name)return;var k=f.name;if(seen[k]!=null){if((f.week||"")>(out[seen[k]].week||""))out[seen[k]]=f}else{seen[k]=out.length;out.push(f)}});return out})(),lastRemind:(a.lastRemind||"")>(b.lastRemind||"")?a.lastRemind:(b.lastRemind||""),settings:st})}
 function applyRemote(remote){
  if(!remote)return false;
  var merged=mergeStates(S,remote);
@@ -4747,6 +4812,1166 @@ function accountHtml(){
  if(ACC.msg)h+='<p class="small bold" style="color:var(--teal,#0a7d6c);margin:12px 0 0" role="status">'+esc(ACC.msg)+'</p>';
  if(ACC.err)h+='<div class="alert" style="margin-top:12px" role="alert">'+esc(ACC.err)+'</div>';
  return h+"</section>"}
+
+/* =====================================================================
+   Velo 2.7 — placement test, stepped daily lesson with hearts, smart
+   daily review, weekly challenge + friends leaderboard (local codes,
+   no fake users), reminder notifications, offline level download,
+   level completion certificates, precise pronunciation coloring.
+   ===================================================================== */
+function ensureFeatState(){
+ if(!S.placement||typeof S.placement!=="object")S.placement={en:null,de:null};
+ if(!S.hearts||typeof S.hearts!=="object")S.hearts={date:"",left:5};
+ if(!S.dailyDone||typeof S.dailyDone!=="object")S.dailyDone={};
+ if(!S.reviewDone||typeof S.reviewDone!=="object")S.reviewDone={};
+ if(!S.weeklyClaim||typeof S.weeklyClaim!=="object")S.weeklyClaim={};
+ if(!S.certs||typeof S.certs!=="object")S.certs={};
+ if(!Array.isArray(S.friends))S.friends=[];
+ if(typeof S.lastRemind!=="string")S.lastRemind="";
+ if(!S.settings.reminder||typeof S.settings.reminder!=="object")
+  S.settings.reminder={on:false,time:"19:00",at:0};
+ if(!S.settings.offline||typeof S.settings.offline!=="object")
+  S.settings.offline={en:[],de:[]};
+ if(!Array.isArray(S.settings.offline.en))S.settings.offline.en=[];
+ if(!Array.isArray(S.settings.offline.de))S.settings.offline.de=[]}
+var HEARTS_MAX=5;
+function heartsLeft(){ensureFeatState();var t=todayStr();
+ if(S.hearts.date!==t){S.hearts={date:t,left:HEARTS_MAX};save()}
+ return Math.max(0,Math.min(HEARTS_MAX,S.hearts.left|0))}
+function loseHeart(){var l=heartsLeft();if(l>0){S.hearts.left=l-1;save()}return S.hearts.left}
+function gainHearts(n){var l=heartsLeft();S.hearts.left=Math.min(HEARTS_MAX,l+n);save();
+ return S.hearts.left}
+function heartsHtml(){var l=heartsLeft(),h='<span class="hearts" role="img" aria-label="'
+ +l+' من '+HEARTS_MAX+' قلوب">';
+ for(var i=0;i<HEARTS_MAX;i++)h+='<span class="heart'+(i<l?" on":"")+'">'+icon("heart",19)+'</span>';
+ return h+"</span>"}
+function seedRand(str){var h=2166136261;
+ for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+ return function(){h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296}}
+function seededShuffle(a,rnd){a=a.slice();
+ for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+ return a}
+function dayKey(){return LANG()+":"+todayStr()}
+
+/* ---------- 1) placement test ---------- */
+function placementRecord(){ensureFeatState();return S.placement[LANG()]||null}
+function langHasProgress(){return LESSONS.some(function(l){return lessonDone(l.id)})}
+function placementQuestions(){
+ var items=[];
+ LEVELS.forEach(function(lv){
+  var ls=LESSONS.filter(function(l){return l.level===lv[0]});
+  var picked=[];
+  [0,2,5,1,3,6,4,7].forEach(function(li){
+   if(picked.length>=3||!ls[li])return;
+   var qs=ls[li].quiz.filter(function(q){return q.kind!=="listening"});
+   var q=qs.filter(function(x){return x.kind==="grammar"})[0]||qs[0];
+   if(q&&picked.indexOf(q)<0)picked.push(q)});
+  if(picked.length<3){ls.forEach(function(l){l.quiz.forEach(function(q){
+   if(picked.length<3&&q.kind!=="listening"&&picked.indexOf(q)<0)picked.push(q)})})}
+  picked.slice(0,3).forEach(function(q){items.push({level:lv[0],q:q})})});
+ return items}
+function startPlacement(){
+ UI.placement={lang:LANG(),items:placementQuestions(),idx:0,picked:null,
+  scores:{},finished:null};
+ UI.tab="placement";UI.lessonId=null;UI.quiz=null;render()}
+function placementLevelDone(p,level){
+ return p.items.filter(function(it){return it.level===level})
+  .every(function(it){return p.scores[it.level]&&
+   p.scores[it.level].total>=p.items.filter(function(x){return x.level===level}).length})}
+function placementResultLevel(p){
+ for(var i=0;i<LEVELS.length;i++){var code=LEVELS[i][0],sc=p.scores[code];
+  if(!sc)return code;
+  if(sc.right<2)return code}
+ return "C2"}
+function finishPlacement(p){
+ var score=0,total=0;
+ Object.keys(p.scores).forEach(function(k){score+=p.scores[k].right;total+=p.scores[k].total});
+ p.finished={level:placementResultLevel(p),score:score,total:total};
+ recordTest("placement","اختبار تحديد المستوى",p.finished.level,score,total);
+ fx("done");render()}
+function viewPlacement(){
+ var p=UI.placement;
+ if(!p||p.lang!==LANG()){UI.placement=null;return viewHome()}
+ if(p.finished){
+  var f=p.finished,cur=currentLevel();
+  var already=levelIdx(f.level)<=levelIdx(cur)&&langHasProgress();
+  return '<section class="hero pop" style="text-align:center;padding:30px 20px">'
+   +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon("target",52)+'</div>'
+   +'<p class="mut small" style="margin:12px 0 2px;color:var(--hero-dim)">مستواك حسب الاختبار</p>'
+   +'<div class="place-code" dir="ltr">'+f.level+'</div>'
+   +'<h1 style="margin:4px 0 6px">'+LEVEL_AR[f.level]+' بـ'+langNameAr()+'</h1>'
+   +'<p style="color:var(--hero-dim);margin:0 0 6px">جاوبت صح على '+f.score+' من '+f.total+' سؤال. '
+   +(f.level==="A1"
+     ?"رح نبلّش من الأساس خطوة خطوة، وهاد أحسن طريق."
+     :"دروس المستويات اللي قبل "+f.level+" رح تنحسب مكتملة، وبتبلّش من مستواك الحقيقي دغري. فيك ترجعلها بأي وقت.")
+   +'</p>'
+   +(already?'<p class="small" style="color:var(--hero-dim)">انت أصلاً '+g("واصل","واصلة")+' لمستوى <b dir="ltr">'+cur+'</b> بالدروس، فما رح نغيّر شي بتقدمك.</p>':"")
+   +'<button class="btn block" data-act="placement-apply" style="margin-top:14px">'
+   +icon("play",18)+(already?"تمام، كمّل من وين وصلت":"ابدأ من مستوى "+f.level)+'</button>'
+   +(f.level!=="A1"&&!already
+     ?'<button class="btn ghost block" data-act="placement-beginner" style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">لا، بدي بلّش من A1 على مهلي</button>':"")
+   +'</section>'}
+ var item=p.items[p.idx],q=item.q;
+ var h='<button class="back" data-act="placement-exit">'+icon("chev",18)+'رجوع · اختبار تحديد المستوى</button>'
+  +'<div class="row" style="justify-content:space-between"><span class="badge">'
+  +({grammar:"قواعد",vocab:"كلمات",reading:"قراءة"}[q.kind]||"سؤال")+'</span>'
+  +'<span class="mut small bold">سؤال '+(p.idx+1)+'</span></div>'
+  +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'
+  +(p.idx/p.items.length*100)+'%"></i></div>'
+  +'<section class="card pop">'+quizQHtml(q.q)
+  +'<div style="margin-top:16px">'+q.options.map(function(o,i){
+    var cls="";
+    if(p.picked!=null){if(i===q.answer)cls=" right";else if(i===p.picked)cls=" wrong"}
+    var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[؀-ۿ]/.test(o);
+    return '<button class="opt'+(enOpt?" en":"")+cls+'"'+(enOpt?' dir="ltr" lang="'+LANG()+'"':"")
+     +' data-act="placement-pick" data-v="'+i+'" '+(p.picked!=null?"disabled":"")+">"+esc(o)+"</button>"}).join("")
+  +'</div>';
+ if(p.picked!=null){
+  var ok=p.picked===q.answer;
+  h+='<div class="why pop"><b style="color:'+(ok?"var(--teal)":"var(--danger)")+'">'
+   +(ok?pick(PRAISE):p.picked===-1?"عادي، هاد هو هدف الاختبار":"مو تمام")+"</b> — "+rich(q.why)+"</div>"
+   +'<button class="btn block" data-act="placement-next" style="margin-top:14px">'
+   +(p.idx+1>=p.items.length?"شوف نتيجتك":"السؤال اللي بعده")+"</button>"}
+ else h+='<button class="btn ghost block" data-act="placement-pick" data-v="-1" style="margin-top:2px">ما بعرف، اللي بعده</button>';
+ return h+"</section>"}
+function placementPromptHtml(){
+ ensureFeatState();
+ if(UI.tab!=="home"||UI.lessonId||UI.placement||UI.nameModal)return "";
+ if(S.placement[LANG()]||langHasProgress())return "";
+ if(!S.settings.name&&!S.settings.nameAsked)return "";
+ if(!S.settings.gender&&!S.settings.genderAsked)return "";
+ if(UI.placementPromptOff)return "";
+ return '<div class="name-bg"><div class="name-card pop"><span class="ic">'+icon("target",28)+'</span>'
+  +'<h1>شو مستواك بـ'+langNameAr()+'؟</h1>'
+  +'<p class="mut small" style="margin:8px 0 0">اختبار قصير من أسئلة المستويات كلها، حتى تبلّش من مستواك الحقيقي وما تعيد اللي بتعرفو. بيوقف لحالو بس يبين مستواك.</p>'
+  +'<button class="btn block" data-act="placement-start" style="margin-top:16px">'+icon("play",18)+' ابدأ اختبار تحديد المستوى</button>'
+  +'<button class="btn ghost block" data-act="placement-beginner" style="margin-top:9px">أنا '+g("مبتدئ","مبتدئة")+'، بلّش من A1</button>'
+  +'<button class="btn ghost block" data-act="placement-skip" style="margin-top:9px">تخطي هلق</button>'
+  +'</div></div>'}
+function applyPlacementLevel(level){
+ var target=levelIdx(level),credited=0;
+ LESSONS.forEach(function(l){
+  if(levelIdx(l.level)<target&&!lessonDone(l.id)){
+   S.lessons[l.id]={bestScore:Math.ceil(l.quiz.length/2),stars:1,completed:true,attempts:0,placed:true};
+   credited++}});
+ return credited}
+
+/* ---------- 2) stepped daily lesson with hearts ---------- */
+function dailyDoneToday(){ensureFeatState();return S.dailyDone[dayKey()]||null}
+function dailyPoolLessons(){
+ var cur=currentLevel();
+ var ls=LESSONS.filter(function(l){return l.level===cur});
+ return ls.length?ls:LESSONS.slice(0,8)}
+function buildDailySteps(){
+ var rnd=seedRand("daily:"+dayKey());
+ var ls=dailyPoolLessons();
+ var lesson=ls[Math.floor(rnd()*ls.length)];
+ var next=nextLesson()||lesson;
+ var steps=[];
+ /* 1: vocab meaning from due/new words of open levels */
+ var open=openItems(CARDS);
+ var due=open.filter(function(c){var s=S.cards[c.id];return s&&s.due<=todayStr()});
+ var fresh=open.filter(function(c){return !S.cards[c.id]});
+ var wordPool=seededShuffle(due.concat(fresh).length?due.concat(fresh):open,rnd);
+ var card=wordPool[0];
+ if(card){
+  var arOpts=seededShuffle(uniq([card.ar].concat(seededShuffle(open,rnd)
+   .filter(function(c){return c.ar!==card.ar}).slice(0,3)
+   .map(function(c){return c.ar}))),rnd);
+  steps.push({kind:"vocab",title:"شو معنى هالكلمة؟",word:card.word,ar:card.ar,
+   pron:card.pron,opts:arOpts,answer:arOpts.indexOf(card.ar),
+   why:card.word+" = "+card.ar+(card.ex?" · "+card.ex:"")})}
+ /* 2: listening */
+ var phrases=[];
+ ls.forEach(function(l){l.phrases.forEach(function(p){phrases.push(p)})});
+ var ph=phrases[Math.floor(rnd()*phrases.length)];
+ if(ph){
+  var lOpts=seededShuffle(uniq([ph.ar].concat(seededShuffle(phrases,rnd)
+   .filter(function(p){return p.ar!==ph.ar}).slice(0,2)
+   .map(function(p){return p.ar}))),rnd);
+  steps.push({kind:"listen",title:"اسمع الجملة واختر معناها",text:ph.en,ar:ph.ar,
+   opts:lOpts,answer:lOpts.indexOf(ph.ar),why:ph.en+" = "+ph.ar})}
+ /* 3: sentence order */
+ var exs=[];
+ ls.forEach(function(l){l.examples.forEach(function(e){exs.push(e)})});
+ var orderSrc=null;
+ seededShuffle(exs,rnd).forEach(function(e){
+  if(orderSrc)return;var wc=normWords(e.en).length;
+  if(wc>=4&&wc<=8)orderSrc=e});
+ if(orderSrc){
+  var words=orderSrc.en.replace(/[.!?]+$/,"").split(/\s+/).filter(Boolean);
+  var bank=seededShuffle(words.map(function(w,i){return{w:w,i:i}}),rnd);
+  if(bank.every(function(x,i){return x.i===i})&&bank.length>1)bank.reverse();
+  steps.push({kind:"order",title:"رتّب الكلمات لتكوّن جملة صحيحة",src:orderSrc,
+   words:words,bank:bank,picked:[],checked:null})}
+ /* 4: pronunciation */
+ var pronPh=phrases[Math.floor(rnd()*phrases.length)];
+ if(pronPh)steps.push({kind:"pron",title:"قولها بصوتك",text:pronPh.en,ar:pronPh.ar,
+  result:null,listening:false,interim:"",error:"",counted:false});
+ /* 5: quiz question from the next lesson */
+ var qPool=next.quiz.filter(function(q){return q.kind!=="listening"});
+ var qq=qPool[Math.floor(rnd()*qPool.length)];
+ if(qq)steps.push({kind:"quiz",title:"سؤال من درسك الجاي: "+next.titleAr,q:qq,
+  opts:qq.options,answer:qq.answer,why:qq.why});
+ /* 6: translate ar -> target */
+ var trPh=phrases[Math.floor(rnd()*phrases.length)];
+ if(trPh){
+  var tOpts=seededShuffle(uniq([trPh.en].concat(seededShuffle(phrases,rnd)
+   .filter(function(p){return p.en!==trPh.en}).slice(0,2)
+   .map(function(p){return p.en}))),rnd);
+  steps.push({kind:"translate",title:"كيف منقولها بـ"+langNameAr()+"؟",ar:trPh.ar,
+   opts:tOpts,answer:tOpts.indexOf(trPh.en),why:trPh.ar+" = "+trPh.en})}
+ /* 7: reverse vocab */
+ var card2=wordPool[1]||card;
+ if(card2){
+  var wOpts=seededShuffle(uniq([card2.word].concat(seededShuffle(open,rnd)
+   .filter(function(c){return c.word!==card2.word}).slice(0,3)
+   .map(function(c){return c.word}))),rnd);
+  steps.push({kind:"reverse",title:"شو الكلمة بـ"+langNameAr()+"؟",ar:card2.ar,
+   opts:wOpts,answer:wOpts.indexOf(card2.word),
+   why:card2.ar+" = "+card2.word})}
+ return steps}
+function startDaily(){
+ ensureFeatState();
+ if(UI.daily&&UI.daily.key===dayKey()&&!UI.daily.finished){
+  UI.tab="daily";render();return}
+ UI.daily={key:dayKey(),lang:LANG(),steps:buildDailySteps(),idx:0,picked:null,
+  score:0,finished:null,failed:false};
+ UI.tab="daily";UI.lessonId=null;UI.quiz=null;render()}
+function dailyStepDone(d,ok){
+ if(ok)d.score++;else loseHeart();
+ fx(ok?"correct":"wrong")}
+function finishDaily(d){
+ var total=d.steps.length,bonus=heartsLeft()*2,points=d.score*5+bonus;
+ var first=!dailyDoneToday();
+ if(first)S.dailyDone[dayKey()]={score:d.score,total:total};
+ d.finished={score:d.score,total:total,points:points,bonus:bonus};
+ bump(points,0,d.score);
+ recordTest("daily","الدرس اليومي السريع",currentLevel(),d.score,total);
+ fx("done");render()}
+function viewDaily(){
+ var d=UI.daily;
+ if(!d||d.lang!==LANG()||d.key!==dayKey()){UI.daily=null;return viewHome()}
+ if(d.failed){
+  return '<section class="hero pop" style="text-align:center;padding:30px 20px">'
+   +'<div style="display:flex;justify-content:center">'+heartsHtml()+'</div>'
+   +'<h1 style="margin-top:12px">خلصت القلوب اليوم</h1>'
+   +'<p style="color:var(--hero-dim)">وصلت للخطوة '+(d.idx+1)+' من '+d.steps.length
+   +'. اعمل مراجعة اليوم الذكية وبيرجعلك قلبين، أو ارجع بكرا بقلوب كاملة. باقي التطبيق شغال عادي.</p>'
+   +'<button class="btn block" data-act="review-start" style="margin-top:12px">'
+   +icon("repeat",18)+' مراجعة اليوم لاسترجاع قلبين</button>'
+   +'<button class="btn ghost block" data-act="tab" data-v="home" style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">الرئيسية</button></section>'}
+ if(d.finished){
+  var f=d.finished;
+  return '<section class="hero pop" style="text-align:center;padding:30px 20px">'
+   +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon("zap",52)+'</div>'
+   +'<h1 style="margin-top:10px">خلّصت درس اليوم السريع!</h1>'
+   +'<p style="color:var(--hero-dim)">نتيجتك <b dir="ltr">'+f.score+' / '+f.total+'</b>'
+   +' · كسبت <b style="color:var(--gold2)">+'+f.points+' نقطة</b>'
+   +(f.bonus?' (منها +'+f.bonus+' مكافأة قلوب)':"")+'</p>'
+   +'<div style="display:flex;justify-content:center;margin:6px 0 4px">'+heartsHtml()+'</div>'
+   +'<button class="btn block" data-act="tab" data-v="home" style="margin-top:12px">الرئيسية</button>'
+   +'<button class="btn ghost block" data-act="review-start" style="margin-top:10px;background:var(--hero-chip);color:var(--hero-text);border:0">'
+   +icon("repeat",17)+' كمّل بمراجعة اليوم الذكية</button></section>'}
+ var step=d.steps[d.idx];
+ var h='<button class="back" data-act="tab" data-v="home">'+icon("chev",18)+'رجوع · الرئيسية</button>'
+  +'<div class="row" style="justify-content:space-between;align-items:center">'
+  +'<span class="badge">'+icon("zap",15)+' درس اليوم السريع</span>'+heartsHtml()
+  +'<span class="mut small bold">خطوة '+(d.idx+1)+' من '+d.steps.length+'</span></div>'
+  +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'
+  +(d.idx/d.steps.length*100)+'%"></i></div>'
+  +'<section class="card pop"><p class="bold" style="margin:0 0 6px;font-size:17px">'+esc(step.title)+'</p>';
+ if(step.kind==="vocab"){
+  h+='<div class="en" dir="ltr" style="font-size:34px;font-weight:800;text-align:center;margin:10px 0 2px">'
+   +esc(step.word)+'</div>'
+   +(step.pron?'<p class="mut small" style="text-align:center;margin:0 0 6px">تنطق: '+esc(step.pron)+'</p>':"")
+   +'<div style="display:flex;gap:9px;justify-content:center;margin:8px 0 14px">'
+   +speakBtn(step.word)+speakBtn(step.word,true)+'</div>'}
+ else if(step.kind==="reverse"){
+  h+='<div style="font-size:30px;font-weight:900;text-align:center;margin:12px 0 16px">'+esc(step.ar)+'</div>'}
+ else if(step.kind==="listen"){
+  h+='<p class="mut small" style="margin:0">اسمع أولاً، وبعدين اختر المعنى.</p>'
+   +'<div style="display:flex;gap:10px;justify-content:center;align-items:center;margin:18px 0">'
+   +speakBtn(step.text,false,"اسمع الجملة")+speakBtn(step.text,true,"اسمع الجملة ببطء")+'</div>'
+   +(d.picked!=null?'<p class="en bold" dir="ltr" style="text-align:center">'+esc(step.text)+'</p>':"")}
+ else if(step.kind==="translate"){
+  h+='<div style="font-size:24px;font-weight:900;text-align:center;margin:12px 0 16px">'+esc(step.ar)+'</div>'}
+ else if(step.kind==="quiz"){
+  h+=quizQHtml(step.q.q);
+  if(step.q.kind==="listening"&&step.q.audio)
+   h+='<div style="margin-top:12px;display:flex;gap:9px;align-items:center">'
+    +speakBtn(step.q.audio,false,"اسمع الجملة")+speakBtn(step.q.audio,true,"اسمع الجملة ببطء")+'</div>'}
+ if(step.kind==="order"){
+  var built=step.picked.map(function(i){return step.words[i]});
+  h+='<p class="mut" style="margin:0 0 14px">'+esc(step.src.ar)+'</p>'
+   +'<div class="order-built" dir="ltr">'+(built.length
+     ?built.map(function(w,pos){return '<button class="word-chip placed en" data-act="daily-order-undo" data-v="'+pos+'">'+esc(w)+'</button>'}).join("")
+     :'<span class="mut small">اضغط الكلمات بالترتيب الصحيح…</span>')+'</div>'
+   +'<div class="order-bank" dir="ltr">'+step.bank.map(function(x){
+     return '<button class="word-chip en'+(step.picked.indexOf(x.i)>=0?" used":"")
+      +'" data-act="daily-order-pick" data-v="'+x.i+'">'+esc(x.w)+'</button>'}).join("")+'</div>'
+   +'<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap">'
+   +'<button class="btn" data-act="daily-order-check" '+(built.length<step.words.length||step.checked!=null?"disabled":"")+'>تأكد من الترتيب</button>'
+   +'<button class="btn ghost" data-act="daily-order-clear" '+(step.checked!=null?"disabled":"")+'>امسح</button>'
+   +(step.checked!=null?speakBtn(step.src.en,false,"اسمع الجملة الصحيحة"):"")+'</div>';
+  if(step.checked!=null)
+   h+='<div class="why pop" style="margin-top:14px"><b style="color:'
+    +(step.checked?"var(--teal)":"var(--danger)")+'">'+(step.checked?pick(PRAISE):"لسا مو صح")
+    +'</b> — <span class="en bold" dir="ltr">'+esc(step.src.en)+'</span></div>'
+    +dailyNextBtn(d)}
+ else if(step.kind==="pron"){
+  h+='<div class="en" dir="ltr" style="font-size:25px;font-weight:700;line-height:1.6;text-align:center;margin:14px 0 4px">'
+   +esc(step.text)+'</div><div class="mut" style="text-align:center">'+esc(step.ar)+'</div>'
+   +'<div style="display:flex;gap:9px;justify-content:center;margin:16px 0;align-items:center">'
+   +speakBtn(step.text)+speakBtn(step.text,true)+'<span class="mut small">اسمع أولاً</span></div>';
+  if(step.result){
+   var r=step.result;
+   h+='<div class="score" style="text-align:center;color:'
+    +(r.score>=80?"var(--teal)":r.score>=50?"var(--accent)":"var(--danger)")+'" dir="ltr">'+r.score+'%</div>'
+    +pronWordsHtml(step.text,r)
+    +'<p class="mut small" style="text-align:center">سمعناك بتقول: <span class="en">'+esc(r.heard)+'</span></p>'
+    +'<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px">'
+    +'<button class="btn ghost" data-act="daily-pron-retry">حاول مرة تانية</button>'
+    +'<button class="btn" data-act="daily-pron-next">'
+    +(r.score>=50?"تمام، اللي بعده":"تابع على أي حال")+'</button></div>'}
+  else{
+   if(!recCtor())h+='<div class="alert" style="margin-bottom:14px;text-align:start">الميكروفون مو متوفر على هالمتصفح. اكتب الجملة تحت، أو افتح بمتصفح Chrome على أندرويد لتحكي بصوتك.</div>';
+   h+='<div style="text-align:center"><button class="mic'+(step.listening?" live":"")
+    +'" data-act="daily-pron-mic" aria-label="'+(step.listening?"إيقاف التسجيل":"احكي هلق")+'">'
+    +icon(step.listening?"stop":"mic")+'</button>'
+    +'<p class="bold" style="margin:11px 0 0">'+(step.listening?"عم نسمعك… احكي هلق":"اضغط واحكي الجملة بصوتك")+'</p></div>'
+    +(step.interim?'<p class="en mut" style="text-align:center">'+esc(step.interim)+'</p>':"")
+    +(step.error?'<div class="alert" style="margin-top:13px;text-align:start">'+esc(step.error)+'</div>':"")
+    +'<div class="row" style="margin-top:17px"><input class="txt" id="daily-pron-typed" placeholder="أو اكتبها هون…" aria-label="اكتب الجملة">'
+    +'<button class="btn ghost" data-act="daily-pron-typed">تأكد</button></div>'}}
+ else{
+  var enOpts=step.kind==="translate"||step.kind==="reverse";
+  h+='<div style="margin-top:8px">'+step.opts.map(function(o,i){
+    var cls="";
+    if(d.picked!=null){if(i===step.answer)cls=" right";else if(i===d.picked)cls=" wrong"}
+    return '<button class="opt'+(enOpts?" en":"")+cls+'"'+(enOpts?' dir="ltr" lang="'+LANG()+'"':"")
+     +' data-act="daily-pick" data-v="'+i+'" '+(d.picked!=null?"disabled":"")+">"+esc(o)+"</button>"}).join("")+'</div>';
+  if(d.picked!=null){
+   var ok=d.picked===step.answer;
+   h+='<div class="why pop"><b style="color:'+(ok?"var(--teal)":"var(--danger)")+'">'
+    +(ok?pick(PRAISE):pick(ENCOURAGE))+"</b> — "+rich(step.why)+"</div>"
+    +dailyNextBtn(d)}}
+ return h+"</section>"}
+function dailyNextBtn(d){
+ return '<button class="btn block" data-act="daily-next" style="margin-top:14px">'
+  +(d.idx+1>=d.steps.length?"شوف النتيجة":"الخطوة اللي بعدها")+"</button>"}
+function dailyAdvance(d){
+ if(heartsLeft()<=0&&d.idx+1<d.steps.length){d.failed=true;render();return}
+ if(d.idx+1>=d.steps.length){finishDaily(d);return}
+ d.idx++;d.picked=null;render()}
+function checkDailyPron(heard,alts){
+ var d=UI.daily;if(!d)return;
+ var step=d.steps[d.idx];if(!step||step.kind!=="pron")return;
+ var best=scorePron(step.text,heard);
+ (alts||[]).forEach(function(a){var s=scorePron(step.text,a);
+  if(s.score>best.score)best=s});
+ S.voiceCount++;bumpVoice("pron");
+ step.result={score:best.score,matched:best.matched,states:best.states,heard:heard};
+ step.listening=false;step.interim="";
+ if(best.score<70)recordError("pronunciation",heard||"ما انسمعت كلمات واضحة",
+  step.text,"نتيجتك "+best.score+"% بالدرس اليومي — اسمع النموذج وكرّر ببطء.","الدرس اليومي السريع");
+ fx(best.score>=50?"correct":"wrong");render(true)}
+
+/* ---------- 3) smart daily review: words about to be forgotten ---------- */
+function dueReviewPool(){
+ var t=todayStr();
+ var words=CARDS.concat(FLU).filter(function(c){
+  if(levelLocked(c.level))return false;
+  var s=S.cards[c.id];return s&&s.due&&s.due<=t})
+  .sort(function(a,b){
+   return overdueDays(S.cards[b.id].due)-overdueDays(S.cards[a.id].due)
+    ||(S.cards[a.id].box||0)-(S.cards[b.id].box||0)});
+ var mists=openItems(MISTAKES).filter(function(m){
+  var s=S.mistSrs[mistKey(m)];return s&&s.due&&s.due<=t})
+  .sort(function(a,b){
+   return overdueDays(S.mistSrs[mistKey(b)].due)-overdueDays(S.mistSrs[mistKey(a)].due)});
+ return{words:words,mists:mists,total:words.length+mists.length}}
+function reviewDoneToday(){ensureFeatState();return S.reviewDone[dayKey()]||null}
+function startReview(extra){
+ ensureFeatState();
+ var pool=dueReviewPool(),items=[];
+ if(pool.total&&!extra){
+  var ws=pool.words.slice(0,12),ms=pool.mists.slice(0,5),mi=0;
+  ws.forEach(function(c,i){
+   items.push({type:"word",card:c});
+   if((i+1)%4===0&&mi<ms.length)items.push({type:"mist",item:mistItem(ms[mi++])})});
+  while(mi<ms.length)items.push({type:"mist",item:mistItem(ms[mi++])});
+ }else{
+  smartQueue(openItems(CARDS.concat(FLU)),10).forEach(function(c){
+   items.push({type:"word",card:c})});
+  smartMistPool(3).forEach(function(m){items.push({type:"mist",item:mistItem(m)})});
+ }
+ if(!items.length){showToast("ما في شي للمراجعة هلق — كل شي ثابت بذاكرتك.");return}
+ UI.review={key:dayKey(),lang:LANG(),items:items,idx:0,flipped:false,picked:null,
+  known:0,total:items.length,finished:null,extra:!!extra||!pool.total,
+  requeued:{},errRec:{}};
+ UI.tab="review";UI.lessonId=null;UI.quiz=null;render()}
+function finishReview(r){
+ var first=!reviewDoneToday(),bonus=0,heartsBack=0;
+ if(heartsLeft()<HEARTS_MAX){heartsBack=Math.min(2,HEARTS_MAX-heartsLeft());gainHearts(2)}
+ if(first&&!r.extra){
+  bonus=10;
+  S.reviewDone[dayKey()]={count:r.total,known:r.known};
+  bump(bonus,0,0)}
+ r.finished={bonus:bonus,heartsBack:heartsBack};
+ fx("done");render()}
+function viewReview(){
+ var r=UI.review;
+ if(!r||r.lang!==LANG()){UI.review=null;return viewCards()}
+ if(r.finished){
+  var f=r.finished,sr=srsStats();
+  return '<section class="hero pop" style="text-align:center;padding:30px 20px">'
+   +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon("repeat",52)+'</div>'
+   +'<h1 style="margin-top:10px">خلّصت مراجعة اليوم الذكية!</h1>'
+   +'<p style="color:var(--hero-dim)">راجعت '+r.total+' عنصر، عرفت '+r.known+' منها.'
+   +(f.bonus?' مكافأة إتمام <b style="color:var(--gold2)">+'+f.bonus+' نقطة</b>.':"")
+   +(f.heartsBack?' ورجعلك '+f.heartsBack+(f.heartsBack===1?" قلب":" قلبين")+" لدرس اليوم.":"")
+   +(sr.nextDue?'<br>مراجعتك الجاية بتاريخ <span dir="ltr">'+sr.nextDue+'</span>.':"")
+   +'</p>'
+   +(UI.daily&&!UI.daily.finished&&UI.daily.key===dayKey()
+     ?'<button class="btn block" data-act="daily-start" style="margin-top:12px">'
+      +icon("zap",18)+' كمّل درس اليوم السريع</button>':"")
+   +'<button class="btn '+(UI.daily&&!UI.daily.finished?"ghost":"")+' block" data-act="tab" data-v="home" style="margin-top:10px">الرئيسية</button>'
+   +'</section>'}
+ var it=r.items[r.idx];
+ var h='<button class="back" data-act="tab" data-v="cards">'+icon("chev",18)+'رجوع · الكلمات</button>'
+  +'<div class="row" style="justify-content:space-between"><span class="badge">'
+  +icon("repeat",15)+' مراجعة اليوم الذكية</span>'
+  +'<span class="mut small bold" dir="ltr">'+(r.idx+1)+' / '+r.items.length+'</span></div>'
+  +'<div class="bar light" style="margin:10px 0 16px"><i style="width:'
+  +(r.idx/r.items.length*100)+'%"></i></div>';
+ if(it.type==="word"){
+  var card=it.card,st=S.cards[card.id];
+  var over=st&&st.due?overdueDays(st.due):0;
+  h+='<p class="mut small" style="margin:0 0 10px;text-align:center">'
+   +(over>0?"هالكلمة مستحقة من "+over+(over===1?" يوم":" أيام")+" — قربت تنساها، ثبّتها هلق."
+     :st?"مستحقة اليوم — وقت تثبيتها قبل ما تروح من ذاكرتك.":"كلمة جديدة لليوم.")
+   +'</p>'
+   +'<div class="flip'+(r.flipped?" flipped":"")+'" id="flip"><div class="flip-in">'
+   +'<div class="face front"><span class="badge ink"><span dir="ltr">'+card.level+"</span> · "
+   +esc(card.lessonTitleAr)+'</span>'
+   +'<div class="en" style="font-size:38px;font-weight:700;line-height:1.25">'+esc(card.word)+'</div>'
+   +(card.ipa?'<div class="en" style="color:var(--hero-dim)">'+esc(card.ipa)+' · '+esc(card.pos)+'</div>'
+     :'<div style="color:var(--hero-dim)">'+esc(card.pos)+'</div>')
+   +(card.pron?'<div class="mut" style="color:var(--hero-dim)">تنطق: '+esc(card.pron)+'</div>':"")
+   +'<div style="display:flex;gap:9px;margin-top:6px">'
+   +(card.flu?speakBtn(card.speakText):speakBtn(card.word)+speakBtn(card.word,true))+"</div>"
+   +'<button class="btn" data-act="review-flip" style="margin-top:8px">شوف المعنى</button></div>'
+   +'<div class="face back"><div class="en bold" style="font-size:26px">'+esc(card.word)+'</div>'
+   +'<div style="font-size:24px;font-weight:900">'+esc(card.ar)+"</div>"
+   +'<div class="en mut">'+esc(card.ex)+"</div>"+speakBtn(card.flu?card.speakText:card.ex)
+   +'<button class="chip" data-act="review-unflip">ارجع للكلمة</button>'
+   +'<div class="mut small">بتعرفها منيح؟</div></div>'
+   +"</div></div>"
+   +(r.flipped
+     ?'<div class="grid2" style="margin-top:16px"><button class="btn ghost" data-act="review-answer" data-v="0" style="color:var(--danger)">'
+      +icon("x",18)+' لسا ما بعرفها</button>'
+      +'<button class="btn teal" data-act="review-answer" data-v="1">'
+      +icon("check",18)+' بعرفها</button></div>'
+     :'<p class="mut small" style="text-align:center;margin-top:14px">حاول تتذكر المعنى قبل ما تقلب البطاقة.</p>')}
+ else{
+  var item=it.item;
+  h+='<section class="card pop"><p class="mut small" style="margin-top:0">غلط شائع مستحق للمراجعة — اختر الجملة الصحيحة:</p>'
+   +'<div class="en bold" style="font-size:19px;color:var(--danger)">'+esc(item.m.wrong)+'</div>'
+   +'<div style="margin-top:16px">'+item.options.map(function(o,i){
+     var cls="";
+     if(r.picked!=null){if(i===item.answer)cls=" right";else if(i===r.picked)cls=" wrong"}
+     return '<button class="opt en'+cls+'" data-act="review-pick" data-v="'+i+'" '
+      +(r.picked!=null?"disabled":"")+">"+esc(o)+"</button>"}).join("")+'</div>';
+  if(r.picked!=null){
+   var ok=r.picked===item.answer;
+   h+='<div class="why pop"><b style="color:'+(ok?"var(--teal)":"var(--danger)")+'">'
+    +(ok?"صح! أحسنت":"مو تمام")+"</b> — "+rich(item.m.noteAr)
+    +'<div class="row" style="margin-top:8px"><span class="en bold grow">'+esc(item.m.right)
+    +'</span>'+speakBtn(item.m.right)+'</div></div>'
+    +'<button class="btn block" data-act="review-next" style="margin-top:14px">'
+    +(r.idx+1>=r.items.length?"شوف النتيجة":"اللي بعده")+"</button>"}
+  h+="</section>"}
+ return h}
+function reviewAdvance(r){
+ r.idx++;r.flipped=false;r.picked=null;
+ if(r.idx>=r.items.length)finishReview(r);else render()}
+
+/* ---------- 4) weekly challenge + friends leaderboard (local codes) ---------- */
+var WEEK_TARGET=500,WEEK_REWARD=50;
+function weekKeyOf(d){
+ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ var dow=(x.getDay()+6)%7; /* Monday = 0 */
+ x.setDate(x.getDate()-dow);
+ return todayStr(x)}
+function weekStats(){
+ var monday=weekKeyOf(new Date()),pts=0,lessons=0,active=0,reviews=0;
+ for(var i=0;i<7;i++){var a=S.activity[addDays(monday,i)]||{};
+  pts+=a.points||0;lessons+=a.lessons||0;reviews+=a.reviews||0;
+  if(activeDay(addDays(monday,i)))active++}
+ var daysLeft=7-((new Date().getDay()+6)%7)-1;
+ return{week:monday,points:pts,lessons:lessons,active:active,reviews:reviews,
+  target:WEEK_TARGET,daysLeft:daysLeft}}
+function weeklyClaimed(wk){ensureFeatState();return !!S.weeklyClaim[wk]}
+function weeklyStripHtml(){
+ var wk=weekStats(),pct=Math.min(100,wk.points/wk.target*100);
+ var ready=wk.points>=wk.target&&!weeklyClaimed(wk.week);
+ return '<section class="feat-week"><div class="row" style="justify-content:space-between">'
+  +'<span class="bold small">'+icon("flame",16)+' تحدي الأسبوع</span>'
+  +'<span class="bold small" dir="ltr">'+fmtNum(wk.points)+' / '+fmtNum(wk.target)+' XP</span></div>'
+  +'<div class="bar" style="margin-top:8px"><i style="width:'+pct+'%"></i></div>'
+  +'<p class="mut small" style="margin:7px 0 0">'
+  +(weeklyClaimed(wk.week)?"خلّصت تحدي هالأسبوع وخدت مكافأتو. أسبوع جديد بيبلّش الاثنين."
+    :ready?"وصلت للهدف! استلم مكافأة +"+WEEK_REWARD+" نقطة."
+    :"ضل "+fmtNum(wk.target-wk.points)+" نقطة و"+(wk.daysLeft===0?"اليوم آخر يوم":wk.daysLeft===1?"بقي يوم واحد":"بقي "+wk.daysLeft+" أيام")
+     +" لهدف الأسبوع، ومكافأتو +"+WEEK_REWARD+" نقطة.")
+  +'</p>'
+  +(ready?'<button class="btn block" data-act="weekly-claim" style="margin-top:10px">'
+    +icon("award",18)+' استلم مكافأة الأسبوع +'+WEEK_REWARD+'</button>':"")
+  +'</section>'}
+function myFriendCode(){
+ var wk=weekStats();
+ var payload={n:(S.settings.name||"").trim()||"متعلم Velo",w:wk.week,p:wk.points,
+  s:streak(),l:currentLevel(),g:LANG()};
+ var b=btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ return "VELO1."+b}
+function parseFriendCode(str){
+ try{
+  var s=String(str||"").trim();
+  var m=s.match(/VELO1\.([A-Za-z0-9\-_]+)/);if(!m)return null;
+  var b=m[1].replace(/-/g,"+").replace(/_/g,"/");
+  while(b.length%4)b+="=";
+  var o=JSON.parse(decodeURIComponent(escape(atob(b))));
+  if(!o||typeof o!=="object"||!o.n)return null;
+  return{name:String(o.n).slice(0,24),week:String(o.w||"").slice(0,10),
+   points:Math.max(0,Math.min(1000000,o.p|0)),
+   streak:Math.max(0,Math.min(10000,o.s|0)),
+   level:/^[A-C][12]$/.test(o.l)?o.l:"A1",
+   lang:o.g==="de"?"de":"en",added:todayStr()}
+ }catch(e){return null}}
+function weeklyFriendsHtml(){
+ ensureFeatState();
+ var wk=weekStats();
+ var goals=[
+  {title:"نقاط الأسبوع",now:wk.points,target:wk.target,unit:"نقطة"},
+  {title:"أيام نشطة هالأسبوع",now:wk.active,target:5,unit:"أيام"},
+  {title:"دروس هالأسبوع",now:wk.lessons,target:3,unit:"دروس"}];
+ var h='<h2>تحدي الأسبوع</h2><section class="card">'
+  +goals.map(function(gl){
+    var pct=Math.min(100,gl.target?gl.now/gl.target*100:0),done=gl.now>=gl.target;
+    return '<div class="game-row'+(done?" done":"")+'"><span class="game-ic">'
+     +icon(done?"check":"calendar",20)+'</span>'
+     +'<span class="grow"><b style="display:block">'+gl.title+'</b>'
+     +'<span class="bar light" style="display:block;margin-top:7px;height:8px"><i style="width:'+pct+'%"></i></span></span>'
+     +'<span class="mut small bold">'+fmtNum(gl.now)+" / "+fmtNum(gl.target)+" "+gl.unit+'</span></div>'}).join("")
+  +'<p class="mut small" style="margin:11px 0 0">'
+  +(weeklyClaimed(wk.week)?"مكافأة هالأسبوع انخدت. التحدي الجاي بيبلّش الاثنين."
+    :wk.points>=wk.target?"وصلت لهدف الأسبوع! استلم مكافأتك."
+    :"اجمع "+fmtNum(wk.target)+" نقطة من الاثنين للأحد واكسب +"+WEEK_REWARD+" نقطة مكافأة. ضل "
+     +fmtNum(wk.target-wk.points)+" نقطة.")
+  +'</p>'
+  +(wk.points>=wk.target&&!weeklyClaimed(wk.week)
+    ?'<button class="btn block" data-act="weekly-claim" style="margin-top:12px">'
+     +icon("award",18)+' استلم مكافأة الأسبوع +'+WEEK_REWARD+'</button>':"")
+  +'</section>';
+ /* friends: honest local comparison via shared codes, no fake users */
+ var me={name:(S.settings.name||"").trim()||"انت",points:wk.points,streak:streak(),
+  level:currentLevel(),week:wk.week,me:true};
+ var rows=[me].concat(S.friends.map(function(f,i){
+   return{name:f.name,points:f.points,streak:f.streak,level:f.level,week:f.week,idx:i}}))
+  .sort(function(a,b){return b.points-a.points});
+ h+='<h2>ترتيب الأصدقاء</h2><section class="card">'
+  +'<p class="mut small" style="margin:0 0 8px">قارن نقاط أسبوعك مع رفقاتك بكود بسيط: ابعت كودك لرفيقك، وخود كودو وحطو هون. الترتيب بيتحدث بس لما يبعتلك كود جديد — ما في أرقام وهمية.</p>'
+  +rows.map(function(rw,i){
+    var stale=rw.week&&rw.week!==wk.week;
+    return '<div class="rank-row'+(rw.me?" me":"")+'"><span class="medal">'+(i+1)+'</span>'
+     +'<span class="grow"><b>'+esc(rw.name)+'</b>'
+     +(rw.me?' <span class="badge teal">انت</span>':"")
+     +(stale?' <span class="badge">أسبوع سابق</span>':"")
+     +'<span class="mut small" style="display:block">مستوى <span dir="ltr">'+rw.level
+     +'</span> · '+rw.streak+' يوم متواصل</span></span>'
+     +'<b dir="ltr">'+fmtNum(rw.points)+' XP</b>'
+     +(rw.me?"":'<button class="chip" data-act="friend-remove" data-v="'+rw.idx+'" aria-label="احذف '+esc(rw.name)+'">حذف</button>')
+     +'</div>'}).join("")
+  +'<b style="display:block;margin-top:16px">كودك لهالأسبوع</b>'
+  +'<div class="row" style="margin-top:8px"><input class="txt grow" id="my-friend-code" readonly dir="ltr" value="'+esc(myFriendCode())+'" aria-label="كودك">'
+  +'<button class="btn" data-act="friend-copy" style="flex:none">'+icon("send",16)+' انسخ</button></div>'
+  +'<b style="display:block;margin-top:16px">ضيف رفيق</b>'
+  +'<div class="row" style="margin-top:8px"><input class="txt grow" id="friend-code-input" dir="ltr" placeholder="VELO1.…" aria-label="كود الرفيق">'
+  +'<button class="btn ghost" data-act="friend-add" style="flex:none">ضيف</button></div>'
+  +(UI.friendMsg?'<p class="small bold" style="margin:10px 0 0;color:'+(UI.friendErr?"var(--danger)":"var(--success)")+'">'+esc(UI.friendMsg)+'</p>':"")
+  +'</section>';
+ return h}
+
+/* ---------- 5) reminder notifications ---------- */
+var remindTimer=null;
+function reminderCfg(){ensureFeatState();return S.settings.reminder}
+function reminderSupported(){return "Notification" in window}
+function fireReminder(test){
+ var body="وقت درس اليوم السريع بـ"+langNameAr()+" — خمس دقائق بس وبتضل سلسلتك ماشية.";
+ if(reminderSupported()&&Notification.permission==="granted"){
+  try{new Notification("Velo — تذكير التعلم",{body:body,icon:"assets/app-icon.jpg"})}catch(e){}}
+ if(!test){S.lastRemind=todayStr();save()}
+ UI.remindBanner=true;render(true)}
+function scheduleReminder(){
+ if(remindTimer){clearTimeout(remindTimer);remindTimer=null}
+ var cfg=reminderCfg();if(!cfg.on)return;
+ var parts=String(cfg.time||"19:00").split(":");
+ var now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),
+  parseInt(parts[0],10)||19,parseInt(parts[1],10)||0,0);
+ if(next<=now)next.setDate(next.getDate()+1);
+ var wait=Math.min(next-now,2147483000);
+ remindTimer=setTimeout(function(){
+  if(!activeDay(todayStr()))fireReminder(false);
+  scheduleReminder()},wait)}
+function checkMissedReminder(){
+ var cfg=reminderCfg();if(!cfg.on)return;
+ if(S.lastRemind===todayStr()||activeDay(todayStr()))return;
+ var parts=String(cfg.time||"19:00").split(":");
+ var now=new Date();
+ var due=new Date(now.getFullYear(),now.getMonth(),now.getDate(),
+  parseInt(parts[0],10)||19,parseInt(parts[1],10)||0,0);
+ if(now>=due)fireReminder(false)}
+function remindBannerHtml(){
+ if(!UI.remindBanner)return "";
+ return '<div class="remind-banner pop" role="status"><span class="ic">'+icon("clock",22)+'</span>'
+  +'<span class="grow"><b>وقت التعلم اليوم</b>'
+  +'<span class="mut small" style="display:block">درس سريع بقلوب كاملة ناطرك. خمس دقائق بس.</span></span>'
+  +'<button class="btn" data-act="daily-start" style="flex:none">ابدأ</button>'
+  +'<button class="chip" data-act="remind-dismiss" aria-label="إغلاق التذكير">×</button></div>'}
+function reminderSettingsHtml(){
+ var cfg=reminderCfg();
+ var perm=reminderSupported()?Notification.permission:"unsupported";
+ return '<h2>التذكير اليومي</h2><section class="card">'
+  +'<div class="row" style="justify-content:space-between"><span><b>ذكّرني كل يوم</b>'
+  +'<span class="mut small" style="display:block">إشعار بوقت بتختارو، بس إذا ما تعلمت بهاليوم بعد.</span></span>'
+  +'<button class="chip'+(cfg.on?" on":"")+'" data-act="reminder-toggle" aria-pressed="'+!!cfg.on+'">'
+  +(cfg.on?"شغال":"مطفي")+'</button></div>'
+  +(cfg.on
+    ?'<div class="row" style="justify-content:space-between;margin-top:14px"><b>وقت التذكير</b>'
+     +'<input class="txt" type="time" id="reminder-time" value="'+esc(cfg.time||"19:00")+'" aria-label="وقت التذكير" style="flex:none;width:auto"></div>'
+     +'<button class="btn ghost block" data-act="reminder-test" style="margin-top:13px">جرّب التذكير هلق</button>'
+     +'<p class="mut small" style="margin:11px 0 0">'
+     +(perm==="granted"?"إذن الإشعارات معطى. التذكير بيوصلك والتطبيق مفتوح، وإذا فتحتو بعد الوقت وما كنت متعلم بعد بيذكرك دغري."
+       :perm==="denied"?"إذن الإشعارات مرفوض من المتصفح، فالتذكير رح يظهر داخل التطبيق بس. فيك تسمح بالإشعارات من إعدادات المتصفح."
+       :"لسا ما عطيت إذن إشعارات. اضغط «جرّب التذكير» أو طفي وشغّل التذكير ليعطيك المتصفح خيار السماح.")
+     +'</p>'
+    :"")
+  +'</section>'}
+
+/* ---------- 6) offline level download (audio sprites into Cache Storage) ---------- */
+function levelTexts(lessons,code){
+ var texts=[];
+ lessons.filter(function(l){return l.level===code}).forEach(function(l){
+  l.vocab.forEach(function(v){texts.push(v.word);if(v.ex)texts.push(v.ex)});
+  l.phrases.forEach(function(p){texts.push(p.en)});
+  l.examples.forEach(function(e){texts.push(e.en)});
+  if(l.dialogue&&l.dialogue.lines)l.dialogue.lines.forEach(function(x){texts.push(x.en)});
+  if(l.mistake&&l.mistake.right)texts.push(l.mistake.right);
+  l.quiz.forEach(function(q){if(q.audio)texts.push(q.audio)});
+  if(l.reading&&l.reading.text)splitS(l.reading.text).forEach(function(s){texts.push(s)})});
+ return texts}
+function levelSprites(code,lang){
+ var lessons=(lang==="de"?DE_DATA:DATA).lessons;
+ var set={};
+ levelTexts(lessons,code).forEach(function(t){
+  var f=recordedFor(t),seg=f&&AUDIO_INDEX[f];
+  if(seg)set[seg[0]]=1});
+ return Object.keys(set).map(Number).sort(function(a,b){return a-b})}
+function offlineDownloaded(code,lang){
+ ensureFeatState();
+ return S.settings.offline[lang||LANG()].indexOf(code)>=0}
+function offlineSizeMb(code,lang){
+ return Math.max(1,Math.round(levelSprites(code,lang).length*3.7))}
+function allDownloadedSprites(){
+ ensureFeatState();var set={};
+ ["en","de"].forEach(function(lang){
+  S.settings.offline[lang].forEach(function(code){
+   levelSprites(code,lang).forEach(function(n){set[n]=1})})});
+ return Object.keys(set).map(Number)}
+function loadOfflineBlobs(){
+ if(!window.caches)return;
+ window.__veloSpriteBlob=window.__veloSpriteBlob||{};
+ var nums=allDownloadedSprites();
+ if(!nums.length)return;
+ caches.open("velo-offline-v1").then(function(cache){
+  nums.forEach(function(n){
+   cache.match("assets/audio/sprite"+n+".ogg").then(function(res){
+    if(!res)return res.blob().then(function(blob){
+     var url=URL.createObjectURL(blob);
+     window.__veloSpriteBlob[n]=url;
+     var el=spriteEls[n];
+     if(el&&el.paused&&el.src.indexOf("blob:")!==0)el.src=url})})
+   .catch(function(){})})}).catch(function(){})}
+function downloadLevel(code){
+ ensureFeatState();
+ var lang=LANG(),sprites=levelSprites(code,lang);
+ var urls=sprites.map(function(n){return "assets/audio/sprite"+n+".ogg"})
+  .concat(["assets/fonts/plex-ar-400-arabic.woff2",
+   "assets/fonts/plex-ar-700-arabic.woff2","assets/app-icon.jpg",
+   window.location.pathname]);
+ UI.offlineProg={code:code,pct:0};render(true);
+ var done=0,failedSprites=0;
+ function step(ok,isSprite){
+  if(isSprite&&!ok)failedSprites++;
+  done++;UI.offlineProg={code:code,pct:Math.round(done/urls.length*100)};
+  render(true);
+  if(done>=urls.length){
+   UI.offlineProg=null;
+   if(failedSprites){
+    showToast("ما اكتمل تنزيل مستوى "+code+" — تأكد من الإنترنت وجرّب مرة تانية.");
+    render(true);return}
+   if(!offlineDownloaded(code,lang))S.settings.offline[lang].push(code);
+   save();loadOfflineBlobs();
+   showToast("نزّل مستوى "+code+" — أصواتو محفوظة على جهازك وبتشتغل بدون إنترنت.");
+   render(true)}}
+ if(!window.caches){
+  /* no Cache Storage (some WebViews): warm the HTTP cache instead */
+  urls.forEach(function(u,i){
+   fetch(u,{cache:"force-cache"})
+    .then(function(res){step(!!(res&&res.ok),i<sprites.length)})
+    .catch(function(){step(false,i<sprites.length)})});
+  return}
+ caches.open("velo-offline-v1").then(function(cache){
+  urls.forEach(function(u,i){
+   fetch(u).then(function(res){
+    if(res&&res.ok)return cache.put(u,res.clone()).then(function(){return true});
+    return false})
+   .then(function(ok){step(ok!==false,i<sprites.length)})
+   .catch(function(){step(false,i<sprites.length)})})})
+ .catch(function(){
+  UI.offlineProg=null;
+  showToast("ما قدرنا ننزّل المستوى هلق. تأكد من الإنترنت وجرّب مرة تانية.");
+  render(true)})}
+function removeLevelDownload(code){
+ ensureFeatState();
+ var lang=LANG();
+ S.settings.offline[lang]=S.settings.offline[lang].filter(function(c){return c!==code});
+ save();
+ var keep={};allDownloadedSprites().forEach(function(n){keep[n]=1});
+ if(window.caches)caches.open("velo-offline-v1").then(function(cache){
+  levelSprites(code,lang).forEach(function(n){
+   if(!keep[n]){cache.delete("assets/audio/sprite"+n+".ogg");
+    if(window.__veloSpriteBlob)delete window.__veloSpriteBlob[n]}})})
+  .catch(function(){});
+ showToast("انحذف تنزيل مستوى "+code+" من جهازك.");
+ render(true)}
+function offlineRowHtml(code){
+ var dl=offlineDownloaded(code);
+ var prog=UI.offlineProg&&UI.offlineProg.code===code?UI.offlineProg.pct:null;
+ return '<div class="game-row'+(dl?" done":"")+'"><span class="game-ic">'
+  +icon(dl?"check":"layers",20)+'</span>'
+  +'<span class="grow"><b style="display:block">مستوى <span dir="ltr">'+code+'</span> · '+LEVEL_AR[code]+'</b>'
+  +'<span class="mut small">'+(dl?"منزّل على جهازك — بيشتغل بدون إنترنت"
+    :prog!=null?"عم ينزّل… "+prog+"%"
+    :"أصوات المستوى تقريباً "+offlineSizeMb(code)+" MB")+'</span>'
+  +(prog!=null?'<span class="bar light" style="display:block;margin-top:7px;height:8px"><i style="width:'+prog+'%"></i></span>':"")
+  +'</span>'
+  +(dl?'<button class="btn ghost" data-act="offline-remove" data-v="'+code+'" style="flex:none">احذف</button>'
+    :'<button class="btn" data-act="offline-download" data-v="'+code+'" style="flex:none"'
+     +(prog!=null?" disabled":"")+'>نزّل</button>')
+  +'</div>'}
+function offlineSettingsHtml(){
+ return '<h2>التنزيل بدون إنترنت</h2><section class="card">'
+  +'<p class="mut small" style="margin:0 0 6px">الدروس موجودة بالتطبيق أصلاً. التنزيل بيحفظ أصوات المستوى على جهازك حتى تسمعها بدون إنترنت، متل بالطيارة أو بمكان ما في تغطية.</p>'
+  +LEVELS.map(function(lv){return offlineRowHtml(lv[0])}).join("")
+  +'</section>'}
+
+/* ---------- 7) level completion certificate ---------- */
+function levelComplete(code){
+ var st=levelStats(code);
+ return st.lessons.length>0&&st.done===st.lessons.length}
+function noteCertIfComplete(code){
+ ensureFeatState();
+ var key=LANG()+":"+code;
+ if(levelComplete(code)&&!S.certs[key]){
+  S.certs[key]=todayStr();save();
+  celebrate("level","خلّصت مستوى "+code+"!",
+   "شهادة إتمام المستوى صارت جاهزة — بتلاقيها بصفحة المستوى وبـ«تقدمي».");
+  return true}
+ return false}
+function drawCertCanvas(code){
+ var st=levelStats(code);
+ var name=(S.settings.name||"").trim()||"متعلم Velo";
+ var date=(S.certs[LANG()+":"+code]||todayStr());
+ var cv=document.createElement("canvas");cv.width=1200;cv.height=850;
+ var x=cv.getContext("2d");
+ x.fillStyle="#101113";x.fillRect(0,0,1200,850);
+ var grad=x.createRadialGradient(600,300,60,600,425,760);
+ grad.addColorStop(0,"rgba(214,188,139,0.16)");grad.addColorStop(1,"rgba(214,188,139,0)");
+ x.fillStyle=grad;x.fillRect(0,0,1200,850);
+ x.strokeStyle="#d6bc8b";x.lineWidth=3;x.strokeRect(36,36,1128,778);
+ x.lineWidth=1;x.strokeRect(52,52,1096,746);
+ [[36,36],[1164,36],[36,814],[1164,814]].forEach(function(p){
+  x.beginPath();x.arc(p[0],p[1],10,0,Math.PI*2);
+  x.fillStyle="#d6bc8b";x.fill()});
+ x.textAlign="center";x.direction="ltr";
+ x.fillStyle="#d6bc8b";
+ x.font="700 34px Georgia, serif";
+ x.fillText("V E L O",600,128);
+ x.direction="rtl";
+ x.fillStyle="#f2ead8";
+ x.font="800 58px 'IBM Plex Sans Arabic', sans-serif";
+ x.fillText("شهادة إتمام مستوى",600,212);
+ x.fillStyle="#b8b2a4";
+ x.font="500 30px 'IBM Plex Sans Arabic', sans-serif";
+ x.fillText(g("أتمّ بنجاح","أتمّت بنجاح"),600,272);
+ x.fillStyle="#ffffff";
+ x.font="800 64px 'IBM Plex Sans Arabic', sans-serif";
+ x.fillText(name,600,356);
+ x.beginPath();x.arc(600,492,86,0,Math.PI*2);
+ x.fillStyle="rgba(214,188,139,0.12)";x.fill();
+ x.strokeStyle="#d6bc8b";x.lineWidth=3;x.stroke();
+ x.beginPath();x.arc(600,492,74,0,Math.PI*2);
+ x.lineWidth=1;x.stroke();
+ x.direction="ltr";x.fillStyle="#d6bc8b";
+ x.font="800 64px Georgia, serif";
+ x.fillText(code,600,516);
+ x.direction="rtl";x.fillStyle="#f2ead8";
+ x.font="700 34px 'IBM Plex Sans Arabic', sans-serif";
+ x.fillText("مستوى "+LEVEL_AR[code]+" في "+(LANG()==="de"?"اللغة الألمانية":"اللغة الإنجليزية"),600,644);
+ x.fillStyle="#b8b2a4";
+ x.font="500 27px 'IBM Plex Sans Arabic', sans-serif";
+ x.fillText(st.lessons.length+" دروس مكتملة · "+st.stars+" نجمة · "+st.words+" كلمة",600,700);
+ x.direction="ltr";
+ x.font="500 25px Georgia, serif";
+ x.fillText(date,600,758);
+ return cv}
+function openCert(code){
+ noteCertIfComplete(code);
+ function make(){
+  var cv=drawCertCanvas(code);
+  UI.cert={code:code,url:cv.toDataURL("image/png")};
+  cv.toBlob(function(blob){if(UI.cert)UI.cert.blob=blob},"image/png");
+  render(true)}
+ if(document.fonts&&document.fonts.ready)
+  document.fonts.load("800 58px 'IBM Plex Sans Arabic'")
+   .then(make).catch(make);
+ else make()}
+function certModalHtml(){
+ if(!UI.cert)return "";
+ return '<div class="name-bg"><div class="cert-card pop">'
+  +'<h1 style="margin:0 0 12px">شهادة مستوى <span dir="ltr">'+UI.cert.code+'</span></h1>'
+  +'<img class="cert-img" src="'+UI.cert.url+'" alt="شهادة إتمام مستوى '+UI.cert.code+'">'
+  +'<button class="btn block" data-act="cert-share" style="margin-top:14px">'
+  +icon("send",17)+' شارك الشهادة</button>'
+  +'<button class="btn ghost block" data-act="cert-download" style="margin-top:9px">نزّل الصورة</button>'
+  +'<button class="btn ghost block" data-act="cert-close" style="margin-top:9px">إغلاق</button>'
+  +'</div></div>'}
+function certsHtml(){
+ ensureFeatState();
+ var done=LEVELS.filter(function(lv){return levelComplete(lv[0])});
+ if(!done.length)return "";
+ return '<h2>شهاداتك</h2><section class="card">'
+  +done.map(function(lv){
+    return '<div class="game-row done"><span class="game-ic">'+icon("award",20)+'</span>'
+     +'<span class="grow"><b style="display:block">شهادة مستوى <span dir="ltr">'+lv[0]+'</span> · '+LEVEL_AR[lv[0]]+'</b>'
+     +'<span class="mut small">'+(LANG()==="de"?"الألمانية":"الإنجليزية")
+     +(S.certs[LANG()+":"+lv[0]]?' · <span dir="ltr">'+S.certs[LANG()+":"+lv[0]]+'</span>':"")
+     +'</span></span>'
+     +'<button class="btn" data-act="cert-open" data-v="'+lv[0]+'" style="flex:none">عرض ومشاركة</button></div>'}).join("")
+  +'</section>'}
+
+/* ---------- 8) precise pronunciation coloring ---------- */
+function pronWordsHtml(text,result){
+ if(!result||!result.states)return "";
+ var words=normWords(text);
+ var focus=[];
+ var html=words.map(function(w,i){
+  var st=result.states[i]||"miss";
+  if(st!=="ok"&&focus.indexOf(w)<0)focus.push(w);
+  if(st==="ok")return '<span class="wok">'+esc(w)+'</span>';
+  return '<button class="word-tap '+(st==="near"?"wnear":"wbad")
+   +'" data-act="speak" data-text="'+esc(w)+'" data-slow="0" aria-label="اسمع كلمة '
+   +esc(w)+'">'+esc(w)+'</button>'}).join(" ");
+ var h='<div class="en pron-words" dir="ltr">'+html+'</div>'
+  +'<p class="mut small pron-legend"><span class="wok">أخضر: وصلت صح</span> · '
+  +'<span class="wnear">ذهبي: قريبة</span> · <span class="wbad">أحمر: ناقصة أو غلط</span>'
+  +' — اضغط أي كلمة ملونة لتسمعها لحالها.</p>';
+ if(focus.length)
+  h+='<div class="why" style="text-align:start;margin-top:10px"><b>ركّز على:</b> '
+   +focus.slice(0,5).map(function(w){
+     return '<span class="en bold" dir="ltr">'+esc(w)+'</span> '+speakBtn(w,true,"اسمع "+w+" ببطء")
+    }).join(" · ")+'</div>';
+ return h}
+
+/* ---------- home / settings / academy integration ---------- */
+function homeFeatHtml(){
+ ensureFeatState();
+ var done=dailyDoneToday(),pool=dueReviewPool(),revDone=reviewDoneToday();
+ var resume=UI.daily&&!UI.daily.finished&&UI.daily.key===dayKey();
+ var h='<section class="feat-daily"><div class="row" style="align-items:flex-start">'
+  +'<span class="feat-ic">'+icon("zap",24)+'</span>'
+  +'<span class="grow"><b style="font-size:17px;display:block">درس اليوم السريع</b>'
+  +'<span class="mut small">'+(done
+     ?"خلّصتو اليوم بنتيجة "+done.score+" من "+done.total+". بكرا درس جديد."
+     :resume?"بلّشتو وضل عندك خطوات — كمّل من وين وقفت."
+     :"7 خطوات قصيرة: كلمات واستماع ونطق وترتيب جملة، بخمس دقائق.")
+  +'</span></span>'+heartsHtml()+'</div>'
+  +(done?""
+    :heartsLeft()<=0&&!revDone
+     ?'<button class="btn block" data-act="review-start" style="margin-top:13px">'
+      +icon("repeat",18)+' خلصت القلوب — اعمل المراجعة ليرجعلك قلبين</button>'
+     :'<button class="btn block" data-act="daily-start" style="margin-top:13px">'
+      +icon("play",18)+(resume?" كمّل درس اليوم":" ابدأ درس اليوم")+'</button>')
+  +'</section>';
+ h+='<button class="feat-row" data-act="review-start"><span class="feat-ic">'
+  +icon("repeat",22)+'</span><span class="grow"><b style="display:block">مراجعة اليوم الذكية</b>'
+  +'<span class="mut small">'+(revDone
+     ?"خلّصتها اليوم — "+revDone.count+" عنصر تثبّت بذاكرتك."
+     :pool.total?"عندك "+pool.total+" عنصر قربت تنساه: "+pool.words.length+" كلمة"
+       +(pool.mists.length?" و"+pool.mists.length+" غلط شائع":"")+". منرتبهم الأقدم والأضعف أولاً."
+     :"ما في شي مستحق اليوم — ذاكرتك ثابتة. فيك تتدرّب زيادة إذا بدك.")
+  +'</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>';
+ h+=weeklyStripHtml();
+ return h}
+function settingsFeatHtml(){
+ ensureFeatState();
+ var rec=placementRecord();
+ return reminderSettingsHtml()
+  +'<h2>مستواك</h2><section class="card">'
+  +'<div class="row" style="justify-content:space-between"><span><b>اختبار تحديد المستوى</b>'
+  +'<span class="mut small" style="display:block">'
+  +(rec&&!rec.skipped?"آخر نتيجة: مستوى "+rec.level+" بـ"+langNameAr()
+     +(rec.date?' · <span dir="ltr">'+rec.date+'</span>':"")
+    :"لسا ما عملت الاختبار بـ"+langNameAr()+".")
+  +' بيعطيك مستواك الحقيقي وما بيغيّر تقدمك إلا إذا وافقت.</span></span>'
+  +'<button class="btn" data-act="placement-start" style="flex:none">ابدأ</button></div>'
+  +'</section>'
+  +offlineSettingsHtml()}
+function academyFeatHtml(code){
+ var h='<section class="card" style="margin-top:14px">'
+  +offlineRowHtml(code)
+  +(levelComplete(code)
+    ?'<div class="game-row done"><span class="game-ic">'+icon("award",20)+'</span>'
+     +'<span class="grow"><b style="display:block">شهادة إتمام مستوى <span dir="ltr">'+code+'</span></b>'
+     +'<span class="mut small">خلّصت كل دروس هالمستوى — شهادتك جاهزة للمشاركة.</span></span>'
+     +'<button class="btn" data-act="cert-open" data-v="'+code+'" style="flex:none">عرض الشهادة</button></div>'
+    :"")
+  +'</section>';
+ return h}
+
+/* ---------- feature actions ---------- */
+document.addEventListener("click",function(e){
+ var el=e.target.closest?e.target.closest("[data-act]"):null;
+ if(!el)return;
+ var act=el.getAttribute("data-act"),v=el.getAttribute("data-v");
+ ensureFeatState();
+ if(act==="placement-start"){UI.placementPromptOff=false;startPlacement()}
+ else if(act==="placement-exit"){UI.placement=null;UI.tab="home";render()}
+ else if(act==="placement-skip"){
+  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true};
+  UI.placementPromptOff=true;save();render(true)}
+ else if(act==="placement-beginner"){
+  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false};
+  UI.placement=null;UI.placementPromptOff=true;UI.tab="home";save();
+  showToast("تمام، منبلّش من A1 خطوة خطوة.");render()}
+ else if(act==="placement-pick"){
+  var p=UI.placement;if(!p||p.picked!=null)return;
+  p.picked=parseInt(v,10);
+  var item=p.items[p.idx],ok=p.picked===item.q.answer;
+  var sc=p.scores[item.level]||(p.scores[item.level]={right:0,total:0});
+  sc.total++;if(ok)sc.right++;
+  fx(ok?"correct":"wrong");render(true)}
+ else if(act==="placement-next"){
+  var p2=UI.placement;if(!p2)return;
+  var curItem=p2.items[p2.idx];
+  var nextItem=p2.items[p2.idx+1];
+  var levelJustDone=!nextItem||nextItem.level!==curItem.level;
+  var stop=false;
+  if(levelJustDone){
+   var li=levelIdx(curItem.level),sc2=p2.scores[curItem.level];
+   var prev=li>0?p2.scores[LEVELS[li-1][0]]:null;
+   if(sc2&&sc2.right===0&&li>0)stop=true;
+   if(curItem.level==="A2"&&sc2&&sc2.right<=1&&prev&&prev.right<=1)stop=true;
+   if(curItem.level==="A1"&&sc2&&sc2.right===0)stop=false}
+  if(stop||!nextItem)finishPlacement(p2);
+  else{p2.idx++;p2.picked=null;render()}}
+ else if(act==="placement-apply"){
+  var p3=UI.placement;if(!p3||!p3.finished)return;
+  var lvl=p3.finished.level;
+  var credited=applyPlacementLevel(lvl);
+  S.placement[LANG()]={level:lvl,date:todayStr(),score:p3.finished.score,
+   total:p3.finished.total,skipped:false};
+  UI.placement=null;UI.tab="home";save();
+  if(credited)celebrate("level","مستواك "+lvl+"!",
+   "انحسبت "+credited+" دروس من المستويات اللي قبل مكتملة. بلّش من مستواك الحقيقي.");
+  else showToast("تمام، كمّل من وين وصلت.");
+  render()}
+ else if(act==="daily-start"){UI.remindBanner=false;startDaily()}
+ else if(act==="daily-pick"){
+  var d=UI.daily;if(!d||d.picked!=null)return;
+  var step=d.steps[d.idx];
+  d.picked=parseInt(v,10);
+  dailyStepDone(d,d.picked===step.answer);
+  if(d.picked!==step.answer)
+   recordError(step.kind==="vocab"||step.kind==="reverse"?"vocabulary":"sentence",
+    step.opts[d.picked],step.opts[step.answer],step.why||"","الدرس اليومي السريع");
+  render(true)}
+ else if(act==="daily-next"){var d2=UI.daily;if(d2)dailyAdvance(d2)}
+ else if(act==="daily-order-pick"){
+  var d3=UI.daily,s3=d3&&d3.steps[d3.idx];
+  if(s3&&s3.checked==null&&s3.picked.indexOf(parseInt(v,10))<0){
+   s3.picked.push(parseInt(v,10));render(true)}}
+ else if(act==="daily-order-undo"){
+  var d4=UI.daily,s4=d4&&d4.steps[d4.idx];
+  if(s4&&s4.checked==null){s4.picked.splice(parseInt(v,10),1);render(true)}}
+ else if(act==="daily-order-clear"){
+  var d5=UI.daily,s5=d5&&d5.steps[d5.idx];
+  if(s5&&s5.checked==null){s5.picked=[];render(true)}}
+ else if(act==="daily-order-check"){
+  var d6=UI.daily,s6=d6&&d6.steps[d6.idx];
+  if(s6&&s6.checked==null){
+   var built=s6.picked.map(function(i){return s6.words[i]}).join(" ");
+   s6.checked=normWords(built).join(" ")===normWords(s6.src.en).join(" ");
+   dailyStepDone(d6,s6.checked);
+   if(!s6.checked)recordError("sentence",built,s6.src.en,
+    "رتّب: فاعل + فعل + بقية الجملة.","الدرس اليومي السريع");
+   render(true)}}
+ else if(act==="daily-pron-mic"){
+  var d7=UI.daily,s7=d7&&d7.steps[d7.idx];
+  if(!s7)return;
+  if(s7.listening){if(listenHandle)listenHandle.stop();return}
+  s7.error="";s7.interim="";s7.listening=true;render(true);
+  var lh=listenOnce({
+   onInterim:function(tx){s7.interim=tx;
+    var el2=app.querySelector(".en.mut");if(el2)el2.textContent=tx},
+   onFinal:function(tx,alts){checkDailyPron(tx,alts)},
+   onError:function(msg){s7.listening=false;s7.interim="";s7.error=msg;render(true)}});
+  if(!lh)s7.listening=false}
+ else if(act==="daily-pron-typed"){
+  var inp=document.getElementById("daily-pron-typed");
+  if(inp&&inp.value.trim())checkDailyPron(inp.value.trim(),[])}
+ else if(act==="daily-pron-retry"){
+  var d8=UI.daily,s8=d8&&d8.steps[d8.idx];
+  if(s8){s8.result=null;s8.error="";render(true)}}
+ else if(act==="daily-pron-next"){
+  var d9=UI.daily,s9=d9&&d9.steps[d9.idx];
+  if(!d9||!s9||!s9.result)return;
+  if(!s9.counted){s9.counted=true;dailyStepDone(d9,s9.result.score>=50)}
+  dailyAdvance(d9)}
+ else if(act==="review-start"){startReview(v==="extra")}
+ else if(act==="review-flip"){
+  if(UI.review){UI.review.flipped=true;
+   var f=document.getElementById("flip");if(f)f.classList.add("flipped");
+   setTimeout(function(){render(true)},380)}}
+ else if(act==="review-unflip"){if(UI.review){UI.review.flipped=false;render(true)}}
+ else if(act==="review-answer"){
+  var r=UI.review;if(!r)return;
+  var it=r.items[r.idx],card=it.card,known=v==="1",prev=S.cards[card.id];
+  var box=known?Math.min((prev?prev.box:0)+1,INTERVALS.length-1):0;
+  S.cards[card.id]={box:box,due:addDays(todayStr(),INTERVALS[box]),
+   reviews:(prev?prev.reviews:0)+1};
+  if(known)r.known++;
+  bump(known?2:0,0,1);fx(known?"correct":"wrong");
+  if(!known&&!r.errRec[card.id]){r.errRec[card.id]=1;
+   recordError("vocabulary","ما تذكّرت: "+card.word,card.word+" = "+card.ar,
+    card.ex||"","مراجعة اليوم الذكية")}
+  if(!known&&!r.requeued[card.id]&&r.items.length<24){
+   r.requeued[card.id]=1;r.items.push(it);r.total=r.items.length}
+  reviewAdvance(r)}
+ else if(act==="review-pick"){
+  var r2=UI.review;if(!r2||r2.picked!=null)return;
+  var item2=r2.items[r2.idx].item;
+  r2.picked=parseInt(v,10);
+  var ok2=r2.picked===item2.answer;
+  recordMist(item2.m,ok2);
+  if(ok2){r2.known++;bump(2,0,1)}else{
+   bump(0,0,1);
+   recordError("grammar",item2.m.wrong,item2.m.right,item2.m.noteAr,"مراجعة اليوم الذكية")}
+  fx(ok2?"correct":"wrong");render(true)}
+ else if(act==="review-next"){var r3=UI.review;if(r3)reviewAdvance(r3)}
+ else if(act==="weekly-claim"){
+  var wk=weekStats();
+  if(wk.points>=wk.target&&!weeklyClaimed(wk.week)){
+   S.weeklyClaim[wk.week]=todayStr();save();
+   celebrate("challenge","خلّصت تحدي الأسبوع!",
+    "جمعت "+fmtNum(wk.points)+" نقطة هالأسبوع. مكافأة +"+WEEK_REWARD+" نقطة.");
+   bump(WEEK_REWARD,0,0);fx("done");render(true)}}
+ else if(act==="friend-copy"){
+  var code=myFriendCode();
+  function copied(){showToast("اننسخ كودك — ابعتو لرفيقك ليضيفك عندو.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(code).then(copied).catch(function(){
+    var inp2=document.getElementById("my-friend-code");
+    if(inp2){inp2.select();try{document.execCommand("copy")}catch(e){}}copied()});
+  else{var inp3=document.getElementById("my-friend-code");
+   if(inp3){inp3.select();try{document.execCommand("copy")}catch(e){}}copied()}}
+ else if(act==="friend-add"){
+  var inp4=document.getElementById("friend-code-input");
+  var parsed=parseFriendCode(inp4?inp4.value:"");
+  if(!parsed){UI.friendMsg="هالكود مو صحيح. تأكد إنك نسختو كامل من عند رفيقك.";UI.friendErr=true}
+  else{
+   var existing=-1;
+   S.friends.forEach(function(f,i){if(f.name===parsed.name)existing=i});
+   if(existing>=0)S.friends[existing]=parsed;else S.friends.push(parsed);
+   UI.friendMsg="انضاف "+parsed.name+" لترتيب الأصدقاء.";UI.friendErr=false;
+   save();fx("correct")}
+  render(true)}
+ else if(act==="friend-remove"){
+  var idx=parseInt(v,10);
+  if(S.friends[idx]){var nm=S.friends[idx].name;
+   S.friends.splice(idx,1);save();
+   UI.friendMsg="انحذف "+nm+" من الترتيب.";UI.friendErr=false;render(true)}}
+ else if(act==="reminder-toggle"){
+  var cfg=reminderCfg();
+  cfg.on=!cfg.on;cfg.at=Date.now();save();
+  if(cfg.on&&reminderSupported()&&Notification.permission==="default"){
+   try{Notification.requestPermission().then(function(){render(true)})}catch(e){}}
+  scheduleReminder();render(true)}
+ else if(act==="reminder-test"){
+  if(reminderSupported()&&Notification.permission==="default"){
+   try{Notification.requestPermission().then(function(){fireReminder(true)})}catch(e){fireReminder(true)}}
+  else fireReminder(true)}
+ else if(act==="remind-dismiss"){UI.remindBanner=false;render(true)}
+ else if(act==="offline-download"){downloadLevel(v)}
+ else if(act==="offline-remove"){removeLevelDownload(v)}
+ else if(act==="cert-open"){openCert(v)}
+ else if(act==="cert-close"){UI.cert=null;render(true)}
+ else if(act==="cert-download"){
+  if(UI.cert){
+   var a=document.createElement("a");
+   a.href=UI.cert.url;a.download="velo-certificate-"+UI.cert.code+".png";
+   document.body.appendChild(a);a.click();a.remove()}}
+ else if(act==="cert-share"){
+  if(UI.cert){
+   var file=null;
+   try{
+    if(UI.cert.blob&&window.File)
+     file=new File([UI.cert.blob],"velo-certificate-"+UI.cert.code+".png",
+      {type:"image/png"})}catch(e){}
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+    navigator.share({files:[file],
+     title:"شهادة إتمام مستوى "+UI.cert.code+" — Velo",
+     text:"خلّصت مستوى "+UI.cert.code+" بـ"+langNameAr()+" على Velo!"}).catch(function(){})}
+   else if(navigator.share){
+    navigator.share({title:"شهادة إتمام مستوى "+UI.cert.code+" — Velo",
+     text:"خلّصت مستوى "+UI.cert.code+" بـ"+langNameAr()+" على Velo!"}).catch(function(){})}
+   else{
+    var a2=document.createElement("a");
+    a2.href=UI.cert.url;a2.download="velo-certificate-"+UI.cert.code+".png";
+    document.body.appendChild(a2);a2.click();a2.remove();
+    showToast("المشاركة المباشرة مو متوفرة هون، فنزّلنا الصورة لتشاركها بنفسك.")}}}
+});
+document.addEventListener("change",function(e){
+ if(e.target&&e.target.id==="reminder-time"){
+  var cfg=reminderCfg();
+  cfg.time=e.target.value||"19:00";cfg.at=Date.now();save();
+  scheduleReminder();
+  showToast("صار تذكيرك اليومي الساعة "+cfg.time+".")}});
+document.addEventListener("keydown",function(e){
+ if(e.key!=="Enter")return;
+ if(e.target&&e.target.id==="daily-pron-typed"&&e.target.value.trim())
+  checkDailyPron(e.target.value.trim(),[]);
+ if(e.target&&e.target.id==="friend-code-input"){
+  var b=document.querySelector('[data-act="friend-add"]');if(b)b.click()}});
+document.addEventListener("visibilitychange",function(){
+ if(!document.hidden){checkMissedReminder();scheduleReminder()}});
+ensureFeatState();
+scheduleReminder();
+checkMissedReminder();
+loadOfflineBlobs();
 
 applyTheme();
 if(!S.seenBadges){S.seenBadges=achievements().filter(function(x){return x[3]}).map(function(x){return x[1]});save()}
