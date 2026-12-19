@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.4.7 -->
-<meta name="velo-version" content="4.7">
+<!-- velo-version: 3000.4.8 -->
+<meta name="velo-version" content="4.8">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2925,7 +2925,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="4.7";
+var APP_VERSION="4.8";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -3760,7 +3760,7 @@ function viewLesson(){
     +'<div class="vocab-ar pop">'+esc(v.ar)+'</div>'
     +'<div class="mut small" style="margin-top:5px">'+esc(v.pos)+(v.ipa?' · <span class="en">'+esc(v.ipa)+'</span>':"")+(v.pron?' · تنطق: '+esc(v.pron):"")+'</div>'
     +'<div class="vocab-ex en" dir="ltr">'+esc(v.ex)+'</div>'
-    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(v.word)+speakBtn(v.word,true)+speakBtn(v.ex,false,"اسمع المثال")+'</div>'
+    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(v.word)+speakBtn(v.word,true)+'</div>'
     +'<div class="vocab-nav"><button class="btn ghost" data-act="vocab-prev" '+(f.vocabIdx===0?"disabled":"")+'>السابقة</button>'
     +'<span class="mut small bold">تعلّم كلمة '+(f.vocabIdx+1)+' من '+l.vocab.length+'</span>'
     +(lastLearn
@@ -3777,8 +3777,7 @@ function viewLesson(){
       :'<div class="vocab-ar pop">'+esc(cv.ar)+'</div>')
     +'<div class="mut small" style="margin-top:5px">'+esc(cv.pos)+(cv.ipa?' · <span class="en">'+esc(cv.ipa)+'</span>':"")+(cv.pron?' · تنطق: '+esc(cv.pron):"")+'</div>'
     +(pick!=null?'<div class="vocab-ex en" dir="ltr">'+esc(cv.ex)+'</div>':"")
-    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(cv.word)+speakBtn(cv.word,true)
-    +(pick!=null?speakBtn(cv.ex,false,"اسمع المثال"):"")+'</div>'
+    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(cv.word)+speakBtn(cv.word,true)+'</div>'
     +'<div class="vocab-nav"><button class="btn ghost" data-act="vocab-check-prev" '+(ci===0?"disabled":"")+'>السابقة</button>'
     +'<span class="mut small bold">اختبار كلمة '+(ci+1)+' من '+l.vocab.length+'</span>'
     +'<button class="btn ghost" data-act="vocab-relearn">ارجع للتعليم</button></div></section>'
