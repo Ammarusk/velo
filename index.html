@@ -8,8 +8,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>تعلّم الإنجليزية</title>
-<!-- velo-version: 2026.12.19.1 -->
-<meta name="velo-version" content="2026.12.19.1">
+<!-- velo-version: 2026.12.19.2 -->
+<meta name="velo-version" content="2026.12.19.2">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelector('meta[name="theme-color"]').setAttribute("content",_d?"#0a0a15":"#f6f1e6")}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -672,9 +672,6 @@ nav{background:#0e0e1c;border-top:1px solid rgba(201,164,92,.45);box-shadow:0 -1
 nav button{color:#9693a5}
 nav button.on{color:#ecd3a0;background:rgba(201,164,92,.14)}
 nav button.on:before{background:var(--gold)}
-.langpill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--gold-edge);background:var(--surface2);box-shadow:inset 0 1px 0 var(--hi)}
-.langpill button{border:0;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.2px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:34px}
-.langpill button.on{background:var(--gold-grad);color:#1a1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
 
 /* ---- settings tab (7 items) + update check ---- */
 nav .in{grid-template-columns:repeat(7,1fr)}
@@ -1101,9 +1098,9 @@ var DE_CORRECTIONS=[
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
 function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(said);var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS;for(var i=0;i<list.length;i++){var c=list[i];if(subj&&c[0].source.indexOf("(go|come")>=0)continue;if(c[0].test(said))return{fixed:c[1](said),noteAr:c[2]}}return null}
 /* ---------- UI state + router ---------- */
-var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,confirmReset:false,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null,checkingUpdate:false,updateMsg:"",updateKind:""};
+var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null,checkingUpdate:false,updateMsg:"",updateKind:""};
 
-var APP_VERSION="2026.12.19.1";
+var APP_VERSION="2026.12.19.2";
 function cmpVersion(a,b){var pa=String(a).split("."),pb=String(b).split(".");
  for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
   if(x!==y)return x>y?1:-1}return 0}
@@ -1169,9 +1166,8 @@ function challengeHtml(){var ch=dailyChallenge();
 function viewHome(){var t=todayStr(),pts=(S.activity[t]||{}).points||0,goal=S.settings.goal||50,next=nextLesson(),cur=currentLevel();
  var pct=Math.min(100,goal?pts/goal*100:0),circ=2*Math.PI*40;
  var h='<div class="greetrow"><div class="grow"><p class="greet-sub" style="margin:0">'+(pts>=goal?"أنجزت هدف اليوم، أحسنت! كمّل على مهلك.":next?"جاهز تكمل من وين وقفت؟ درسك التالي بانتظارك.":"خلّصت كل الدروس! حافظ على مستواك بالمحادثة والكلمات.")+'</p></div>'
- +'<button class="iconbtn" data-act="edit-name" aria-label="اسمك">'+icon("pen",19)+'</button>'
  +'<button class="iconbtn" data-act="toggle-theme" aria-label="بدّل الوضع الليلي والنهاري">'+icon(isDark()?"sun":"moon",20)+'</button></div>';
- h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px"><span class="en" style="font-size:26px;font-weight:800;letter-spacing:.5px;color:var(--gold)">Velo</span>'+langPillHtml()+'</div>';h+='<section class="card daily"><div class="row"><div class="grow"><span class="badge ink">هدف اليوم</span>'
+ h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px"><span class="en" style="font-size:26px;font-weight:800;letter-spacing:.5px;color:var(--gold)">Velo</span></div>';h+='<section class="card daily"><div class="row"><div class="grow"><span class="badge ink">هدف اليوم</span>'
  +'<div class="daily-big" dir="ltr">'+pts+'<span> / '+goal+' نقطة</span></div>'
  +'<p class="mut small" style="margin:4px 0 0">'+(pts>=goal?"وصلت لهدفك اليوم. أي شي زيادة هو مكافأة.":"درس واحد أو شوية تدرّب صوتي بيوصّلوك لهدفك.")+'</p></div>'
  +'<div class="ringwrap"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="var(--surface2)"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--bar-track)" stroke-width="10"/><circle class="arc" cx="48" cy="48" r="40" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="'+(pct>0?"round":"butt")+'" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-pct/100)).toFixed(1)+'"/></svg><span class="pct" dir="ltr">'+Math.round(pct)+'%</span></div></div>'
@@ -1509,10 +1505,6 @@ function applyLang(){var de=LANG()==="de",d=de?DE_DATA:DATA;
  LESSONS.forEach(function(l){l._q=normSearch(l.titleAr)+" "+l.titleEn.toLowerCase()+" "+normSearch(l.themeAr)+" "+normSearch(l.grammarTitleAr)+" "+l.level.toLowerCase()});
  document.title=de?"تعلّم الألمانية":"تعلّم الإنجليزية";
  navKey=""}
-function langPillHtml(){var de=LANG()==="de";
- return '<div class="langpill" role="group" aria-label="لغة التعلم" dir="ltr">'
- +'<button class="'+(!de?"on":"")+'" data-act="set-lang" data-v="en" aria-label="English · الإنجليزية" aria-pressed="'+(!de)+'">English</button>'
- +'<button class="'+(de?"on":"")+'" data-act="set-lang" data-v="de" aria-label="Deutsch · الألمانية" aria-pressed="'+de+'">Deutsch</button></div>'}
 function langSegHtml(){var de=LANG()==="de";
  return '<div class="seg" style="margin-bottom:14px" role="group" aria-label="لغة التعلم">'
  +'<button class="'+(!de?"on":"")+'" data-act="set-lang" data-v="en">English · الإنجليزية</button>'
@@ -1762,10 +1754,6 @@ function viewSettings(){
  +'<textarea class="txt" id="backup-import" rows="4" dir="ltr" placeholder="VELO1.…" aria-label="الصق كود النسخة الاحتياطية" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;word-break:break-all">'+esc(UI.importText)+'</textarea>'
  +(UI.pendingImport?backupConfirmHtml()
    :'<button class="btn ghost block" data-act="backup-restore" style="margin-top:10px">استرجع التقدم من الكود</button>')
- +"</section>"
-  +'<h2>مسح التقدم</h2><section class="card">'
- +(UI.confirmReset?'<p class="bold" style="color:var(--danger);margin-top:0">متأكد؟ رح ينمسح كل تقدمك.</p><div class="grid2"><button class="btn ghost" data-act="reset-no">لا، خلّيه</button><button class="btn" data-act="reset-yes" style="background:var(--danger);color:#fff;box-shadow:none">إي، امسح الكل</button></div>'
-  :'<button class="btn ghost block" data-act="reset-ask" style="color:var(--danger)">مسح التقدم والبدء من جديد</button>')
  +"</section>";
  return h}
 /* ---------- library: idioms, mistakes, writing ---------- */
@@ -1969,7 +1957,6 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="toggle-theme"){S.settings.theme=isDark()?"light":"dark";save();applyTheme();render(true)}
  else if(act==="set-soundfx"){S.settings.soundFx=S.settings.soundFx===false;save();render(true);if(S.settings.soundFx)fx("correct")}
  else if(act==="set-accent"){S.settings.accent=v;save();render();speak("Hello! This is my voice.")}
- else if(act==="edit-name"){UI.nameModal=true;render(true);var ni=document.getElementById("name-input");if(ni){ni.focus();ni.select()}}
  else if(act==="name-save"){var inp3=document.getElementById("name-input"),nm=inp3?inp3.value.trim().slice(0,24):"";
   S.settings.name=nm;S.settings.nameAsked=true;UI.nameModal=false;save();render(true);if(nm)fx("done")}
  else if(act==="name-skip"){S.settings.nameAsked=true;UI.nameModal=false;save();render(true)}
@@ -1978,9 +1965,6 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="toast-close"){UI.toast="";render(true)}
  else if(act==="save-settings-name"){var inp4=document.getElementById("settings-name");
   S.settings.name=inp4?inp4.value.trim().slice(0,24):"";S.settings.nameAsked=true;save();render(true)}
- else if(act==="reset-ask"){UI.confirmReset=true;render()}
- else if(act==="reset-no"){UI.confirmReset=false;render()}
- else if(act==="reset-yes"){S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},seenBadges:[],goalBonusDate:"",challengeDate:"",settings:S.settings};UI.confirmReset=false;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;save();render()}
  else if(act==="check-update"){checkForUpdate()}
  else if(act==="backup-make"){UI.backupCode=makeBackupCode();UI.backupErr="";UI.backupMsg="الكود جاهز. انسخو واحفظو بمكان آمن برا التطبيق.";render(true);
   var bc=document.getElementById("backup-code");if(bc){bc.focus();bc.select()}}
@@ -2009,7 +1993,7 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
   else{S=res2.data;UI.pendingImport=null;UI.importText="";UI.backupCode="";
    UI.backupErr="";UI.backupMsg="رجع تقدمك بنجاح! الإنجليزية والألمانية متل ما كانوا بالنسخة.";
    UI.lessonId=null;UI.quiz=null;UI.cards=null;UI.conv=null;UI.pron=null;UI.writeId=null;UI.mistQuiz=null;
-   UI.levelFilter="all";UI.lessonSearch="";UI.confirmReset=false;
+   UI.levelFilter="all";UI.lessonSearch="";
    save();applyTheme();applyLang();
    if(!S.seenBadges){S.seenBadges=achievements().filter(function(x){return x[3]}).map(function(x){return x[1]});save()}
    render(true);fx("done")}}
