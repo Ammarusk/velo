@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.1.2 -->
-<meta name="velo-version" content="1.2">
+<!-- velo-version: 3000.1.3 -->
+<meta name="velo-version" content="1.3">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")});document.documentElement.style.background=_d?"#101113":"#f5f1e9";document.documentElement.style.colorScheme=_d?"dark":"light"}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1029,7 +1029,6 @@ nav button span{white-space:nowrap}
 @media(max-width:430px){.vocab-word{font-size:36px}.lesson-title{font-size:25px}.lesson-dot{height:31px}}
 /* ---- Speaking & Pronunciation Lab ---- */
 .lab-title{font-size:27px;font-weight:900;line-height:1.3;margin:calc(6px + env(safe-area-inset-top,0px)) 2px 4px}
-.lab-note{border:1px solid var(--edge-strong);background:var(--warning-soft);border-radius:16px;padding:13px 15px;font-size:14px;line-height:1.75;font-weight:700;margin-bottom:14px}
 .lab-sentence{text-align:center;padding:26px 20px 22px}
 .lab-kicker{color:var(--accent);font-weight:900;font-size:13.5px}
 .lab-text{font-size:29px;font-weight:900;line-height:1.55;margin-top:12px}
@@ -1641,8 +1640,8 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
 /* Short version shown to the user. The velo-version comment marker at the top
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
-   version as older than a short one. Bump both together (1.2 -> 1.3 ...). */
-var APP_VERSION="1.2";
+   version as older than a short one. Bump both together (1.3 -> 1.4 ...). */
+var APP_VERSION="1.3";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -2525,7 +2524,7 @@ function labMetric(label,val,note){
  +(note?'<div class="mut small" style="margin-top:5px">'+note+'</div>':"")+'</div>'}
 function viewLab(){
  var lab=ensureLab(),item=lab.items[lab.idx%lab.items.length],snd=labSound();
- var h='<div class="lab-note">النتيجة هون مبنية على <b>التعرف على الكلام ومطابقة الكلمات</b> اللي سمعها التطبيق مع الجملة النموذجية، مو تحليل صوتي كامل لمخارج الحروف. اعتبرها مؤشر تدريب بيساعدك تتقدم، مو قياساً مخبرياً دقيقاً.</div>';
+ var h='';
  h+='<div class="chips" style="margin-bottom:12px">'+LEVELS.map(function(lv){
    return levelChipHtml(lv[0],"lab-level",lab.level===lv[0])}).join("")+'</div>'
  +levelLockNoteHtml();
