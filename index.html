@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.1.3 -->
-<meta name="velo-version" content="1.3">
+<!-- velo-version: 3000.1.4 -->
+<meta name="velo-version" content="1.4">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")});document.documentElement.style.background=_d?"#101113":"#f5f1e9";document.documentElement.style.colorScheme=_d?"dark":"light"}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1640,8 +1640,8 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
 /* Short version shown to the user. The velo-version comment marker at the top
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
-   version as older than a short one. Bump both together (1.3 -> 1.4 ...). */
-var APP_VERSION="1.3";
+   version as older than a short one. Bump both together (1.4 -> 1.5 ...). */
+var APP_VERSION="1.4";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -1832,7 +1832,13 @@ function levelStats(code){
  var minutes=ls.reduce(function(s,l){return s+(l.minutes||0)},0);
  var words=ls.reduce(function(s,l){return s+l.vocab.length},0);
  return{lessons:ls,done:done,pct:ls.length?Math.round(done/ls.length*100):0,stars:stars,minutes:minutes,words:words}}
-function levelLocked(code){return levelIdx(code)>levelIdx(currentLevel())}
+/* A level may be a range ("A1 – A2", "B1 – B2"): it stays locked until the
+   learner reaches the TOP of the range, so an A1 learner only gets pure-A1
+   content open. Unknown codes lock rather than leak open. */
+function levelLocked(code){var parts=String(code||"").match(/[A-C][12]/g);
+ if(!parts)return !!code;
+ var top=0;parts.forEach(function(c){top=Math.max(top,levelIdx(c))});
+ return top>levelIdx(currentLevel())}
 function openItems(list){return list.filter(function(x){return !levelLocked(x.level)})}
 function hasLockedLevels(){return levelIdx(currentLevel())<LEVELS.length-1}
 function levelLockNoteHtml(){if(!hasLockedLevels())return "";
