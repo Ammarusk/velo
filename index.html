@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.4.9 -->
-<meta name="velo-version" content="4.9">
+<!-- velo-version: 3000.5.0 -->
+<meta name="velo-version" content="5.0">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1731,7 +1731,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 :root[data-density="compact"] .vocab-hero{padding:18px 15px 15px;border-radius:26px}
 :root[data-density="compact"] .qs{margin-bottom:9px}
 /* splash: stronger design — stars, double halo ring, glow, loading bar */
-#splash{gap:16px;animation:splashOut .5s ease 1.7s forwards;
+#splash{gap:16px;animation:splashOut .45s ease 1.15s forwards;
  background:radial-gradient(78% 52% at 50% 40%,var(--splash-glow),transparent 70%),
   radial-gradient(60% 40% at 50% 108%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),var(--bg)}
 #splash .splash-stars{position:absolute;inset:0;pointer-events:none;opacity:.55;
@@ -1767,7 +1767,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
  background:color-mix(in srgb,var(--gold) 20%,transparent)}
 #splash .splash-bar i{display:block;height:100%;width:100%;border-radius:99px;transform-origin:left;
  background:linear-gradient(90deg,var(--gold2),var(--gold));
- animation:splashLoad 1.55s cubic-bezier(.3,.7,.3,1) .15s both}
+ animation:splashLoad 1s cubic-bezier(.3,.7,.3,1) .1s both}
 @keyframes splashLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:430px){#splash .ring{width:148px;height:148px}#splash .ring svg{width:86px;height:72px}
  #splash .word{font-size:50px}}
@@ -2117,6 +2117,150 @@ nav button.on{background:linear-gradient(180deg,
  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 20%,transparent),
   0 10px 22px -14px color-mix(in srgb,var(--gold) 85%,transparent)}
 nav button.on svg.ic{transform:scale(1.14)}
+
+/* ---- Velo 5.0 mega update interface ----
+   A new visual system over every existing palette: editorial hierarchy,
+   illustrated lesson/word scenes, calmer glass, clearer exam surfaces.
+   No backdrop-filter and no new image downloads: scenes are inline SVG,
+   so the stronger interface stays light and works offline. */
+:root{--r-xl:30px;--r-lg:24px;--r-md:18px;--scene-hue:42}
+.wrap{max-width:820px}
+body{font-size:16.5px}
+h1{letter-spacing:-.01em}
+.card,.hero,.tile,.unit-card,.acad-card,.lesson,.vocab,.scen-card,.story-card{
+ content-visibility:auto;contain-intrinsic-size:auto 120px}
+.hero{border-radius:var(--r-xl)}
+.btn{letter-spacing:.01em}
+.btn.ghost{backdrop-filter:none}
+.chip{min-height:44px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:6px;
+ border-radius:20px;background:color-mix(in srgb,var(--surface) 72%,transparent);
+ border:1px solid color-mix(in srgb,var(--gold) 22%,var(--border))}
+.seg button{border-radius:15px;min-height:48px;font-weight:900;color:var(--dim)}
+.seg button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));
+ color:#1a1405;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--gold) 90%,transparent)}
+/* illustrated scenes for every lesson and word */
+.lesson-art{isolation:isolate;background:
+ radial-gradient(90% 90% at 82% 8%,color-mix(in srgb,var(--gold) 42%,transparent),transparent 58%),
+ linear-gradient(155deg,color-mix(in srgb,var(--lvl,var(--gold)) 34%,transparent),
+ color-mix(in srgb,var(--surface2) 78%,transparent) 68%,transparent);
+ border:1px solid color-mix(in srgb,var(--gold) 34%,var(--border));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 28px -20px rgba(0,0,0,.65)}
+.lesson-art .la-scene{position:absolute;inset:0;width:100%;height:100%;color:var(--lvl,var(--gold));opacity:.72}
+.lesson-art .la-ic{position:relative;z-index:1;width:100%;height:100%;display:flex;
+ align-items:center;justify-content:center;color:var(--accent);
+ filter:drop-shadow(0 5px 10px rgba(0,0,0,.28))}
+.lesson-art .la-skill{position:absolute;z-index:2;inset-inline-end:5px;bottom:5px;
+ width:24px;height:24px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+ background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--accent);
+ border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.word-art{position:relative;isolation:isolate;flex:none;width:74px;height:74px;border-radius:22px;
+ overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;
+ background:
+  radial-gradient(85% 85% at 82% 6%,hsla(var(--wh,42),88%,76%,.95),transparent 58%),
+  linear-gradient(150deg,hsl(var(--wh,42),58%,42%),hsl(calc(var(--wh,42) + 42),52%,24%) 72%);
+ border:1px solid hsla(var(--wh,42),80%,78%,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 30px -20px rgba(0,0,0,.7)}
+.word-art .wa-scene{position:absolute;inset:0;width:100%;height:100%;color:#fff;opacity:.5}
+.word-art .wa-ic{position:relative;z-index:1;display:flex;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.word-art.big{width:min(210px,58vw);height:132px;border-radius:30px;margin:4px auto 14px}
+.word-art.small{width:54px;height:54px;border-radius:17px}
+.vocab-hero{overflow:hidden;position:relative}
+.vocab-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background:radial-gradient(70% 52% at 50% 0,color-mix(in srgb,var(--gold) 24%,transparent),transparent 70%)}
+.vocab-hero>*{position:relative}
+.face .word-art.big{width:150px;height:104px;margin-bottom:8px}
+.vocab .word-art{align-self:center}
+/* home learning hub */
+.mega-hub{margin-top:26px}
+.mega-hub-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.mega-hub-head h2{margin:0}
+.mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mega-tile{position:relative;overflow:hidden;text-align:start;border-radius:26px;padding:18px;
+ min-height:142px;border:1px solid color-mix(in srgb,var(--gold) 24%,var(--border));
+ background:linear-gradient(160deg,color-mix(in srgb,#fff 8%,transparent),transparent 48%),
+  linear-gradient(160deg,color-mix(in srgb,var(--surface) 74%,transparent),
+  color-mix(in srgb,var(--surface) 52%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 40px -28px rgba(0,0,0,.65)}
+.mega-tile:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+ inset-inline-end:-48px;top:-58px;background:radial-gradient(circle,
+ color-mix(in srgb,var(--gold) 34%,transparent),transparent 68%)}
+.mega-tile .feat-ic{position:relative;z-index:1;margin-bottom:12px}
+.mega-tile b{position:relative;z-index:1;display:block;font-size:17.5px;line-height:1.45}
+.mega-tile span.small{position:relative;z-index:1;display:block;margin-top:4px;line-height:1.65}
+.mega-tile .mega-num{position:relative;z-index:1;display:block;margin-top:10px;
+ color:var(--accent);font-weight:900}
+@media(max-width:430px){.mega-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .mega-tile{padding:15px;min-height:132px}.mega-tile b{font-size:16px}}
+/* stories + long reading */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story-card{text-align:start;width:100%;border-radius:26px;padding:16px;
+ border:1px solid color-mix(in srgb,var(--gold) 22%,var(--border));
+ background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 76%,transparent),
+  color-mix(in srgb,var(--surface) 54%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 18px 36px -27px rgba(0,0,0,.62)}
+.story-card .lesson-art{width:100%;height:104px;border-radius:20px;margin-bottom:13px}
+.story-card .lesson-art .la-ic svg{width:46px!important;height:46px!important}
+.story-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.story-hero .lesson-art{width:118px;height:118px;border-radius:30px;margin-bottom:14px}
+.story-hero .lesson-art .la-ic svg{width:58px!important;height:58px!important}
+@media(max-width:560px){.story-grid{grid-template-columns:1fr}
+ .story-card .lesson-art{height:92px}}
+.reading-passage{border-radius:24px;padding:20px;margin-top:14px;
+ background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 82%,transparent),
+  color-mix(in srgb,var(--surface) 60%,transparent));
+ border:1px solid color-mix(in srgb,var(--gold) 20%,var(--border))}
+.reading{font-size:18px;line-height:1.95}
+.reading-words{color:var(--dim);font-size:13px;font-weight:800}
+.exam-strip{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.exam-strip span{padding:7px 11px;border-radius:99px;background:var(--accent-soft);
+ color:var(--accent);font-size:12.5px;font-weight:900}
+/* conversation + writing feedback */
+.feedback-list{display:grid;gap:10px;margin-top:12px}
+.feedback-item{border-radius:18px;padding:13px 15px;text-align:start;
+ background:color-mix(in srgb,var(--surface2) 72%,transparent);
+ border:1px solid color-mix(in srgb,var(--gold) 18%,var(--border))}
+.feedback-item .wrong{color:var(--danger);text-decoration:line-through}
+.feedback-item .right{color:var(--teal);font-weight:900}
+.understood{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.understood span{padding:6px 10px;border-radius:99px;background:var(--teal-soft);
+ color:var(--teal);font-size:12.5px;font-weight:900}
+.rubric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.rubric-item{border-radius:18px;padding:13px;background:color-mix(in srgb,var(--surface2) 68%,transparent);
+ border:1px solid var(--border);text-align:start}
+.rubric-item b{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rubric-item .bar{margin-top:9px}
+@media(max-width:430px){.rubric-grid{grid-template-columns:1fr}}
+.sentence-review{display:grid;gap:10px;margin-top:13px}
+.sentence-review .feedback-item p{margin:5px 0 0}
+/* word bank */
+.wordbank{border-radius:28px;padding:20px;margin-top:14px;overflow:hidden;position:relative;
+ background:radial-gradient(80% 100% at 88% 0,color-mix(in srgb,var(--gold) 28%,transparent),transparent 62%),
+  linear-gradient(160deg,color-mix(in srgb,var(--surface) 78%,transparent),
+  color-mix(in srgb,var(--surface) 54%,transparent));
+ border:1px solid color-mix(in srgb,var(--gold) 30%,var(--border))}
+.wordbank-num{font-size:34px;font-weight:950;line-height:1.1;color:var(--accent)}
+/* stronger lesson + academy surfaces */
+.lesson-head-art{gap:18px}
+.lesson-title{font-size:30px;line-height:1.35}
+.unit-card{border-radius:28px;padding:20px}
+.unit-lesson-btn{min-height:54px;border-radius:16px}
+.acad-card{border-radius:28px;padding:20px}
+.scen-card{border-radius:26px;padding:18px}
+.bub{border-radius:22px;padding:15px 17px;box-shadow:0 14px 30px -24px rgba(0,0,0,.6)}
+.opt{border-radius:19px;padding:16px 18px}
+.opt.sel{border-color:var(--gold);background:var(--accent-soft)}
+.txt,textarea.txt{border-radius:18px}
+@media(min-width:800px){nav{inset-inline:auto;left:50%;right:auto;transform:translateX(-50%);width:min(820px,calc(100% - 24px))}body.focus-mode nav{transform:translate(-50%,120%)}}
+@media(min-width:900px){
+ .wrap{padding-inline:24px}
+ .mega-grid{grid-template-columns:repeat(4,1fr)}
+ .story-grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){
+ .mega-tile,.story-card,.word-art,.lesson-art{transition:none;animation:none}}
+@media print{nav,.qs,.btn,.speak{display:none!important}body{padding:0;background:#fff;color:#111}
+ .card,.hero,.reading-passage{box-shadow:none;border:1px solid #ccc;background:#fff}}
+
 </style>
 </head>
 <body>
@@ -2128,7 +2272,7 @@ nav button.on svg.ic{transform:scale(1.14)}
 <div class="splash-tag" dir="ltr">ENGLISH&nbsp;&nbsp;·&nbsp;&nbsp;DEUTSCH</div>
 <div class="splash-bar"><i></i></div>
 </div>
-<script>(function(){var s=document.getElementById("splash");if(!s)return;function done(){if(s.parentNode)s.parentNode.removeChild(s)}s.addEventListener("pointerdown",function(){s.classList.add("gone");setTimeout(done,320)});setTimeout(done,2300)})();</script>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;function done(){if(s.parentNode)s.parentNode.removeChild(s)}s.addEventListener("pointerdown",function(){s.classList.add("gone");setTimeout(done,320)});setTimeout(done,1650)})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
@@ -2209,6 +2353,60 @@ function rich(s){return esc(s).replace(/&#39;/g,"'").replace(/[A-Za-zÄÖÜäö�
 function icon(n,sz){return '<svg class="ic"'+(sz?' style="width:'+sz+'px;height:'+sz+'px"':"")+' aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
 var LESSON_ICONS={"a1-hello-be": "user", "a1-daily-routine": "clock", "a1-home-there-is": "home", "a1-can-likes": "heart", "a1-questions": "help", "a1-family-possessives": "users", "a1-food-shopping": "cart", "a1-present-continuous": "zap", "a2-present-perfect": "plane", "a2-comparatives": "chart", "a2-future-plans": "calendar", "a2-modals": "shield", "a2-past-simple": "history", "a2-quantifiers": "scale", "a2-directions": "compass", "a2-first-conditional": "cloudrain", "b1-past-continuous": "feather", "b1-conditionals": "moonstar", "b1-passive": "building", "b1-relative-clauses": "tag", "b1-perfect-continuous": "timer", "b1-modals-deduction": "search", "b1-indirect-questions": "msg", "b1-articles": "type", "b2-reported-speech": "quote", "b2-gerund-infinitive": "repeat", "b2-phrasal-verbs": "shuffle", "b2-linking-opinions": "link", "b2-past-perfect": "history", "b2-future-forms": "target", "b2-wish-regrets": "star", "b2-determiners": "layers", "c1-inversion-emphasis": "sparkles", "c1-mixed-conditionals": "shuffle", "c1-causative-passive": "briefcase", "c1-hedging-academic": "grad", "c1-participle-clauses": "feather", "c1-modals-past": "search", "c1-noun-clauses": "target", "c1-discourse": "link", "c2-subjunctive-formal": "award", "c2-cleft-ellipsis": "scissors", "c2-idioms-collocations": "sparkles", "c2-register-nuance": "scale", "c2-advanced-conditionals": "history", "c2-fixed-expressions": "quote", "c2-precise-verbs": "pen", "c2-tone-understatement": "vol"};
 function lvlCls(code){return "lvl-"+String(code||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+
+/* ---- illustrated word scenes: every word gets a visual, generated
+   inline from its meaning so 5,000 items need no image downloads ---- */
+function artHash(s){var h=0;s=String(s||"");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function wordArtIcon(word,ar,pos){
+ var t=(String(word||"")+" "+String(ar||"")+" "+String(pos||"")).toLowerCase();
+ var rules=[
+  [/family|mother|father|sister|brother|child|husband|wife|familie|mutter|vater|schwester|bruder|kind|عائل|أم|أب|أخت|أخ|طفل|زوج/,"users"],
+  [/food|eat|drink|coffee|tea|bread|cheese|restaurant|hungry|essen|trinken|kaffee|tee|brot|أكل|طعام|قهوة|شاي|خبز|مطعم|جوع/,"cart"],
+  [/travel|journey|train|bus|plane|airport|hotel|ticket|reise|zug|flug|bahnhof|سفر|رحلة|قطار|طائرة|مطار|فندق|تذكرة/,"plane"],
+  [/home|house|flat|room|kitchen|garden|door|window|wohnung|haus|zimmer|küche|بيت|شقة|غرفة|مطبخ|حديقة|باب|نافذة/,"home"],
+  [/health|doctor|hospital|pain|ill|sick|body|gesund|arzt|krankenhaus|schmerz|صحة|طبيب|مستشفى|ألم|مريض|جسم/,"heart"],
+  [/work|job|office|company|manager|business|arbeit|beruf|büro|firma|شغل|عمل|وظيفة|مكتب|شركة|مدير/,"briefcase"],
+  [/school|student|teacher|study|learn|book|exam|university|schule|lernen|buch|prüfung|مدرسة|طالب|معلم|يدرس|يتعلم|كتاب|امتحان|جامعة/,"grad"],
+  [/time|day|week|month|year|hour|morning|evening|night|zeit|tag|woche|jahr|stunde|morgen|abend|وقت|يوم|أسبوع|شهر|سنة|ساعة|صباح|مساء|ليل/,"clock"],
+  [/money|price|cheap|expensive|buy|sell|pay|shop|market|geld|preis|kaufen|verkaufen|مال|سعر|رخيص|غالي|يشتري|يبيع|يدفع|محل|سوق/,"cart"],
+  [/nature|sea|river|mountain|tree|rain|sun|weather|animal|natur|meer|fluss|berg|baum|regen|sonne|wetter|طبيعة|بحر|نهر|جبل|شجرة|مطر|شمس|طقس|حيوان/,"globe"],
+  [/computer|phone|internet|technology|media|message|photo|video|handy|technik|كمبيوتر|هاتف|إنترنت|تقنية|إعلام|رسالة|صورة|فيديو/,"zap"],
+  [/happy|sad|angry|afraid|love|feel|nervous|confident|glücklich|traurig|angst|liebe|سعيد|حزين|غاضب|خائف|يحب|يشعر|متوتر|واثق/,"heart"],
+  [/city|street|road|place|direction|left|right|stadt|straße|weg|platz|مدينة|شارع|طريق|مكان|اتجاه|يسار|يمين/,"compass"],
+  [/speak|talk|say|tell|ask|question|answer|sprechen|sagen|fragen|antwort|يتكلم|يقول|يسأل|سؤال|جواب|محادثة/,"msg"],
+  [/write|read|letter|story|text|schreiben|lesen|brief|geschichte|يكتب|يقرأ|رسالة|قصة|نص/,"pen"],
+  [/music|song|film|movie|art|musik|lied|film|kunst|موسيقى|أغنية|فيلم|فن/,"sparkles"],
+  [/sport|run|swim|football|game|play|sport|laufen|schwimmen|fußball|spielen|رياضة|يركض|يسبح|كرة|لعبة|يلعب/,"zap"],
+  [/law|rule|government|society|public|gesetz|regierung|gesellschaft|قانون|قاعدة|حكومة|مجتمع|عام/,"shield"],
+  [/idea|think|reason|result|problem|solution|change|idee|denken|grund|ergebnis|problem|lösung|فكرة|يفكر|سبب|نتيجة|مشكلة|حل|تغيير/,"hint"],
+  [/big|small|good|bad|new|old|important|groß|klein|gut|schlecht|neu|alt|wichtig|كبير|صغير|جيد|سيئ|جديد|قديم|مهم/,"scale"]];
+ for(var i=0;i<rules.length;i++)if(rules[i][0].test(t))return rules[i][1];
+ if(/verb|فعل/.test(t))return "zap";
+ if(/adjective|صفة/.test(t))return "sparkles";
+ if(/adverb|ظرف/.test(t))return "clock";
+ if(/phrase|idiom|تعبير|عبارة/.test(t))return "quote";
+ var pool=["book","feather","target","globe","sparkles","quote","layers","compass"];
+ return pool[artHash(word)%pool.length]}
+function sceneSvg(seed,cls){
+ var h=artHash(seed),v=h%4,stars="";
+ for(var i=0;i<7;i++){var x=6+((h>>(i*3))%88),y=7+((h>>(i*2+1))%34),r=1+((h>>i)%3);
+  stars+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor" opacity="'+(0.28+(i%3)*0.14)+'"/>'}
+ var land=v===0?'<path d="M0 78 Q24 58 48 74 T100 70 V100 H0Z" fill="currentColor" opacity=".18"/><path d="M0 88 Q28 72 54 84 T100 82 V100 H0Z" fill="currentColor" opacity=".22"/>'
+  :v===1?'<path d="M0 84 L24 58 L42 76 L62 50 L84 74 L100 62 V100 H0Z" fill="currentColor" opacity=".18"/>'
+  :v===2?'<circle cx="82" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><circle cx="82" cy="24" r="6" fill="currentColor" opacity=".28"/><path d="M0 86 Q30 70 58 82 T100 80 V100 H0Z" fill="currentColor" opacity=".2"/>'
+  :'<path d="M-4 72 Q24 58 50 70 T104 66" fill="none" stroke="currentColor" stroke-width="3" opacity=".34"/><path d="M-4 86 Q24 72 50 84 T104 80" fill="none" stroke="currentColor" stroke-width="3" opacity=".24"/>';
+ return '<svg class="'+(cls||"wa-scene")+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+  +stars+land+'</svg>'}
+function wordArt(item,big,small){
+ var word=typeof item==="string"?item:(item.word||item.expr||"");
+ var ar=typeof item==="string"?"":(item.ar||"");
+ var pos=typeof item==="string"?"":(item.pos||"");
+ var hue=artHash(word+"|"+ar)%360;
+ return '<span class="word-art'+(big?" big":"")+(small?" small":"")+'" style="--wh:'+hue
+  +'" role="img" aria-label="صورة توضيحية لكلمة '+esc(word)+'">'
+  +sceneSvg(word+"|"+ar)
+  +'<span class="wa-ic">'+icon(wordArtIcon(word,ar,pos),big?54:small?27:36)+'</span></span>'}
+
 function lessonArtIcon(l){
  if(LESSON_ICONS[l.id])return LESSON_ICONS[l.id];
  var t=(l.themeAr||"")+" "+(l.titleAr||"");
@@ -2224,15 +2422,14 @@ function lessonArtIcon(l){
  var pool=["book","sparkles","feather","quote","target","globe"],h=0,id=String(l.id||"");
  for(var j=0;j<id.length;j++)h+=id.charCodeAt(j);
  return pool[h%pool.length]}
+var SKILL_ICON={vocab:"book",grammar:"type",reading:"bookopen",listening:"vol",speaking:"mic",writing:"pen",practical:"globe",assessment:"target"};
 function lessonArt(l,big,extra){
- var h=0,id=String(l.id||"");for(var j=0;j<id.length;j++)h+=id.charCodeAt(j);
- var v=h%3,bg;
- if(v===0)bg='<circle cx="52" cy="10" r="14" fill="currentColor" opacity=".16"/><circle cx="52" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="10" cy="54" r="3" fill="currentColor" opacity=".5"/><circle cx="20" cy="58" r="2" fill="currentColor" opacity=".4"/>';
- else if(v===1)bg='<path d="M-4 50 Q16 38 32 48 T68 46" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".5"/><path d="M-4 58 Q16 47 32 56 T68 54" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".32"/><circle cx="54" cy="12" r="3" fill="currentColor" opacity=".5"/>';
- else bg='<circle cx="12" cy="12" r="2.4" fill="currentColor" opacity=".55"/><circle cx="22" cy="9" r="1.8" fill="currentColor" opacity=".4"/><circle cx="9" cy="23" r="1.8" fill="currentColor" opacity=".4"/><path d="M40 64 L64 40" stroke="currentColor" stroke-width="1.8" opacity=".4"/><path d="M50 64 L64 50" stroke="currentColor" stroke-width="1.8" opacity=".28"/>';
- return '<span class="lesson-art '+lvlCls(l.level)+(big?" big":"")+(extra?" "+extra:"")+'" aria-hidden="true">'
-  +'<svg class="la-bg" viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true">'+bg+'</svg>'
-  +'<span class="la-ic">'+icon(lessonArtIcon(l),big?34:27)+"</span></span>"}
+ return '<span class="lesson-art '+lvlCls(l.level)+(big?" big":"")+(extra?" "+extra:"")
+  +'" role="img" aria-label="صورة درس '+esc(l.titleAr||l.themeAr||"")+'">'
+  +sceneSvg((l.coreId||l.id)+"|"+(l.skill||"")+"|"+(l.themeAr||""),"la-scene")
+  +'<span class="la-ic">'+icon(LESSON_ICONS[l.coreId||l.id]||lessonArtIcon(l),big?40:27)+'</span>'
+  +(l.skill?'<span class="la-skill">'+icon(SKILL_ICON[l.skill]||"book",13)+'</span>':"")
+  +'</span>'}
 function levelStripHtml(cur){
  var codes=["A1","A2","B1","B2","C1","C2"],ci=codes.indexOf(cur);if(ci<0)ci=0;
  return '<div class="lvl-strip" role="img" aria-label="مستواك الحالي '+cur+' من A1 إلى C2">'
@@ -2570,7 +2767,7 @@ function lessonDone(id){var r=S.lessons[id];return !!(r&&r.completed)}
 function completedCount(){return LESSONS.filter(function(l){return lessonDone(l.id)}).length}
 function totalStars(){return LESSONS.reduce(function(s,l){return s+((S.lessons[l.id]||{}).stars||0)},0)}
 function placementFloorIdx(){var rec=S.placement&&S.placement[typeof LANG==="function"?LANG():"en"];
- if(rec&&rec.v>=2&&rec.v<=5&&!rec.skipped&&/^[A-C][12]$/.test(rec.level||""))
+ if(rec&&rec.v>=2&&rec.v<=6&&!rec.skipped&&/^[A-C][12]$/.test(rec.level||""))
   for(var i=0;i<LEVELS.length;i++)if(LEVELS[i][0]===rec.level)return i;
  return -1}
 function nextLesson(){var f=placementFloorIdx(),i;
@@ -2585,6 +2782,12 @@ function currentLevelIdx(){if(_curIdxCache!==null)return _curIdxCache;
  var n=nextLesson(),idx=n?levelIdx(n.level):LEVELS.length-1;
  var f=placementFloorIdx();if(f>idx)idx=f;
  var p=levelPassIdx();if(p>=0&&p+1>idx)idx=Math.min(LEVELS.length-1,p+1);
+ /* a level whose core grammar lessons are all complete counts as passed
+    for unlocking, even if newer skill lessons in it are still open */
+ for(var li2=0;li2<LEVELS.length-1;li2++){
+  var coreLs=LESSONS.filter(function(l){return l.level===LEVELS[li2][0]&&(!l.skill||l.skill==="grammar")});
+  if(coreLs.length&&coreLs.every(function(l){return lessonDone(l.id)}))
+   idx=Math.max(idx,li2+1)}
  _curIdxCache=idx;return idx}
 function currentLevel(){return LEVELS[currentLevelIdx()][0]}
 function dueCards(){var t=todayStr();return CARDS.filter(function(c){var s=S.cards[c.id];return s&&s.due<=t&&!levelLocked(c.level)})}
@@ -2917,7 +3120,126 @@ var DE_CORRECTIONS=[
 [/\bentscheidung machen\b/i,function(s){return s.replace(/entscheidung machen/i,"Entscheidung treffen")},"التركيب الثابت: eine Entscheidung treffen."],
 [/\bals ob (er|sie) alles weiß\b/i,function(s){return s.replace(/weiß/i,"wüsste")},"بعد als ob منستعمل Konjunktiv II: als ob er alles wüsste."],
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
-function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(said);var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS;for(var i=0;i<list.length;i++){var c=list[i];if(subj&&c[0].source.indexOf("(go|come")>=0)continue;if(c[0].test(said))return{fixed:c[1](said),noteAr:c[2]}}return null}
+
+/* ---- mega conversation/writing brain: many more learner-error patterns,
+   all of them corrected in one pass instead of only the first ---- */
+var EXTRA_CORRECTIONS=[
+ [/\b(he|she|it) have\b/i,function(s){return s.replace(/\bhave\b/i,"has")},"مع he/she/it منستعمل has مو have."],
+ [/\bthey was\b/i,function(s){return s.replace(/they was/i,"they were")},"مع they الماضي were مو was."],
+ [/\bwe was\b/i,function(s){return s.replace(/we was/i,"we were")},"مع we الماضي were مو was."],
+ [/\byou was\b/i,function(s){return s.replace(/you was/i,"you were")},"مع you الماضي were مو was."],
+ [/\bi has\b/i,function(s){return s.replace(/i has/i,"I have")},"مع I منستعمل have مو has."],
+ [/\bdid you (went|came|saw|took|ate|spoke|wrote|gave|bought|thought|knew)\b/i,function(s){var m={went:"go",came:"come",saw:"see",took:"take",ate:"eat",spoke:"speak",wrote:"write",gave:"give",bought:"buy",thought:"think",knew:"know"};return s.replace(/did you (\w+)/i,function(a,w){return "did you "+(m[w.toLowerCase()]||w)})},"بعد did الفعل بيرجع لأصله: Did you go?"],
+ [/\bdoes (he|she|it) (goes|comes|likes|wants|needs|works|lives|speaks|studies)\b/i,function(s){return s.replace(/\b(goes|comes|likes|wants|needs|works|lives|speaks|studies)\b/i,function(w){var m={goes:"go",comes:"come",likes:"like",wants:"want",needs:"need",works:"work",lives:"live",speaks:"speak",studies:"study"};return m[w.toLowerCase()]||w})},"بعد does الفعل بلا s: Does she go?"],
+ [/\bmore good\b/i,function(s){return s.replace(/more good/i,"better")},"مقارنة good هي better، مو more good."],
+ [/\bmost easiest\b/i,function(s){return s.replace(/most easiest/i,"easiest")},"easiest لحالها بتكفي، ما منزيد most."],
+ [/\ba (apple|orange|egg|hour|umbrella|idea|office|engineer|artist|actor)\b/i,function(s){return s.replace(/\ba (\w+)/i,"an $1")},"قبل صوت متحرك منستعمل an مو a."],
+ [/\ban university\b/i,function(s){return s.replace(/an university/i,"a university")},"university بتبدأ بصوت y، فمنقول a university."],
+ [/\b(informations|advices|furnitures|equipments|childrens|peoples|mans|womans)\b/i,function(s){return s.replace(/informations/i,"information").replace(/advices/i,"advice").replace(/furnitures/i,"furniture").replace(/equipments/i,"equipment").replace(/childrens/i,"children").replace(/peoples/i,"people").replace(/mans/i,"men").replace(/womans/i,"women")},"هالكلمة جمعها شاذ أو ما إلها جمع بـs."],
+ [/\bbored of\b/i,function(s){return s.replace(/bored of/i,"bored with")},"التركيب الثابت bored with."],
+ [/\bangry on\b/i,function(s){return s.replace(/angry on/i,"angry with")},"منقول angry with someone."],
+ [/\barrive to\b/i,function(s){return s.replace(/arrive to/i,"arrive at")},"arrive at لمكان صغير، وarrive in لمدينة أو بلد."],
+ [/\breturn back\b/i,function(s){return s.replace(/return back/i,"return")},"return لحالها بتعني يرجع، back زايدة."],
+ [/\brepeat again\b/i,function(s){return s.replace(/repeat again/i,"repeat")},"repeat لحالها بتعني يعيد، again زايدة."],
+ [/\bin the night\b/i,function(s){return s.replace(/in the night/i,"at night")},"التركيب الثابت at night."],
+ [/\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i,function(s){return s.replace(/\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i,"on $1")},"مع أيام الأسبوع منستعمل on."],
+ [/\bat the morning\b/i,function(s){return s.replace(/at the morning/i,"in the morning")},"التركيب الثابت in the morning."],
+ [/\bsince (two|three|four|five|\d+) years ago\b/i,function(s){return s.replace(/since/i,"for").replace(/\s+ago\b/i,"")},"مع مدة منستعمل for بلا ago: for two years."],
+ [/\bmake a photo\b/i,function(s){return s.replace(/make a photo/i,"take a photo")},"التركيب الطبيعي take a photo."],
+ [/\bdo a mistake\b/i,function(s){return s.replace(/do a mistake/i,"make a mistake")},"التركيب الطبيعي make a mistake."],
+ [/\bsay me\b/i,function(s){return s.replace(/say me/i,"tell me")},"مع الشخص منستعمل tell me، وsay للكلام نفسه."],
+ [/\btell to me\b/i,function(s){return s.replace(/tell to me/i,"tell me")},"tell بياخد الشخص مباشرة: tell me."],
+ [/\blisten me\b/i,function(s){return s.replace(/listen me/i,"listen to me")},"listen بيحتاج to قبل الشخص."],
+ [/\bwait me\b/i,function(s){return s.replace(/wait me/i,"wait for me")},"wait بيحتاج for قبل الشخص."],
+ [/\bi am (understand|know|like|want|need|live|work|study|speak)\b/i,function(s){return s.replace(/i am (\w+)/i,"I $1")},"هاد فعل عادي، ما بيحتاج am قبله."],
+ [/\b(she|he) is (teacher|doctor|student|engineer|driver|nurse)\b/i,function(s){return s.replace(/\b(she|he) is (\w+)/i,"$1 is a $2")},"قبل المهنة منزيد a."],
+ [/\bhow many money\b/i,function(s){return s.replace(/how many money/i,"how much money")},"money ما بتنعدّ، فمنقول how much."],
+ [/\bmuch people\b/i,function(s){return s.replace(/much people/i,"many people")},"people بتنعدّ، فمنقول many people."],
+ [/\bless people\b/i,function(s){return s.replace(/less people/i,"fewer people")},"مع شي بينعدّ منستعمل fewer."],
+ [/\bamount of people\b/i,function(s){return s.replace(/amount of people/i,"number of people")},"مع people منقول number of people."],
+ [/\balthough\b[^.!?]*\bbut\b/i,function(s){return s.replace(/\bbut\b/i,"")},"although وbut ما بيجوا سوا بنفس الجملة."],
+ [/\bbecause\b[^.!?]*\bso\b/i,function(s){return s.replace(/\bso\b/i,"")},"because وso ما بيجوا سوا بنفس الجملة."],
+ [/\bi don't know nothing\b/i,function(s){return s.replace(/don't know nothing/i,"don't know anything")},"ما منجمع نفيين: don't know anything."],
+ [/\bwant that you\b/i,function(s){return s.replace(/want that you/i,"want you to")},"التركيب الصح want you to + فعل."],
+ [/\bsuggest me\b/i,function(s){return s.replace(/suggest me/i,"suggest to me")},"suggest something to someone."],
+ [/\bdepend of\b/i,function(s){return s.replace(/depend of/i,"depend on")},"depend on مو depend of."],
+ [/\bmarried with\b/i,function(s){return s.replace(/married with/i,"married to")},"married to مو married with."],
+ [/\bdiscuss about\b/i,function(s){return s.replace(/discuss about/i,"discuss")},"discuss ما بيحتاج about بعدها."],
+ [/\bexplain me\b/i,function(s){return s.replace(/explain me/i,"explain it to me")},"explain something to someone."],
+ [/\bgood in (english|maths|math|science|german)\b/i,function(s){return s.replace(/good in/i,"good at")},"good at مو good in."],
+ [/\bafraid from\b/i,function(s){return s.replace(/afraid from/i,"afraid of")},"afraid of مو afraid from."],
+ [/\binterested (about|for)\b/i,function(s){return s.replace(/interested (about|for)/i,"interested in")},"interested in مو interested about/for."],
+ [/\bproud from\b/i,function(s){return s.replace(/proud from/i,"proud of")},"proud of مو proud from."],
+ [/\bresponsible of\b/i,function(s){return s.replace(/responsible of/i,"responsible for")},"responsible for مو responsible of."],
+ [/\bdifferent with\b/i,function(s){return s.replace(/different with/i,"different from")},"different from هو التركيب الشائع."],
+ [/\bthe reason why is because\b/i,function(s){return s.replace(/the reason why is because/i,"the reason is that")},"the reason is that أخف وأصح."]];
+var EXTRA_DE_CORRECTIONS=[
+ [/\bdu ist\b/i,function(s){return s.replace(/du ist/i,"du bist")},"مع du دايماً bist."],
+ [/\ber bin\b/i,function(s){return s.replace(/er bin/i,"er ist")},"مع er دايماً ist."],
+ [/\bwir ist\b/i,function(s){return s.replace(/wir ist/i,"wir sind")},"مع wir دايماً sind."],
+ [/\bich habe (gegangen|gekommen|gereist|gefahren|gelaufen)\b/i,function(s){return s.replace(/ich habe/i,"ich bin")},"أفعال الحركة بالماضي بتاخد bin: ich bin gegangen."],
+ [/\bich bin (gegessen|getrunken|gelesen|geschrieben|gearbeitet)\b/i,function(s){return s.replace(/ich bin/i,"ich habe")},"هالفعل بالماضي بياخد habe: ich habe gegessen."],
+ [/\bmit der mann\b/i,function(s){return s.replace(/mit der Mann/i,"mit dem Mann")},"بعد mit بيجي Dativ: mit dem Mann."],
+ [/\bich sehe der mann\b/i,function(s){return s.replace(/ich sehe der Mann/i,"ich sehe den Mann")},"المفعول المذكر بياخد den: Ich sehe den Mann."],
+ [/\bich habe ein schwester\b/i,function(s){return s.replace(/ein Schwester/i,"eine Schwester")},"Schwester مؤنثة: eine Schwester."],
+ [/\bdas ist ein guter idee\b/i,function(s){return s.replace(/ein guter Idee/i,"eine gute Idee")},"Idee مؤنثة: eine gute Idee."],
+ [/\bseit (zwei|drei|vier|fünf|\d+) jahre\b/i,function(s){return s.replace(/Jahre/i,"Jahren")},"بعد seit بيجي Dativ: seit zwei Jahren."],
+ [/\bvor (zwei|drei|vier|fünf|\d+) jahre\b/i,function(s){return s.replace(/Jahre/i,"Jahren")},"بعد vor بيجي Dativ: vor zwei Jahren."],
+ [/\bin dem (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/i,function(s){return s.replace(/in dem (\w+)/i,"am $1")},"مع أيام الأسبوع منقول am Montag."],
+ [/\bich warte für dich\b/i,function(s){return s.replace(/warte für/i,"warte auf")},"warten بياخد auf: Ich warte auf dich."],
+ [/\bstolz von\b/i,function(s){return s.replace(/stolz von/i,"stolz auf")},"stolz auf مو stolz von."],
+ [/\bangst von\b/i,function(s){return s.replace(/Angst von/i,"Angst vor")},"Angst vor مو Angst von."],
+ [/\binteressiert in\b/i,function(s){return s.replace(/interessiert in/i,"interessiert an")},"interessiert an مو interessiert in."],
+ [/\bwenn ich habe zeit\b/i,function(s){return s.replace(/wenn ich habe Zeit/i,"wenn ich Zeit habe")},"بعد wenn الفعل المصرف بالأخير."],
+ [/\bdass ich habe zeit\b/i,function(s){return s.replace(/dass ich habe Zeit/i,"dass ich Zeit habe")},"بعد dass الفعل المصرف بالأخير."],
+ [/\bobwohl (er|sie) ist müde\b/i,function(s){return s.replace(/obwohl (er|sie) ist müde/i,"obwohl $1 müde ist")},"بعد obwohl الفعل المصرف بالأخير."],
+ [/\b(heute|morgen|gestern|deshalb|trotzdem|außerdem|zuerst|dann) ich (gehe|komme|arbeite|lerne|spiele|fahre|bleibe)\b/i,function(s){return s.replace(/\b(heute|morgen|gestern|deshalb|trotzdem|außerdem|zuerst|dann) ich (\w+)/i,function(a,adv,v){return adv.charAt(0).toUpperCase()+adv.slice(1)+" "+v+" ich"})},"إذا بلّشت الجملة بظرف، الفعل بيجي تاني: Heute gehe ich."],
+ [/\bich freue mich für die (reise|prüfung|party|ferien)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."],
+ [/\bich komme von (syrien|ägypten|jordanien|libanon|irak|deutschland)\b/i,function(s){return s.replace(/von/i,"aus")},"للبلد منقول aus مو von."],
+ [/\bentscheidung machen\b/i,function(s){return s.replace(/entscheidung machen/i,"Entscheidung treffen")},"التركيب الثابت: eine Entscheidung treffen."],
+ [/\bmehr (größer|kleiner|besser|schneller)\b/i,function(s){return s.replace(/mehr (\w+)/i,"$1")},"المقارنة بـer ما بتحتاج mehr."],
+ [/\bich möchte ein (kaffee|tee|kuchen|salat)\b/i,function(s){return s.replace(/ein (\w+)/i,"einen $1")},"هالاسم مذكر وبعد möchte بياخد einen."],
+ [/\b(weil|dass|wenn|obwohl) (ich|du|er|sie|es|wir|ihr) (habe|hast|hat|haben|bin|bist|ist|sind|gehe|gehst|geht|komme|kommst|kommt|arbeite|arbeitet|lerne|lernt|spiele|spielt|fahre|fährt|bleibe|bleibt|möchte|will|kann|muss) ([A-ZÄÖÜ][a-zäöüß]+)\b/,function(s){return s.replace(/\b(weil|dass|wenn|obwohl) (ich|du|er|sie|es|wir|ihr) (\w+) ([A-ZÄÖÜ][a-zäöüß]+)\b/,"$1 $2 $4 $3")},"بعد weil وdass وwenn وobwohl الفعل المصرف بيروح لآخر الجملة الفرعية."],
+ [/\b(weil|dass|wenn|obwohl) (ich|du|er|sie|es|wir|ihr) (gehe|gehst|geht|komme|kommst|kommt|arbeite|arbeitet|lerne|lernt|spiele|spielt|fahre|fährt|bleibe|bleibt) (heute|morgen|gestern|jetzt|später|bald|gern|oft|immer)\b/i,function(s){return s.replace(/\b(weil|dass|wenn|obwohl) (ich|du|er|sie|es|wir|ihr) (\w+) (heute|morgen|gestern|jetzt|später|bald|gern|oft|immer)\b/i,"$1 $2 $4 $3")},"بعد weil وdass وwenn وobwohl الفعل المصرف بالأخير، مو بالمكان التاني."]];
+EXTRA_CORRECTIONS.forEach(function(c){CORRECTIONS.push(c)});
+EXTRA_DE_CORRECTIONS.forEach(function(c){DE_CORRECTIONS.push(c)});
+function findCorrections(said){
+ var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS,out=[],seen={},cur=String(said||"");
+ var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(cur);
+ for(var i=0;i<list.length&&out.length<6;i++){
+  var c=list[i];
+  if(subj&&c[0].source.indexOf("(go|come")>=0)continue;
+  if(!c[0].test(cur))continue;
+  var fixed=c[1](cur);
+  if(!fixed||fixed===cur||seen[c[2]])continue;
+  seen[c[2]]=1;out.push({fixed:fixed,noteAr:c[2]});cur=fixed}
+ return out}
+function upgradedSentence(said,corrections){
+ var base=corrections&&corrections.length?corrections[corrections.length-1].fixed:String(said||"").trim();
+ var words=normWords(base);
+ if(words.length<4)return "";
+ var hasConn=LANG()==="de"
+  ?/\b(weil|aber|und|denn|deshalb|trotzdem|außerdem|obwohl)\b/i.test(base)
+  :/\b(because|but|and|however|although|so|therefore|for example)\b/i.test(base);
+ if(hasConn)return "";
+ return LANG()==="de"
+  ?"نسخة أقوى: زيد سبب بـweil، متل: "+base.replace(/[.!?]+$/,"")+", weil …"
+  :"نسخة أقوى: زيد سبب بـbecause، متل: "+base.replace(/[.!?]+$/,"")+" because …"}
+function understoodChips(a){
+ var chips=[];
+ if(a.name)chips.push("الاسم: "+a.name);
+ if(a.country)chips.push("البلد: "+a.country);
+ if(a.job)chips.push("الشغل: "+a.job);
+ if(a.hobby)chips.push("الهواية: "+a.hobby);
+ if(a.goal)chips.push("الهدف: "+a.goal);
+ if(a.emotion)chips.push("الشعور: "+a.emotion);
+ if(a.timeRef)chips.push("الوقت: "+a.timeRef);
+ if(a.reason)chips.push("في سبب بجملتك");
+ if(a.opinion)chips.push("عبّرت عن رأي");
+ if(a.question)chips.push("سألت سؤال");
+ return chips}
+
+function findCorrection(said){var all=findCorrections(said);return all.length?all[0]:null}
 /* ---------- UI state + router ---------- */
 var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:null,lab:null,lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:"",settingsOpen:{},backTo:null};
 
@@ -2930,7 +3252,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    version as older than a short one. Bump APP_VERSION + the marker together
    on every release; never show APP_VERSION in the UI. */
 var DISPLAY_VERSION="1.000";
-var APP_VERSION="4.9";
+var APP_VERSION="5.0";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -2980,6 +3302,7 @@ function goBackOne(){
  else if(UI.conv){UI.conv=null}
  else if(UI.errTrain){UI.errTrain=null}
  else if(UI.mistQuiz){UI.mistQuiz=null}
+ else if(UI.storyId){UI.storyId=null;UI.storyState=null}
  else if(UI.writeId){UI.writeId=null;UI.writeFeedback=""}
  else if(UI.cards){UI.cards=null}
  else if(UI.tab==="daily"||UI.tab==="placement"){UI.tab="home"}
@@ -2995,6 +3318,7 @@ function subScreenKey(){
  if(UI.conv)return "conv";
  if(UI.errTrain)return "errtrain";
  if(UI.mistQuiz)return "mistquiz";
+ if(UI.storyId)return "story:"+UI.storyId;
  if(UI.writeId)return "write:"+UI.writeId;
  if(UI.cards)return "cards-session";
  if(UI.tab==="daily")return "daily";
@@ -3015,7 +3339,7 @@ var lastRenderHtml=null;
 var lastScreenKey=null;
 var lastAnimKey=null;
 function render(keepScroll){var sy=keepScroll?window.scrollY:0;
- var screenKey=[UI.tab,UI.lessonId||"",UI.quiz?1:0,UI.conv?1:0,UI.cards?1:0,UI.assess?1:0,UI.pron?1:0,UI.lab?1:0,UI.errTrain?1:0,UI.academyLevel||"",UI.libMode||"",UI.voiceMode||"",UI.cardsMode||""].join("|");
+ var screenKey=[UI.tab,UI.lessonId||"",UI.quiz?1:0,UI.conv?1:0,UI.cards?1:0,UI.assess?1:0,UI.pron?1:0,UI.lab?1:0,UI.errTrain?1:0,UI.academyLevel||"",UI.libMode||"",UI.voiceMode||"",UI.cardsMode||"",UI.storyId||""].join("|");
  if(screenKey!==lastScreenKey)UI.quickSearch="";
  var subKey=subScreenKey();
  if(subKey!==lastSubKey){if(subKey&&!fromPop){try{history.pushState({velo:subKey},"")}catch(e){}}lastSubKey=subKey}
@@ -3161,6 +3485,7 @@ function viewHome(){
   +'<span class="dash-task-sub">'+esc(x.sub)+'</span></span>'
   +(x.done?"":'<span class="dash-chev">'+icon("chev",18)+'</span>')
   +'</button>'}).join("")+'</div>';
+ h+=megaHubHtml();
  h+=daySummaryHtml(tasks,doneN);
  /* daily AI suggestion, from the weakest skill */
  h+='<section class="dash-ai"><div class="dash-ai-title">'+icon("sparkles",20)+'<span>مساعد التعلم الذكي</span></div>'
@@ -3221,7 +3546,8 @@ function quickResultsHtml(){
   {t:"درس اليوم السريع",sub:"7 خطوات قصيرة بخمس دقائق",ic:"zap",act:"daily-start",v:"",k:"درس اليوم سريع يومي"},
   {t:"مراجعة اليوم الذكية",sub:"الكلمات اللي قربت تنساها",ic:"repeat",act:"review-start",v:"",k:"مراجعة ذكية اليوم"},
   {t:"اختبار تحديد المستوى",sub:"بأسلوب IELTS: استماع وقراءة وقواعد",ic:"target",act:"placement-start",v:"",k:"اختبار تحديد مستوى ايلتس ielts"},
-  {t:"مواقف من الحياة",sub:"مطعم، مطار، مقابلة عمل وفندق",ic:"globe",act:"tab",v:"scenarios",k:"مواقف حياة محادثة مطعم مطار فندق سفر restaurant airport hotel"}];
+  {t:"مواقف من الحياة",sub:"مطعم، مطار، مقابلة عمل وفندق",ic:"globe",act:"tab",v:"scenarios",k:"مواقف حياة محادثة مطعم مطار فندق سفر restaurant airport hotel"},
+  {t:"قصص وقراءة طويلة",sub:"نصوص امتحانات مع أسئلة فهم واستنتاج",ic:"bookopen",act:"go-lib",v:"stories",k:"قصص قصة قراءة طويلة نصوص امتحان reading stories geschichten"}];
  sections.forEach(function(sec){
   var hay=normSearch(sec.t+" "+sec.sub+" "+sec.k);
   if(searchHit(hay,q))
@@ -3251,6 +3577,12 @@ function quickResultsHtml(){
   if(!w._q)w._q=normSearch(w.titleAr+" "+(w.promptAr||"")+" "+(w.promptEn||"")+" "+w.level);
   if(searchHit(w._q,q))out.push({ic:"pen",lvl:w.level,title:w.titleAr,sub:"تمرين كتابة · هدفك حوالي "+w.target+" كلمة",kind:"كتابة",
    act:"qs-write",v:w.id,score:searchRank(5,normSearch(w.titleAr),q,false)})});
+ storyLessons().forEach(function(l){
+  if(!l._sq)l._sq=normSearch("قصة "+l.reading.title+" "+(l.unitTitleAr||"")+" "+l.level);
+  if(searchHit(l._sq,q))
+   out.push({ic:"bookopen",lvl:l.level,title:l.reading.title,
+    sub:"قصة وقراءة طويلة · "+(l.unitTitleAr||l.themeAr),kind:"قصة "+l.level,
+    act:"story-open",v:l.id,score:searchRank(6,normSearch(l.reading.title),q,levelLocked(l.level))})});
  openItems(SCENARIOS).forEach(function(sc){
   if(!sc._q)sc._q=normSearch(sc.id+" "+sc.titleAr+" "+(sc.partnerName||"")+" "+sc.level+" "+
    (sc.turns||[]).map(function(t){return (t.partner||"")+" "+(t.partnerAr||"")+" "+(t.model||"")}).join(" "));
@@ -3419,16 +3751,18 @@ function viewAcademyLevel(code){
   +'<p class="mut small" style="margin:3px 0 0">'+cefrCanDo(code)+'</p></div></div></section>';
  h+=academyFeatHtml(code);
  h+='<div class="acad-jumps">'
-  +(LANG()==="en"?[["acad-units","الوحدات والدروس"],["acad-practice","التدريب"],["acad-assess","التقييم"],["acad-review","المراجعة"]]
-   :[["acad-units","الوحدات"],["acad-lessons","الدروس"],["acad-practice","التدريب"],["acad-assess","التقييم"],["acad-review","المراجعة"]])
+  +[["acad-units","الوحدات والدروس"],["acad-practice","التدريب"],["acad-assess","التقييم"],["acad-review","المراجعة"]]
    .map(function(s){return '<button class="chip" data-act="academy-jump" data-v="'+s[0]+'">'+s[1]+'</button>'}).join("")
   +'</div>';
- /* ---- Units: English = 8 real units x 8 skill lessons (CEFR curriculum);
-    German keeps its legacy two-lesson units ---- */
- if(LANG()==="en"&&typeof CURR_UNITS!=="undefined"&&CURR_UNITS[code]){
+ /* ---- Units: 8 units x 8 skill lessons in both languages ---- */
+ if(st.lessons.some(function(l){return l.unit})){
   h+=acadSecHead("acad-units","layers","الوحدات والدروس","Units & Lessons");
-  CURR_UNITS[code].forEach(function(u,ui){
+  for(var ui=0;ui<8;ui++){
    var uls=st.lessons.filter(function(l){return l.unit===ui+1});
+   if(!uls.length)continue;
+   var uHead=uls[0];
+   var u=[uHead.unitTitleEn||"",uHead.unitTitleAr||uHead.themeAr||"",
+    "",uHead.unitObj||uHead.goalAr||""];
    var uDone=uls.filter(function(l){return lessonDone(l.id)}).length;
    h+='<section class="unit-card'+(uDone===uls.length&&uls.length?" done":"")+'">'
     +'<span class="unit-top"><span class="unit-num">الوحدة '+(ui+1)+'</span>'
@@ -3443,7 +3777,7 @@ function viewAcademyLevel(code){
       +'<span class="st">'+icon(s2==="done"?"check":s2==="cur"?"play":"book",16)+'</span>'
       +'<span class="grow">'+esc(l.skillAr||l.titleAr)+' <span class="mut small">· '+l.minutes+' دقائق</span></span>'
       +(r2&&r2.completed?starsHtml(r2.stars,13):"")+'</button>'}).join("")
-    +'</section>'});
+    +'</section>'}
  }else{
  /* ---- Units: two lessons per unit, from the level's own themes ---- */
  h+=acadSecHead("acad-units","layers","الوحدات","Units");
@@ -3761,11 +4095,12 @@ function viewLesson(){
   if(f.vocabPhase==="learn"){
    var v=l.vocab[f.vocabIdx],lastLearn=f.vocabIdx>=l.vocab.length-1;
    h+='<section class="card vocab-hero pop"><span class="vocab-new">تعلّم الكلمة</span>'
+    +wordArt(v,true)
     +'<div class="vocab-word en" dir="ltr">'+esc(v.word)+'</div>'
     +'<div class="vocab-ar pop">'+esc(v.ar)+'</div>'
     +'<div class="mut small" style="margin-top:5px">'+esc(v.pos)+(v.ipa?' · <span class="en">'+esc(v.ipa)+'</span>':"")+(v.pron?' · تنطق: '+esc(v.pron):"")+'</div>'
     +'<div class="vocab-ex en" dir="ltr">'+esc(v.ex)+'</div>'
-    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(v.word)+speakBtn(v.word,true)+'</div>'
+    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(v.speakText||v.word)+speakBtn(v.speakText||v.word,true)+'</div>'
     +'<div class="vocab-nav"><button class="btn ghost" data-act="vocab-prev" '+(f.vocabIdx===0?"disabled":"")+'>السابقة</button>'
     +'<span class="mut small bold">تعلّم كلمة '+(f.vocabIdx+1)+' من '+l.vocab.length+'</span>'
     +(lastLearn
@@ -3777,12 +4112,13 @@ function viewLesson(){
    var ci=f.checkIdx||0,cv=l.vocab[ci],pick=f.vocabPick[ci];
    var answered=Object.keys(f.vocabPick).length,lastCheck=ci>=l.vocab.length-1;
    h+='<section class="card vocab-hero pop"><span class="vocab-new">اختبار بعد التعلم</span>'
+    +wordArt(cv,true)
     +'<div class="vocab-word en" dir="ltr">'+esc(cv.word)+'</div>'
     +(pick==null?'<div class="vocab-ar" style="color:var(--dim)" aria-label="المعنى مخفي حتى تجاوب">؟؟؟</div>'
       :'<div class="vocab-ar pop">'+esc(cv.ar)+'</div>')
     +'<div class="mut small" style="margin-top:5px">'+esc(cv.pos)+(cv.ipa?' · <span class="en">'+esc(cv.ipa)+'</span>':"")+(cv.pron?' · تنطق: '+esc(cv.pron):"")+'</div>'
     +(pick!=null?'<div class="vocab-ex en" dir="ltr">'+esc(cv.ex)+'</div>':"")
-    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(cv.word)+speakBtn(cv.word,true)+'</div>'
+    +'<div class="vocab-listen"><span>اسمع النطق</span>'+speakBtn(cv.speakText||cv.word)+speakBtn(cv.speakText||cv.word,true)+'</div>'
     +'<div class="vocab-nav"><button class="btn ghost" data-act="vocab-check-prev" '+(ci===0?"disabled":"")+'>السابقة</button>'
     +'<span class="mut small bold">اختبار كلمة '+(ci+1)+' من '+l.vocab.length+'</span>'
     +'<button class="btn ghost" data-act="vocab-relearn">ارجع للتعليم</button></div></section>'
@@ -3861,16 +4197,23 @@ function viewLesson(){
    +'<button class="btn" data-act="lesson-write-check" style="flex:none">تأكد</button></div>'
    +(f.writeChecked!=null?'<div class="why pop" style="margin-top:14px"><b style="color:'+(f.writeChecked?"var(--teal)":"var(--danger)")+'">'
      +(f.writeChecked?pick2Praise()+" جملة صحيحة الاستعمال.":"قربت! تأكد إنك استعملت الكلمة وكتبت 4 كلمات على الأقل.")+'</b>'
+     +(f.writeFeedback||"")
      +'<br>مثال جاهز: <span class="en bold" dir="ltr">'+esc(f.writeVocab.ex)+'</span> '+speakBtn(f.writeVocab.ex,false,"اسمع المثال")+'</div>':"")
    +'</section>'}
  else if(step.id==="reading"){
   var rq=f.readQ;
-  h+='<section class="card"><div class="row"><h3 class="en grow" dir="ltr" style="text-align:left;margin:0">'+esc(l.reading.title)+'</h3>'
-   +speakBtn(l.reading.text,false,"اسمع النص")+'</div>'
-   +'<p class="reading">'+esc(l.reading.text)+'</p>'
-   +'<div class="chips">'+l.reading.gloss.map(function(g){
+  h+='<div class="exam-strip"><span>قراءة بأسلوب الامتحانات العالمية</span>'
+   +'<span>'+storyWordCount(l)+' كلمة</span>'
+   +(l.reading2?'<span>نصان مترابطان</span>':"")+'</div>'
+   +'<section class="card"><div class="row"><h3 class="en grow" dir="ltr" style="text-align:left;margin:0">'+esc(l.reading.title)+'</h3>'
+   +speakBtn(l.reading.text,false,"اسمع النص الأول")+'</div>'
+   +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading.text)+'</p>'
+   +'<div class="chips">'+(l.reading.gloss||[]).map(function(g){
      return '<span class="chip" style="cursor:default"><span class="en bold">'+esc(g.w)+'</span> = '+esc(g.ar)+'</span>'}).join("")
    +'</div></section>'
+   +(l.reading2?'<section class="card" style="margin-top:14px"><div class="row"><h3 class="en grow" dir="ltr" style="text-align:left;margin:0">'+esc(l.reading2.title)+'</h3>'
+     +speakBtn(l.reading2.text,false,"اسمع النص التاني")+'</div>'
+     +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading2.text)+'</p></section>':"")
    +'<h3 style="margin:18px 2px 11px">سؤال فهم</h3><section class="card pop">'+quizQHtml(rq.q)
    +(rq.kind==="listening"&&rq.audio?'<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(rq.audio,false,"اسمع الجملة")+speakBtn(rq.audio,true,"اسمع الجملة ببطء")+'</div>':"")
    +'<div style="margin-top:16px">'+(f.readOpts||rq).options.map(function(o,i){
@@ -4043,11 +4386,11 @@ function fluListHtml(){var f=UI.flu||(UI.flu={level:"ALL",q:"",shown:50});
  var q=normSearch(f.q);if(q)ensureSearchIndex();
  var pool=FLU.filter(function(x){return !levelLocked(x.level)&&(f.level==="ALL"||x.level===f.level)&&searchHit(x._q,q)});
  var rows=pool.slice(0,f.shown).map(function(x){var st=S.cards[x.id];
-  return '<div class="vocab"><span class="lvl'+(st&&st.box>=4?" done":"")+'" style="width:46px;height:46px;font-size:14px">'+x.level+'</span>'
+  return '<div class="vocab">'+wordArt(x,false,true)
   +'<div class="grow"><span class="en bold" style="font-size:18px">'+esc(x.word)+'</span> <span class="mut small">'+esc(x.pos)+'</span>'
-  +'<div>'+esc(x.ar)+'</div><div class="en mut small">'+esc(x.ex)+'</div></div>'+speakBtn(x.speakText)+'</div>'}).join("");
+  +'<div>'+esc(x.ar)+'</div><div class="en mut small">'+esc(x.ex)+'</div></div>'+speakBtn(x.speakText,false,null,x.speakVariant)+'</div>'}).join("");
  if(!pool.length)rows=emptyStateHtml("layers","ما في كلمات مطابقة","جرّب كلمة تانية أو مستوى تاني.");
- return '<p class="mut small" style="margin:0 0 11px">عم تعرض '+Math.min(f.shown,pool.length)+' من '+pool.length+' كلمة</p>'+rows
+ return '<p class="mut small" style="margin:0 0 11px">عم تعرض '+Math.min(f.shown,pool.length)+' من '+pool.length+' عنصر تعلم</p>'+rows
  +(pool.length>f.shown?'<button class="btn ghost block" data-act="flu-more">عرض المزيد</button>':"")}
 function viewFluency(){var f=UI.flu||(UI.flu={level:"ALL",q:"",shown:50});
  if(f.level!=="ALL"&&levelLocked(f.level))f.level="ALL";
@@ -4055,7 +4398,7 @@ function viewFluency(){var f=UI.flu||(UI.flu={level:"ALL",q:"",shown:50});
  var t=todayStr(),dueN=0,freshN=0,known=0,mastered=0;
  openFlu.forEach(function(x){var st=S.cards[x.id];if(!st)freshN++;else{if(st.due<=t)dueN++;if(st.box>=1)known++;if(st.box>=4)mastered++}});
  var due={length:dueN},fresh={length:freshN};
- var h='<p class="mut small" style="margin:4px 0 15px">'+openFlu.length+' كلمة مفتوحة إلك هلق من الأكثر استعمالاً بـ'+langNameAr()+'، مرتبة بالمستوى، مع معناها ومثال وصوت لكل كلمة.</p>'
+ var h='<p class="mut small" style="margin:4px 0 15px">'+openFlu.length+' عنصر تعلم مفتوح إلك هلق بـ'+langNameAr()+' — كلمات وعبارات وتعابير وجمل، مرتبة بالمستوى، مع صورة ومعنى ومثال وصوت طبيعي لكل عنصر.</p>'+wordBankHtml()
  +levelLockNoteHtml()
  +'<section class="card"><div class="stats" style="color:var(--text)">'
  +'<div class="stat"><b style="color:var(--danger)">'+due.length+'</b><span style="color:var(--dim)">مستحقة اليوم</span></div>'
@@ -4083,15 +4426,15 @@ function viewCards(){var c=UI.cards;
   +'<div class="row" style="justify-content:space-between"><h1>كلمات</h1><span class="mut small bold" dir="ltr">'+(c.idx+1)+" / "+c.queue.length+"</span></div>"
   +'<div class="bar light" style="margin:10px 0 16px"><i style="width:'+(c.idx/c.queue.length*100)+'%"></i></div>'
   +'<div class="flip'+(c.flipped?" flipped":"")+'" id="flip"><div class="flip-in">'
-  +'<div class="face front"><span class="badge ink"><span dir="ltr">'+card.level+"</span> · "+esc(card.lessonTitleAr)+'</span>'
+  +'<div class="face front"><span class="badge ink"><span dir="ltr">'+card.level+"</span> · "+esc(card.lessonTitleAr)+'</span>'+wordArt(card,true)
   +'<div class="en" style="font-size:38px;font-weight:700;line-height:1.25">'+esc(card.word)+'</div>'
   +(card.ipa?'<div class="en" style="color:var(--hero-dim)">'+esc(card.ipa)+' · '+esc(card.pos)+'</div>':'<div style="color:var(--hero-dim)">'+esc(card.pos)+'</div>')
   +(card.pron?'<div class="mut" style="color:var(--hero-dim)">تنطق: '+esc(card.pron)+'</div>':"")
-  +'<div style="display:flex;gap:9px;margin-top:6px">'+(card.flu?speakBtn(card.speakText):speakBtn(card.word)+speakBtn(card.word,true))+"</div>"
+  +'<div style="display:flex;gap:9px;margin-top:6px">'+(card.flu?speakBtn(card.speakText,false,null,card.speakVariant):speakBtn(card.speakText||card.word)+speakBtn(card.speakText||card.word,true))+"</div>"
   +'<button class="btn" data-act="card-flip" style="margin-top:8px">شوف المعنى</button></div>'
-  +'<div class="face back"><div class="en bold" style="font-size:26px">'+esc(card.word)+'</div>'
+  +'<div class="face back">'+wordArt(card,false,true)+'<div class="en bold" style="font-size:26px">'+esc(card.word)+'</div>'
   +'<div style="font-size:24px;font-weight:900">'+esc(card.ar)+"</div>"
-  +'<div class="en mut">'+esc(card.ex)+"</div>"+speakBtn(card.flu?card.speakText:card.ex)
+  +'<div class="en mut">'+esc(card.ex)+"</div>"+speakBtn(card.flu?card.speakText:card.ex,false,null,card.speakVariant)
   +'<button class="chip" data-act="card-unflip">ارجع للكلمة</button>'
   +'<div class="mut small">بتعرفها منيح؟</div></div>'
   +"</div></div>"
@@ -4107,7 +4450,7 @@ function viewCards(){var c=UI.cards;
  var due=dueCards(),fresh=newCards(),mastered=openCards.filter(function(x){return((S.cards[x.id]||{}).box||0)>=4}).length;
  var learning=openCards.filter(function(x){var s=S.cards[x.id];return s&&s.box<4}).length;
  var mode=UI.cardsMode||"lessons";
- var seg=quickSearchHtml()+'<h1>كلمات</h1><div class="seg" style="margin:12px 0 4px"><button class="'+(mode==="lessons"?"on":"")+'" data-act="cards-mode" data-v="lessons">كلمات الدروس</button><button class="'+(mode==="fluency"?"on":"")+'" data-act="cards-mode" data-v="fluency">كلمات الطلاقة · '+openItems(FLU).length+'</button></div>';
+ var seg=quickSearchHtml()+'<h1>كلمات</h1><div class="seg" style="margin:12px 0 4px"><button class="'+(mode==="lessons"?"on":"")+'" data-act="cards-mode" data-v="lessons">كلمات الدروس</button><button class="'+(mode==="fluency"?"on":"")+'" data-act="cards-mode" data-v="fluency">بنك الكلمات · '+openItems(FLU).length+'</button></div>';
  if(mode==="fluency")return seg+viewFluency();
  var sr=srsStats();
   var h=seg+'<div style="margin-top:12px">'+levelLockNoteHtml()+'</div><section class="card"><div class="row"><span class="branch-ic">'+icon("repeat",24)+'</span><div class="grow"><b style="font-size:17px">مراجعة ذكية</b>'
@@ -4370,7 +4713,7 @@ function viewConv(){var c=UI.conv;
  +'<div class="row" style="justify-content:space-between"><h1 style="font-size:19px">'+esc(s.titleAr)+'</h1><span class="mut small bold">'+(c.finished?"خلصت المحادثة":c.extra?"سؤال إضافي حسب جوابك":"سؤال "+(c.turn+1)+" من "+s.turns.length)+"</span></div>"
  +'<div style="display:flex;gap:6px;margin:11px 0 16px">'+s.turns.map(function(_,i){return '<span style="flex:1;height:6px;border-radius:99px;background:'+(c.finished||i<c.turn?"var(--teal)":i===c.turn?"var(--gold)":"var(--border)")+'"></span>'}).join("")+"</div>"
  +'<div class="chat">'+c.messages.map(function(m){return '<div class="bub '+m.from+'">'
-   +(m.from==="partner"?'<div class="row" style="gap:8px"><span class="badge">'+esc(s.partnerName)+'</span><span class="grow"></span>'+speakBtn(m.text,false,null,partnerVariant(s.partnerName))+"</div>":"")
+   +(m.from==="partner"?'<div class="row" style="gap:8px"><span class="badge">'+esc(s.partnerName)+'</span><span class="grow"></span>'+speakBtn(m.text,false,null,(s.partnerGender||partnerVariant(s.partnerName)))+"</div>":"")
    +'<div class="en">'+esc(m.text)+"</div>"+(m.ar?'<div class="mut small">'+esc(m.ar)+"</div>":"")+"</div>"}).join("")+"</div>";
  if(c.finished){h+='<section class="card pop" style="text-align:center;margin-top:16px"><div style="color:var(--accent);display:flex;justify-content:center">'+icon("award",46)+'</div>'
   +'<h3 style="margin-top:8px">أحسنت! خلّصت المحادثة</h3>'
@@ -4380,10 +4723,19 @@ function viewConv(){var c=UI.conv;
   +'<div class="grid2"><button class="btn ghost" data-act="conv-start" data-v="'+s.id+'">عيدها</button><button class="btn" data-act="conv-exit">محادثة تانية</button></div></section>';return h}
  if(c.feedback){var f=c.feedback;
   h+='<section class="card pop" style="margin-top:16px">'
-  +(f.correction?'<b style="color:var(--accent)">تصحيح صغير</b><div class="en bold" style="margin:5px 0">'+esc(f.correction.fixed)+'</div><p class="small" style="margin:0 0 10px">'+rich(f.correction.noteAr)+"</p>"
+  +(f.corrections&&f.corrections.length
+    ?'<b style="color:var(--accent)">تصحيحات جوابك ('+f.corrections.length+')</b>'
+     +'<div class="feedback-list">'+f.corrections.map(function(corr){
+       return '<div class="feedback-item"><span class="en wrong" dir="ltr" style="display:block;text-align:left">'+esc(f.said||"")+'</span>'
+       +'<span class="en right" dir="ltr" style="display:block;text-align:left">'+esc(corr.fixed)+'</span>'
+       +'<span class="small">'+rich(corr.noteAr)+'</span></div>'}).join("")+'</div>'
     :f.praise?'<b style="color:var(--teal)">ممتاز! جواب طبيعي وصحيح</b><p class="small mut" style="margin:5px 0 10px">كمّل هيك، عم تحكي بثقة.</p>'
     :'<b style="color:var(--accent)">محاولة منيحة</b><p class="small mut" style="margin:5px 0 10px">قارن جوابك بالجواب النموذجي تحت.</p>')
-  +'<div class="why"><span class="mut small bold">جواب نموذجي</span><div class="row"><span class="en bold grow">'+esc(f.model)+"</span>"+speakBtn(f.model)+"</div></div>"
+  +(f.understood&&f.understood.length
+    ?'<div class="understood" aria-label="شو فهمنا من جوابك">'+f.understood.map(function(x){
+       return '<span>'+esc(x)+'</span>'}).join("")+'</div>':"")
+  +(f.upgrade?'<p class="small" style="margin:11px 0 0">'+esc(f.upgrade)+'</p>':"")
+  +'<div class="why"><span class="mut small bold">جواب نموذجي</span><div class="row"><span class="en bold grow">'+esc(f.model)+"</span>"+speakBtn(f.model,false,null,f.modelGender)+"</div></div>"
   +(f.tipAr?'<p class="small" style="margin:11px 0 0">'+esc(f.tipAr)+"</p>":"")
   +(f.memoryAr?'<p class="small bold" style="color:var(--accent);margin:8px 0 0">'+esc(f.memoryAr)+"</p>":"")
   +'<button class="btn block" data-act="conv-next" style="margin-top:14px">'+(c.pendingExtra?"جاوب على سؤالها كمان":(!c.extra&&c.turn+1>=s.turns.length)?"إنهاء المحادثة":"كمّل المحادثة")+"</button></section>";return h}
@@ -4399,8 +4751,59 @@ function viewConv(){var c=UI.conv;
 /* ---------- language track: English / Deutsch (separate progress) ---------- */
 function LANG(){return S.settings.lang==="de"?"de":"en"}
 function langNameAr(){return LANG()==="de"?"الألماني":"الإنجليزي"}
-function buildCards(lessons){var out=[],seen={};lessons.forEach(function(l){if(l.skill&&l.skill!=="vocab"&&l.skill!=="grammar")return;l.vocab.forEach(function(v){var id=(l.coreId||l.id)+":"+v.word.toLowerCase();if(seen[id])return;seen[id]=1;out.push({id:id,lessonId:l.id,lessonTitleAr:l.titleAr,level:l.level,word:v.word,pos:v.pos,ipa:v.ipa,pron:v.pron,ar:v.ar,ex:v.ex})})});return out}
-function buildFlu(data,prefix){return (data.fluency||[]).map(function(a){return{id:prefix+a[0].toLowerCase(),level:a[4],word:a[0],pos:POS_AR[a[1]]||a[1],ipa:"",pron:"",ar:a[2],ex:a[3],lessonTitleAr:"كلمات الطلاقة",flu:true,speakText:a[0]+". "+a[3]}})}
+function buildCards(lessons){var out=[],seen={};lessons.forEach(function(l){if(l.skill&&l.skill!=="vocab"&&l.skill!=="grammar")return;l.vocab.forEach(function(v){var id=(l.coreId||l.id)+":"+v.word.toLowerCase();if(seen[id])return;seen[id]=1;out.push({id:id,lessonId:l.id,lessonTitleAr:l.titleAr,level:l.level,word:v.word,pos:v.pos,ipa:v.ipa,pron:v.pron,ar:v.ar,ex:v.ex,speakText:v.speakText||v.word})})});return out}
+function buildFlu(data,prefix){
+ /* The word bank: fluency words first (their ids never change, so SRS
+    progress carries over), then every other recorded learning item —
+    idioms, lesson phrases, collocations, example sentences, pronunciation
+    sentences and corrected common mistakes. Deduplicated by headword.
+    Every item speaks a recorded text, never a device voice. */
+ var de=prefix.indexOf("de")===0,out=[],seen={};
+ function add(id,level,word,pos,ar,ex,kind,speakText){
+  var key=String(word||"").toLowerCase().trim();
+  if(!key||seen[key])return;seen[key]=1;
+  out.push({id:id,level:level,word:word,pos:pos||kind,ipa:"",pron:"",ar:ar,ex:ex,
+   lessonTitleAr:kind,flu:true,kind:kind,speakText:speakText||word})}
+ (data.fluency||[]).forEach(function(a){
+  add(prefix+a[0].toLowerCase(),a[4],a[0],POS_AR[a[1]]||a[1],a[2],a[3],
+   "كلمات الطلاقة",a[0]+". "+a[3])});
+ (data.idioms||[]).forEach(function(i){
+  add(prefix+"idiom:"+i.expr.toLowerCase(),i.level,i.expr,
+   i.type==="phrasal"?"فعل مركب":"تعبير",i.ar,i.ex,
+   i.type==="phrasal"?"أفعال مركبة":"تعابير",i.ex)});
+ data.lessons.forEach(function(l){
+  (l.vocab||[]).forEach(function(v){
+   add(prefix+"vocab:"+v.word.toLowerCase(),l.level,v.word,v.pos||"كلمة",
+    v.ar,v.ex,"مفردات الدروس",recordedFor(v.word)?v.word:v.ex)});
+  (l.dialogue&&l.dialogue.lines||[]).forEach(function(line){
+   var itemId=prefix+"dialogue:"+line.en.toLowerCase();
+   var before=out.length;
+   add(itemId,l.level,line.en,"جملة حوار",line.ar,line.en,
+    "جمل الحوار",line.en);
+   if(out.length>before)
+    out[out.length-1].speakVariant=dialogueVariants(l.dialogue.lines)[line.who]});
+  (l.phrases||[]).forEach(function(ph){
+   add(prefix+"phrase:"+ph.en.toLowerCase(),l.level,ph.en,"عبارة جاهزة",
+    ph.ar,ph.en,"عبارات الدروس",ph.en)});
+  (l.examples||[]).forEach(function(e){
+   add(prefix+"example:"+e.en.toLowerCase(),l.level,e.en,"جملة مثال",
+    e.ar,e.en,"جمل الأمثلة",e.en)})});
+ if(!de&&typeof CURR_PACK!=="undefined")
+  Object.keys(CURR_PACK).forEach(function(k){
+   var lv=k.split("-")[0];
+   CURR_PACK[k].v.forEach(function(v){
+    add(prefix+"vocab:"+v[0].toLowerCase(),lv,v[0],"كلمة",
+     v[1],v[2],"مفردات الدروس",recordedFor(v[0])?v[0]:v[2])});
+   CURR_PACK[k].c.forEach(function(c){
+    add(prefix+"colloc:"+c[0].toLowerCase(),lv,c[0],"متلازمة",
+     c[1],c[2],"متلازمات",c[2])})});
+ (data.pron||[]).forEach(function(pr){
+  add(prefix+"pron:"+pr.text.toLowerCase(),pr.level,pr.text,"جملة نطق",
+   pr.ar,pr.text,"جمل النطق",pr.text)});
+ (data.mistakes||[]).forEach(function(m){
+  add(prefix+"mistake:"+m.right.toLowerCase(),m.level,m.right,"جملة صحيحة",
+   m.noteAr,m.right,"جمل صحيحة من أخطاء شائعة",m.right)});
+ return out}
 Object.assign(LESSON_ICONS,{"de-a1-hallo":"user","de-a1-familie":"users","de-a1-tag":"clock","de-a1-essen":"cart","de-a1-wohnung":"home","de-a1-fragen":"help","de-a1-zahlen":"calendar","de-a1-koerper":"heart","de-a2-perfekt":"plane","de-a2-vergleich":"chart","de-a2-weg":"compass","de-a2-plaene":"target","de-a2-modal":"shield","de-a2-dativ":"compass","de-a2-weil":"msg","de-a2-gesund":"heart","de-b1-meinung":"msg","de-b1-arbeit":"briefcase","de-b1-praeteritum":"history","de-b1-relativ":"link","de-b1-passiv":"layers","de-b1-zu":"target","de-b1-adjektiv":"sparkles","de-b1-fragen":"help","de-b2-konj2":"moonstar","de-b2-plusquam":"history","de-b2-passiv2":"layers","de-b2-konnektoren":"link","de-b2-praepverben":"compass","de-b2-partizip":"feather","de-b2-rede":"quote","de-b2-argument":"scale","de-c1-nominal":"building","de-c1-partikel":"msg","de-c1-funktionsverb":"briefcase","de-c1-wissenschaft":"grad","de-c1-konj1":"quote","de-c1-konnektoren2":"link","de-c1-brief":"pen","de-c1-partizip2":"feather","de-c2-idiomatik":"sparkles","de-c2-praezision":"target","de-c2-ironie":"msg","de-c2-konj-alsob":"moonstar","de-c2-komposita":"layers","de-c2-rhetorik":"award","de-c2-literatur":"book","de-c2-fachsprache":"grad"});
 /* ===== English curriculum v4.0 (2026-12-19): CEFR A1-C2 =====
    Structure: 6 levels x 8 units x 8 skill lessons = 384 lessons.
@@ -4894,10 +5297,10 @@ function genFill(vocab,rnd,n,pool){var out=[],src=currShuffle(vocab.filter(funct
   out.push(currQ("vocab","أكمل بالكلمة الصح: "+sent,o.options,o.answer,
    "الكلمة الصح هي "+v.word+" ("+v.ar+"). ركّز: الخيارات كلمات قريبة بالنوع، بس وحدة بس بتناسب معنى الجملة.","",o.traps))}
  return out}
-function genTrans(examples,rnd,n){var out=[],src=currShuffle(examples,rnd);
+function genTrans(examples,rnd,n,lang){lang=lang||"en";var out=[],src=currShuffle(examples,rnd);
  for(var i=0;i<Math.min(n,src.length);i++){var e=src[i];
-  var dis=mutateOpts(e.en,"en");
-  if(dis.length<3)dis=dis.concat(mutateOpts2(e.en,"en"));
+  var dis=mutateOpts(e.en,lang);
+  if(dis.length<3)dis=dis.concat(mutateOpts2(e.en,lang));
   dis=dis
    .concat(currShuffle(examples.filter(function(x){
    return x.en!==e.en&&x.ar!==e.ar}),rnd).map(function(x){return{t:x.en,
@@ -4906,14 +5309,14 @@ function genTrans(examples,rnd,n){var out=[],src=currShuffle(examples,rnd);
   out.push(currQ("vocab","اختر الترجمة الصح: «"+e.ar+"»",o.options,o.answer,
    e.ar+" = "+e.en,"",o.traps))}
  return out}
-function genDialogue(lines,rnd,n){var out=[],idx=[];
+function genDialogue(lines,rnd,n,lang){lang=lang||"en";var out=[],idx=[];
  for(var i=0;i<lines.length-1;i++)idx.push(i);
  idx=currShuffle(idx,rnd);
  for(var k=0;k<Math.min(n,idx.length);k++){var i2=idx[k],correct=lines[i2+1];
-  var dis=mutateOpts(correct.en,"en");
-  if(dis.length<3)dis=dis.concat(mutateOpts2(correct.en,"en"));
+  var dis=mutateOpts(correct.en,lang);
+  if(dis.length<3)dis=dis.concat(mutateOpts2(correct.en,lang));
   dis=dis
-   .concat(errorVariants(correct.en,"en"))
+   .concat(errorVariants(correct.en,lang))
    .concat(currShuffle(lines.filter(function(x,j){
    return j!==i2+1}),rnd).map(function(x){return{t:x.en,
    note:"هاد رد من مكان تاني بالحوار، ما بيجاوب على هالسؤال."}}));
@@ -4933,11 +5336,11 @@ function genListen(lines,rnd,n){var out=[],src=currShuffle(lines,rnd);
   out.push(currQ("listening","اسمع واختر المعنى الصح:",o.options,o.answer,
    line.en+" = "+line.ar,line.en,o.traps))}
  return out}
-function genMistake(mistake,examples,rnd){
+function genMistake(mistake,examples,rnd,lang){lang=lang||"en";
  var dis=[{t:mistake.wrong,note:mistake.noteAr||mistake.note||""}]
-  .concat(errorVariants(mistake.right,"en"));
+  .concat(errorVariants(mistake.right,lang));
  if(dis.length<3)examples.forEach(function(e){
-  dis=dis.concat(errorVariants(e.en,"en"))});
+  dis=dis.concat(errorVariants(e.en,lang))});
  var o=currOpts(mistake.right,dis,rnd);
  return currQ("grammar","اختر الجملة الصحيحة:",o.options,o.answer,
   mistake.noteAr||mistake.note||"","",o.traps)}
@@ -6091,11 +6494,7 @@ function trapHtml(traps,picked){
 var DE_CACHE=null;
 function germanLessons(){
  if(DE_CACHE)return DE_CACHE;
- DE_CACHE=DE_DATA.lessons.map(function(l){
-  var pool=vocabPoolFor("de",l.level),nl=Object.assign({},l);
-  nl.quiz=l.quiz.map(function(q){
-   return hardenQuiz(q,"de",pool,currRng(l.id+q.q))});
-  return nl});
+ DE_CACHE=buildGermanCurriculum();
  return DE_CACHE}
 
 function currSkillGoal(skill,unitAr,unitObj){
@@ -6167,6 +6566,7 @@ function buildEnglishCurriculum(){
       "الكلمات الصعبة معلّمة تحت النص، بس حاول تخمن معناها من السياق قبل ما تشوف الترجمة. التخمين من السياق مهارة امتحانات أساسية بـ Cambridge وIELTS."];
      l.reading={title:pack.r[0],text:pack.r[1],
       gloss:extraVocab.slice(0,4).map(function(v){return{w:v.word,ar:v.ar}})};
+     l.reading2=core.reading;
      l.examples=collPhrases;
      var rq=pack.r[2].map(function(q){return currQ("reading",q[0],q[1].slice(),q[2],q[3])});
      l.quiz=currDedupeQuiz(rq.concat(packQuiz.filter(function(q){return q.kind==="reading"}).slice(0,1))
@@ -6221,6 +6621,7 @@ function buildEnglishCurriculum(){
      l.dialogue={titleAr:"حوار الوحدة: "+unitAr,lines:dlgLines};
      l.reading={title:pack.r[0],text:pack.r[1],
       gloss:extraVocab.slice(0,4).map(function(v){return{w:v.word,ar:v.ar}})};
+     l.reading2=core.reading;
      l.phrases=collPhrases.concat(core.phrases.slice(0,2));
      var coreSample=currShuffle(core.quiz,rnd).slice(0,5);
      l.quiz=currDedupeQuiz(packQuiz.concat(coreSample)
@@ -6231,9 +6632,295 @@ function buildEnglishCurriculum(){
  CURR_CACHE=out;return out}
 
 var FLU_CACHE={};
+
+/* ---- German curriculum: the same 384-lesson structure as English ----
+   6 levels x 8 units x 8 skill lessons. The 48 original German grammar
+   lessons keep their ids as each unit's Grammar lesson, so progress
+   carries over. Every text, dialogue, reading and example is reused from
+   the recorded German content, so no new lesson falls back to a device
+   voice. Extra vocabulary comes from the recorded fluency bank. */
+var DE_CURR_CACHE=null;
+function germanUnitExtraVocab(level,unitIdx){
+ var list=(DE_DATA.fluency||[]).filter(function(x){return x[4]===level});
+ return list.filter(function(_,i){return i%8===unitIdx}).map(function(x){
+  return{word:x[0],pos:POS_AR[x[1]]||x[1],ipa:"",pron:"",ar:x[2],ex:x[3],
+   speakText:x[0]+". "+x[3]}})}
+function buildGermanCurriculum(){
+ if(DE_CURR_CACHE)return DE_CURR_CACHE;
+ var out=[],codes=["A1","A2","B1","B2","C1","C2"];
+ codes.forEach(function(code,li){
+  var cores=DE_DATA.lessons.filter(function(l){return l.level===code});
+  cores.forEach(function(core,ui){
+   var nextCore=cores[(ui+1)%cores.length];
+   var extraVocab=germanUnitExtraVocab(code,ui);
+   var allVocab=core.vocab.concat(extraVocab);
+   var pool=vocabPoolFor("de",code);
+   var unitAr=core.themeAr,unitEn=core.titleEn;
+   CURR_SKILLS.forEach(function(sk){
+    var rnd=currRng("de-"+code+"-"+(ui+1)+"-"+sk.id);
+    var base={level:code,unit:ui+1,unitTitleEn:unitEn,unitTitleAr:unitAr,
+     unitObj:core.goalAr,skill:sk.id,skillAr:sk.ar,coreId:core.id,themeAr:unitAr};
+    if(sk.id==="grammar"){
+     var g=Object.assign({},core,base);
+     g.goalAr=core.goalAr;
+     g.reading2=nextCore.reading;
+     g.quiz=core.quiz.map(function(q){
+      return hardenQuiz(q,"de",pool,currRng(g.id+q.q))});
+     out.push(g);return}
+    var l=Object.assign({},base,{
+     id:"de-"+code.toLowerCase()+"-u"+(ui+1)+"-"+sk.id,
+     titleEn:unitEn+" — "+sk.en,
+     titleAr:unitAr+" — "+sk.ar,
+     goalAr:currSkillGoal(sk.id,unitAr,core.goalAr),
+     minutes:sk.id==="assessment"?15:sk.id==="reading"?12+li*2:sk.id==="writing"?14:12,
+     grammarTitleAr:{vocab:"مفردات الوحدة ومتلازماتها",reading:"استراتيجية قراءة بمستوى "+code,
+      listening:"استماع للفكرة والتفاصيل والقصد",speaking:"محادثة ونطق: نماذج جاهزة للتقليد",
+      writing:"كتابة موجهة بنموذج ومعايير",practical:"موقف واقعي كامل",
+      assessment:"اختبار وحدة مختلط المهارات"}[sk.id],
+     formula:core.formula,
+     mistake:core.mistake,
+     vocab:sk.id==="vocab"?allVocab:sk.id==="assessment"?extraVocab.concat(core.vocab.slice(0,6)):extraVocab.length?extraVocab:core.vocab,
+     phrases:core.phrases,
+     dialogue:core.dialogue,
+     reading:core.reading,
+     reading2:nextCore.reading,
+     examples:core.examples,
+     explain:[],quiz:[]});
+    var coreReadingQ=core.quiz.filter(function(q){return q.kind==="reading"});
+    var nextReadingQ=nextCore.quiz.filter(function(q){return q.kind==="reading"});
+    if(sk.id==="vocab"){
+     l.explain=["بهالدرس منركز على مفردات وحدة «"+unitAr+"» بالألماني. احفظ كل كلمة مع أداتها إذا كانت اسماً (der/die/das)، لأن الأداة جزء من الكلمة وبتحدد كل التصريفات بعدها.",
+      "اسمع كل كلمة ومثالها بصوت طبيعي، وبعدين اختبر حالك والمعنى مخفي. الكلمات القريبة بالخيارات مقصودة: لازم تميّز المعنى الدقيق، مو بس الشكل.",
+      "قاعدة عملية: إذا عرفت المعنى بس ما عرفت تستعمل الكلمة بجملة من عندك، فأنت لسا ما تعلمتها. جرّب جملة شخصية لكل كلمة جديدة."];
+     l.examples=extraVocab.slice(0,4).map(function(v){return{en:v.ex,ar:v.ar}})
+      .concat(core.phrases.slice(0,2));
+     l.quiz=currDedupeQuiz(genMatch(allVocab,rnd,4,pool)
+      .concat(genFill(core.vocab,rnd,3,pool))
+      .concat(genTrans(core.phrases,rnd,2,"de"))
+      .concat(core.quiz.filter(function(q){return q.kind==="vocab"}).slice(0,2)))}
+    else if(sk.id==="reading"){
+     var strat=li<=1?"اقرأ النص الأول للفكرة العامة بدون قاموس، وبعدين ارجع للتفاصيل: مين؟ وين؟ وإيمتى؟"
+      :li<=3?"اقرأ الأسئلة قبل النصين، وحدد وين الدليل بكل فقرة. انتبه لروابط متل aber وweil وdeshalb لأنها بتغير اتجاه المعنى."
+      :"اقرأ بنقد: شو ادعاء الكاتب؟ شو الدليل؟ وشو النبرة والدلالة الضمنية؟ الأسئلة بتختبر الاستنتاج والموقف، مو استرجاع المعلومات.";
+     l.explain=["بهالدرس في نصان أطول بمستوى "+code+" الحقيقي، متل امتحانات Goethe. "+strat,
+      "الكلمات الصعبة معلّمة تحت النص، بس حاول تخمن معناها من السياق قبل ما تشوف الترجمة. التخمين من السياق مهارة امتحانات أساسية."];
+     l.examples=core.examples;
+     l.quiz=currDedupeQuiz(coreReadingQ.concat(nextReadingQ.slice(0,2))
+      .concat(genMatch(extraVocab,rnd,2,pool))
+      .concat(genTrans(core.examples,rnd,2,"de"))
+      .concat(genFill(allVocab,rnd,1,pool)))}
+    else if(sk.id==="listening"){
+     l.explain=["اسمع الحوار كامل أول مرة بدون ما تقرأ النص، وحدد: مين عم يحكي؟ وشو المشكلة أو الهدف؟ بعدين اسمع مرة تانية للتفاصيل.",
+      li>=4?"بمستوى "+code+" الاستماع بيختبر القصد والنبرة، مو بس الكلمات: شو قصد المتكلم فعلاً؟ وين التخفيف أو التردد؟"
+       :"انتبه للكلمات المفتاحية: الأرقام، الأوقات، وكلمات النفي nicht وkein. أغلب أخطاء الاستماع من تفصيل صغير فاتك."];
+     l.phrases=core.dialogue.lines.map(function(d){return{en:d.en,ar:d.ar}});
+     l.examples=core.dialogue.lines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar}});
+     l.quiz=currDedupeQuiz(genListen(core.dialogue.lines,rnd,4)
+      .concat(genDialogue(core.dialogue.lines,rnd,2,"de"))
+      .concat(core.quiz.filter(function(q){return q.kind==="listening"}).slice(0,1))
+      .concat(genMatch(extraVocab,rnd,2,pool)))}
+    else if(sk.id==="speaking"){
+     l.explain=["المحادثة مهارة بتتبنى بالتقليد أولاً: اسمع النموذج، كرره بنفس النبرة والإيقاع، وبعدين بدّل كلماته بمعلوماتك الشخصية.",
+      "انتبه لترتيب الجملة الألمانية: الفعل المصرف دايماً بالمكان التاني بالجملة الخبرية، وبالأخير بعد weil وdass وwenn."];
+     l.phrases=core.phrases.concat(extraVocab.slice(0,3).map(function(v){return{en:v.ex,ar:v.ar}}));
+     l.examples=core.phrases.slice(0,3);
+     l.quiz=currDedupeQuiz(genDialogue(core.dialogue.lines,rnd,3,"de")
+      .concat(genTrans(core.phrases,rnd,3,"de"))
+      .concat(genMatch(extraVocab,rnd,2,pool))
+      .concat(core.quiz.filter(function(q){return q.kind==="grammar"}).slice(0,2)))}
+    else if(sk.id==="writing"){
+     l.explain=["مهمة الكتابة: اكتب فقرة قصيرة عن «"+unitAr+"» مستعملاً قاعدة الدرس: "+core.grammarTitleAr+".",
+      "نموذج جاهز للدراسة (مو للحفظ الحرفي): "+core.examples[0].en+" — "+core.examples[0].ar,
+      "معايير التحقق قبل ما تسلّم: الفعل بالمكان الصحيح، الأسماء بحرف كبير، وروابط متل weil وaber وdeshalb بين الجمل. اقرأ نصك بصوت عالٍ؛ إذا تعثرت، فالجملة غالباً معقدة زيادة."];
+     l.examples=core.examples.concat(core.phrases.slice(0,2));
+     l.quiz=currDedupeQuiz([genMistake(core.mistake,core.examples,rnd,"de")]
+      .concat(core.quiz.filter(function(q){return q.kind==="grammar"}).slice(0,2))
+      .concat(genFill(allVocab,rnd,2,pool))
+      .concat(genMatch(extraVocab,rnd,2,pool))
+      .concat(genTrans(core.examples,rnd,2,"de")))}
+    else if(sk.id==="practical"){
+     l.explain=["هاد تطبيق عملي كامل لوحدة «"+unitAr+"»: حوار واقعي من أوله لآخره. ادرسه، اسمعه، وبعدين مثّله بصوتك وبدّل التفاصيل (أسماء، أرقام، أماكن) لتصير قادر تستعمله بحياتك.",
+      "عبارات الموقف الأساسية موجودة تحت الحوار. جرّب تقولها بدون ما تقرأ، وبعدين قارن نطقك بالنموذج."];
+     l.phrases=core.phrases;
+     l.examples=core.dialogue.lines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar}});
+     l.quiz=currDedupeQuiz(genDialogue(core.dialogue.lines,rnd,3,"de")
+      .concat(genTrans(core.phrases,rnd,3,"de"))
+      .concat(genMatch(extraVocab,rnd,2,pool))
+      .concat(core.quiz.slice(0,2)))}
+    else if(sk.id==="assessment"){
+     l.explain=["اختبار وحدة «"+unitAr+"» بيجمع كل المهارات: قواعد، مفردات، قراءة، استماع وتطبيق. ما في تعليم جديد هون — هاد قياس إتقان.",
+      "هدف الوحدة كان: "+core.goalAr+" النجاح من 60٪، بس الإتقان الحقيقي 90٪ فأكثر. إذا غلطت، اقرأ التفسير وراجع درس المهارة الضعيفة قبل ما تعيد."];
+     l.phrases=core.phrases.slice(0,3);
+     var coreSample=currShuffle(core.quiz,rnd).slice(0,5);
+     l.quiz=currDedupeQuiz(coreSample
+      .concat(genMatch(extraVocab,rnd,2,pool))
+      .concat(genFill(allVocab,rnd,1,pool))
+      .concat(genListen(core.dialogue.lines,rnd,2))
+      .concat(nextReadingQ.slice(0,1)))
+      .map(function(q){return hardenQuiz(q,"de",pool,currRng(l.id+q.q))})}
+    out.push(l)})})});
+ DE_CURR_CACHE=out;return out}
+/* English reading lessons get a second, exam-style passage too */
+function englishReading2(coreId){
+ var core=DATA.lessons.find(function(l){return l.id===coreId});
+ return core?core.reading:null}
+/* ---- daily conversations built from recorded lesson dialogues ---- */
+var LESSON_SCEN_CACHE={};
+function lessonScenarios(de){
+ var key=de?"de":"en";
+ if(LESSON_SCEN_CACHE[key])return LESSON_SCEN_CACHE[key];
+ var src=de?DE_DATA:DATA,out=[];
+ var byLevel={};
+ src.lessons.forEach(function(l){(byLevel[l.level]=byLevel[l.level]||[]).push(l)});
+ Object.keys(byLevel).forEach(function(level){
+  byLevel[level].forEach(function(l,idx){
+   if(idx%2!==0)return;
+   var lines=l.dialogue.lines;
+   if(!lines||lines.length<4)return;
+   var turns=[];
+   for(var i=0;i+1<lines.length&&turns.length<4;i+=2){
+    var model=lines[i+1].en;
+    var keys=normWords(model).filter(function(w){return w.length>3})
+     .slice(0,4).map(function(w){return[w]});
+    if(!keys.length)keys=[[normWords(model)[0]||model.toLowerCase()]];
+    turns.push({partner:lines[i].en,partnerAr:lines[i].ar,
+     modelGender:dialogueVariants(lines)[lines[i+1].who],
+     hintAr:"جاوب بجملة كاملة. المعنى المطلوب: "+lines[i+1].ar,
+     model:model,keywords:keys})}
+   if(turns.length<2)return;
+   out.push({id:"daily-"+l.id,titleAr:"محادثة يومية: "+l.themeAr,
+    level:l.level,partnerName:lines[0].who,
+    partnerGender:dialogueVariants(lines)[lines[0].who],
+    turns:turns})})});
+ LESSON_SCEN_CACHE[key]=out;return out}
+/* ---- stories: long reading with questions, from reading lessons ---- */
+function storyLessons(){
+ return LESSONS.filter(function(l){return l.skill==="reading"})}
+function storyWordCount(l){
+ var n=String(l.reading.text||"").split(/\s+/).filter(Boolean).length;
+ if(l.reading2)n+=String(l.reading2.text||"").split(/\s+/).filter(Boolean).length;
+ return n}
+function viewStories(){
+ var stories=storyLessons();
+ var open=openItems(stories);
+ var h='<p class="mut small" style="margin-top:0">'+open.length
+  +' قصة ونص قراءة طويل مفتوح إلك هلق بـ'+langNameAr()
+  +'. اقرأ، اسمع النص بصوت طبيعي، وجاوب عن أسئلة فهم واستنتاج متل الامتحانات العالمية.</p>'
+  +levelLockNoteHtml()
+  +'<div class="story-grid">'
+  +stories.map(function(l){
+   if(levelLocked(l.level))
+    return '<button class="story-card locked-row" data-act="academy-locked" data-v="'+l.level
+     +'" aria-label="قصة مقفلة مستوى '+l.level+'">'+lessonArt(l,true)
+     +'<b style="display:block;font-size:17px">'+esc(l.unitTitleAr||l.themeAr)+'</b>'
+     +'<span class="mut small">مستوى <span dir="ltr">'+l.level+'</span> — بتفتح لما توصله بالدروس</span>'
+     +'<span class="story-meta"><span class="badge" dir="ltr">'+l.level+'</span>'
+     +'<span class="acad-locked">'+icon("lock",14)+'مقفلة</span></span></button>';
+   return '<button class="story-card" data-act="story-open" data-v="'+l.id
+    +'" aria-label="اقرأ قصة '+esc(l.reading.title)+'">'+lessonArt(l,true)
+    +'<b class="en" dir="ltr" style="display:block;text-align:left;font-size:18px">'
+    +esc(l.reading.title)+'</b>'
+    +'<span class="mut small" style="display:block;margin-top:3px">'
+    +esc(l.unitTitleAr||l.themeAr)+' · '+storyWordCount(l)+' كلمة قراءة</span>'
+    +'<span class="story-meta"><span class="badge" dir="ltr">'+l.level+'</span>'
+    +'<span class="badge teal">قراءة + أسئلة</span></span></button>'}).join("")
+  +'</div>';
+ return h}
+function viewStoryDetail(){
+ var l=LESSONS.find(function(x){return x.id===UI.storyId});
+ if(!l){UI.storyId=null;return viewStories()}
+ if(levelLocked(l.level))return levelLockNoteHtml()
+  +lockedLevelRowHtml(l.level,LEVEL_AR[l.level],"قصة مقفلة");
+ var st=UI.storyState||(UI.storyState={picks:{}});
+ var qs=l.quiz.filter(function(q){return q.kind==="reading"});
+ if(qs.length<3)qs=qs.concat(l.quiz.filter(function(q){return q.kind==="vocab"})).slice(0,4);
+ var h='<button class="back" data-act="story-back">'+icon("chev",18)+'رجوع · كل القصص</button>'
+  +'<section class="hero pop story-hero">'+lessonArt(l,true)
+  +'<span class="badge ink"><span dir="ltr">'+l.level+'</span> · '+esc(l.unitTitleAr||l.themeAr)
+  +' · '+storyWordCount(l)+' كلمة</span>'
+  +'<h1 class="en" dir="ltr" style="text-align:left;margin-top:12px">'+esc(l.reading.title)+'</h1>'
+  +'<p class="small" style="color:var(--hero-dim);margin:0">اقرأ النصين أول مرة للفكرة العامة، '
+  +'وبعدين ارجع للتفاصيل وجاوب عن الأسئلة. فيك تسمع كل نص بصوت طبيعي مسجّل.</p></section>'
+  +'<div class="reading-passage"><div class="row"><b class="en grow" dir="ltr" style="text-align:left">'
+  +esc(l.reading.title)+'</b>'+speakBtn(l.reading.text,false,"اسمع النص الأول")+'</div>'
+  +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading.text)+'</p>'
+  +(l.reading.gloss&&l.reading.gloss.length?'<div class="chips">'
+    +l.reading.gloss.map(function(g){
+     return '<span class="chip" style="cursor:default"><span class="en bold">'+esc(g.w)
+      +'</span> = '+esc(g.ar)+'</span>'}).join("")+'</div>':"")
+  +'</div>';
+ if(l.reading2)h+='<div class="reading-passage"><div class="row"><b class="en grow" dir="ltr" style="text-align:left">'
+  +esc(l.reading2.title)+'</b>'+speakBtn(l.reading2.text,false,"اسمع النص التاني")+'</div>'
+  +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading2.text)+'</p></div>';
+ h+='<h2>أسئلة الفهم والاستنتاج</h2>'+qs.map(function(q,qi){
+  var pick=st.picks[qi];
+  return '<section class="card pop" style="margin-bottom:12px">'+quizQHtml(q.q)
+   +(q.kind==="listening"&&q.audio?'<div style="margin-top:12px">'+speakBtn(q.audio,false,"اسمع")+'</div>':"")
+   +'<div style="margin-top:15px">'+q.options.map(function(o,i){
+     var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
+     return lessonOptBtn(o,pick==null?null:pick===i,i===q.answer,"story-pick",qi+":"+i,enOpt)}).join("")
+   +'</div>'
+   +(pick!=null?'<div class="why pop"><b style="color:'
+     +(pick===q.answer?"var(--teal)":"var(--danger)")+'">'
+     +(pick===q.answer?pick2Praise():"مو تمام")+'</b> — '+rich(q.why)
+     +trapHtml(q.traps,pick)+'</div>':"")
+   +'</section>'}).join("");
+ var answered=Object.keys(st.picks).length;
+ var right=qs.filter(function(q,i){return st.picks[i]===q.answer}).length;
+ if(answered>=qs.length&&qs.length)
+  h+='<section class="hero pop" style="text-align:center"><div style="color:var(--gold);display:flex;justify-content:center">'
+   +icon("award",46)+'</div><h2 style="margin:8px 0 4px">خلّصت القصة</h2>'
+   +'<p style="color:var(--hero-dim);margin:0">جاوبت صح على '+right+' من '+qs.length
+   +' أسئلة. اقرأ قصة تانية أو كمّل دروسك.</p>'
+   +'<button class="btn block" data-act="story-back" style="margin-top:14px">كل القصص</button></section>';
+ return h}
+/* ---- word bank totals across both languages (honest, computed) ---- */
+var WORDBANK_CACHE=null;
+function wordBankStats(){
+ if(WORDBANK_CACHE)return WORDBANK_CACHE;
+ var enItems=buildFlu(DATA,"flu:"),deItems=buildFlu(DE_DATA,"de-flu:");
+ var seen={};
+ enItems.concat(deItems).forEach(function(x){seen[x.word.toLowerCase()]=1});
+ WORDBANK_CACHE={en:enItems.length,de:deItems.length,
+  total:Object.keys(seen).length};
+ return WORDBANK_CACHE}
+function wordBankHtml(){
+ var wb=wordBankStats(),cur=LANG()==="de"?wb.de:wb.en;
+ var pct=Math.min(100,Math.round(wb.total/5000*100));
+ return '<section class="wordbank"><div class="row" style="align-items:flex-start">'
+  +'<span class="feat-ic">'+icon("layers",24)+'</span><div class="grow">'
+  +'<b style="font-size:18px;display:block">بنك الكلمات والعبارات</b>'
+  +'<span class="mut small">'+cur+' عنصر بـ'+langNameAr()
+  +' · '+wb.total+' عنصر بين الإنجليزية والألمانية، كلها بمراجعة ذكية وصوت طبيعي.</span></div>'
+  +'<span class="wordbank-num" dir="ltr">'+wb.total+'</span></div>'
+  +'<div class="bar light" style="margin-top:15px"><i style="width:'+pct+'%"></i></div>'
+  +'<div class="row" style="justify-content:space-between;margin-top:8px">'
+  +'<span class="mut small bold">هدف 5000 عنصر تعلم</span>'
+  +'<span class="mut small bold" dir="ltr">'+pct+'%</span></div></section>'}
+function megaHubHtml(){
+ var stories=openItems(storyLessons()).length;
+ var scen=openItems(SCENARIOS).length;
+ var wb=wordBankStats();
+ return '<section class="mega-hub"><div class="mega-hub-head"><h2>مسارات التعلم</h2>'
+  +'<span class="mut small bold">'+LESSONS.length+' درس بـ'+langNameAr()+'</span></div>'
+  +'<div class="mega-grid">'
+  +'<button class="mega-tile" data-act="tab" data-v="lessons"><span class="feat-ic">'+icon("book",23)+'</span>'
+  +'<b>الدروس الكاملة</b><span class="small mut">وحدات ومهارات من A1 لـ C2</span>'
+  +'<span class="mega-num" dir="ltr">'+LESSONS.length+'</span></button>'
+  +'<button class="mega-tile" data-act="go-lib" data-v="stories"><span class="feat-ic">'+icon("bookopen",23)+'</span>'
+  +'<b>قصص وقراءة طويلة</b><span class="small mut">نصوص امتحانات مع أسئلة استنتاج</span>'
+  +'<span class="mega-num" dir="ltr">'+stories+'</span></button>'
+  +'<button class="mega-tile" data-act="tab" data-v="scenarios"><span class="feat-ic">'+icon("msg",23)+'</span>'
+  +'<b>محادثات يومية</b><span class="small mut">مواقف حقيقية بصوتك وتصحيح فوري</span>'
+  +'<span class="mega-num" dir="ltr">'+scen+'</span></button>'
+  +'<button class="mega-tile" data-act="tab" data-v="cards"><span class="feat-ic">'+icon("layers",23)+'</span>'
+  +'<b>بنك الكلمات</b><span class="small mut">مراجعة ذكية قبل ما تنسى</span>'
+  +'<span class="mega-num" dir="ltr">'+wb.total+'</span></button>'
+  +'</div></section>'}
+
 function applyLang(){var de=LANG()==="de",d=de?DE_DATA:DATA;
  _curIdxCache=null;
- LESSONS=de?germanLessons():buildEnglishCurriculum();LEVELS=d.levels;SCENARIOS=d.scenarios.concat(EXTRA_SCENARIOS[de?"de":"en"]||[]);
+ LESSONS=de?germanLessons():buildEnglishCurriculum();LEVELS=d.levels;SCENARIOS=d.scenarios.concat(EXTRA_SCENARIOS[de?"de":"en"]||[]).concat(lessonScenarios(de));UI.storyId=null;UI.storyState=null;
  IDIOMS=d.idioms||[];MISTAKES=d.mistakes||[];WRITING=d.writing||[];PRON_SENT=d.pron||[];
  CARDS=buildCards(LESSONS);
  var fluKey=de?"de":"en";
@@ -6267,6 +6954,25 @@ function convNorm(t){return " "+normWords(t).join(" ").replace(/ß/g,"ss")+" "}
 function findEnt(words,table){for(var k in table){if(words.indexOf(" "+k.replace(/ß/g,"ss")+" ")>=0)return table[k]}return null}
 function analyzeAnswer(said){
  var lang=LANG(),w=convNorm(said),a={words:w.trim().split(/\s+/).filter(Boolean),tags:{}};
+ if(lang==="de"){
+  if(/\b(glücklich|froh|gut|toll|super)\b/.test(w))a.emotion="مبسوط";
+  else if(/\b(traurig|schlecht|krank|müde)\b/.test(w))a.emotion="تعبان أو حزين";
+  else if(/\b(nervös|angst|besorgt)\b/.test(w))a.emotion="متوتر";
+  if(/\b(heute|morgen|gestern|jetzt|später|bald)\b/.test(w))
+   a.timeRef=(w.match(/\b(heute|morgen|gestern|jetzt|später|bald)\b/)||[])[1];
+  a.reason=/\b(weil|denn|deshalb|darum)\b/.test(w);
+  a.opinion=/\b(meiner meinung nach|ich denke|ich finde|ich glaube)\b/.test(w);
+ }else{
+  if(/\b(happy|glad|great|wonderful|excited)\b/.test(w))a.emotion="مبسوط";
+  else if(/\b(sad|tired|sick|ill|bad)\b/.test(w))a.emotion="تعبان أو حزين";
+  else if(/\b(nervous|worried|afraid|scared)\b/.test(w))a.emotion="متوتر";
+  if(/\b(today|tomorrow|yesterday|now|later|soon|tonight)\b/.test(w))
+   a.timeRef=(w.match(/\b(today|tomorrow|yesterday|now|later|soon|tonight)\b/)||[])[1];
+  a.reason=/\b(because|so that|therefore|that's why)\b/.test(w);
+  a.opinion=/\b(in my opinion|i think|i believe|i feel)\b/.test(w);
+ }
+ a.question=/\?\s*$/.test(String(said||"").trim())
+  ||/^\s*(what|where|when|why|how|who|can|could|do|does|did|is|are|was|were|wer|was|wo|wann|warum|wie|kannst|kann|hast|haben|ist|sind)\b/i.test(String(said||""));
  var nm=said.match(/(?:my name is|i am|i'm|call me)\s+([A-Za-z][a-z]{1,20})/i);
  if(lang==="de")nm=said.match(/(?:ich heiße|ich heisse|mein name ist)\s+([A-Za-zÄÖÜäöüß][a-zäöüß]{1,20})/i);
  if(nm&&!/^(from|a|an|the|very|so|not|happy|tired|student|teacher|doctor|engineer|driver|here|fine|good|ok|sorry|hungry|busy|ready|sure|glad|looking|going|learning|working|studying|allergic)$/i.test(nm[1]))
@@ -6336,7 +7042,7 @@ function convAnswer(saidRaw){var c=UI.conv;if(!c||c.finished||c.feedback)return;
  var turn=c.extra||c.scenario.turns[c.turn];
  var words=convNorm(said);
  var hit=turn.keywords.some(function(g){return g.every(function(k){return words.indexOf(" "+k.toLowerCase().replace(/ß/g,"ss")+" ")>=0||words.indexOf(" "+k.toLowerCase().replace(/ß/g,"ss"))>=0})});
- var a=analyzeAnswer(said),correction=findCorrection(said);
+ var a=analyzeAnswer(said),corrections=findCorrections(said),correction=corrections[0]||null;
  c.memory=c.memory||{};c.stats=c.stats||{answers:0,hits:0,corrections:0};
  var newName=a.name&&c.memory.name!==a.name;
  if(a.name)c.memory.name=a.name;
@@ -6352,7 +7058,7 @@ function convAnswer(saidRaw){var c=UI.conv;if(!c||c.finished||c.feedback)return;
   c.messages.push({from:"user",text:said});
   var cl=pickReaction(c,"clarify");
   c.messages.push({from:"partner",text:cl[0],ar:cl[1]});
-  render(true);speak(cl[0],false,partnerVariant(c.scenario.partnerName),null,500);return}
+  render(true);speak(cl[0],false,(c.scenario.partnerGender||partnerVariant(c.scenario.partnerName)),null,500);return}
  var cat=null;
  if(a.bye)cat="bye";
  else if(newName)cat="name";
@@ -6400,13 +7106,16 @@ function convAnswer(saidRaw){var c=UI.conv;if(!c||c.finished||c.feedback)return;
  var tip="";
  if(hit&&a.words.length<=3&&!correction)tip=LANG()==="de"?"جواب صح! المرة الجاية زيد سبب صغير بـweil لتكون جملتك أغنى.":"جواب صح! المرة الجاية زيد سبب صغير بـbecause لتكون جملتك أغنى.";
  else if(!hit&&!correction)tip="قارن جوابك بالنموذجي تحت، وحاول تستعمل نفس التركيب بالسؤال الجاي.";
-  c.stats.answers++;if(hit)c.stats.hits++;if(correction)c.stats.corrections++;
- if(correction)recordError("grammar",said,correction.fixed,correction.noteAr,"محادثة: "+c.scenario.titleAr);
- c.feedback={praise:hit&&!correction,correction:correction,model:turn.model,tipAr:tip,memoryAr:memoryNoteAr(c)};
+  c.stats.answers++;if(hit)c.stats.hits++;c.stats.corrections+=corrections.length;
+ corrections.forEach(function(corr){
+  recordError("grammar",said,corr.fixed,corr.noteAr,"محادثة: "+c.scenario.titleAr)});
+ c.feedback={praise:hit&&!correction,correction:correction,corrections:corrections,modelGender:turn.modelGender,
+  said:said,understood:understoodChips(a),upgrade:upgradedSentence(said,corrections),
+  model:turn.model,tipAr:tip,memoryAr:memoryNoteAr(c)};
  S.voiceCount++;bumpVoice("conv");bump(hit?5:3,0,1);fx(hit&&!correction?"correct":correction?"wrong":"done");
- render(true);speak(react[0],false,partnerVariant(c.scenario.partnerName),null,600)}
+ render(true);speak(react[0],false,(c.scenario.partnerGender||partnerVariant(c.scenario.partnerName)),null,600)}
 function convNext(){var c=UI.conv;if(!c)return;c.feedback=null;c.showHint=false;
- var variant=partnerVariant(c.scenario.partnerName);
+ var variant=(c.scenario.partnerGender||partnerVariant(c.scenario.partnerName));
  if(c.pendingExtra){var fb=c.pendingExtra;c.pendingExtra=null;c.extra=fb;
   c.askedFollow=c.askedFollow||[];c.askedFollow.push(c.pendingKey);c.followCount=(c.followCount||0)+1;
   c.messages.push({from:"partner",text:fb.partner,ar:fb.partnerAr});
@@ -7232,12 +7941,14 @@ function viewSettings(){
  return h}
 /* ---------- library: idioms, mistakes, writing ---------- */
 function viewLibrary(){var m=UI.libMode;
- var h=(UI.mistQuiz||UI.writeId?"":backBtnHtml()+quickSearchHtml())+'<h1>المكتبة</h1><p class="mut small" style="margin:4px 0 14px">'+openItems(IDIOMS).length+' تعبيراً وأفعالاً مركبة، '+openItems(MISTAKES).length+' غلطاً شائعاً، و'+openItems(WRITING).length+' تمرين كتابة مفتوحة إلك هلق بمستواك والمستويات اللي خلّصتها.</p>'
+ var h=(UI.mistQuiz||UI.writeId||UI.storyId?"":backBtnHtml()+quickSearchHtml())+'<h1>المكتبة</h1><p class="mut small" style="margin:4px 0 14px">'+openItems(storyLessons()).length+' قصة وقراءة طويلة، '+openItems(IDIOMS).length+' تعبيراً وأفعالاً مركبة، '+openItems(MISTAKES).length+' غلطاً شائعاً، و'+openItems(WRITING).length+' تمرين كتابة مفتوحة إلك هلق بمستواك والمستويات اللي خلّصتها.</p>'
  +'<div class="seg" style="margin-bottom:16px">'
+ +'<button class="'+(m==="stories"?"on":"")+'" data-act="lib-mode" data-v="stories">'+icon("bookopen",17)+' قصص</button>'
  +'<button class="'+(m==="idioms"?"on":"")+'" data-act="lib-mode" data-v="idioms">'+icon("hint",17)+' تعابير</button>'
  +'<button class="'+(m==="mistakes"?"on":"")+'" data-act="lib-mode" data-v="mistakes">'+icon("alert",17)+' أخطاء شائعة</button>'
  +'<button class="'+(m==="writing"?"on":"")+'" data-act="lib-mode" data-v="writing">'+icon("pen",17)+' كتابة</button></div>'
-  +((UI.mistQuiz||UI.writeId)?"":levelLockNoteHtml());
+  +((UI.mistQuiz||UI.writeId||UI.storyId)?"":levelLockNoteHtml());
+ if(m==="stories")return h+(UI.storyId?viewStoryDetail():viewStories());
  if(m==="mistakes")return h+viewMistakes();
  if(m==="writing")return h+viewWriting();
  return h+viewIdioms()}
@@ -7246,7 +7957,7 @@ function idiomListHtml(){var f=UI.libLevel,q=normSearch((UI.libSearch||"").trim(
  if(f!=="all"&&levelLocked(f)){f="all";UI.libLevel="all"}
  var list=IDIOMS.filter(function(i){return !levelLocked(i.level)&&(f==="all"||i.level===f)&&searchHit(i._q,q)});
  if(!list.length)return '<section class="card">'+emptyStateHtml("bookopen","ما في نتائج مطابقة","جرّب كلمة تانية أو مستوى تاني.")+'</section>';
- return list.map(function(i){return '<div class="vocab"><div class="grow">'
+ return list.map(function(i){return '<div class="vocab">'+wordArt({word:i.expr,ar:i.ar,pos:i.type},false,true)+'<div class="grow">'
   +'<span class="en word" style="font-size:19px">'+esc(i.expr)+'</span> '
   +'<span class="badge">'+(i.type==="phrasal"?"فعل مركب":"تعبير")+'</span> <span class="badge teal" dir="ltr">'+i.level+'</span>'
   +'<div><b>'+esc(i.ar)+'</b></div>'
@@ -7322,6 +8033,77 @@ function viewWriting(){if(UI.writeId)return viewWritingDetail();
    +'<span class="mut small">هدفك حوالي '+w.target+' كلمة</span></span>'+icon("chev",19)+'</button>'}).join("")});
  return h}
 function wordCount(t){return (String(t||"").trim().match(/[A-Za-zÄÖÜäöüß']+/g)||[]).length}
+
+/* ---- writing evaluation: rubric + a review of every sentence ---- */
+function splitSentences(text){
+ var parts=String(text||"").match(/[^.!?…]+[.!?…]*/g)||[];
+ return parts.map(function(s){return s.trim()}).filter(Boolean)}
+function analyzeWriting(text,w){
+ var de=LANG()==="de",n=wordCount(text),sents=splitSentences(text);
+ var words=normWords(text),uniq={},uc=0;
+ words.forEach(function(x){if(!uniq[x]){uniq[x]=1;uc++}});
+ var connectors=de
+  ?["weil","aber","und","denn","deshalb","trotzdem","außerdem","obwohl","zuerst","dann","danach","zum beispiel","meiner meinung nach","schließlich"]
+  :["because","but","and","however","although","therefore","for example","in my opinion","firstly","secondly","finally","moreover","nevertheless","as a result","on the other hand"];
+ var low=" "+words.join(" ")+" ",conn=0;
+ connectors.forEach(function(c){if(low.indexOf(" "+c+" ")>=0)conn++});
+ var used=w&&w.phrases?w.phrases.filter(function(p){
+  var stem=p.en.replace(/…/g,"").trim().toLowerCase().split(/\s+/).slice(0,3).join(" ");
+  return stem&&text.toLowerCase().indexOf(stem)>=0}).length:0;
+ var reviews=[],errorCount=0;
+ sents.forEach(function(sent,i){
+  var notes=[],fixed=sent;
+  var corr=findCorrections(sent);
+  corr.forEach(function(c){notes.push(c.noteAr);fixed=c.fixed});
+  errorCount+=corr.length;
+  if(/^[a-zäöü]/.test(sent)){notes.push(de?"بلّش الجملة بحرف كبير.":"بلّش الجملة بحرف كبير.");errorCount++}
+  if(!/[.!?…]$/.test(sent)){notes.push("خلّص الجملة بنقطة أو علامة سؤال.");errorCount++}
+  if(normWords(sent).length<3){notes.push("هالجملة قصيرة كتير؛ وسّعها بفاعل وفعل وتفصيل.");errorCount++}
+  if(normWords(sent).length>32){notes.push("هالجملة طويلة؛ قسّمها لجملتين حتى تبقى واضحة.");errorCount++}
+  var rep=sent.match(/\b(\w+)\s+\1\b/i);
+  if(rep){notes.push("في كلمة مكررة: "+rep[1]+".");errorCount++}
+  reviews.push({n:i+1,text:sent,fixed:fixed!==sent?fixed:"",notes:notes})});
+ var target=w?w.target:80;
+ var lengthScore=Math.min(100,Math.round(n/Math.max(1,target)*100));
+ var grammarScore=Math.max(0,100-errorCount*12);
+ var vocabScore=Math.min(100,Math.round((words.length?uc/words.length:0)*115+Math.min(used,3)*7));
+ var coherenceScore=Math.min(100,35+conn*14+Math.min(sents.length,8)*5);
+ var taskScore=Math.min(100,Math.round(lengthScore*.65+Math.min(used,3)*12));
+ var overall=Math.round((lengthScore+grammarScore+vocabScore+coherenceScore+taskScore)/5);
+ return{n:n,sentences:sents.length,used:used,connectors:conn,errors:errorCount,
+  overall:overall,reviews:reviews,
+  rubric:[["إنجاز المهمة",taskScore],["دقة القواعد",grammarScore],
+   ["مدى المفردات",vocabScore],["الترابط والروابط",coherenceScore],
+   ["الطول المناسب",lengthScore]]}}
+function writingFeedbackHtml(a,w){
+ var verdict=a.overall>=85?"كتابة قوية جداً":a.overall>=70?"كتابة منيحة، وقربت من الإتقان"
+  :a.overall>=50?"محاولة منيحة، وفي نقاط واضحة للتطوير":"بداية منيحة، خلّينا نبني عليها خطوة خطوة";
+ var h='<div class="row" style="justify-content:space-between;align-items:flex-start">'
+  +'<div><b style="font-size:18px">'+verdict+'</b>'
+  +'<div class="mut small">'+a.n+' كلمة · '+a.sentences+' جمل · '+a.connectors
+  +' رابط · '+a.used+' عبارة مساعدة · '+a.errors+' ملاحظة تصحيح</div></div>'
+  +'<span class="wordbank-num" dir="ltr">'+a.overall+'%</span></div>'
+  +'<div class="rubric-grid">'+a.rubric.map(function(r){
+   return '<div class="rubric-item"><b><span>'+r[0]+'</span><span dir="ltr">'+r[1]+'%</span></b>'
+    +'<div class="bar light"><i style="width:'+r[1]+'%"></i></div></div>'}).join("")+'</div>';
+ if(a.reviews.length){
+  h+='<b style="display:block;margin-top:16px">مراجعة كل جملة</b><div class="sentence-review">'
+   +a.reviews.map(function(r){
+    return '<div class="feedback-item"><span class="badge">جملة '+r.n+'</span>'
+     +'<p class="en" dir="ltr" style="text-align:left">'+esc(r.text)+'</p>'
+     +(r.fixed?'<p class="en right" dir="ltr" style="text-align:left">'+esc(r.fixed)+'</p>':"")
+     +(r.notes.length?r.notes.map(function(note){
+        return '<p class="small">'+rich(note)+'</p>'}).join("")
+       :'<p class="small" style="color:var(--teal)"><b>جملة سليمة وواضحة.</b></p>')
+     +'</div>'}).join("")+'</div>'}
+ h+='<p class="small" style="margin:14px 0 0"><b>خطوتك الجاية:</b> '
+  +(a.errors?"صلّح الملاحظات فوق وحدة وحدة، وبعدين أعد التقييم."
+    :a.connectors<2?"زيد رابطين متل "+(LANG()==="de"?"weil وtrotzdem":"because وhowever")+" حتى تترابط أفكارك."
+    :a.n<(w?w.target:80)?"وسّع كل فكرة بمثال أو سبب حتى توصل للطول المطلوب."
+    :"قارن نصك مع النموذج ودوّر على عبارة وحدة جديدة تسرقها لأسلوبك.")
+  +'</p>';
+ return h}
+
 function viewWritingDetail(){var w=WRITING.find(function(x){return x.id===UI.writeId});
  if(!w){UI.writeId=null;return viewWriting()}
  if(levelLocked(w.level))return '<button class="back" data-act="write-back">'+icon("chev",18)+'رجوع · كل تمارين الكتابة</button>'
@@ -7349,18 +8131,14 @@ function viewWritingDetail(){var w=WRITING.find(function(x){return x.id===UI.wri
  return h+'</section>'}
 function checkWriting(){var w=WRITING.find(function(x){return x.id===UI.writeId});if(!w)return;
  var ta=document.getElementById("write-text"),text=ta?ta.value:"";
- var n=wordCount(text),sentences=(text.match(/[.!?]+/g)||[]).length;
- var used=w.phrases.filter(function(p){var stem=p.en.replace(/…/g,"").trim().toLowerCase().split(/\s+/).slice(0,3).join(" ");
-  return stem&&text.toLowerCase().indexOf(stem)>=0}).length;
- var lines=[];
- lines.push(n>=w.target?"عدد الكلمات ممتاز ("+n+").":n>=w.target*0.6?"عدد الكلمات منيح ("+n+")، زيد شوية لتقرب من "+w.target+".":"لسا قصيرة ("+n+" كلمة)؛ حاول توصل لحوالي "+w.target+".");
- var needSent=levelIdx(w.level)>=4?8:levelIdx(w.level)>=3?6:3;
- lines.push(sentences>=needSent?"عندك "+sentences+" جمل، ترتيب واضح.":"قسّم كتابتك لجمل أكتر بنقط وفواصل — بمستوى "+w.level+" بدك "+needSent+" جمل على الأقل.");
- lines.push(used>=2?"استعملت "+used+" من العبارات المساعدة، أحسنت!":used===1?"استعملت عبارة مساعدة وحدة، جرّب تزيد وحدة تانية.":"جرّب تستعمل عبارتين من العبارات المساعدة فوق.");
-  var wcorr=findCorrection(text);
- if(wcorr)recordError("grammar",text.slice(0,160),wcorr.fixed,wcorr.noteAr,"كتابة: "+w.titleAr);
- else if(n>0&&n<w.target*0.6)recordError("sentence",text.slice(0,160),"حوالي "+w.target+" كلمة بجمل كاملة","كتابتك قصيرة ("+n+" كلمة) — وسّع كل فكرة بجملة وسبب.","كتابة: "+w.titleAr);
- UI.writeFeedback=lines.map(function(l){return '<div style="padding:3px 0">'+icon("check",15)+' '+esc(l)+'</div>'}).join("");
+ if(!text.trim()){UI.writeFeedback="اكتب نصك أولاً، وبعدين قيّمه جملة جملة.";render(true);return}
+ var a=analyzeWriting(text,w);
+ a.reviews.forEach(function(r){
+  if(r.fixed)recordError("grammar",r.text,r.fixed,r.notes.join(" "),"كتابة: "+w.titleAr)});
+ if(a.n>0&&a.n<w.target*0.6)
+  recordError("sentence",text.slice(0,160),"حوالي "+w.target+" كلمة بجمل كاملة",
+   "كتابتك قصيرة ("+a.n+" كلمة) — وسّع كل فكرة بجملة وسبب.","كتابة: "+w.titleAr);
+ UI.writeFeedback=writingFeedbackHtml(a,w);
  saveDraft();render(true)}
 var draftT=null;function saveDraft(){clearTimeout(draftT);var ta=document.getElementById("write-text");if(!ta||!UI.writeId)return;
  var prev=S.writing[UI.writeId]||{};S.writing[UI.writeId]={text:ta.value,done:!!prev.done};save()}
@@ -7474,6 +8252,14 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
    var wWords=normWords(inpW.value),target=normWords(lf14.writeVocab.word);
    var targetWord=target[target.length-1]||"";
    lf14.writeChecked=wWords.length>=4&&wWords.indexOf(targetWord)>=0;
+   var wCorr=findCorrections(inpW.value);
+   lf14.writeFeedback=wCorr.length
+    ?'<div class="feedback-list">'+wCorr.map(function(c){
+      return '<div class="feedback-item"><span class="en wrong" dir="ltr" style="display:block;text-align:left">'+esc(inpW.value)+'</span>'
+      +'<span class="en right" dir="ltr" style="display:block;text-align:left">'+esc(c.fixed)+'</span>'
+      +'<span class="small">'+rich(c.noteAr)+'</span></div>'}).join("")+'</div>'
+    :(lf14.writeChecked?'<p class="small" style="margin:8px 0 0">ما لقينا غلط قواعد معروف بجملتك — جرّب تزيد سبب بـ'+(LANG()==="de"?"weil":"because")+' لتكون أقوى.</p>':"");
+   wCorr.forEach(function(c){recordError("grammar",inpW.value,c.fixed,c.noteAr,"كتابة بالدرس")});
       if(lf14.writeChecked)lf14.done.writing=true;
     else{var near=wWords.find(function(w){return w!==targetWord&&levDist(w,targetWord)<=2});
      if(near)recordError("spelling",near,lf14.writeVocab.word,"انتبه لإملاء الكلمة: "+lf14.writeVocab.word,"كتابة بالدرس");
@@ -7566,14 +8352,23 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="conv-start"){var s=SCENARIOS.find(function(x){return x.id===v});if(!s)return;
    if(levelLocked(s.level)){showLevelLockedToast();return}
   UI.conv={scenario:s,turn:0,messages:[{from:"partner",text:s.turns[0].partner,ar:s.turns[0].partnerAr}],feedback:null,showHint:false,finished:false,listening:false,interim:"",error:"",memory:{},stats:{answers:0,hits:0,corrections:0},followCount:0,askedFollow:[],extra:null,pendingExtra:null,pendingKey:null,reactUsed:{},clarifiedFor:null};
-  render();speak(s.turns[0].partner,false,partnerVariant(s.partnerName))}
+  render();speak(s.turns[0].partner,false,(s.partnerGender||partnerVariant(s.partnerName)))}
  else if(act==="conv-exit"){UI.conv=null;render()}
  else if(act==="conv-hint"){UI.conv.showHint=true;render()}
  else if(act==="conv-mic"){if(UI.conv.listening){if(listenHandle)listenHandle.stop()}else startListening("conv")}
  else if(act==="conv-typed"){var inp2=document.getElementById("conv-typed");if(inp2)convAnswer(inp2.value)}
  else if(act==="conv-next"){convNext()}
- else if(act==="go-lib"){if(UI.tab!=="library")UI.backTo=UI.lessonId?"lessons":UI.tab;UI.tab="library";UI.libMode=v;UI.lessonId=null;UI.writeId=null;UI.mistQuiz=null;render()}
- else if(act==="lib-mode"){UI.libMode=v;UI.writeId=null;UI.mistQuiz=null;render()}
+ else if(act==="go-lib"){if(UI.tab!=="library")UI.backTo=UI.lessonId?"lessons":UI.tab;UI.tab="library";UI.libMode=v;UI.lessonId=null;UI.writeId=null;UI.mistQuiz=null;UI.storyId=null;UI.storyState=null;render()}
+ else if(act==="lib-mode"){UI.libMode=v;UI.writeId=null;UI.mistQuiz=null;UI.storyId=null;UI.storyState=null;render()}
+ else if(act==="story-open"){var stl=LESSONS.find(function(x){return x.id===v});
+   if(stl&&levelLocked(stl.level)){showLevelLockedToast()}
+   else if(stl){if(UI.tab!=="library")UI.backTo=UI.lessonId?"lessons":UI.tab;
+    UI.tab="library";UI.libMode="stories";UI.storyId=v;UI.storyState={picks:{}};
+    UI.lessonId=null;UI.writeId=null;UI.mistQuiz=null;render()}}
+ else if(act==="story-back"){UI.storyId=null;UI.storyState=null;render()}
+ else if(act==="story-pick"){var sp=String(v).split(":");
+   if(UI.storyState&&UI.storyState.picks[sp[0]]==null){
+    UI.storyState.picks[sp[0]]=parseInt(sp[1],10);render(true)}}
  else if(act==="lib-level"){if(v!=="all"&&levelLocked(v)){showLevelLockedToast()}else{UI.libLevel=v;render()}}
  else if(act==="smart-mist"){if(UI.tab!=="library")UI.backTo=UI.lessonId?"lessons":UI.tab;UI.tab="library";UI.libMode="mistakes";UI.lessonId=null;startMistQuiz();render()}
   else if(act==="mist-start"){startMistQuiz();render()}
@@ -8024,7 +8819,7 @@ function ensureFeatState(){
     and its placed-only lesson credit (real completed lessons stay) */
  ["en","de"].forEach(function(lang){
   var rec=S.placement&&S.placement[lang];
-  if(rec&&rec.v!==2&&rec.v!==3&&rec.v!==4&&rec.v!==5&&!rec.skipped&&rec.level&&rec.level!=="A1"){
+  if(rec&&rec.v!==2&&rec.v!==3&&rec.v!==4&&rec.v!==5&&rec.v!==6&&!rec.skipped&&rec.level&&rec.level!=="A1"){
    S.placement[lang]=null;
    (lang==="de"?DE_DATA:DATA).lessons.forEach(function(l){
     var r=S.lessons[l.id];
@@ -8074,19 +8869,15 @@ var PLACE_BANK={"en":{"listening":{"A1":[["I get up at six. I always drink coffe
    language), enlarged hard bank with close distractors, stricter CEFR
    thresholds and score-ratio gates for C1/C2. German keeps v3 sizing. */
 function placeSections(){var de=typeof LANG==="function"&&LANG()==="de";
- if(de)return[
- {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",n:10},
- {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",n:9},
- {id:"use",ar:"استعمال اللغة",en:"Use of Language",icon:"pen",n:12}];
  return[
- {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",n:10},
- {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",n:9},
- {id:"use",ar:"القواعد والمفردات",en:"Grammar & Vocabulary",icon:"pen",n:14},
+ {id:"listening",ar:"الاستماع",en:"Listening",icon:"vol",n:12},
+ {id:"reading",ar:"القراءة",en:"Reading",icon:"bookopen",n:12},
+ {id:"use",ar:de?"استعمال اللغة":"القواعد والمفردات",
+  en:de?"Use of Language":"Grammar & Vocabulary",icon:"pen",n:16},
  {id:"writing",ar:"الكتابة",en:"Writing",icon:"feather",n:2},
  {id:"speaking",ar:"المحادثة",en:"Speaking",icon:"mic",n:3}]}
 function placeTotal(){return placeSections().reduce(function(s,x){return s+x.n},0)}
-function placeThresh(){return (typeof LANG==="function"&&LANG()==="de")
- ?[0.65,1.6,2.6,3.6,4.5]:[0.8,1.8,2.8,3.85,4.65]}
+function placeThresh(){return [0.8,1.8,2.8,3.85,4.65]}
 var PLACE_EXTRA_EN={
 listening:{
 A1:[["The library opens at nine, but on Friday it opens at ten.","When does the library open on Friday?",["At nine.","At ten.","At eight.","It does not open."],1],["I would like two tickets for the evening train, please.","What does the speaker want?",["Two evening train tickets.","A morning ticket.","Two bus tickets.","A ticket for tomorrow."],0],["My sister is taller than me, but I am older than her.","Who is older?",["The sister.","The speaker.","They are the same age.","We cannot know."],1],["We usually eat at home, but tonight we are eating in a restaurant.","Where are they eating tonight?",["At home.","In a restaurant.","At work.","They are not eating."],1]],
@@ -8227,6 +9018,70 @@ C2:[["Little ___ she realise how much the decision would cost her.",["did","has"
   PLACE_BANK.en.use[lv]=(PLACE_BANK.en.use[lv]||[]).concat(PLACE_USE2[lv])});
 }catch(e){}})();
 
+
+/* ---- German placement v5: writing + speaking, same shape as English ---- */
+var PLACE_WRITE_DE=[
+[{t:"Schreiben Sie über sich: Ihr Name, Ihr Land, Ihre Stadt und was Sie in Ihrer Freizeit machen.",ar:"اكتب عن حالك: اسمك، بلدك، مدينتك، وشو بتعمل بوقت فراغك.",target:45,keys:["ich","heiße","komme","wohne","gern"]},
+ {t:"Schreiben Sie über Ihren Tag: Wann stehen Sie auf, was machen Sie morgens und was machen Sie abends?",ar:"اكتب عن يومك: إيمتى بتفيق، شو بتعمل الصبح، وشو بتعمل المساء.",target:45,keys:["ich","aufstehe","morgens","abends","uhr"]}],
+[{t:"Schreiben Sie über eine Reise oder einen schönen Urlaub: Wo waren Sie, mit wem, und was haben Sie gemacht?",ar:"اكتب عن رحلة أو عطلة حلوة: وين كنت، مع مين، وشو عملت.",target:70,keys:["war","bin","habe","weil","aber"]},
+ {t:"Schreiben Sie über Ihre Pläne für nächstes Jahr: Was möchten Sie lernen, wohin möchten Sie reisen, und warum?",ar:"اكتب عن خططك للسنة الجاية: شو بدك تتعلم، وين بدك تسافر، وليش.",target:70,keys:["möchte","will","werde","weil","dann"]}],
+[{t:"Ist Arbeiten von zu Hause besser als im Büro? Schreiben Sie Ihre Meinung mit zwei Gründen und einem Beispiel.",ar:"هل الشغل من البيت أفضل من المكتب؟ اكتب رأيك بسببين ومثال.",target:95,keys:["meiner meinung nach","weil","aber","zum beispiel","deshalb"]},
+ {t:"Schreiben Sie einem Freund über ein Problem, das Sie hatten, wie Sie es gelöst haben und was Sie daraus gelernt haben.",ar:"اكتب لصديق عن مشكلة صارت معك وكيف حلّيتها وشو تعلمت منها.",target:95,keys:["als","weil","trotzdem","deshalb","gelernt"]}],
+[{t:"Diskutieren Sie: Bringen soziale Medien die Menschen näher zusammen oder entfernen sie sie voneinander? Wägen Sie beide Seiten ab.",ar:"ناقش: هل السوشيال ميديا بتقرب الناس ولا بتبعدهن؟ وازن بين الرأيين واختم بموقفك.",target:120,keys:["einerseits","andererseits","trotzdem","obwohl","meiner meinung nach"]},
+ {t:"Diskutieren Sie die Auswirkungen künstlicher Intelligenz auf Arbeit und Bildung, mit Gegenargumenten und Ihrer Antwort darauf.",ar:"ناقش أثر الذكاء الاصطناعي على الشغل والتعليم، مع حجج مضادة ورد عليها.",target:120,keys:["während","jedoch","außerdem","allerdings","daher"]}],
+[{t:"Schreiben Sie einen argumentativen Text über die Zukunft der Fernarbeit: organisatorische Herausforderungen, Produktivität und Grenzen der Umsetzung.",ar:"اكتب نصاً حجاجياً عن مستقبل العمل عن بُعد: التحديات التنظيمية، الإنتاجية، وحدود التطبيق.",target:150,keys:["infolgedessen","hingegen","nichtsdestotrotz","beispielsweise","zusammenfassend"]},
+ {t:"Analysieren Sie die Beziehung zwischen Sprache und kultureller Identität anhand von Beispielen und diskutieren Sie gegensätzliche Behauptungen kritisch.",ar:"حلّل العلاقة بين اللغة والهوية الثقافية بأمثلة، وناقش الادعاءات المتعارضة نقدياً.",target:150,keys:["wobei","insofern","demgegenüber","mithin","schlussfolgernd"]}],
+[{t:"Schreiben Sie einen kritischen Text über die Grenzen literarischer Übersetzung: Genauigkeit, Rhythmus und kulturelle Zwischentöne.",ar:"اكتب نصاً نقدياً عن حدود الترجمة الأدبية: الدقة، الإيقاع، والدلالات الثقافية الضمنية.",target:175,keys:["mithin","insofern","demgegenüber","nichtsdestoweniger","letztlich"]},
+ {t:"Diskutieren Sie präzise die Philosophie der Privatsphäre im Zeitalter großer Datenmengen und wägen Sie Gemeinwohl gegen Individualrechte ab.",ar:"ناقش بدقة فلسفة الخصوصية في عصر البيانات الضخمة، موازناً بين المنفعة العامة وحقوق الفرد.",target:175,keys:["infolgedessen","wobei","hingegen","mithin","letztendlich"]}]];
+var PLACE_SPEAK_DE=[
+[{t:"Wie heißen Sie und woher kommen Sie?",ar:"شو اسمك ومن وين أنت؟",keys:["heiße","komme","wohne"]},
+ {t:"Was machen Sie in Ihrer Freizeit?",ar:"شو بتعمل بوقت فراغك؟",keys:["gern","freizeit","freunde"]}],
+[{t:"Beschreiben Sie Ihren Tagesablauf und sagen Sie, was Sie daran ändern möchten.",ar:"اوصف روتينك اليومي وقلّي شو بتحب تغيّر فيه.",keys:["morgens","weil","möchte"]},
+ {t:"Erzählen Sie von einem Ort, den Sie besucht haben.",ar:"احكي عن مكان زرته وشو عملت فيه.",keys:["war","besucht","weil"]}],
+[{t:"Welche Fähigkeit möchten Sie lernen und warum?",ar:"شو المهارة اللي بتحب تتعلمها وليش؟",keys:["lernen","weil","zukunft"]},
+ {t:"Beschreiben Sie ein Erlebnis, das Sie nie vergessen werden.",ar:"اوصف تجربة ما رح تنساها وليش كانت مهمة.",keys:["als","weil","vergessen"]}],
+[{t:"Wie hat die Technik die Kommunikation der Menschen verändert? Geben Sie Beispiele.",ar:"كيف غيّرت التقنية تواصل الناس؟ عطي أمثلة.",keys:["technik","jedoch","beispiel"]},
+ {t:"Ist das Leben in der Stadt besser als auf dem Land? Begründen Sie Ihre Meinung.",ar:"هل الحياة بالمدينة أفضل من الريف؟ علّل رأيك.",keys:["obwohl","jedoch","weil"]}],
+[{t:"Inwieweit sollten Regierungen soziale Medien regulieren?",ar:"لحد وين لازم الحكومات تنظّم السوشيال ميديا؟",keys:["regulieren","nichtsdestotrotz","freiheit"]},
+ {t:"Wie können Gesellschaften Wirtschaftswachstum und Umweltverantwortung ausgleichen?",ar:"كيف في المجتمعات توازن بين النمو الاقتصادي ومسؤولية البيئة؟",keys:["während","nachhaltig","politik"]}],
+[{t:"Ist echte Privatsphäre in einer digitalen Gesellschaft noch möglich? Verteidigen Sie Ihre Position.",ar:"هل الخصوصية الحقيقية لسا ممكنة بمجتمع رقمي؟ دافع عن موقفك.",keys:["privatsphäre","wobei","mithin"]},
+ {t:"Was unterscheidet echte Expertise von bloßer Information im Zeitalter der KI?",ar:"شو بيفرّق الخبرة الحقيقية عن مجرد المعلومات بعصر الذكاء الاصطناعي؟",keys:["expertise","während","urteil"]}]];
+var PLACE_SPEAK2_DE=[
+[{t:"Beschreiben Sie eine Person in Ihrer Familie.",pts:["wer diese Person ist","wie sie aussieht","was Sie zusammen machen"],ar:"اوصف شخص من عيلتك.",keys:["familie","freundlich","zusammen"]},
+ {t:"Beschreiben Sie Ihren Lieblingsort in Ihrer Stadt.",pts:["wo er ist","was man dort machen kann","warum Sie ihn mögen"],ar:"اوصف مكانك المفضّل بمدينتك.",keys:["ort","gern","weil"]}],
+[{t:"Beschreiben Sie eine Reise, an die Sie sich gut erinnern.",pts:["wohin Sie gefahren sind","mit wem Sie waren","was passiert ist"],ar:"اوصف رحلة بتتذكرها منيح.",keys:["gefahren","erinnere","war"]},
+ {t:"Beschreiben Sie einen nützlichen Gegenstand, den Sie besitzen.",pts:["was es ist","wie Sie ihn benutzen","warum er wichtig ist"],ar:"اوصف غرض مفيد عندك.",keys:["benutze","wichtig","jeden tag"]}],
+[{t:"Beschreiben Sie, wie Sie einmal jemandem geholfen haben.",pts:["wem Sie geholfen haben","was das Problem war","wie Sie sich danach gefühlt haben"],ar:"اوصف مرة ساعدت فيها حدا.",keys:["geholfen","problem","gefühlt"]},
+ {t:"Beschreiben Sie ein Ziel, das Sie erreichen möchten.",pts:["was das Ziel ist","warum es wichtig ist","wie Sie es erreichen wollen"],ar:"اوصف هدف بدك تحققه.",keys:["ziel","plan","weil"]}],
+[{t:"Beschreiben Sie eine Veränderung, die Ihr Leben verbessert hat.",pts:["was sich verändert hat","warum es passiert ist","wie Ihr Leben jetzt anders ist"],ar:"اوصف تغيير حسّن حياتك.",keys:["verändert","obwohl","ergebnis"]},
+ {t:"Beschreiben Sie eine schwierige Entscheidung, die Sie treffen mussten.",pts:["was die Entscheidung war","welche Möglichkeiten Sie hatten","ob Sie richtig gewählt haben"],ar:"اوصف قرار صعب اضطريت تاخده.",keys:["entscheidung","jedoch","gewählt"]}],
+[{t:"Beschreiben Sie eine Idee oder Erfindung, die die Gesellschaft verändert hat.",pts:["was es ist","wie sie den Alltag verändert hat","welche Probleme sie geschaffen hat"],ar:"اوصف فكرة أو اختراع غيّر المجتمع.",keys:["infolgedessen","während","gesellschaft"]},
+ {t:"Beschreiben Sie, wie Sie Ihre Meinung über etwas Wichtiges geändert haben.",pts:["was Sie vorher geglaubt haben","was Sie zum Nachdenken gebracht hat","was Sie jetzt denken"],ar:"اوصف مرة غيّرت فيها رأيك بشي مهم.",keys:["nichtsdestotrotz","meinung","jetzt"]}],
+[{t:"Beschreiben Sie ein Kunstwerk, Buch oder einen Film, der Ihre Annahmen herausgefordert hat.",pts:["was es war","welche Annahme es herausgefordert hat","wie es Ihr Denken beeinflusst hat"],ar:"اوصف عمل فني أو كتاب أو فيلم تحدّى افتراضاتك.",keys:["annahme","während","letztlich"]},
+ {t:"Beschreiben Sie ein Dilemma, in dem zwei wichtige Werte in Konflikt standen.",pts:["was die Werte waren","wie Sie es gelöst haben","was Sie gelernt haben"],ar:"اوصف معضلة تعارضت فيها قيمتين مهمتين.",keys:["während","dilemma","mithin"]}]];
+var PLACE_SPEAK3_DE=[
+[{t:"Mögen Sie den Morgen oder den Abend lieber? Warum? Und was ist Ihr Lieblingstag?",ar:"بتفضّل الصبح أو المسا؟ ليش؟ وشو يومك المفضّل؟",keys:["lieber","weil","meistens"]},
+ {t:"Was essen Sie gern, und kochen Sie gern? Warum oder warum nicht?",ar:"شو الأكل اللي بتحبه، وبتحب الطبخ؟ ليش؟",keys:["gern","koche","weil"]}],
+[{t:"Wie verbringen die Menschen in Ihrem Land normalerweise das Wochenende? Hat sich das verändert?",ar:"كيف بيقضوا الناس ببلدك الويكند عادة؟ تغيّر هالشي؟",keys:["normalerweise","verändert","weil"]},
+ {t:"Ist es besser, allein oder mit anderen zu reisen? Warum?",ar:"السفر لحالك أفضل أو مع ناس؟ ليش؟",keys:["lieber","jedoch","weil"]}],
+[{t:"Wie wichtig ist Deutschlernen für Ihre Zukunft? Was ist am schwierigsten?",ar:"قديش تعلّم الألمانية مهم لمستقبلك؟ وشو أصعب شي فيه؟",keys:["wichtig","zukunft","schwierig"]},
+ {t:"Sollten Kinder weniger Zeit am Handy verbringen? Was könnten sie stattdessen tun?",ar:"لازم الأطفال يقضّوا وقت أقل عالهواتف؟ وشو فيهن يعملوا بدل هالشي؟",keys:["sollten","jedoch","stattdessen"]}],
+[{t:"Lohnt sich ein Universitätsabschluss noch? Warum oder warum nicht?",ar:"هل الشهادة الجامعية لسا بتستاهل؟ ليش؟",keys:["obwohl","jedoch","beruf"]},
+ {t:"Wie wird sich die Arbeit in den nächsten zwanzig Jahren verändern?",ar:"كيف رح يتغيّر الشغل بالعشرين سنة الجاية؟",keys:["zukunft","technik","während"]}],
+[{t:"Sollte Meinungsfreiheit im Internet Grenzen haben? Wo würden Sie die Grenze ziehen?",ar:"هل لازم يكون لحرية التعبير حدود أونلاين؟ وين بترسم الحد؟",keys:["nichtsdestotrotz","freiheit","schaden"]},
+ {t:"Ist wirtschaftliche Ungleichheit unvermeidlich oder kann Politik sie deutlich verringern?",ar:"هل التفاوت الاقتصادي حتمي أو السياسات فيها تخففه فعلياً؟",keys:["politik","während","infolgedessen"]}],
+[{t:"Kann eine Gesellschaft zugleich streng leistungsorientiert und wirklich human sein?",ar:"في مجتمع يكون جدارة صارمة وإنساني فعلياً بنفس الوقت؟",keys:["während","mithin","leistung"]},
+ {t:"Formt die Sprache das Denken oder drückt sie es nur aus? Verteidigen Sie eine Ansicht.",ar:"هل اللغة بتشكّل التفكير أو بس بتعبّر عنه؟ دافع عن رأي.",keys:["während","mithin","denken"]}]];
+var PLACE_ADV_WORDS_DE=("jedoch obwohl nichtsdestotrotz infolgedessen außerdem während hingegen deshalb trotzdem "
++"beispielsweise insbesondere beispielsweise wesentlich erheblich beträchtlich vermutlich allerdings "
++"schließlich zunächst danach anschließend gegenwärtig zukünftig gesellschaftlich wirtschaftlich "
++"Verantwortung Entwicklung Erfahrung Möglichkeit Gelegenheit Entscheidung Voraussetzung Zusammenhang "
++"Herausforderung Lösung Verbesserung Verschlechterung Auswirkung Bedeutung Unterschied Verhältnis "
++"nachhaltig wirksam entscheidend bedeutsam sorgfältig gründlich ausdrücklich offensichtlich "
++"mithin insofern demgegenüber nichtsdestoweniger letztlich letztendlich schlussfolgernd wobei").split(/\s+/);
+var PLACE_CONNECTORS_DE=["jedoch","obwohl","weil","deshalb","außerdem","nichtsdestotrotz","infolgedessen","während","trotzdem","zum beispiel","meiner meinung nach","zuerst","dann","danach","schließlich","hingegen","denn","aber","und","oder","sondern","daher","somit","beispielsweise","insbesondere","allerdings","dennoch","stattdessen","anschließend","zusammenfassend"];
+var PLACE_SUBORD_DE=["obwohl","weil","während","wenn","als","dass","damit","ob","sodass","falls","bevor","nachdem","bis","seitdem","indem","wobei","insofern"];
+
 var PLACE_WRITE=[
 [{t:"Write about yourself: your name, where you live, your family, and what you do every day.",ar:"اكتب عن حالك: اسمك، وين ساكن، عيلتك، وشو بتعمل كل يوم.",target:45,keys:["live","family","every day","work","study","name"]},
  {t:"Write a short message to a friend. Invite your friend to your home this weekend and say what you will do together.",ar:"اكتب رسالة قصيرة لرفيقك: ادعيه لعندك هالويكند وقلّو شو رح تعملوا سوا.",target:45,keys:["weekend","home","come","together","eat","play"]},
@@ -8297,13 +9152,14 @@ var PLACE_ADV_WORDS=("however although nevertheless consequently furthermore mor
 var PLACE_CONNECTORS=["however","although","because","therefore","moreover","furthermore","nevertheless","consequently","whereas","despite","in addition","on the other hand","for example","for instance","as a result","in my opinion","firstly","secondly","finally","in conclusion","meanwhile","instead","otherwise","in fact","in other words","above all","in contrast","similarly","afterwards","eventually","suddenly","at first","in the end"];
 var PLACE_SUBORD=["although","because","whereas","while","when","if","unless","despite","since","so that","even though","provided that","as long as","which","who","whom","whose","that"];
 function placeClamp5(x){return Math.max(0,Math.min(5,x))}
-function placeWordsOf(t){return String(t||"").toLowerCase().match(/[a-z']+/g)||[]}
+function placeWordsOf(t){return String(t||"").toLowerCase().match(/[a-zäöüß']+/g)||[]}
 function placeCountHits(words,list){var seen={},n=0;var text=" "+words.join(" ")+" ";
  list.forEach(function(w){if(text.indexOf(" "+w+" ")>=0||text.indexOf(" "+w+"s ")>=0){if(!seen[w]){seen[w]=1;n++}}});
  return n}
 function placeErrorCount(text,words){var n=0;
- try{CORRECTIONS.forEach(function(c){if(c[0].test(text))n++})}catch(e){}
- if(/\bi\b/.test(text))n++;
+ try{(LANG()==="de"?DE_CORRECTIONS:CORRECTIONS)
+  .forEach(function(c){if(c[0].test(text))n++})}catch(e){}
+ if(LANG()!=="de"&&/\bi\b/.test(text))n++;
  for(var i=1;i<words.length;i++)if(words[i]===words[i-1]&&words[i].length>2)n++;
  return n}
 function placeAnalyzeText(text,target,keys,spoken,segments){
@@ -8316,20 +9172,34 @@ function placeAnalyzeText(text,target,keys,spoken,segments){
  var uniqRatio=n?uc/n:0;
  var avgLen=n?words.reduce(function(s,w){return s+w.length},0)/n:0;
  var longRatio=n?words.filter(function(w){return w.length>=8}).length/n:0;
- var adv=placeCountHits(words,PLACE_ADV_WORDS);
- var conn=placeCountHits(words,PLACE_CONNECTORS);
- var sub=placeCountHits(words,PLACE_SUBORD);
+ var de=typeof LANG==="function"&&LANG()==="de";
+ var adv=placeCountHits(words,de?PLACE_ADV_WORDS_DE:PLACE_ADV_WORDS);
+ var conn=placeCountHits(words,de?PLACE_CONNECTORS_DE:PLACE_CONNECTORS);
+ var sub=placeCountHits(words,de?PLACE_SUBORD_DE:PLACE_SUBORD);
  var low=" "+words.join(" ")+" ";
  var struct=0;
- if(/\b(was|were|had|went|came|saw|took|made|felt|thought|bought|brought|began|became|left|kept|spent|met|paid|sent|built|chose|wrote|spoke|gave|found|told|became)\b/.test(low)||/\b\w+ed\b/.test(low))struct++;
- if(/\b(have|has|had)\s+\w+(ed|en)\b/.test(low))struct++;
- if(/\b(is|are|was|were|be|been)\s+\w+(ed|en)\b/.test(low))struct++;
- if(/\bif\b[^.]*\bwould\b/.test(low)||/\bwould\b/.test(low))struct++;
- if(/\b(can|could|should|must|might|may|ought)\b/.test(low))struct++;
- if(/\b(more|less)\s+\w+\b/.test(low)||/\b\w+er than\b/.test(low)||/\bthe \w+est\b/.test(low))struct++;
- if(/\b(which|who|whose|whom)\b/.test(low))struct++;
- if(/\b(will|going to)\b/.test(low))struct++;
- if(/\b\w+ing\b/.test(low))struct++;
+ if(de){
+  if(/\b(war|waren|hatte|ging|kam|sah|nahm|machte|fand|dachte|wurde|blieb|fuhr|lief|sprach|schrieb|gab|kaufte)\b/.test(low))struct++;
+  if(/\b(habe|hast|hat|haben|habt)\s+\w*(ge\w+|\w+t)\b/.test(low)
+   ||/\b(bin|bist|ist|sind|seid)\s+ge\w+\b/.test(low))struct++;
+  if(/\b(wird|werden|wurde|wurden)\s+\w+\b/.test(low))struct++;
+  if(/\b(wenn|als|obwohl|weil|dass|damit)\b[^.]*\b(ist|sind|war|hat|habe|kann|muss|wird)\b/.test(low))struct++;
+  if(/\b(kann|könnte|muss|müsste|soll|sollte|darf|möchte|würde)\b/.test(low))struct++;
+  if(/\b(größer|kleiner|besser|schneller|mehr|weniger)\b/.test(low)
+   ||/\bam \w+sten\b/.test(low))struct++;
+  if(/\b(der|die|das|den|dem|des)\s+\w+\s+(ist|sind|war|hat|kann)\b/.test(low))struct++;
+  if(/\b(werde|wirst|wird|werden)\b/.test(low))struct++;
+  if(/\bzu\s+\w+en\b/.test(low)||/\bum\b[^.]*\bzu\b/.test(low))struct++;
+ }
+ if(!de&&(/\b(was|were|had|went|came|saw|took|made|felt|thought|bought|brought|began|became|left|kept|spent|met|paid|sent|built|chose|wrote|spoke|gave|found|told|became)\b/.test(low)||/\b\w+ed\b/.test(low)))struct++;
+ if(!de&&/\b(have|has|had)\s+\w+(ed|en)\b/.test(low))struct++;
+ if(!de&&/\b(is|are|was|were|be|been)\s+\w+(ed|en)\b/.test(low))struct++;
+ if(!de&&/\bif\b[^.]*\bwould\b/.test(low)||/\bwould\b/.test(low))struct++;
+ if(!de&&/\b(can|could|should|must|might|may|ought)\b/.test(low))struct++;
+ if(!de&&/\b(more|less)\s+\w+\b/.test(low)||/\b\w+er than\b/.test(low)||/\bthe \w+est\b/.test(low))struct++;
+ if(!de&&/\b(which|who|whose|whom)\b/.test(low))struct++;
+ if(!de&&/\b(will|going to)\b/.test(low))struct++;
+ if(!de&&/\b\w+ing\b/.test(low))struct++;
  var errors=placeErrorCount(text,words);
  var errRate=n?errors*100/n:0;
  var keyCov=0;
@@ -8381,7 +9251,7 @@ var PLACE_PLAN_AR={
 listening:"ركّز على دروس الاستماع بمستواك، واسمع كل جملة قبل ما تقرأها، وجرّب تفهم الفكرة العامة قبل التفاصيل.",
 reading:"اقرأ نصوص القراءة بمستواك كل يوم، ودوّر على الفكرة الرئيسية قبل ما تترجم كل كلمة.",
 use:"راجع قواعد ومفردات مستواك بالدروس، وانتبه للمتلازمات وحروف الجر الثابتة.",
-writing:"استعمل تمارين الكتابة بالمكتبة بمستواك، واكتب فقرات قصيرة بروابط مثل however وbecause.",
+writing:"استعمل تمارين الكتابة بالمكتبة بمستواك، واكتب فقرات قصيرة بروابط قوية وسبب واضح لكل فكرة.",
 speaking:"تدرّب بالمحادثة الصوتية كل يوم ولو خمس دقايق، واحكي بجمل كاملة بلا ما تخاف من الغلط."};
 function placePickVariant(p,kind,arr){
  var free=[],all=[];
@@ -8402,12 +9272,15 @@ function placeSetupItem(p){
   var base=p.writeScores.length
    ?(p.theta*0.5+p.writeScores[0].theta*0.5):p.theta;
   var li=Math.max(0,Math.min(5,Math.round(base)));
-  var pick=placePickVariant(p,"writing:"+li,PLACE_WRITE[li]);
+  var pick=placePickVariant(p,"writing:"+li,(LANG()==="de"?PLACE_WRITE_DE:PLACE_WRITE)[li]);
   p.writeTask=Object.assign({levelIdx:li},pick.item)}
  else if(sec.id==="speaking"){
   var part=p.qInSec;
   var li2=Math.max(0,Math.min(5,Math.round(p.theta)-(part===0?1:0)));
-  var bank=part===0?PLACE_SPEAK[li2]:part===1?PLACE_SPEAK2[li2]:PLACE_SPEAK3[li2];
+  var speakBanks=LANG()==="de"
+   ?[PLACE_SPEAK_DE,PLACE_SPEAK2_DE,PLACE_SPEAK3_DE]
+   :[PLACE_SPEAK,PLACE_SPEAK2,PLACE_SPEAK3];
+  var bank=speakBanks[part][li2];
   var pick2=placePickVariant(p,"speaking"+part+":"+li2,bank);
   p.speakTask=Object.assign({levelIdx:li2,part:part,
    target:part===0?45:part===1?85:75},pick2.item)}
@@ -8460,7 +9333,7 @@ function placeSpeakStart(p){
  function launch(){
   if(!p.speak.recording)return;
   var rec=new C();placeRec=rec;
-  rec.lang=S.settings.accent||"en-GB";rec.interimResults=true;
+  rec.lang=LANG()==="de"?"de-DE":(S.settings.accent||"en-GB");rec.interimResults=true;
   rec.continuous=true;rec.maxAlternatives=1;
   rec.onresult=function(e){var interim="";
    for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];
@@ -8580,7 +9453,6 @@ function finishPlacement(p){
   var r=placeSectionResult(sec,th,p.answers);r.theta=th;return r});
  var assessed=secs.filter(function(x){return !x.skipped});
  var weights={listening:0.2,reading:0.2,use:0.2,writing:0.2,speaking:0.2};
- if(LANG()==="de")weights={listening:0.3,reading:0.3,use:0.4};
  var tw=0,theta=0;
  assessed.forEach(function(x){var w=weights[x.id]||0.2;theta+=x.theta*w;tw+=w});
  theta=tw?theta/tw:0;
@@ -8617,7 +9489,7 @@ function finishPlacement(p){
  try{ensureFeatState();
   if(!Array.isArray(S.placementHistory))S.placementHistory=[];
   S.placementHistory.push({lang:LANG(),date:todayStr(),level:p.finished.level,
-   band:band,duration:duration,complete:complete,bank:5,
+   band:band,duration:duration,complete:complete,bank:6,
    sections:secs.map(function(x){return{id:x.id,level:x.level,band:x.band}}),
    answers:p.answers.map(function(a){return{section:a.section,levelIdx:a.levelIdx,
     ok:a.ok==null?null:!!a.ok,score:a.score==null?null:Math.round(a.score*100)/100,
@@ -8644,16 +9516,15 @@ function viewPlacement(){
    +icon("target",48)+'</div>'
    +'<h1 style="text-align:center;margin:10px 0 6px">اختبار تحديد مستوى حقيقي</h1>'
    +'<p style="color:var(--hero-dim);text-align:center;margin:0 0 8px">'
-   +(isEn
-     ?'خمس مهارات متل الامتحانات العالمية: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة، '
-      +'على معايير CEFR من A1 لـ C2 وبأسلوب IELTS وCambridge. الأسئلة بتتأقلم مع مستواك: '
-      +'كل ما جاوبت صح بتصعب، وكل ما غلطت بتسهل، وكل مهارة إلها نتيجتها لحالها. '
+   +('خمس مهارات متل الامتحانات العالمية: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة، '
+      +'على معايير CEFR من A1 لـ C2 وبأسلوب '
+      +(isEn?'IELTS وCambridge':'Goethe')
+      +'. '+placeTotal()+' خطوة بتتأقلم مع مستواك: '
+      +'كل ما جاوبت صح بتصعب، وكل ما غلطت بتسهل، وكل مهارة إلها نتيجتها لحالها، '
+      +'والخيارات متقاربة ما بتنحل بالتخمين. '
       +'الاختبار بياخد حوالي ٢٥ لـ ٣٥ دقيقة، وما في تصحيح أثناءه. '
-      +'النتيجة تقدير تعليمي داخلي لمستواك، مو شهادة IELTS رسمية. '
-      +'فيك تعيدو أي وقت، بس الأدق تعيدو بعد ما تدرس أسبوعين على الأقل، والأسئلة ما بتتكرر بين المحاولات.'
-     :placeTotal()+' سؤال بثلاثة أقسام على معايير CEFR وبأسلوب Goethe. الأسئلة بتتأقلم مع مستواك '
-      +'وبخيارات متقاربة ما بتنحل بالتخمين، والخيارات بالألمانية نفسها، بلا ترجمة عربية. '
-      +'ما في تصحيح أثناء الاختبار، والنتيجة Band تقريبي من 1 لـ 9 مع مستواك.')
+      +'النتيجة تقدير تعليمي داخلي لمستواك، مو شهادة رسمية. '
+      +'فيك تعيدو أي وقت، بس الأدق تعيدو بعد ما تدرس أسبوعين على الأقل، والأسئلة ما بتتكرر بين المحاولات.')
    +'</p>'
    +placeSections().map(function(sec,i){
      return '<div class="place-sec"><span class="feat-ic">'+icon(sec.icon,21)
@@ -8665,7 +9536,8 @@ function viewPlacement(){
         :sec.n+' أسئلة'
         +(sec.id==="listening"?" · حوارات وإعلانات ومقابلات مسجّلة، بتسمع كل وحدة مرتين بالكتير، والنص ما بيبين"
           :sec.id==="reading"?" · نصوص كاملة بمستوى CEFR مع أسئلة فهم واستنتاج ومفردات من السياق"
-          :" · أزمنة وشرطيات ومبني للمجهول وphrasal verbs ومتلازمات بأسلوب الامتحانات العالمية"))
+          :(isEn?" · أزمنة وشرطيات ومبني للمجهول وphrasal verbs ومتلازمات بأسلوب الامتحانات العالمية"
+                :" · حالات إعراب وترتيب جملة وأفعال منفصلة ومتلازمات بأسلوب Goethe")))
       +'</span></span></div>'}).join("")
    +'<button class="btn block" data-act="placement-begin" style="margin-top:16px">'
    +icon("play",18)+' ابدأ الاختبار</button>'
@@ -8745,8 +9617,9 @@ function viewPlacement(){
    +'<span class="badge">مهمة كتابة '+(p.qInSec+1)+' من 2 · حوالي '+wt.target+' كلمة</span>'
    +'<p class="en" dir="ltr" style="text-align:left;font-size:18px;margin:14px 0 6px">'+esc(wt.t)+'</p>'
    +'<p class="mut small" style="margin:0 0 12px">'+esc(wt.ar)+'</p>'
-   +'<textarea class="txt area" id="place-write-text" rows="9" dir="ltr" lang="en" '
-   +'placeholder="Write in English here…" aria-label="اكتب جوابك بالإنجليزية">'+esc(p.writeText||"")+'</textarea>'
+   +'<textarea class="txt area" id="place-write-text" rows="9" dir="ltr" lang="'+LANG()+'" '
+   +'placeholder="'+(LANG()==="de"?"Schreiben Sie hier auf Deutsch…":"Write in English here…")
+   +'" aria-label="اكتب جوابك بـ'+langNameAr()+'">'+esc(p.writeText||"")+'</textarea>'
    +'<div class="row" style="justify-content:space-between;margin-top:9px">'
    +'<span class="mut small bold">عدد الكلمات: <span id="place-write-count" dir="ltr">'
    +wordCount(p.writeText||"")+'</span> / '+wt.target+'</span>'
@@ -8767,14 +9640,15 @@ function viewPlacement(){
    +'<p class="mut small" style="margin:0 0 12px">'+esc(st.ar)+'</p>';
   if(sp.error)h+='<div class="why" style="margin-bottom:12px">'+esc(sp.error)+'</div>';
   if(sp.typed){
-   h+='<textarea class="txt area" id="place-speak-typed" rows="6" dir="ltr" lang="en" '
-    +'placeholder="Type your answer in English…" aria-label="اكتب جوابك بالإنجليزية">'
+   h+='<textarea class="txt area" id="place-speak-typed" rows="6" dir="ltr" lang="'+LANG()+'" '
+    +'placeholder="'+(LANG()==="de"?"Schreiben Sie Ihre Antwort auf Deutsch…":"Type your answer in English…")
+    +'" aria-label="اكتب جوابك بـ'+langNameAr()+'">'
     +esc(sp.typedText||"")+'</textarea>'
     +'<p class="mut small">الجواب المكتوب بينحسب على اللغة والأفكار بس، بلا طلاقة ونطق.</p>'}
   else{
    h+='<div class="why" style="min-height:64px"><span class="mut small bold">كلامك عم ينكتب هون:</span>'
     +'<p class="en" id="place-transcript" dir="ltr" style="text-align:left;margin:6px 0 0">'
-    +esc((sp.transcript+" "+sp.interim).trim()||"اضغط زر التسجيل واحكي بالإنجليزية…")+'</p></div>';
+    +esc((sp.transcript+" "+sp.interim).trim()||"اضغط زر التسجيل واحكي بـ"+langNameAr()+"…")+'</p></div>';
    if(sp.recording)
     h+='<button class="btn block" data-act="placement-speak-stop" style="margin-top:14px">'
      +icon("stop",18)+' وقّف التسجيل · <span id="place-rec-time">0 ثانية</span></button>';
@@ -8832,12 +9706,8 @@ function placementPromptHtml(){
   +icon("target",28)+'</span>'
   +'<h1>شو مستواك بـ'+langNameAr()+'؟</h1>'
   +'<p class="mut small" style="margin:8px 0 0">'
-  +(LANG()==="en"
-    ?'اختبار كامل على معايير CEFR بخمس مهارات: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة. '
-     +'الأسئلة بتتأقلم مع مستواك، وكل مهارة إلها نتيجتها، حتى تبلّش من المكان الصح. بياخد حوالي نص ساعة.'
-    :'اختبار على معايير CEFR: استماع وقراءة واستعمال لغة، '+placeTotal()
-     +' سؤال بيتأقلم مع مستواك وخياراته ب'+langNameAr()
-     +' نفسها، وبيعطيك Band تقريبي ومستواك الحقيقي حتى تبلّش من المكان الصح.')
+  +('اختبار كامل على معايير CEFR بخمس مهارات: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة. '
+     +'الأسئلة بتتأقلم مع مستواك، وكل مهارة إلها نتيجتها، حتى تبلّش من المكان الصح. بياخد حوالي نص ساعة.')
   +'</p>'
   +'<button class="btn block" data-act="placement-start" style="margin-top:16px">'
   +icon("play",18)+' ابدأ اختبار تحديد المستوى</button>'
@@ -9662,7 +10532,7 @@ function homeFeatHtml(){
      :"ما في شي مستحق اليوم — ذاكرتك ثابتة. فيك تتدرّب زيادة إذا بدك.")
   +'</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>';
  var prec=placementRecord();
- if(prec&&!prec.skipped&&(LANG()==="en"?prec.v<5:prec.v<3))
+ if(prec&&!prec.skipped&&prec.v<6)
   h+='<button class="feat-row" data-act="placement-start"><span class="feat-ic">'
    +icon("target",22)+'</span><span class="grow"><b style="display:block">'
    +'اختبار تحديد المستوى صار كامل بخمس مهارات</b>'
@@ -9680,11 +10550,9 @@ function settingsFeatHtml(){
   +'<span class="mut small" style="display:block">'
   +(rec&&!rec.skipped?"آخر نتيجة: "+(rec.band?'Band <span dir="ltr">'+bandText(rec.band)+'</span> · ':"")+"مستوى "+rec.level+" بـ"+langNameAr()
      +(rec.date?' · <span dir="ltr">'+rec.date+'</span>':"")
-     +(rec.v<3?" — هي من الاختبار القديم الأسهل.":"")
+     +(rec.v<6?" — هي من اختبار أقدم وأسهل، أعد الاختبار الجديد الأدق.":"")
     :"لسا ما عملت الاختبار بـ"+langNameAr()+".")
-  +(LANG()==="en"
-    ?' الاختبار الكامل على معايير CEFR بيقيس خمس مهارات (استماع، قراءة، قواعد ومفردات، كتابة، محادثة) وبيعطيك مستوى كل مهارة ومستواك الإجمالي، وما بيغيّر تقدمك إلا إذا وافقت.</span>'
-    :' اختبار على معايير CEFR (استماع، قراءة، استعمال لغة) بيعطيك Band تقريبي ومستواك الحقيقي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>')
+  +(' الاختبار الكامل على معايير CEFR بيقيس خمس مهارات (استماع، قراءة، قواعد ومفردات، كتابة، محادثة) وبيعطيك مستوى كل مهارة ومستواك الإجمالي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>')
   +'<button class="btn" data-act="placement-start" style="flex:none">ابدأ</button></div>'
   +'</section>'+setAccFoot()
   +offlineSettingsHtml()}
@@ -9729,10 +10597,10 @@ document.addEventListener("click",function(e){
   try{if(placeRec)placeRec.stop()}catch(e){}placeRec=null;
   UI.placement=null;UI.tab="home";render()}
  else if(act==="placement-skip"){
-  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true,v:5,band:0,sections:{listening:0,reading:0,use:0,writing:0,speaking:0}};
+  S.placement[LANG()]={level:currentLevel(),date:todayStr(),score:0,total:0,skipped:true,v:6,band:0,sections:{listening:0,reading:0,use:0,writing:0,speaking:0}};
   UI.placementPromptOff=true;save();render(true)}
  else if(act==="placement-beginner"){
-  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false,v:5,band:0,sections:{listening:0,reading:0,use:0,writing:0,speaking:0}};
+  S.placement[LANG()]={level:"A1",date:todayStr(),score:0,total:0,skipped:false,v:6,band:0,sections:{listening:0,reading:0,use:0,writing:0,speaking:0}};
   UI.placement=null;UI.placementPromptOff=true;UI.tab="home";save();
   showToast("تمام، منبلّش من A1 خطوة خطوة.");render()}
  else if(act==="placement-begin"){
@@ -9824,7 +10692,7 @@ document.addEventListener("click",function(e){
   var secBands={},secLevels={};
   f3.sections.forEach(function(x){secBands[x.id]=x.band;secLevels[x.id]=x.level});
   S.placement[LANG()]={level:f3.recommended,overall:f3.level,date:todayStr(),
-   score:f3.score,total:f3.total,skipped:false,v:5,band:f3.band,
+   score:f3.score,total:f3.total,skipped:false,v:6,band:f3.band,
    sections:secBands,sectionLevels:secLevels,complete:f3.complete,
    duration:f3.duration};
   placeStopTimer();
