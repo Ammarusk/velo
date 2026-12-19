@@ -13,8 +13,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.3.3 -->
-<meta name="velo-version" content="3.3">
+<!-- velo-version: 3000.3.6 -->
+<meta name="velo-version" content="3.6">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -1886,6 +1886,113 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 :root[data-density="compact"] .set-acc-ic{width:38px;height:38px;border-radius:12px}
 @media(max-width:430px){.set-acc-btn{gap:12px;padding:13px 16px}.set-acc-title{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.set-acc-body,.set-acc.open .set-acc-body,.set-acc-chev svg{transition:none}}
+/* ---- Velo 3.6 UI: lighter level card, level-coloured lesson icons,
+   pill search, bigger gold play buttons, unified spacing, gold only on
+   the important titles, metallic achievement cards, calmer night
+   gradient, eye toggle on the email-linking password ---- */
+/* 8 calmer night gradient: the gold/teal glows and the surface wash are
+   dialled right down on the dark palettes (ivory keeps its light wash);
+   still one fixed composited layer, so scrolling stays cheap */
+body:before{background:
+  radial-gradient(95% 440px at 88% -270px,color-mix(in srgb,var(--gold) 15%,transparent),transparent 66%),
+  radial-gradient(85% 420px at 4% 126%,color-mix(in srgb,var(--teal) 9%,transparent),transparent 66%),
+  linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--surface2) 42%,var(--bg)) 24%,var(--bg) 54%,color-mix(in srgb,var(--deep-bg) 38%,var(--bg)) 86%,var(--bg) 100%)}
+body:after{opacity:.26}
+:root[data-palette="ivory"] body:after{opacity:.2}
+/* 1 level card lighter and more transparent: the themed background shows
+   through, edge and shadow softened (no backdrop blur — scroll cost) */
+.dash-level,.prof-level{
+ background:color-mix(in srgb,var(--surface) 64%,transparent);
+ border:1px solid color-mix(in srgb,var(--gold) 24%,transparent);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent),0 14px 30px -22px rgba(0,0,0,.5)}
+:root[data-theme="light"] .dash-level,:root[data-theme="light"] .prof-level{
+ background:color-mix(in srgb,var(--surface) 74%,transparent)}
+/* 2 lesson icons in their exact level colour, everywhere they appear:
+   lesson rows/head, the older .lic tiles, and quick-search results */
+.lesson-art{background:linear-gradient(150deg,color-mix(in srgb,var(--lvl) 26%,transparent),var(--lvl-soft) 62%,transparent 92%);
+ border:1px solid var(--lvl-line);color:var(--lvl);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent)}
+.lesson-art .la-bg{color:var(--lvl);opacity:.55}
+.lic[class*="lvl-"]{background:var(--lvl-soft);color:var(--lvl);border:1px solid var(--lvl-line)}
+.qs-ric[class*="lvl-"]{background:var(--lvl-soft);color:var(--lvl);border:1px solid var(--lvl-line)}
+/* the daily-lesson art sits on the gold button: its tile takes the level
+   tint while the icon stays dark enough to read on gold */
+.btn.dash-continue .lesson-art.daily-art{
+ background:radial-gradient(120% 120% at 80% 0,rgba(255,255,255,.3),transparent 58%),
+  color-mix(in srgb,var(--lvl) 34%,rgba(26,20,5,.2));
+ border:1.5px solid color-mix(in srgb,var(--lvl) 45%,rgba(26,20,5,.3));color:#241a05}
+/* 3 search bars fully pill-shaped (top bar + library/fluency search) */
+.qs-bar .qs-box,.qs-box{border-radius:99px;padding-inline:18px 8px}
+.qs-box input{padding:11px 0}
+.qs-clear{border-radius:50%}
+#flu-search,#lib-search{border-radius:99px;padding-inline:20px}
+/* 4 play / listen buttons bigger and gold */
+.speak{width:56px;height:56px;flex:none;border-radius:50%;
+ background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--on-gold,#1a1405);
+ border:1.5px solid color-mix(in srgb,var(--gold-edge,var(--gold)) 75%,transparent);
+ box-shadow:0 12px 22px -12px color-mix(in srgb,var(--gold) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+.speak svg.ic{width:25px!important;height:25px!important}
+.speak.slow{width:auto;min-height:50px;padding:0 20px;border-radius:99px;gap:7px;font-weight:900}
+.speak.slow svg.ic{width:20px!important;height:20px!important}
+.speak.playing{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--on-gold,#1a1405);
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent),0 12px 22px -12px color-mix(in srgb,var(--gold) 75%,transparent)}
+/* on the gold continue button the play circle goes dark with a gold
+   glyph, and grows, so it still reads as the play button */
+.dash-play{width:72px;height:72px;background:rgba(26,20,5,.88);color:var(--gold2);
+ border:1.5px solid rgba(255,255,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 22px -12px rgba(26,20,5,.65)}
+.dash-play svg.ic{width:30px!important;height:30px!important}
+@media(max-width:430px){.dash-play{width:64px;height:64px}.dash-play svg.ic{width:27px!important;height:27px!important}
+ .speak{width:52px;height:52px}.speak svg.ic{width:23px!important;height:23px!important}}
+:root[data-density="compact"] .speak{width:48px;height:48px}
+:root[data-density="compact"] .speak svg.ic{width:21px!important;height:21px!important}
+:root[data-density="compact"] .speak.slow{width:auto;min-height:44px}
+/* 5 one spacing rhythm on every screen (compact density keeps its own) */
+:root{--sp-sec:32px;--sp-card:14px;--sp-gap:12px}
+h2{margin:var(--sp-sec) 2px var(--sp-card)}
+.qs{margin-bottom:16px}
+.dash-level,.dash-stats,.feat-daily{margin-top:16px}
+.lesson,.vocab,.step{margin-bottom:var(--sp-card)}
+.grid2{gap:var(--sp-gap)}
+.chips{gap:10px}
+.set-acc{margin-top:var(--sp-gap)}
+/* 6 gold titles only where they matter: screen titles, today's plan,
+   the open settings section. Other section titles stay in text colour
+   with their small gold line. Darker gold on the light palette. */
+h2{color:var(--text)}
+#app>h1,.acad-title,.lab-title,.prof-title,.dash-plan-head h2,.set-acc.open .set-acc-title{color:var(--gold)}
+:root[data-palette="ivory"] #app>h1,:root[data-palette="ivory"] .acad-title,
+:root[data-palette="ivory"] .lab-title,:root[data-palette="ivory"] .prof-title,
+:root[data-palette="ivory"] .dash-plan-head h2,
+:root[data-palette="ivory"] .set-acc.open .set-acc-title{color:#8a660c}
+/* 7 achievement cards with a metallic sheen: earned ones are brushed
+   gold, locked ones brushed grey; the medal keeps its metal gradient */
+.ach{position:relative;overflow:hidden;padding:14px 16px;margin-bottom:10px;
+ border:1px solid var(--border);border-radius:20px;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--surface2) 88%,#fff 6%),var(--surface) 55%,color-mix(in srgb,var(--surface2) 80%,transparent));
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent)}
+.ach:last-child{margin-bottom:0;border-bottom:1px solid var(--border)}
+.ach.done{border-color:color-mix(in srgb,var(--gold) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 34%,var(--surface)),var(--surface) 52%,color-mix(in srgb,var(--gold) 24%,var(--surface)) 88%,color-mix(in srgb,var(--gold2) 30%,var(--surface)));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 18px -12px color-mix(in srgb,var(--gold) 55%,transparent),0 12px 24px -18px color-mix(in srgb,var(--gold) 70%,transparent)}
+.ach.done:before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%)}
+.ach.done .ic{background:linear-gradient(145deg,#f6e7bd,#d6bc8b 42%,#a98f5f 78%,#ecd9ac);color:#2a2008;
+ border:1px solid var(--gold-edge);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -4px 6px rgba(120,92,32,.35),0 6px 14px -6px rgba(120,92,32,.55)}
+:root[data-density="compact"] .ach{padding:11px 13px;margin-bottom:8px;border-radius:16px}
+/* password eye: sits at the end of the LTR field, 44px touch target */
+.acc-pass-wrap{position:relative}
+.acc-pass-wrap input.acc-in{width:100%;padding-right:54px}
+.acc-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);
+ width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:transparent;border:0;color:var(--dim);cursor:pointer}
+.acc-eye:active{background:var(--accent-soft);color:var(--accent)}
+.acc-eye.on{color:var(--accent);background:var(--accent-soft)}
+.acc-eye:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.acc-eye:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:reduce){.speak{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1959,6 +2066,8 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 <symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
 <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
 <symbol id="i-moonstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/><path d="m18.5 3 .6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17.6 17.6 0 0 1-2.7 3.5M6.6 6.6A16.9 16.9 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 5.4-1.6"/><path d="m3 3 18 18"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
 </defs></svg>
 <main class="wrap" id="app"></main>
 <nav id="nav" aria-label="التنقل"></nav>
@@ -2725,7 +2834,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="3.5";
+var APP_VERSION="3.6";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5500,6 +5609,14 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="remove-photo"){S.settings.photo="";S.settings.photoUpdatedAt=Date.now();save();
   showToast("انحذفت الصورة الشخصية.")}
  else if(act==="acc-mode"){var em0=document.getElementById("acc-email");if(em0)UI.accEmail=em0.value;UI.accMode=v;ACC.err="";ACC.msg="";render(true)}
+ else if(act==="acc-eye"){var pw=document.getElementById("acc-pass");
+  if(pw){var show=pw.type==="password";pw.type=show?"text":"password";
+   el.innerHTML=icon(show?"eye-off":"eye",21);
+   el.setAttribute("aria-label",show?"إخفاء كلمة السر":"إظهار كلمة السر");
+   el.setAttribute("aria-pressed",show?"true":"false");
+   el.classList.toggle("on",show);
+   pw.focus({preventScroll:true});
+   try{pw.setSelectionRange(pw.value.length,pw.value.length)}catch(e){}}}
  else if(act==="acc-submit"){accEmailSubmit(UI.accMode==="signup"?"signup":"signin")}
  else if(act==="acc-reset"){accReset()}
  else if(act==="acc-signout"){accSignOut()}
@@ -5795,7 +5912,8 @@ function accountHtml(){
    +'<label class="acc-label" for="acc-email">الإيميل</label>'
    +'<input class="txt acc-in" id="acc-email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" value="'+esc(UI.accEmail||"")+'"'+(ACC.busy?" disabled":"")+'>'
    +'<label class="acc-label" for="acc-pass">كلمة السر</label>'
-   +'<input class="txt acc-in" id="acc-pass" type="password" autocomplete="'+(mode==="signup"?"new-password":"current-password")+'" dir="ltr" placeholder="••••••••"'+(ACC.busy?" disabled":"")+'>'
+   +'<div class="acc-pass-wrap"><input class="txt acc-in" id="acc-pass" type="password" autocomplete="'+(mode==="signup"?"new-password":"current-password")+'" dir="ltr" placeholder="••••••••"'+(ACC.busy?" disabled":"")+'>'
+   +'<button type="button" class="acc-eye" data-act="acc-eye" aria-label="إظهار كلمة السر" aria-pressed="false"'+(ACC.busy?" disabled":"")+'>'+icon("eye",21)+'</button></div>'
    +'<button class="btn block" style="margin-top:16px" data-act="acc-submit"'+(ACC.busy?" disabled":"")+'>'
    +(ACC.busy==="signin"?"عم نسجّل دخولك…":ACC.busy==="signup"?"عم نعمل حسابك…":mode==="signup"?"اعمل حسابي واربط تقدمي":"تسجيل الدخول وربط تقدمي")+'</button>'
    +(mode==="signin"?'<button class="acc-link" data-act="acc-reset"'+(ACC.busy?" disabled":"")+'>'+(ACC.busy==="reset"?"عم نبعت رابط تغيير كلمة السر…":"نسيت كلمة السر؟")+'</button>':"")
