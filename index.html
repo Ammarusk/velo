@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.4.4 -->
-<meta name="velo-version" content="4.4">
+<!-- velo-version: 3000.4.5 -->
+<meta name="velo-version" content="4.5">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2189,7 +2189,7 @@ function cleanLessonResume(r){
  function numOrNull(x){return x==null?null:cleanNum(x,100)}
  function boolOrNull(x){return x==null?null:!!x}
  function strArr(a,max,len){return Array.isArray(a)?a.slice(0,max).map(function(x){return typeof x==="string"?x.slice(0,len||160):""}):[]}
- var out={id:r.id,at:cleanNum(r.at,9999999999999),step:Math.min(8,num(r.step,8)),
+ var out={id:r.id,at:cleanNum(r.at,9999999999999),optV:num(r.optV,99),step:Math.min(8,num(r.step,8)),
   done:{},vocabIdx:num(r.vocabIdx,60),checkIdx:num(r.checkIdx,60),
   vocabPhase:r.vocabPhase==="check"?"check":"learn",
   vocabPick:{},vocabOpts:(function(a){var out={};if(Array.isArray(a))a.slice(0,60).forEach(function(x,i){out[i]=strArr(x,6)});else if(isPlainObj(a))Object.keys(a).slice(0,60).forEach(function(k){if(/^\d{1,2}$/.test(k))out[k]=strArr(a[k],6)});return out})(r.vocabOpts),
@@ -2744,7 +2744,7 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    is "3000."+APP_VERSION so installs still on the old date scheme (2026.x)
    see it as newer; cmpVersion strips that prefix and treats any date-style
    version as older than a short one. Bump both together (1.8 -> 1.9 ...). */
-var APP_VERSION="4.4";
+var APP_VERSION="4.5";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -3398,6 +3398,7 @@ var LESSON_STEPS=[
  {id:"conv",ar:"المحادثة",en:"Conversation",icon:"msg"},
  {id:"quiz",ar:"الاختبار النهائي",en:"Final Quiz",icon:"target"}];
 function uniq(a){var out=[];a.forEach(function(x){if(x&&out.indexOf(x)<0)out.push(x)});return out}
+var OPT_V=2; /* bump when option generation changes materially */
 function ensureLessonFlow(l){
  if(UI.lessonFlow&&UI.lessonFlow.id===l.id)return UI.lessonFlow;
  /* close options everywhere in the lesson: confusable meanings for vocab,
@@ -3462,7 +3463,7 @@ function saveLessonResume(){
   if(S.lessonResume&&S.lessonResume.id===UI.lessonId){S.lessonResume=null;lastResumeJson="";save()}
   return}
  if(!lessonHasProgress(f,q))return;
- var r={id:UI.lessonId,at:0,step:f.step,done:f.done,
+ var r={id:UI.lessonId,at:0,optV:OPT_V,step:f.step,done:f.done,
   vocabIdx:f.vocabIdx,checkIdx:f.checkIdx||0,vocabPhase:f.vocabPhase||"learn",
   vocabPick:f.vocabPick,vocabOpts:f.vocabOpts,vocabTraps:f.vocabTraps,
   listenPick:f.listenPick,listenOpts:f.listenOpts,listenTraps:f.listenTraps,
@@ -3479,30 +3480,41 @@ function restoreLessonResume(l){
  var r=S.lessonResume;
  if(!r||r.id!==l.id)return false;
  var f=ensureLessonFlow(l);
+ /* options saved by an older engine keep their place only where the
+    learner already answered; unanswered steps get fresh close options */
+ var freshOpts=r.optV!==OPT_V;
  f.step=Math.max(0,Math.min(LESSON_STEPS.length-1,r.step||0));
  f.done=r.done||{};
  f.vocabIdx=Math.min(l.vocab.length-1,Math.max(0,r.vocabIdx||0));
  f.checkIdx=Math.min(l.vocab.length-1,Math.max(0,r.checkIdx||0));
  f.vocabPhase=r.vocabPhase==="check"?"check":"learn";
- if(Array.isArray(r.vocabOpts)&&r.vocabOpts.length===l.vocab.length)f.vocabOpts=r.vocabOpts;
- if(Array.isArray(r.vocabTraps))f.vocabTraps=r.vocabTraps;
+ if(Array.isArray(r.vocabOpts)&&r.vocabOpts.length===l.vocab.length
+  &&(!freshOpts||Object.keys(r.vocabPick||{}).length))f.vocabOpts=r.vocabOpts;
+ if(Array.isArray(r.vocabTraps)
+  &&(!freshOpts||Object.keys(r.vocabPick||{}).length))f.vocabTraps=r.vocabTraps;
  f.vocabPick=r.vocabPick||{};
- if(Array.isArray(r.listenOpts)&&r.listenOpts.length)f.listenOpts=r.listenOpts;
- if(Array.isArray(r.listenTraps))f.listenTraps=r.listenTraps;
+ if(Array.isArray(r.listenOpts)&&r.listenOpts.length
+  &&(!freshOpts||r.listenPick!=null))f.listenOpts=r.listenOpts;
+ if(Array.isArray(r.listenTraps)&&!freshOpts)f.listenTraps=r.listenTraps;
+ else if(freshOpts&&r.listenPick!=null)f.listenTraps=[];
  f.listenPick=r.listenPick!=null?r.listenPick:null;
  if(Array.isArray(r.orderBank)&&r.orderBank.length===f.orderWords.length)f.orderBank=r.orderBank;
  f.orderPicked=Array.isArray(r.orderPicked)?r.orderPicked:[];
  f.orderChecked=r.orderChecked!=null?r.orderChecked:null;
  f.writeText=r.writeText||"";f.writeChecked=r.writeChecked!=null?r.writeChecked:null;
  f.readPick=r.readPick!=null?r.readPick:null;
- if(r.readOpts&&Array.isArray(r.readOpts.options))f.readOpts=r.readOpts;
- if(Array.isArray(r.convOpts)&&r.convOpts.length)f.convOpts=r.convOpts;
- if(Array.isArray(r.convTraps))f.convTraps=r.convTraps;
+ if(r.readOpts&&Array.isArray(r.readOpts.options)
+  &&(!freshOpts||r.readPick!=null))f.readOpts=r.readOpts;
+ if(Array.isArray(r.convOpts)&&r.convOpts.length
+  &&(!freshOpts||r.convPick!=null))f.convOpts=r.convOpts;
+ if(Array.isArray(r.convTraps)&&!freshOpts)f.convTraps=r.convTraps;
+ else if(freshOpts&&r.convPick!=null)f.convTraps=[];
  f.convPick=r.convPick!=null?r.convPick:null;
  if(r.quiz&&Array.isArray(r.quiz.order)&&r.quiz.order.length)
   UI.quiz={idx:r.quiz.idx,pos:r.quiz.pos,order:r.quiz.order,wrong:r.quiz.wrong||[],
    retry:!!r.quiz.retry,score:r.quiz.score||0,
-   picked:r.quiz.picked!=null?r.quiz.picked:null,finished:null,opts:r.quiz.opts||null};
+   picked:r.quiz.picked!=null?r.quiz.picked:null,finished:null,
+   opts:(freshOpts&&r.quiz.picked==null)?null:(r.quiz.opts||null)};
  return true}
 function resumeCardHtml(){
  var r=S.lessonResume;if(!r)return "";
@@ -5061,6 +5073,226 @@ function digitMutations(text){
  return out}
 /* Same sentence, one detail changed. Candidates ordered so detail swaps
    (number/time/place) come before meaning reversals; callers shuffle. */
+/* One-detail neighbours beyond the antonym pairs: same sentence with a
+   person, place, object, quantity or modal detail changed, a detail
+   dropped, or a negation flipped. Short dialogue lines ("Yes, an apple
+   and some cheese. How much is it?") contain no antonym-pair word, so
+   without this the options fell back to other dialogue lines and the
+   correct meaning was obvious by elimination. */
+var DETAIL_SETS={
+ar:[["شخص",["عمر","ليلى","سارة","كريم","مريم","يوناس","أحمد","خالد","نور","رامي","هبة","سامي","لينا","طارق","دينا","فادي","ريم","منى","حسن","علي","يوسف","آدم","هنا","وسام","جاد"]],
+ ["مكان",["سوريا","لبنان","مصر","الأردن","ألمانيا","إنجلترا","فرنسا","إسبانيا","إيطاليا","تركيا","كندا","أمريكا","اليابان","الصين"]],
+ ["مكان",["دمشق","بيروت","القاهرة","عمان","برلين","لندن","باريس","مدريد","حلب","اللاذقية","حمص","الشام"]],
+ ["مكان",["الحديقة","المدرسة","المكتبة","الجامعة","المحطة","الصيدلية","المدينة","القرية","الشقة","الغرفة","حديقة","مدرسة","مكتبة","جامعة","محطة","مدينة","قرية","شقة","غرفة"]],
+ ["مكان",["السوق","الفندق","المطعم","الشارع","المكتب","البنك","المستشفى","المطار","البيت","المطبخ","الحمام","سوق","فندق","مطعم","شارع","مكتب","بنك","بيت","مطبخ","حمام"]],
+ ["شيء",["تفاحة","موزة","برتقالة","جبنة","سلطة","شوربة","بيضة","كعكة","لبنة","الجبنة","السلطة","الشوربة"]],
+ ["شيء",["خبز","رز","دجاج","لحم","سمك","بيض","سكر","ملح","الخبز","الرز","الدجاج","اللحم","السمك","البيض"]],
+ ["شيء",["قهوة","شاي","عصير","مي","حليب","القهوة","الشاي","العصير","الحليب"]],
+ ["شخص",["أختي","أخي","أمي","أبي","بنتي","ابني","زوجتي","زوجي","جدتي","جدي","أهلي","عيلتي"]],
+ ["مهنة",["طالب","طالبة","معلّم","معلمة","طبيب","طبيبة","مهندس","مدير","موظف","ممرضة","سائق","الطالب","المعلّم","الطبيب"]],
+ ["وقت",["الصبح","المسا","الظهر","العصر","الليل","صباح","مساء"]],
+ ["عدد",["واحد","تنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمنية","تسعة","عشرة","عشرين","تلاتين"]],
+ ["عدد",["تلت","أربع","خمس","ست","سبع","تمن","تسع","عشر"]],
+ ["صفة",["كبيرة","صغيرة","جديدة","قديمة","حلوة","سريعة","بطيئة","غالية","رخيصة","سهلة","صعبة","نظيفة","هادية","فاضية","جاهزة","تعبانة","مبسوطة","حزينة","قريبة","بعيدة","مهمة","طويلة","قصيرة"]],
+ ["صفة",["كبير","صغير","جديد","قديم","حلو","سريع","بطيء","غالي","رخيص","سهل","صعب","نظيف","هادي","فاضي","جاهز","تعبان","مبسوط","حزين","قريب","بعيد","مهم","طويل","قصير","مريض","صحي"]],
+ ["مقارنة",["أحسن","أسوأ","أهدى","أزعج","أمتع","أكبر","أصغر","أقرب","أبعد","أسرع","أبطأ","أرخص","أغلى","أسهل","أصعب","أجمل","أطول","أقصر","أهم"]],
+ ["كمية",["شوية","كتير","قليل","بس","تقريباً","تماماً","جداً"]],
+ ["شخص",["وأنا","وهو","وهي","ونحنا","وانت"]],
+ ["شخص",["أنا","هو","هي","انت","انتي","نحنا","هنن"]],
+ ["شخص",["بدي","بدك","بدو","بدها","بدنا"]],
+ ["شخص",["فيني","فينك","فينو","فينا"]],
+ ["شخص",["عندي","عندك","عندو","عندها","عنا"]],
+ ["شخص",["بحب","بتحب","بيحب","بنحب"]],
+ ["شخص",["بسكن","بتسكن","بيسكن"]],
+ ["شخص",["بشتغل","بتشتغل","بيشتغل"]],
+ ["شخص",["بدرس","بتدرس","بيدرس"]],
+ ["شخص",["بروح","بتروح","بيروح"]],
+ ["شخص",["بشرب","بتشرب","بيشرب"]],
+ ["شخص",["بقرأ","بتقرأ","بيقرأ"]],
+ ["شخص",["بكتب","بتكتب","بيكتب"]],
+ ["شخص",["بحكي","بتحكي","بيحكي"]],
+ ["شخص",["بسمع","بتسمع","بيسمع"]],
+ ["شخص",["بشوف","بتشوف","بيشوف"]],
+ ["شخص",["بعرف","بتعرف","بيعرف"]],
+ ["شخص",["بفهم","بتفهم","بيفهم"]],
+ ["شخص",["بلعب","بتلعب","بيلعب"]],
+ ["شخص",["بفضّل","بتفضّل","بيفضّل"]],
+ ["شخص",["بقدر","بتقدر","بيقدر"]],
+ ["شخص",["بجي","بتجي","بيجي"]],
+ ["شخص",["بنام","بتنام","بينام"]],
+ ["شخص",["بقوم","بتقوم","بيقوم"]],
+ ["شخص",["باكل","بتاكل","بياكل"]],
+ ["شخص",["بفطر","بتفطر","بيفطر"]],
+ ["شخص",["بزور","بتزور","بيزور"]],
+ ["شخص",["بسافر","بتسافر","بيسافر"]],
+ ["شخص",["بشتري","بتشتري","بيشتري"]],
+ ["شخص",["بطلب","بتطلب","بيطلب"]],
+ ["شخص",["بستعمل","بتستعمل","بيستعمل"]],
+ ["شخص",["بختار","بتختار","بيختار"]],
+ ["معنى",["لازم","ممنوع","مسموح","ممكن","مستحيل"]],
+ ["مكان",["هون","هنيك","جنب","بعيد","قريب","فوق","تحت","يسار","يمين","دغري"]],
+ ["شيء",["الحساب","السعر","المجموع","الفاتورة"]],
+ ["شيء",["الكتاب","الدفتر","القلم","الشنطة","الهاتف","الموبايل","المفتاح","الباب","الشباك","الطاولة","الكرسي","التخت"]],
+ ["شيء",["سيارة","باص","قطار","طيارة","دراجة","السيارة","الباص","القطار"]],
+ ["شيء",["كرة القدم","كرة السلة","السباحة","الركض","التنس","الموسيقى","موسيقى","أغاني","راديو","لغات","رياضة","قراءة"]],
+ ["معنى",["بعشق","بحب","بكره","بفضّل"]],
+ ["شخص",["وبحب","وبتحب","وبيحب","وبكره"]],
+ ["معنى",["ارتاح","ارجع","نام","اقعد","استنى","تعال","روح","امشِ","وقف","اشرب","كول"]],
+ ["وقت",["هالعطلة","هالأسبوع","هالشهر","هالسنة","العطلة","الأسبوع","الشهر"]],
+ ["شخص",["إنها","إنه","إنو","إنهم"]],
+ ["شخص",["رح نعمل","رح اعمل","رح تعمل","رح يعمل"]],
+ ["شخص",["رح زور","رح تزور","رح يزور","رح نزور"]],
+ ["معنى",["نجحت","رسبت","سافرت","رجعت","درست","اشتغلت","تعلمت","زرت","وصلت","خلصت"]],
+ ["شيء",["الامتحان","الاختبار","المقابلة","الدرس","الشغل"]],
+ ["مكان",["العالم","البلد","المدينة","القرية"]],
+ ["شخص",["ناس","موظفين","طلاب","رفقات","جيران"]],
+ ["صفة",["جدد","قدامى","جديدين"]],
+ ["شيء",["الطقس","الجو","الهوا"]],
+ ["شيء",["نزهة","رحلة","مشوار","عطلة","زيارة"]],
+ ["معنى",["توظّف","تطرد","تعيّن","توظف","تطرد"]],
+ ["معنى",["منحتفل","منسافر","منرتاح","منرجع"]],
+ ["معنى",["اسمع","اشوف","العب","اقرأ","اكتب"]],
+ ["صفة",["القصير","الطويل","المفيد","المضر","المختصرة","الطويلة","القصيرة","الصعبة","السهلة"]],
+ ["شيء",["صفحات","كلمات","جمل","أسطر","الجمل","الكلمات","الصفحات","النسخ","القراءة","الكتابة"]],
+ ["شخص",["عم أتمرّن","عم أدرس","عم أشتغل","عم أكتب"]],
+ ["وقت",["لحظة","ساعة","يوم","سنة","للأبد","للحظة"]],
+ ["عدد",["وحدة","تنتين","تلاتة"]],
+ ["شيء",["قصيدة","قصة","رواية","أغنية","القصائد","القصص"]],
+ ["معنى",["تدوم","تنتهي","تبقى","تروح"]],
+ ["شيء",["الميزانية","الخطة","المشروع","التوقعات","الأرقام"]],
+ ["شخص",["عرفتِ","سمعتِ","شفتِ","عرفت","سمعت"]],
+ ["معنى",["حق","غلط","صح"]],
+ ["شيء",["قسم","فريق","دعم","مساعدة","وقت","أي قسم","كل قسم"]],
+ ["معنى",["احتاج","طلب","نقدمه","نأجله","يقدّمه"]]],
+en:[["شخص",["Omar","Layla","Sara","Karim","Maryam","Jonas","Ahmed","John","Mary","Anna","Tom","Lucy","David","Emma","Paul","Mrs Brown","Mr Smith"]],
+ ["مكان",["Syria","Lebanon","Egypt","Jordan","Germany","England","France","Spain","Italy","Turkey","Canada","Japan","China"]],
+ ["مكان",["Damascus","Beirut","Cairo","Amman","Berlin","London","Paris","Madrid","Aleppo"]],
+ ["مكان",["bank","station","hotel","school","market","office","airport","hospital","restaurant","library","museum","park","beach","city","village","garden","kitchen","room"]],
+ ["شيء",["chicken","fish","meat","rice","bread","cheese","coffee","tea","water","juice","milk","cake","apple","banana"]],
+ ["مهنة",["student","teacher","doctor","engineer","manager","nurse","driver","writer"]],
+ ["معنى",["precision","decoration","evidence","claim","argument","detail","example","reason","result","opinion","idea","problem","solution","convention","intuition","exception","rule","exposure","attention","knowledge","encounter","language","meaning","context","register"]],
+ ["كمية",["every","any","no","each","all","some"]],
+ ["كلمة السؤال",["How","Where","What","Who","When","Why","Which"]],
+ ["معنى",["survives","fails","works","matters","helps","changes"]],
+ ["معنى",["weigh","compare","discuss","consider","choose"]],
+ ["معنى",["hardened","softened","changed","turned"]],
+ ["اتجاه",["straight","back","left","right","near","far","here","there","upstairs","downstairs"]],
+ ["وقت",["today","tomorrow","yesterday","now","later","morning","evening","night"]],
+ ["عدد",["one","two","three","four","five","six","seven","eight","nine","ten","twenty","thirty"]],
+ ["شخص",["brother","sister","mother","father","daughter","son","husband","wife"]]],
+de:[["شخص",["Jonas","Omar","Layla","Sara","Karim","Maryam","Anna","Paul","Emma","Lukas","Mia","Finn"]],
+ ["مكان",["Syrien","Libanon","Ägypten","Jordanien","Deutschland","England","Frankreich","Spanien","Italien","Türkei","Kanada","Japan"]],
+ ["مكان",["Damaskus","Beirut","Kairo","Amman","Berlin","London","Paris","Madrid","Aleppo"]],
+ ["مكان",["Bank","Bahnhof","Hotel","Schule","Markt","Büro","Flughafen","Krankenhaus","Restaurant","Bibliothek","Museum","Park","Stadt","Dorf","Garten","Küche","Zimmer"]],
+ ["شيء",["Hähnchen","Fisch","Fleisch","Reis","Brot","Käse","Kaffee","Tee","Wasser","Saft","Milch","Kuchen","Apfel"]],
+ ["مهنة",["Student","Lehrer","Arzt","Ingenieur","Manager","Krankenschwester","Fahrer"]],
+ ["اتجاه",["geradeaus","zurück","links","rechts","nah","weit","hier","dort","oben","unten"]],
+ ["وقت",["heute","morgen","gestern","jetzt","später","morgens","abends","nachts"]],
+ ["شخص",["Bruder","Schwester","Mutter","Vater","Tochter","Sohn","Mann","Frau"]],
+ ["كلمة السؤال",["Wann","Wo","Warum","Wie","Wer","Was","Welche"]],
+ ["معنى",["wird","wurde","kann","muss","soll","darf"]],
+ ["تكرار",["täglich","wöchentlich","monatlich","jährlich"]],
+ ["معنى",["hilft","schadet","ändert","zeigt"]],
+ ["شيء",["Übung","Praxis","Training","Arbeit","Studium"]],
+ ["شيء",["Umzug","Termin","Treffen","Besprechung","Reise"]],
+ ["معنى",["feststellen","sagen","zeigen","erklären"]],
+ ["معنى",["plus","minus"]],
+ ["مكان",["Donau","Rhein","Elbe","Main"]],
+ ["شيء",["Fahrt","Reise","Weg","Schiff"]],
+ ["شخص",["dir","mir","ihm","ihr","uns","euch"]],
+ ["شيء",["Daumen","Finger","Hand","Nase"]],
+ ["شخص",["schaffst","schafft","schaffe","schaffen"]],
+ ["معنى",["würde","könnte","müsste","sollte"]],
+ ["مكان",["Welt","Stadt","Land","Dorf"]],
+ ["معنى",["reisen","fahren","fliegen","laufen"]],
+ ["شيء",["Sprachen","Musik","Sport","Kunst","Geschichte"]],
+ ["معنى",["besonders","weniger","mehr","kaum"]],
+ ["شيء",["Heimat","Familie","Sehnsucht","Liebe","Kindheit"]]]};
+var DETAIL_PHRASES={
+ar:[["قديش","كم","كلمة السؤال"],["من وين","وين","مكان"],["على اليسار","على اليمين","اتجاه"],
+ ["على اليمين","على اليسار","اتجاه"],["جنب","بعيد عن","مكان"],["صباح الخير","مسا الخير","تحية"],
+ ["مسا الخير","صباح الخير","تحية"],["لو سمحت","من فضلك","عبارة"],["كيفك","شو أخبارك","تحية"],
+ ["شو أخبارك","كيفك","تحية"],["كل يوم","مرة بالأسبوع","تكرار"],["بدون","مع","معنى"],
+ ["مع","بدون","معنى"],["أو","و","منطق الربط"],["لأن","بس","منطق الربط"],["إذا","لما","زمن/شرط"],["لما","إذا","زمن/شرط"],["لسا لا","إي هلق","معنى"]],
+en:[["Shall I","Can I","صيغة الطلب"],["Shall I","Should I","صيغة الطلب"],
+ ["Can you","Could you","صيغة الطلب"],["Would you","Will you","صيغة الطلب"],
+ ["Not necessarily","Not always","درجة يقين"],["Not necessarily","Not exactly","درجة يقين"],
+ ["for now","for later","وقت"],["further","later","وقت"],["then","now","وقت"],
+ ["please","thanks","عبارة"],["Good morning","Good evening","تحية"],
+ ["Good evening","Good morning","تحية"],["how much","how many","كلمة السؤال"],
+ ["how many","how much","كلمة السؤال"],["Let's","We can","صيغة الطلب"],
+ ["Let's","We should","صيغة الطلب"],
+ ["the pros and cons","the pros only","تفصيل"],
+ ["the pros and cons","the cons only","تفصيل"],
+ ["No rule","Every rule","كمية"]],
+de:[["Darf ich","Kann ich","صيغة الطلب"],["Darf ich","Muss ich","صيغة الطلب"],
+ ["Kannst du","Musst du","صيغة الطلب"],["Guten Morgen","Guten Abend","تحية"],
+ ["Guten Abend","Guten Morgen","تحية"],["gern","nicht gern","معنى"],
+ ["wie viel","wie viele","كلمة السؤال"],["wie viele","wie viel","كلمة السؤال"]]};
+var DETAIL_DROPS={
+ar:["كمان","بس","شوية","كتير","هلق","لو سمحت","يعني","تقريباً","جداً","اليوم","لسا"],
+en:["necessarily","further","then","now","today","really","very","quite","just","also","too","already","still","probably","perhaps","maybe","certainly","actually","finally","please"],
+de:["auch","jetzt","heute","wirklich","sehr","schon","noch","vielleicht","bitte","gern"]};
+function dropDetail(text,word,lang){
+ var re=lang==="ar"
+  ?new RegExp("(^|[\\s،.؟!؛:])"+escRe(word)+"(?=$|[\\s،.؟!؛:])")
+  :new RegExp("\\b"+escRe(word)+"\\b","i");
+ if(!re.test(text))return null;
+ var out=text.replace(re,"$1").replace(/\s+([،.؟!؛:])/g,"$1")
+  .replace(/\s+/g," ").replace(/^[\s،]+/,"").trim();
+ if(out&&out.charAt(0)===out.charAt(0).toLowerCase()
+  &&text.charAt(0)!==text.charAt(0).toLowerCase())
+  out=out.charAt(0).toUpperCase()+out.slice(1);
+ return out&&out!==text?out:null}
+function detailMutations(text,lang,push){
+ (DETAIL_SETS[lang]||[]).forEach(function(set){
+  var kind=set[0],words=set[1];
+  for(var i=0;i<words.length;i++){
+   if(!swapWord(text,words[i],words[(i+1)%words.length]))continue;
+   [1,2,3].forEach(function(off){
+    var alt=words[(i+off)%words.length];
+    if(alt!==words[i]&&swapWord(text,alt,alt))return;
+    var t=swapWord(text,words[i],alt);
+    if(t)push(t,trapNote(kind,alt,words[i]))});
+   break}});
+ (DETAIL_PHRASES[lang]||[]).forEach(function(p){
+  var t=swapWord(text,p[0],p[1]);
+  if(t)push(t,trapNote(p[2],p[1],p[0]))});
+ (DETAIL_DROPS[lang]||[]).forEach(function(w){
+  var t=dropDetail(text,w,lang);
+  if(t)push(t,"هاد الخيار ناقصه تفصيل «"+w+"» اللي انقال بالجملة — ركّز عليه.")});
+ if(lang!=="ar")return;
+ /* Levantine negation flips on the commonest predicates */
+ [["بدي"],["عندي"],["فيني"],["بحب"],["لازم"],["مسموح"],["جاهز"],["جاهزة"]].forEach(function(p){
+  var w=p[0],neg=(w==="لازم"||w==="مسموح"||w==="جاهز"||w==="جاهزة"?"مو ":"ما ")+w;
+  var t=swapWord(text,neg,w);
+  if(t){push(t,trapNote("النفي",w,neg));return}
+  t=swapWord(text,w,neg);
+  if(t)push(t,trapNote("النفي",neg,w))});
+ var ma=text.match(/(^|\s)ما\s+(\S{3,})/);
+ if(ma&&["هو","هي","شو","مين","وين","كيف","ليش","في"].indexOf(ma[2])<0)
+  push(text.replace(/(^|\s)ما\s+/,"$1"),trapNote("النفي","بدون نفي","ما"));
+ var ex=text.match(/(^|[\s،.؟!])في(?=\s)/);
+ if(ex&&!/ما\s+في(?=\s)/.test(text))
+  push(text.replace(/(^|[\s،.؟!])في(?=\s)/,"$1ما في"),trapNote("النفي","ما في","في"));
+ var yes=text.match(/^(إي|اي)(?=$|[\s،.؟!])/);
+ if(yes)push(text.replace(/^(إي|اي)(?=$|[\s،.؟!])/,"لا"),trapNote("معنى","لا",yes[1]));
+ else if(/^لا(?=$|[\s،.؟!])/.test(text))
+  push(text.replace(/^لا(?=$|[\s،.؟!])/,"إي"),trapNote("معنى","إي","لا"));
+ /* possessive/object suffix = person detail: اسمي/اسمك/اسمها، بيتنا/بيتكم */
+ var toks=text.match(/[^\s،.؟!؛:«»"']+/g)||[],done=0;
+ var sufMap=[["ها","ك"],["كم","نا"],["هم","نا"],["نا","كم"],["ك","ها"],["ي","ك"]];
+ for(var ti=0;ti<toks.length&&done<2;ti++){
+  var tok=toks[ti];
+  if(["هي","في","على","يعني","شوي","ليلى","هلق","كمان","تمام","تاني","تالت"].indexOf(tok)>=0)continue;
+  for(var si=0;si<sufMap.length;si++){
+   var suf=sufMap[si][0];
+   if(tok.length-suf.length<3||tok.slice(-suf.length)!==suf)continue;
+   if(suf==="ي"&&/^ب/.test(tok)&&["بدي"].indexOf(tok)<0)break;
+   var ntok=tok.slice(0,tok.length-suf.length)+sufMap[si][1];
+   var t2=swapWord(text,tok,ntok);
+   if(t2){push(t2,trapNote("شخص",ntok,tok));done++}
+   break}}}
 var MUT_CACHE={};
 function mutateOpts(text,lang){
  if(!text)return[];
@@ -5084,6 +5316,7 @@ function mutateOpts(text,lang){
   "زمن":8,"زمن/شرط":8,"ملكية":9,"سجل لغوي":9,"معنى":10,"قدرة/احتمال":7,"نصيحة/نفي":7};
  scored.sort(function(x,y){return(rank[x.k]==null?10:rank[x.k])-(rank[y.k]==null?10:rank[y.k])});
  scored.forEach(function(x){push(x.t,x.note)});
+ detailMutations(text,lang,push);
  if(lang==="ar"){
   var pf=text.match(/(^|\s)بت(\S{2,})/);
   if(pf)push(text.replace(pf[0],pf[1]+"بي"+pf[2]),trapNote("شخص","بي"+pf[2],"بت"+pf[2]));
@@ -5524,12 +5757,26 @@ function mutateOpts2(text,lang){
  MUT2_CACHE[key]=out;
  return out}
 function closeSentenceOpts(correct,others,rnd,lang,n){
+ n=n||4;
  var firstMut=mutateOpts(correct,optLang(correct,lang));
- var dis=firstMut.length>=3?firstMut
+ var dis=firstMut.length>=n-1?firstMut
   :firstMut.concat(mutateOpts2(correct,optLang(correct,lang)));
- (others||[]).forEach(function(o){
-  dis.push({t:o,note:"هاد الخيار من نفس السياق بس ما بيطابق التفصيل المطلوب."})});
- return closeOpts(correct,dis,rnd,n||4)}
+ /* Other dialogue lines are a last resort only, closest first: as
+    distractors they made the correct meaning obvious by elimination. */
+ if(dis.length<n-1){
+  var cw={};String(correct).toLowerCase()
+   .replace(/[^\p{L}\p{N}\s]/gu,"").split(/\s+/).forEach(function(w){
+    if(w.length>2)cw[w]=1});
+  var ranked=(others||[]).filter(function(o){return o&&o!==correct})
+   .map(function(o){
+    var ow=String(o).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"")
+     .split(/\s+/).filter(Boolean);
+    var shared=ow.filter(function(w){return cw[w]}).length;
+    return{t:o,s:ow.length?shared/ow.length:0}});
+  ranked.sort(function(a,b){return b.s-a.s});
+  ranked.forEach(function(x){
+   dis.push({t:x.t,note:"هاد الخيار من نفس السياق بس ما بيطابق التفصيل المطلوب."})})}
+ return closeOpts(correct,dis,rnd,n)}
 function isWeakOpt(q,opt,correct,ctx){
  var o=String(opt),c=String(correct);
  var junk=o.match(/\b(yesterday|now|today|gestern|morgen|heute)\b/i);
@@ -5550,6 +5797,17 @@ function isWeakOpt(q,opt,correct,ctx){
   var cp=poolFind(ctx.pool,c),op=poolFind(ctx.pool,o);
   if(cp&&op&&posFamily(cp.pos)&&posFamily(op.pos)
    &&posFamily(cp.pos)!==posFamily(op.pos))return true}
+ /* listening meaning options must share the sentence's own words:
+    an unrelated line ("تشرفت بمعرفتك" beside a full introduction)
+    is eliminable without listening at all */
+ if(q.kind==="listening"&&c.split(/\s+/).length>=3
+  &&o.split(/\s+/).length>=2){
+  var cw2=c.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").split(/\s+/)
+   .filter(function(w){return w.length>2});
+  var ow2=o.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").split(/\s+/)
+   .filter(function(w){return w.length>2});
+  if(cw2.length&&ow2.length
+   &&!ow2.some(function(w){return cw2.indexOf(w)>=0}))return true}
  if(c.split(/\s+/).length>=5&&o.split(/\s+/).length>=3){
   var cw=c.toLowerCase().replace(/[^a-zäöüß\u0600-\u06FF\s]/g,"").split(/\s+/)
    .filter(function(w){return w.length>3});
@@ -8431,7 +8689,12 @@ function buildDailySteps(){
    why:card.word+" = "+card.ar+(card.ex?" · "+card.ex:"")})}
  /* 2: listening */
  var phrases=[];
- ls.forEach(function(l){l.phrases.forEach(function(p){phrases.push(p)})});
+ /* only real sentence/meaning pairs: speaking lessons carry task
+    instructions in phrases, collocation lessons carry noun meanings */
+ ls.forEach(function(l){
+  if(l.skill&&["vocab","listening","grammar"].indexOf(l.skill)<0)return;
+  l.phrases.forEach(function(p){
+   if(/[\u0600-\u06FF]/.test(p.ar))phrases.push(p)})});
  var ph=phrases[Math.floor(rnd()*phrases.length)];
  if(ph){
   var lBuilt=closeSentenceOpts(ph.ar,phrases.map(function(p){return p.ar}),rnd,"ar",4);
