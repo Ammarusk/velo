@@ -12,8 +12,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>تعلّم الإنجليزية</title>
-<!-- velo-version: 2026.12.19.4 -->
-<meta name="velo-version" content="2026.12.19.4">
+<!-- velo-version: 2026.12.19.5 -->
+<meta name="velo-version" content="2026.12.19.5">
 <script>try{var _t=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{}).theme;if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",_d?"#101113":"#f5f1e9")})}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -834,6 +834,20 @@ button:active{transform:scale(.98)}
 @keyframes confFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(260px) rotate(200deg)}}
 @media(hover:hover){.tile:hover,.lesson:hover,.step:hover{box-shadow:var(--raised),0 14px 28px -16px var(--shade)}.btn:hover{filter:brightness(1.03)}}
 @media(prefers-reduced-motion:reduce){#app>*,.tile,.pop,.opt.right,.opt.wrong,.starbig .st,.ach.done .ic,.speak.playing,.mic.live,.conf,.btn.spin svg{animation:none}.conf{display:none}button,.bar i,.ringwrap circle.arc,.flip-in{transition:none}html{scroll-behavior:auto}}
+
+/* ---- account linking ---- */
+.acc-row{display:flex;align-items:center;gap:12px}
+.acc-ava{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#1a1405;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none;overflow:hidden}
+.acc-ava img{width:100%;height:100%;object-fit:cover}
+.btn.google{background:var(--surface);color:var(--text);border:1.5px solid var(--border);box-shadow:none}
+.acc-or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px;font-weight:800;margin:14px 0}
+.acc-or:before,.acc-or:after{content:"";flex:1;height:1px;background:var(--border)}
+.acc-label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+input.acc-in{width:100%}
+.acc-link{background:none;color:var(--accent);font-weight:800;font-size:14px;padding:6px 2px;min-height:40px}
+.sync-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-inline-end:6px;vertical-align:middle}
+.sync-dot.wait{background:var(--gold)}
+.sync-dot.err{background:var(--danger)}
 </style>
 </head>
 <body>
@@ -921,7 +935,7 @@ function addDays(day,n){var d=new Date(day+"T12:00:00");d.setDate(d.getDate()+n)
 var KEY="learnEnglish.v1";
 var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},settings:{lang:"en",accent:"en-GB",rate:0.92,goal:50,soundFx:true,theme:"auto",name:"",nameAsked:false}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.seenBadges=p.seenBadges||null;S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";if(p.settings)S.settings=Object.assign(S.settings,p.settings)}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- backup: export / restore all progress (both languages) as a code ---------- */
 function b64uEncode(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function b64uDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
@@ -1248,9 +1262,9 @@ var DE_CORRECTIONS=[
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
 function findCorrection(said){var subj=/\b(suggest|demand|insist|recommend|propose|require|essential|vital|necessary|important) that (he|she|it)\b/i.test(said);var list=LANG()==="de"?DE_CORRECTIONS:CORRECTIONS;for(var i=0;i<list.length;i++){var c=list[i];if(subj&&c[0].source.indexOf("(go|come")>=0)continue;if(c[0].test(said))return{fixed:c[1](said),noteAr:c[2]}}return null}
 /* ---------- UI state + router ---------- */
-var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null,checkingUpdate:false,updateMsg:"",updateKind:""};
+var UI={tab:"home",levelFilter:"all",lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"idioms",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,backupCode:"",backupMsg:"",backupErr:"",importText:"",pendingImport:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:""};
 
-var APP_VERSION="2026.12.19.4";
+var APP_VERSION="2026.12.19.5";
 function cmpVersion(a,b){var pa=String(a).split("."),pb=String(b).split(".");
  for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
   if(x!==y)return x>y?1:-1}return 0}
@@ -1872,7 +1886,7 @@ function viewProgress(){var mastered=CARDS.filter(function(x){return((S.cards[x.
  return h}
 /* ---------- settings: its own tab ---------- */
 function viewSettings(){
- var h='<h1>الإعدادات</h1><h2>عام</h2><section class="card">'
+ var h='<h1>الإعدادات</h1>'+accountHtml()+'<h2>عام</h2><section class="card">'
  +'<b>اسمك</b><div class="row" style="margin:9px 0 16px"><input class="txt" id="settings-name" maxlength="24" style="direction:rtl;text-align:start" placeholder="اسمك" aria-label="اسمك" value="'+esc(S.settings.name||"")+'"><button class="btn" data-act="save-settings-name" style="flex:none">حفظ</button></div>'
  +'<b>لغة التعلم</b><div style="margin:9px 0 6px">'+langSegHtml()+'</div>'
  +'<p class="mut small" style="margin:0 0 16px">Velo — المستويات حسب الإطار الأوروبي CEFR متل ما بيستعملوه معهد غوته وtelc وDW. الإنجليزية والألمانية كاملتين من A1 لـ C2، كل وحدة 48 درس. تقدم كل لغة منفصل عن التانية.</p>'
@@ -2115,6 +2129,12 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="toast-close"){UI.toast="";render(true)}
  else if(act==="save-settings-name"){var inp4=document.getElementById("settings-name");
   S.settings.name=inp4?inp4.value.trim().slice(0,24):"";S.settings.nameAsked=true;save();render(true)}
+ else if(act==="acc-mode"){var em0=document.getElementById("acc-email");if(em0)UI.accEmail=em0.value;UI.accMode=v;ACC.err="";ACC.msg="";render(true)}
+ else if(act==="acc-submit"){accEmailSubmit(UI.accMode==="signup"?"signup":"signin")}
+ else if(act==="acc-google"){accGoogle()}
+ else if(act==="acc-reset"){accReset()}
+ else if(act==="acc-signout"){accSignOut()}
+ else if(act==="acc-sync"){accSyncNow()}
  else if(act==="check-update"){checkForUpdate()}
  else if(act==="backup-make"){UI.backupCode=makeBackupCode();UI.backupErr="";UI.backupMsg="الكود جاهز. انسخو واحفظو بمكان آمن برا التطبيق.";render(true);
   var bc=document.getElementById("backup-code");if(bc){bc.focus();bc.select()}}
@@ -2155,6 +2175,7 @@ document.addEventListener("input",function(e){
   if(id==="lesson-search"){UI.lessonSearch=val;var el=document.getElementById("lesson-list");if(el)el.innerHTML=lessonListHtml()}
   else if(id==="flu-search"){UI.flu=UI.flu||{level:"ALL",q:"",shown:50};UI.flu.q=val;UI.flu.shown=50;var el3=document.getElementById("flu-list");if(el3)el3.innerHTML=fluListHtml()}
   else{UI.libSearch=val;var el2=document.getElementById("lib-list");if(el2)el2.innerHTML=idiomListHtml()}},130)}
+ if(id==="acc-email")UI.accEmail=val;
  if(e.target.id==="write-text"){clearTimeout(draftT);draftT=setTimeout(saveDraft,350);var c=document.getElementById("write-count");if(c)c.textContent=wordCount(e.target.value)}});
 document.addEventListener("change",function(e){
  if(e.target.id==="goal"){S.settings.goal=parseInt(e.target.value,10)||50;save();render()}
@@ -2162,10 +2183,272 @@ document.addEventListener("change",function(e){
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;
  if(e.target.id==="pron-typed"&&e.target.value.trim())checkPron(e.target.value.trim(),[]);
  if(e.target.id==="conv-typed")convAnswer(e.target.value);
+ if(e.target.id==="acc-pass"||e.target.id==="acc-email"){var ab=document.querySelector('[data-act="acc-submit"]');if(ab)ab.click()}
  if(e.target.id==="name-input"){var b=document.querySelector('[data-act="name-save"]');if(b)b.click()}});
+/* ---------- account linking: Firebase email + Google, cloud sync of progress ----------
+   Local progress stays the offline source of truth; the cloud copy is merged
+   (union / max) so linking or syncing can never lose progress. */
+var FB_CONFIG={apiKey:"AIzaSyAHnxbQwlfymM29E962QxJYA99hO4-4lf4",authDomain:"velo-48861.firebaseapp.com",projectId:"velo-48861",storageBucket:"velo-48861.firebasestorage.app",messagingSenderId:"603277034764",appId:"1:603277034764:web:3085b4dcf484218b4db529"};
+var ACC={status:"idle",user:null,busy:"",msg:"",err:"",sync:"",lastSync:0,ready:false,listening:false,loadFailed:false,unsub:null,syncUid:"",lastHash:"",timer:null,uploading:false,pending:false};
+function accRender(){if(UI.tab==="settings"&&!UI.lessonId)render(true)}
+function accErrAr(e){var c=(e&&e.code)||"";
+ var M={
+ "auth/invalid-email":"الإيميل مو صحيح. تأكد من كتابتو وجرّب مرة تانية.",
+ "auth/missing-email":"اكتب إيميلك أولاً.",
+ "auth/missing-password":"اكتب كلمة السر.",
+ "auth/user-not-found":"ما في حساب بهالإيميل. إذا أول مرة، اختار «حساب جديد» واعمل حسابك.",
+ "auth/wrong-password":"كلمة السر غلط. جرّب مرة تانية أو اضغط «نسيت كلمة السر؟».",
+ "auth/invalid-credential":"الإيميل أو كلمة السر غلط. تأكد منهم وجرّب مرة تانية.",
+ "auth/invalid-login-credentials":"الإيميل أو كلمة السر غلط. تأكد منهم وجرّب مرة تانية.",
+ "auth/email-already-in-use":"في حساب بهالإيميل من قبل. اختار «تسجيل دخول» وسجّل فيه، أو ادخل بـ Google إذا عملتو فيه.",
+ "auth/weak-password":"كلمة السر قصيرة. اختار كلمة سر من 6 أحرف على الأقل.",
+ "auth/network-request-failed":"ما في اتصال بالإنترنت هلق. اتصل وجرّب مرة تانية، وتقدمك محفوظ على الجهاز.",
+ "auth/too-many-requests":"محاولات كتيرة ورا بعض. استنى شوي وجرّب مرة تانية.",
+ "auth/user-disabled":"هالحساب موقوف. جرّب حساب تاني.",
+ "auth/popup-closed-by-user":"سكّرت نافذة Google قبل ما تكمّل. جرّب مرة تانية إذا بدك تربط حسابك.",
+ "auth/cancelled-popup-request":"انلغت نافذة Google. جرّب مرة تانية.",
+ "auth/popup-blocked":"المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة أو سجّل بالإيميل وكلمة السر.",
+ "auth/account-exists-with-different-credential":"في حساب بهالإيميل بس بطريقة دخول تانية. سجّل بالإيميل وكلمة السر.",
+ "auth/operation-not-allowed":"طريقة الدخول هاي لسا مو مفعّلة من إعدادات Firebase. فعّل Email/Password وGoogle من Authentication ثم Sign-in method، وبعدها جرّب مرة تانية.",
+ "auth/configuration-not-found":"ربط الحساب لسا مو مفعّل من إعدادات Firebase. فعّل Authentication وطريقتي Email/Password وGoogle من لوحة Firebase، وبعدها جرّب مرة تانية.",
+ "auth/unauthorized-domain":"هالنطاق مو مضاف بـ Firebase. ضيفو من Authentication ثم Settings ثم Authorized domains، وبعدها جرّب مرة تانية.",
+ "auth/operation-not-supported-in-this-environment":"تسجيل Google ما بيشتغل بهالبيئة. سجّل بالإيميل وكلمة السر.",
+ "permission-denied":"ما قدرنا نوصل لتقدمك بالسحابة. تأكد إنو Firestore مفعّل وإنو قواعد الأمان بتسمح لكل مستخدم يقرأ ويكتب بياناتو هو بس.",
+ "unavailable":"خدمة المزامنة مو متاحة هلق. تقدمك محفوظ على الجهاز ورح يتزامن بس ترجع الخدمة.",
+ "not-found":"ما لقينا قاعدة البيانات بالسحابة. تأكد إنو Firestore Database منشأة بمشروع Firebase."};
+ if(M[c])return M[c];
+ if(navigator.onLine===false)return "ما في اتصال بالإنترنت هلق. اتصل وجرّب مرة تانية، وتقدمك محفوظ على الجهاز.";
+ return "صار خطأ غير متوقع. جرّب مرة تانية بعد شوي، وتقدمك محفوظ على الجهاز."}
+function loadScriptOnce(src){return new Promise(function(res,rej){
+ var el=document.createElement("script");el.src=src;el.async=true;
+ el.onload=function(){res()};el.onerror=function(){rej(new Error("load "+src))};
+ document.head.appendChild(el)})}
+var fbLoadPromise=null;
+function loadFirebase(){
+ if(window.firebase&&firebase.auth&&firebase.firestore)return Promise.resolve();
+ if(fbLoadPromise)return fbLoadPromise;
+ var base="https://www.gstatic.com/firebasejs/10.14.1/";
+ fbLoadPromise=loadScriptOnce(base+"firebase-app-compat.js")
+  .then(function(){return loadScriptOnce(base+"firebase-auth-compat.js")})
+  .then(function(){return loadScriptOnce(base+"firebase-firestore-compat.js")})
+  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);ACC.ready=true;ACC.loadFailed=false})
+  .catch(function(e){fbLoadPromise=null;ACC.loadFailed=true;throw e});
+ return fbLoadPromise}
+function ensureAccount(){
+ return loadFirebase().then(function(){
+  if(!ACC.listening){ACC.listening=true;
+   firebase.auth().onAuthStateChanged(onAccUser);
+   firebase.auth().getRedirectResult().then(function(r){
+    if(r&&r.user)ACC.msg="تم تسجيل الدخول بـ Google! عم نزامن تقدمك…";
+   }).catch(function(e){if(e&&e.code)ACC.err=accErrAr(e);accRender()})}})}
+function initAccount(){
+ ensureAccount().catch(function(){
+  if(ACC.status==="idle")ACC.status="signedout";accRender()});
+ window.addEventListener("online",function(){
+  if(!ACC.ready)ensureAccount().catch(function(){});
+  else if(ACC.user)uploadCloud()});
+ document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden"&&ACC.user){clearTimeout(ACC.timer);uploadCloud()}});
+ window.addEventListener("pagehide",function(){
+  if(ACC.user){clearTimeout(ACC.timer);uploadCloud()}})}
+function onAccUser(user){
+ if(user){
+  ACC.user={uid:user.uid,email:user.email||"",name:user.displayName||"",photo:user.photoURL||""};
+  ACC.status="signedin";
+  if(ACC.syncUid!==user.uid){ACC.syncUid=user.uid;startCloudSync()}
+ }else{
+  ACC.user=null;ACC.status="signedout";ACC.sync="";ACC.syncUid="";ACC.lastHash="";
+  if(ACC.unsub){try{ACC.unsub()}catch(e){}ACC.unsub=null}
+ }
+ accRender()}
+function hasProgress(st){return (st.totalPoints||0)>0||Object.keys(st.lessons||{}).length>0||Object.keys(st.cards||{}).length>0}
+function mergeStates(a,b){
+ function unionMap(ma,mb,fn){var out={},k;
+  for(k in ma)out[k]=ma[k];
+  for(k in mb)out[k]=out[k]?fn(out[k],mb[k]):mb[k];
+  return out}
+ var lessons=unionMap(a.lessons||{},b.lessons||{},function(x,y){return{
+  bestScore:Math.max(x.bestScore||0,y.bestScore||0),
+  stars:Math.max(x.stars||0,y.stars||0),
+  completed:!!(x.completed||y.completed),
+  attempts:Math.max(x.attempts||0,y.attempts||0)}});
+ var cards=unionMap(a.cards||{},b.cards||{},function(x,y){
+  var win=(y.box||0)>(x.box||0)||((y.box||0)===(x.box||0)&&(y.due||"")>(x.due||""))?y:x;
+  return{box:win.box||0,due:win.due||"",reviews:Math.max(x.reviews||0,y.reviews||0)}});
+ var activity=unionMap(a.activity||{},b.activity||{},function(x,y){return{
+  points:Math.max(x.points||0,y.points||0),
+  lessons:Math.max(x.lessons||0,y.lessons||0),
+  reviews:Math.max(x.reviews||0,y.reviews||0)}});
+ var writing=unionMap(a.writing||{},b.writing||{},function(x,y){
+  var tx=x.text||"",ty=y.text||"";
+  return{text:ty.length>tx.length?ty:tx,done:!!(x.done||y.done)}});
+ var badges={},seen=[];
+ (a.seenBadges||[]).concat(b.seenBadges||[]).forEach(function(x){
+  if(typeof x==="string"&&!badges[x]){badges[x]=1;seen.push(x)}});
+ var st=Object.assign({},hasProgress(a)?a.settings:b.settings);
+ if(!st.name)st.name=a.settings.name||b.settings.name||"";
+ st.nameAsked=!!(a.settings.nameAsked||b.settings.nameAsked);
+ return sanitizeState({
+  lessons:lessons,cards:cards,activity:activity,writing:writing,
+  totalPoints:Math.max(a.totalPoints||0,b.totalPoints||0),
+  voiceCount:Math.max(a.voiceCount||0,b.voiceCount||0),
+  seenBadges:seen.length?seen:null,
+  goalBonusDate:(a.goalBonusDate||"")>(b.goalBonusDate||"")?a.goalBonusDate:(b.goalBonusDate||""),
+  challengeDate:(a.challengeDate||"")>(b.challengeDate||"")?a.challengeDate:(b.challengeDate||""),
+  settings:st})}
+function applyRemote(remote){
+ if(!remote)return false;
+ var merged=mergeStates(S,remote);
+ if(!merged)return false;
+ if(JSON.stringify(merged)===JSON.stringify(sanitizeState(S)))return false;
+ S=merged;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ applyTheme();applyLang();
+ if(!UI.lessonId&&!UI.cards&&!UI.conv&&!UI.pron)render(true);else accRender();
+ return true}
+function cloudRef(){return firebase.firestore().collection("users").doc(ACC.user.uid)}
+function startCloudSync(){
+ if(!ACC.user||!ACC.ready)return;
+ ACC.sync="syncing";accRender();
+ var ref=cloudRef();
+ ref.get().then(function(snap){
+  if(snap.exists){var d=snap.data();if(d&&d.data)applyRemote(sanitizeState(d.data))}
+  return uploadCloud(true);
+ }).then(function(){
+  if(ACC.unsub){try{ACC.unsub()}catch(e){}}
+  ACC.unsub=ref.onSnapshot(function(snap){
+   if(!snap.exists||!ACC.user)return;
+   var d=snap.data();if(!d||!d.data)return;
+   if(applyRemote(sanitizeState(d.data)))uploadCloud();
+  },function(e){ACC.sync="error";ACC.err=accErrAr(e);accRender()});
+ }).catch(function(e){
+  ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);accRender()})}
+function uploadCloud(force){
+ if(!ACC.user||!ACC.ready)return Promise.resolve();
+ var data=sanitizeState(S),hash=JSON.stringify(data);
+ if(!force&&hash===ACC.lastHash){if(ACC.sync!=="ok"){ACC.sync="ok";accRender()}return Promise.resolve()}
+ if(ACC.uploading){ACC.pending=true;return Promise.resolve()}
+ ACC.uploading=true;ACC.sync="syncing";accRender();
+ return cloudRef().set({v:1,email:ACC.user.email||"",updatedAt:Date.now(),data:data},{merge:true})
+  .then(function(){ACC.lastHash=hash;ACC.lastSync=Date.now();ACC.sync="ok";ACC.err=""})
+  .catch(function(e){ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e)})
+  .then(function(){ACC.uploading=false;accRender();
+   if(ACC.pending){ACC.pending=false;uploadCloud()}})}
+window.__veloCloudSync=function(){
+ if(!ACC.user)return;
+ clearTimeout(ACC.timer);
+ ACC.timer=setTimeout(function(){uploadCloud()},2500)};
+function accBusy(kind){ACC.busy=kind;ACC.err="";ACC.msg="";accRender()}
+function accFail(e){ACC.busy="";ACC.msg="";ACC.err=accErrAr(e);accRender()}
+function accReadEmail(){var el=document.getElementById("acc-email");
+ var v=el?el.value.trim():(UI.accEmail||"");UI.accEmail=v;return v}
+function accValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function accEmailSubmit(mode){
+ var email=accReadEmail(),pwEl=document.getElementById("acc-pass"),pw=pwEl?pwEl.value:"";
+ if(!accValidEmail(email)){ACC.err="اكتب إيميل صحيح، متل name@example.com.";ACC.msg="";accRender();return}
+ if(!pw||pw.length<6){ACC.err="كلمة السر لازم تكون 6 أحرف على الأقل.";ACC.msg="";accRender();return}
+ accBusy(mode);
+ ensureAccount().then(function(){
+  var auth=firebase.auth();
+  return mode==="signup"?auth.createUserWithEmailAndPassword(email,pw)
+                        :auth.signInWithEmailAndPassword(email,pw);
+ }).then(function(){
+  ACC.busy="";
+  ACC.msg=mode==="signup"?"انعمل حسابك وارتبط تقدمك فيه. عم نزامن هلق…"
+                         :"تم تسجيل الدخول! عم نزامن تقدمك…";
+  accRender();
+ }).catch(accFail)}
+function accGoogle(){
+ accBusy("google");
+ ensureAccount().then(function(){
+  var provider=new firebase.auth.GoogleAuthProvider();
+  return firebase.auth().signInWithPopup(provider);
+ }).then(function(){
+  ACC.busy="";ACC.msg="تم تسجيل الدخول بـ Google! عم نزامن تقدمك…";accRender();
+ }).catch(function(e){
+  var c=(e&&e.code)||"";
+  if((c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")
+     &&window.self===window.top&&ACC.ready){
+   firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())
+    .catch(accFail);
+   return;
+  }
+  accFail(e)})}
+function accReset(){
+ var email=accReadEmail();
+ if(!accValidEmail(email)){ACC.err="اكتب إيميلك أولاً، وبعدها اضغط «نسيت كلمة السر؟».";ACC.msg="";accRender();return}
+ accBusy("reset");
+ ensureAccount().then(function(){
+  return firebase.auth().sendPasswordResetEmail(email);
+ }).then(function(){
+  ACC.busy="";ACC.msg="بعتنا رابط تغيير كلمة السر على إيميلك. افتحو واختار كلمة سر جديدة، وبعدها سجّل دخول هون.";
+  accRender();
+ }).catch(accFail)}
+function accSyncNow(){
+ if(!ACC.user)return;
+ accBusy("sync");
+ cloudRef().get().then(function(snap){
+  if(snap.exists){var d=snap.data();if(d&&d.data)applyRemote(sanitizeState(d.data))}
+  return uploadCloud(true);
+ }).then(function(){
+  ACC.busy="";if(ACC.sync==="ok")ACC.msg="تقدّمك متزامن مع حسابك ✓";accRender();
+ }).catch(accFail)}
+function accSignOut(){
+ accBusy("out");
+ var done=function(){
+  ensureAccount().then(function(){return firebase.auth().signOut()})
+  .then(function(){ACC.busy="";ACC.msg="تسجّلت خروجك. تقدمك ضل محفوظ على هالجهاز وبحسابك.";accRender()})
+  .catch(accFail)};
+ if(ACC.user&&ACC.ready){clearTimeout(ACC.timer);uploadCloud(true).then(done,done)}
+ else done()}
+function googleG(){return '<svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'}
+function syncStatusHtml(){
+ if(ACC.sync==="syncing")return '<span class="sync-dot wait"></span>عم نزامن تقدمك…';
+ if(ACC.sync==="wait")return '<span class="sync-dot wait"></span>بانتظار الإنترنت للمزامنة — تقدمك محفوظ على الجهاز';
+ if(ACC.sync==="error")return '<span class="sync-dot err"></span>المزامنة واقفة هلق — تقدمك محفوظ على الجهاز';
+ var t=ACC.lastSync?new Date(ACC.lastSync).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
+ return '<span class="sync-dot"></span>تقدمك متزامن مع حسابك'+(t?' · آخر مزامنة <span dir="ltr">'+esc(t)+'</span>':"")}
+function accountHtml(){
+ var h='<h2>حسابك</h2><section class="card">';
+ if(ACC.status==="idle"&&!ACC.loadFailed){
+  h+='<p class="mut" style="margin:0">'+icon("refresh",17)+' عم نتحقق من حسابك…</p>';
+ }else if(ACC.status==="signedin"&&ACC.user){
+  var initial=(ACC.user.name||ACC.user.email||"V").trim().charAt(0).toUpperCase();
+  h+='<div class="acc-row"><span class="acc-ava">'
+   +(ACC.user.photo?'<img src="'+esc(ACC.user.photo)+'" alt="">':esc(initial))+'</span>'
+   +'<span class="grow"><b>'+esc(ACC.user.name||"حسابك مربوط")+'</b>'
+   +'<span class="mut small" style="display:block" dir="ltr">'+esc(ACC.user.email)+'</span></span>'
+   +'<span class="badge">متصل ✓</span></div>'
+   +'<p class="mut small" style="margin:12px 0 0">'+syncStatusHtml()+'</p>'
+   +'<p class="mut small" style="margin:6px 0 0">سجّل دخول بنفس الحساب على أي جهاز وبتلاقي تقدمك بالإنجليزية والألمانية متل ما تركتو.</p>'
+   +'<div class="grid2" style="margin-top:14px">'
+   +'<button class="btn ghost" data-act="acc-sync"'+(ACC.busy?" disabled":"")+'>'+icon("refresh",17)+(ACC.busy==="sync"?"عم نزامن…":"زامِن هلق")+'</button>'
+   +'<button class="btn ghost" data-act="acc-signout"'+(ACC.busy?" disabled":"")+'>'+(ACC.busy==="out"?"عم نسجّل خروجك…":"تسجيل الخروج")+'</button></div>';
+ }else{
+  var mode=UI.accMode==="signup"?"signup":"signin";
+  h+='<b>'+icon("user",17)+' اربط حسابك واحفظ تقدمك</b>'
+   +'<p class="mut small" style="margin:6px 0 14px">اربط حسابك بالإيميل أو Google ليضل تقدمك محفوظ وينتقل معك لأي جهاز. بدون حساب التطبيق بيشتغل عادي وتقدمك محفوظ على هالجهاز بس.</p>'
+   +'<button class="btn google block" data-act="acc-google"'+(ACC.busy?" disabled":"")+'>'+googleG()+(ACC.busy==="google"?"عم نفتح Google…":"المتابعة بـ Google")+'</button>'
+   +'<div class="acc-or">أو بالإيميل</div>'
+   +'<div class="seg"><button class="'+(mode==="signin"?"on":"")+'" data-act="acc-mode" data-v="signin">تسجيل دخول</button>'
+   +'<button class="'+(mode==="signup"?"on":"")+'" data-act="acc-mode" data-v="signup">حساب جديد</button></div>'
+   +'<label class="acc-label" for="acc-email">الإيميل</label>'
+   +'<input class="txt acc-in" id="acc-email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" value="'+esc(UI.accEmail||"")+'"'+(ACC.busy?" disabled":"")+'>'
+   +'<label class="acc-label" for="acc-pass">كلمة السر</label>'
+   +'<input class="txt acc-in" id="acc-pass" type="password" autocomplete="'+(mode==="signup"?"new-password":"current-password")+'" dir="ltr" placeholder="••••••••"'+(ACC.busy?" disabled":"")+'>'
+   +'<button class="btn block" style="margin-top:16px" data-act="acc-submit"'+(ACC.busy?" disabled":"")+'>'
+   +(ACC.busy==="signin"?"عم نسجّل دخولك…":ACC.busy==="signup"?"عم نعمل حسابك…":mode==="signup"?"اعمل حسابي واربط تقدمي":"تسجيل الدخول وربط تقدمي")+'</button>'
+   +(mode==="signin"?'<button class="acc-link" data-act="acc-reset"'+(ACC.busy?" disabled":"")+'>نسيت كلمة السر؟</button>':"")
+   +(ACC.loadFailed?'<p class="mut small" style="margin:8px 0 0">ربط الحساب بيحتاج إنترنت أول مرة. اتصل بالإنترنت وجرّب.</p>':"");
+ }
+ if(ACC.msg)h+='<p class="small bold" style="color:var(--teal,#0a7d6c);margin:12px 0 0" role="status">'+esc(ACC.msg)+'</p>';
+ if(ACC.err)h+='<div class="alert" style="margin-top:12px" role="alert">'+esc(ACC.err)+'</div>';
+ return h+"</section>"}
+
 applyTheme();
 if(!S.seenBadges){S.seenBadges=achievements().filter(function(x){return x[3]}).map(function(x){return x[1]});save()}
 applyLang();render();
+initAccount();
 </script>
 </body>
 </html>
