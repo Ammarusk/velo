@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.5.6 -->
-<meta name="velo-version" content="5.6">
+<!-- velo-version: 3000.5.7 -->
+<meta name="velo-version" content="5.7">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2282,6 +2282,53 @@ body:after{opacity:.42}
 
 html[dir="ltr"] .back svg,html[dir="ltr"] .back-btn svg,html[dir="ltr"] .dash-chev svg,html[dir="ltr"] .prof-chev svg,html[dir="ltr"] .set-acc-chev svg{transform:scaleX(-1)}
 .unit-card,.story-card,.mega-tile,.prof-row,.feat-row{content-visibility:auto;contain-intrinsic-size:auto 110px}
+
+/* ---- word cards, redesigned: one meaning icon per word, one calm
+   champagne tile for every word (no per-word rainbow), compact rows.
+   Icon on the start side (right in Arabic), word first, translation
+   under it, example last in smaller type, speak button balanced on
+   the end side. ---- */
+body{padding-bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.word-art{width:64px;height:64px;border-radius:19px;color:var(--accent);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 17%,transparent),
+  color-mix(in srgb,var(--gold) 6%,transparent) 55%,transparent),
+  linear-gradient(165deg,color-mix(in srgb,var(--surface2) 88%,transparent),
+  color-mix(in srgb,var(--surface) 88%,transparent));
+ border:1px solid color-mix(in srgb,var(--gold) 34%,var(--border));
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 14%,transparent),
+  0 10px 22px -16px rgba(0,0,0,.6)}
+.word-art .wa-ic{filter:none}
+.word-art.small{width:52px;height:52px;border-radius:16px}
+.word-art.big{width:min(168px,52vw);height:112px;border-radius:26px;margin:2px auto 12px}
+.face .word-art.big{width:150px;height:100px}
+.word-art .wa-num{font-size:30px;font-weight:800;color:var(--accent);
+ text-shadow:none;letter-spacing:.02em}
+.word-art.small .wa-num{font-size:21px}
+.word-art.big .wa-num{font-size:50px}
+.word-art .wa-color{width:44%;border:2.5px solid color-mix(in srgb,#fff 82%,transparent);
+ box-shadow:0 6px 14px -6px rgba(0,0,0,.5),inset 0 -5px 10px rgba(0,0,0,.22)}
+.vocab.wc{align-items:center;gap:13px;padding:13px 15px;margin-bottom:9px;
+ border-radius:21px;contain-intrinsic-size:auto 84px}
+:root[data-density="comfortable"] .vocab.wc{padding:14px 16px;margin-bottom:10px}
+:root[data-density="compact"] .vocab.wc{padding:10px 13px;margin-bottom:7px;border-radius:18px}
+.wc-main{flex:1;min-width:0}
+.wc-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wc-word{font-size:20.5px;font-weight:800;line-height:1.3;color:var(--text);
+ overflow-wrap:anywhere}
+.wc-pos{font-size:11.5px;font-weight:800;color:var(--dim);white-space:nowrap}
+.wc-lvl{font-size:11px;font-weight:900;color:var(--accent);white-space:nowrap}
+.wc-ar{font-size:16px;font-weight:700;line-height:1.5;color:var(--text);margin-top:1px}
+.wc-ex{font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:3px;
+ overflow-wrap:anywhere}
+.wc-exar{font-size:13px;line-height:1.55;color:var(--dim);margin-top:1px}
+.vocab.wc>.speak{width:46px;height:46px;align-self:center}
+.vocab.wc .wc-ex .speak{width:32px;height:32px;vertical-align:-9px;margin-inline-start:6px}
+.vocab.wc .wc-ex .speak svg.ic{width:16px;height:16px}
+@media(max-width:380px){
+ .vocab.wc{gap:11px;padding:12px 13px}
+ .word-art.small{width:47px;height:47px;border-radius:15px}
+ .wc-word{font-size:19px}.wc-ar{font-size:15px}
+ .vocab.wc>.speak{width:43px;height:43px}}
 </style>
 </head>
 <body>
@@ -2460,6 +2507,28 @@ html[dir="ltr"] .back svg,html[dir="ltr"] .back-btn svg,html[dir="ltr"] .dash-ch
 <symbol id="i-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/></symbol>
 <symbol id="i-jeans" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l1.2 18h-5L12 11l-1.2 10H5.8z"/><path d="M7 7h10"/></symbol>
 <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 17 3"/><rect x="3" y="10" width="18" height="10" rx="2"/><circle cx="8" cy="15" r="2.5"/><path d="M14 13.5h4M14 16.5h4"/></symbol>
+<symbol id="i-cat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5V4.8L9 7.6a8.5 8.5 0 0 1 6 0l4-2.8v5.7a7.5 7.5 0 1 1-14 0z"/><path d="M9.2 13.2h.01M14.8 13.2h.01M12 15.6v1M2.8 15.5l3 .7M21.2 15.5l-3 .7"/></symbol>
+<symbol id="i-dog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5.5C4.8 5.5 3.5 7.4 3.8 10l.5 4.2c.2 1.7 2.3 2.4 3.4 1.1"/><path d="M17.5 5.5c1.7 0 3 1.9 2.7 4.5l-.5 4.2c-.2 1.7-2.3 2.4-3.4 1.1"/><path d="M6.8 8.5A6.4 6.4 0 0 1 12 6a6.4 6.4 0 0 1 5.2 2.5c.6 1.4.8 3 .6 4.7-.3 3.4-2.8 5.8-5.8 5.8s-5.5-2.4-5.8-5.8c-.2-1.7 0-3.3.6-4.7z"/><path d="M9.3 11.4h.01M14.7 11.4h.01M10.2 15.2c.5-.5 3.1-.5 3.6 0l-1.8 1.7z"/></symbol>
+<symbol id="i-egg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.9 3.4 5.8 7.4 5.8 11.1a5.8 5.8 0 1 1-11.6 0C6.2 10.4 9.1 6.4 12 3z"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M5 7.5V20M19 7.5V20M5 12.5h14"/></symbol>
+<symbol id="i-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l2.8 7H6.2z"/><path d="M12 10v8M8.5 21h7M12 18v3"/></symbol>
+<symbol id="i-hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M3 16.5h18v2.2a1.3 1.3 0 0 1-1.3 1.3H4.3A1.3 1.3 0 0 1 3 18.7z"/><path d="M12 10V8.2"/></symbol>
+<symbol id="i-lion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6" stroke-dasharray="3.2 2.6"/><circle cx="12" cy="12.4" r="4.9"/><path d="M10.2 11.4h.01M13.8 11.4h.01M11 14.2h2l-1 1.2z"/></symbol>
+<symbol id="i-elephant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="11" r="5.6"/><path d="M14.6 6.6c2.9.7 4.6 3.2 4.4 6.4-.2 2.9-1.7 4.8-3.7 5.2"/><path d="M8.6 10.4h.01M5.2 16.8c.8 1.6 2.4 2.7 4.3 2.7"/></symbol>
+<symbol id="i-monkey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.6" cy="12" r="2.4"/><circle cx="19.4" cy="12" r="2.4"/><circle cx="12" cy="12" r="6.8"/><ellipse cx="12" cy="14.8" rx="3.4" ry="2.5"/><path d="M9.6 10.6h.01M14.4 10.6h.01"/></symbol>
+<symbol id="i-bear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="6.2" r="2.7"/><circle cx="17.6" cy="6.2" r="2.7"/><circle cx="12" cy="13.2" r="7"/><ellipse cx="12" cy="15.8" rx="3" ry="2.2"/><path d="M9.4 11.6h.01M14.6 11.6h.01M11.2 14.8h1.6"/></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6.4" r="3.1"/><circle cx="17" cy="6.4" r="3.1"/><path d="M5.6 10.5a7 7 0 0 1 12.8 0c0 4.4-2.9 7.6-6.4 9.5-3.5-1.9-6.4-5.1-6.4-9.5z"/><path d="M9.4 12.4h.01M14.6 12.4h.01M3 15.8l3.4.8M21 15.8l-3.4.8"/></symbol>
+<symbol id="i-frog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.4" cy="7" r="2.7"/><circle cx="16.6" cy="7" r="2.7"/><path d="M4.5 13.5a7.8 6.2 0 0 1 15 0c0 3.6-3.4 6-7.5 6s-7.5-2.4-7.5-6z"/><path d="M7.4 7h.01M16.6 7h.01M8.6 15.4c1 1.1 5.8 1.1 6.8 0"/></symbol>
+<symbol id="i-chicken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.2a1.9 1.9 0 0 1 3.4.8 1.9 1.9 0 0 1 2.2 1.8"/><circle cx="16.4" cy="9.6" r="3.1"/><path d="M19.3 9.4l2.5 1-2.5 1.2"/><path d="M14.2 12.2c.4 3.4-2.3 5.8-5.7 5.8-2.9 0-5-1.9-5.3-4.6L2.6 9.6l3 .6L4 6.8l3.4 2.2c1.2-1.3 3-2 5-1.8"/><path d="M8.6 18v2.6M12.4 18v2.6M16.6 8.8h.01"/></symbol>
+<symbol id="i-duck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.6" cy="7.4" r="3.2"/><path d="M19.5 7.2l2.6.9-2.6 1.3"/><path d="M14.6 10c.8 1.2 1.2 2.5 1 3.9H7.4c-2.3 0-4.2-1.4-4.9-3.5L2 12l2.2-3.4c1.4 1 3.2 1.5 5.1 1.4 1.9-.1 3.7-.6 5.3-1.4z"/><path d="M5 17.6c2.2 1 4.6 1.5 7 1.5s4.8-.5 7-1.5M17.2 6.6h.01"/></symbol>
+<symbol id="i-horse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5 13 6.8c-2.8.7-5 2.7-6 5.5L4.6 18c-.4 1 .4 2 1.4 2h2.4c.8 0 1.4-.6 1.6-1.3l1-3.7c1.9.2 3.8-.4 5.2-1.7l1.8 7.2h3l-2.6-10.4c-.4-1.7-1.5-3.2-2.9-4.1z"/><path d="M10.6 10.4h.01"/></symbol>
+<symbol id="i-cow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 5.4C5.4 4.6 4 4.6 2.8 5.4M17.2 5.4c1.4-.8 2.8-.8 4 0"/><path d="M7 6.6a6.4 6.4 0 0 1 10 0c.9 2.2 1 4.9.3 7.4-.8 3-2.9 5-5.3 5s-4.5-2-5.3-5C6 11.5 6.1 8.8 7 6.6z"/><ellipse cx="12" cy="15.8" rx="3.6" ry="2.4"/><path d="M9.6 10.6h.01M14.4 10.6h.01M10.6 15.8h.01M13.4 15.8h.01"/></symbol>
+<symbol id="i-pig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.2 5.4 3.8l3.6 1.4M17.4 7.2l1.2-3.4L15 5.2"/><circle cx="12" cy="13" r="7.2"/><ellipse cx="12" cy="14.6" rx="3.2" ry="2.4"/><path d="M9.2 10.8h.01M14.8 10.8h.01M10.8 14.6v.01M13.2 14.6v.01"/></symbol>
+<symbol id="i-goat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 6.4C6.4 5.6 5.2 3.8 5.4 1.8M15.8 6.4c1.8-.8 3-2.6 2.8-4.6"/><path d="M7.6 7.4a5.6 5.6 0 0 1 8.8 0c.8 2.6.6 5.6-.6 8.2L12 20l-3.8-4.4c-1.2-2.6-1.4-5.6-.6-8.2z"/><path d="M9.8 11h.01M14.2 11h.01M10.8 15.2h2.4"/></symbol>
+<symbol id="i-shark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5c3.5-3.8 8-5.7 12.5-5.2L21 6.5l-1.2 5.4c.7 1.6.7 3.4 0 5L21 22l-5.5-3.8C11 18.7 6.5 18 3 15.5z"/><path d="M10.5 10.6c.6-1.9 2-3.4 3.9-4.1-.3 1.7.1 3.4 1 4.8M6.8 13.8h.01M7.6 16.4l1.4 1.2M10 16.8l1.4 1.2"/></symbol>
+<symbol id="i-whale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5c.8-3.6 4-6 8-6 3.4 0 6.3 1.7 7.7 4.4l1.8-2.4v6l-1.8-1.8c-1.3 2.5-4 4-7.2 4-4.4 0-8-2.3-8.5-4.2z"/><path d="M9 5.5c-.6-1.2-.4-2.5.5-3.5M12 5.2c.2-1.3 1-2.4 2.2-3M7.4 13.4h.01"/></symbol>
+<symbol id="i-dolphin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5c2.8-4.6 7.4-7.4 12.4-7.6l3.4-3.4-.6 4.6c1.4.9 2.4 2.2 2.8 3.9l-3.8-1.2c-1 2.8-3.4 5-6.4 5.8l1.2 2.4-4.4-1.6c-1.6-.4-3.2-1.4-4.6-2.9z"/><path d="M8.2 13.2h.01M11.5 9.4c.4-1.6 1.6-3 3.2-3.7-.2 1.5.2 3 1.1 4.2"/></symbol>
+<symbol id="i-penguin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8a5.4 5.4 0 0 1 5.4 5.4c0 4.4 1.6 7 1.6 9.6 0 2-1.4 3.4-3.4 3.4H8.4c-2 0-3.4-1.4-3.4-3.4 0-2.6 1.6-5.2 1.6-9.6A5.4 5.4 0 0 1 12 2.8z"/><ellipse cx="12" cy="14.6" rx="3.2" ry="4.6"/><path d="M9.8 7.4h.01M14.2 7.4h.01M10.9 9.2h2.2L12 10.4z"/></symbol>
 </defs></svg>
 <main class="wrap" id="app"></main>
 <nav id="nav" aria-label="التنقل"></nav>
@@ -3730,7 +3799,7 @@ Object.assign(WA_FIX,waBuild([
 ["bed","ease comfort convenience relax rest tired lazy asleep dream sleep nap"],
 ["target","exactly precisely accuracy precise accurate exact specific definite necessary essential crucial significant important vital ambition attempt try mission purpose aim goal intention focus concentration attention especially particularly specifically matter motivate"],
 ["shuffle","contrast differ different difference exchange mess chaos mixture opposite contrary diverse variable contradiction polarised mixed random otherwise instead whereas nevertheless however although despite trotzdem dennoch vielmehr apart separate convert"],
-["link","moreover furthermore besides additionally consequently therefore thus hence meanwhile sowieso jedenfalls außerdem"],
+["link","moreover furthermore besides consequently therefore thus hence meanwhile sowieso jedenfalls außerdem"],
 ["clock","eventually inzwischen mittlerweile nowadays usually often seldom rarely hardly scarcely barely literally straight postpone hesitate"],
 ["check","yes already certainly definitely surely indeed correct true real fact truth solution agree accept approve confirm promise allow permit permission possible sure ready enough pass succeed accomplish achieve fulfil fulfill effektiv effizient admit"],
 ["x","no not never none neither nor cancel reject refuse deny fail failure false impossible exception exclude eliminate divorce crack decay fade isolate"],
@@ -3753,7 +3822,7 @@ Object.assign(WA_FIX,waBuild([
 ["tree","park tree branch forest root bush habitat wood nature"],
 ["sprout","farm farmer grain harvest crop born life growth seed"],
 ["paw","dog cat horse animal bear cow elephant hen insect lion monkey mouse pet pig beast bug cattle creature frog fur goat hunt hunter"],
-["bird","bird duck nest eagle owl penguin chicken"],
+["bird","bird nest eagle owl"],
 ["fish","fish fishing shark whale"],
 ["car","car crash driver garage highway brake driving traffic vehicle"],
 ["bus","bus parking haltestelle"],
@@ -3773,9 +3842,9 @@ Object.assign(WA_FIX,waBuild([
 ["briefcase","office boss business director hire manager occupation organise organize profession project bureau businessman employer employment executive professional job work career experience apply meeting colleague"],
 ["crown","chief king leader noble palace president prince princess queen royal authority chairman empire govern kingdom leadership"],
 ["award","expert hero honour honor master olympic overcome pride rank reward achievement award certificate champion contest courage glory prize success successful skill deserve graduate"],
-["book","book chapter literature magazine meaning newspaper novel page passage reader reading religion clause definition edition fiction interpretation legend context article introduction prose theme subtext poetry poem verse publish quote library"],
+["book","book chapter literature magazine meaning newspaper novel page passage reader reading religion clause definition edition fiction interpretation legend context article introduction prose theme subtext poetry poem verse publish library"],
 ["bookopen","learn teach educate inform study read"],
-["msg","word language english arabic speak say tell ask call contact dialogue discuss excuse express interview invite journalist news persuade phrase proposal react reporter respond response advertisement comment communicate conversation convince critic criticism debate discussion headline interpret claim argument sarcasm euphemism propose apology suggest request talk advice information complain reply message opinion recommend fluent fluency rhetoric connotation proposition rebuttal honestly chat said told announce mention deny admit conclude imply enquire insist demand quote publish declare cite consult correspond criticise negotiate"],
+["msg","word language english arabic speak say tell ask call contact dialogue discuss excuse express interview invite journalist news persuade phrase proposal react reporter respond response advertisement comment communicate conversation convince critic criticism debate discussion headline interpret claim argument sarcasm euphemism propose apology suggest request talk advice information complain reply message opinion recommend fluent fluency rhetoric connotation proposition rebuttal honestly chat said told announce mention deny admit conclude imply enquire insist demand publish declare cite consult correspond criticise negotiate"],
 ["music","song band concert festival guitar instrument jazz musical piano rhythm dancer drum harmony musician music sing"],
 ["ear","ear listen hearing hear calm peaceful quietly quiet"],
 ["vol","bell horn loud noisy pitch loudly tone noise voice sound"],
@@ -3851,7 +3920,7 @@ Object.assign(WA_FIX,waBuild([
 ["laptop","browse"],
 ["cup","boil"],
 ["wind","breathe drift"],
-["msg","chat said told announce mention deny admit conclude imply enquire recommend insist quote declare cite consult correspond criticise honestly"],
+["msg","chat said told announce mention deny admit conclude imply enquire recommend insist declare cite consult correspond criticise honestly"],
 ["door","resign"],
 ["ball","coach"],
 ["grandma","grandmother"],
@@ -4050,6 +4119,192 @@ var WA_AMBIG={
  see:function(ar){return /بحيرة/.test(ar)?"waves":"eye"}};
 Object.assign(WA_PHRASE,{"was built":"hammer","is made":"hammer",
  "it was made by hand":"hand","is spoken":"msg","are spoken":"msg"});
+/* word -> icon id, hand-checked against the meaning: concrete words
+   get the thing itself, abstract words the closest concept. This map
+   wins over every scan below it, so a word listed here can never
+   drift to a random or generic icon. */
+Object.assign(WA_FIX,waBuild([
+["cat","cat kitten katze"],
+["dog","dog puppy hund"],
+["egg","egg eggs ei eier"],
+["table","table tisch"],
+["lamp","lamp lampe"],
+["hat","hat cap hut mütze"],
+["shoe","shoes schuhe"],
+["ticket","tickets"],
+["user","be man father adult anyone citizen clerk client cousin customer gentleman guy host neighbour neighbor person people someone somebody everybody nobody mann vater"],
+["woman","women lady mother wife aunt girlfriend bride"],
+["boy","son brother"],
+["girl","daughter sister"],
+["users","join participate marry married pair couple club crowd group team family folk majority mutual belong together"],
+["thumb","able praise approve approval admit accept ready correct proper"],
+["sparkles","exciting interesting magic luck lucky chance fortune beauty charm create creation inspire holy pure welcome famous celebrity popular"],
+["flame","intense hot fire burn"],
+["target","intend intention purpose aim goal mission try attempt effect impact important essential crucial"],
+["heart","interest care love like favourite favorite dear gentle pleasant respect"],
+["hand","knock interrupt lend borrow help please hello greet wear glove"],
+["coins","charge fee price cost pay money bank cash"],
+["zap","electric power powerful energy quickly accelerate nuclear"],
+["eye","watch see look observe notice recognise recognize reveal"],
+["clock","time hour moment late soon today tomorrow yesterday"],
+["bed","sleep tired retire rest"],
+["walk","go come arrive leave move"],
+["run","fast run race"],
+["smile","happy glad enjoy fun laugh"],
+["frown","sad angry sorry difficult hard poor lonely"],
+["shield","protect safe defence defense guard police"],
+["scale","compare choose decision judge law legal fair equal"],
+["box","package pack contain content equipment goods product"],
+["book","story novel book"],
+["pen","write letter note paper mark"],
+["msg","speak say tell ask talk language word"],
+["grad","school student teacher study learn"],
+["medical","doctor nurse hospital sick ill pain"],
+["cart","buy shop market sell"],
+["home","house home room kitchen bedroom bathroom"],
+["car","drive driver road street"],
+["tree","park garden forest nature"],
+["waves","sea ocean river beach swim"],
+["sun","morning day summer light"],
+["moon","night evening"],
+["snow","winter cold ice"],
+["cloudrain","rain storm weather"],
+["star","quality reputation proud admire ambitious"],
+["check","true yes prove proof confirm agree"],
+["alert","danger risk problem mistake wrong warn"],
+["hint","know understand believe remember forget decide reason idea"],
+["tag","name label brand characteristic"],
+["link","connect relate relationship"],
+["repeat","again repeat return"],
+["history","past memory ago"],
+["calendar","week month year date birthday holiday"],
+["briefcase","work job office business career"],
+["building","city hotel company"],
+["globe","world country international"],
+["music","song sing guitar piano music"],
+["ball","game play football sport"],
+["utensils","eat food restaurant cook"],
+["cup","drink tea coffee"],
+["apple","fruit apple banana orange"],
+["bread","bread breakfast"],
+["shirt","dress clothes"],
+["key","key open"],
+["bag","bag luggage carry"],
+["phone","phone call mobile"],
+["laptop","computer internet online"],
+["camera","photo picture camera"],
+["gift","gift present"],
+["crown","king queen royal"],
+["gem","rich gold diamond valuable"],
+["wrench","fix repair tool machine"],
+["hammer","build make"],
+["scissors","cut"],
+["palette","art colour color paint"],
+["gamepad","video"],
+["wifi","network"],
+["map","map place location"],
+["pin","here there"],
+["flag","nation"],
+["award","win prize best success"],
+["trend","grow increase improve progress"],
+["chart","number amount level measure"],
+["list","list plan items"],
+["quote","phrase expression"],
+["feather","soft"],
+["sprout","plant farm young"],
+["leaf","green"],
+["flower","flower rose beautiful"],
+["mountain","big high mountain"],
+["compass","direction north south east west"],
+["search","find search"],
+["lock","private"],
+["mail","email send"],
+["vol","sound voice listen hear"],
+["play","start begin"],
+["refresh","change new"],
+["cog","system"],
+["activity","health exercise"],
+["pill","medicine"],
+["bone","bone"],
+["brain","mind think brain"],
+["ghost","ghost fear scary"],
+["mask","mask hide pretend"],
+["image","image"],
+["button","button press click"],
+["circle","round circle whole"],
+["jeans","trousers pants"],
+["radio","radio news"],
+["heli","helicopter fly"],
+["alien","alien strange foreign"],
+["wind","wind air breath"],
+["droplet","water blood drop"],
+["beard","beard"],
+["smile","smile"],
+["hair","hair"],
+["foot","foot feet"],
+["leg","leg knee"],
+["tooth","tooth teeth dentist"],
+["mouth","mouth"],
+["nose","nose smell"],
+["ear","ear"],
+["head","head neck"],
+["baby","baby infant newborn"],
+["grandpa","grandfather grandpa"],
+["grandma","grandmother grandma"],
+["paw","animal animals"],
+["lion","lion löwe"],
+["elephant","elephant elefant"],
+["monkey","monkey affe"],
+["bear","bear bär"],
+["mouse","mouse rat maus"],
+["frog","frog frosch"],
+["chicken","chicken hen rooster huhn henne hahn"],
+["duck","duck ente"],
+["horse","horse pferd"],
+["cow","cow kuh"],
+["pig","pig schwein"],
+["goat","goat ziege"],
+["fish","fish fisch"],
+["shark","shark hai"],
+["whale","whale wal"],
+["dolphin","dolphin delfin"],
+["penguin","penguin pinguin"],
+["bird","bird"],
+["plane","airport"],
+["train","station train"],
+["bus","bus"],
+["bike","bicycle bike ride"],
+["ship","ship boat"],
+["door","close"],
+["window","window glass"],
+["chair","chair sit seat"],
+["bed","bed"],
+["glasses","glasses eyes"],
+["umbrella","umbrella"],
+["moonstar","dream"],
+["help","question"],
+["bookopen","read"],
+["layers","many collection"],
+["shuffle","mix random"],
+["sparkles","special"]]));
+/* a few single words whose gloss scan landed on the wrong thing */
+Object.assign(WA_FIX,{goodbye:"hand",push:"hand",religious:"sparkles",
+ review:"bookopen",paragraph:"pen",critical:"alert",provide:"hand",
+ plastic:"box",garbage:"box",chemical:"activity",pregnant:"baby",
+ raw:"apple",electronic:"laptop",latin:"type",military:"shield",
+ bankrupt:"coins",available:"check",busy:"clock",crowded:"users",
+ taller:"arrow-u",single:"user",stolen:"alert",mind:"brain",
+ "do homework":"book",lie:"bed",lean:"arrow-r",mix:"shuffle",
+ neglect:"eye-off",obey:"check",occupy:"home",preserve:"shield",
+ promote:"trend",protest:"flag",punish:"scale",qualify:"award",
+ reduce:"arrow-d",reflect:"eye",release:"hand",remind:"msg",
+ remove:"x",replace:"refresh",reserve:"calendar",retain:"hand",
+ absorb:"droplet",abuse:"alert",accommodate:"home",accuse:"scale",
+ acknowledge:"check",adapt:"refresh",adjust:"cog",advertise:"msg",
+ align:"list",allocate:"coins",amaze:"sparkles",appeal:"hand",
+ approach:"walk",arrest:"shield",attach:"link",attend:"users",
+ attract:"heart",bet:"coins",betray:"alert",blend:"shuffle",
+ boast:"msg",bore:"frown",bounce:"ball",breach:"alert",be:"circle",able:"activity",exciting:"zap",interesting:"eye",pure:"droplet",welcome:"hand",famous:"star",holy:"sparkles",capable:"activity",kill:"x",maintain:"shield",mean:"msg",nerve:"activity"});
 function wordArtIcon(word,ar,pos){
  var head=waHead(word),toks=waArTokens(ar),ic=null;
  if(WA_PHRASE[head])return WA_PHRASE[head];
@@ -4098,14 +4353,13 @@ function wordArt(item,big,small){
  var ar=typeof item==="string"?"":(item.ar||"");
  var pos=typeof item==="string"?"":(item.pos||item.type||"");
  var num=wordNumber(word,pos),col=num?null:wordColor(word,ar,pos);
- var ic=num||col?null:wordArtIcon(word,ar,pos);
- var hue=num?42:col?artHash(col)%360:artHash(ic)%360;
+ var ic=num?"num":col?"color":wordArtIcon(word,ar,pos);
  var inner=num?'<span class="wa-num">'+esc(num)+'</span>'
   :col?'<span class="wa-color" style="background:'+col+'"></span>'
-  :'<span class="wa-ic">'+icon(ic,big?54:small?27:36)+'</span>';
- return '<span class="word-art'+(big?" big":"")+(small?" small":"")+'" style="--wh:'+hue
-  +'" role="img" aria-label="صورة توضيحية لكلمة '+esc(word)+'">'
-  +sceneSvg(num?"num":col?"color":ic)+inner+'</span>'}
+  :'<span class="wa-ic">'+icon(ic,big?52:small?26:34)+'</span>';
+ return '<span class="word-art'+(big?" big":"")+(small?" small":"")
+  +'" data-icon="'+esc(ic)+'" role="img" aria-label="أيقونة كلمة '+esc(word)+'">'
+  +inner+'</span>'}
 
 function lessonArtIcon(l){
  if(LESSON_ICONS[l.id])return LESSON_ICONS[l.id];
@@ -5270,8 +5524,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.005";
-var APP_VERSION="5.6";
+var DISPLAY_VERSION="1.006";
+var APP_VERSION="5.7";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -6428,14 +6682,25 @@ function finishQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId})
  q.finished={stars:stars,points:points,retry:!!q.retry};if(passed)fx("done");noteCertIfComplete(l.level)}
 /* ---------- flashcards (spaced repetition) ---------- */
 var INTERVALS=[0,1,2,4,7,15,30];
+/* part of speech on a word card: small, and only when it tells the
+   learner something the icon and translation do not (a plain noun or
+   a number needs no label) */
+function wcPosHtml(pos){
+ var p=String(pos||"").trim();
+ if(!p||p==="اسم"||p==="عدد"||p==="noun"||p==="كلمة")return "";
+ if(p.length>14)return "";
+ return '<span class="wc-pos">'+esc(p)+'</span>'}
 function fluListHtml(){var f=UI.flu||(UI.flu={level:"ALL",q:"",shown:50});
  if(f.level!=="ALL"&&levelLocked(f.level))f.level="ALL";
  var q=normSearch(f.q);if(q)ensureSearchIndex();
  var pool=FLU.filter(function(x){return !levelLocked(x.level)&&(f.level==="ALL"||x.level===f.level)&&searchHit(x._q,q)});
  var rows=pool.slice(0,f.shown).map(function(x){var st=S.cards[x.id];
-  return '<div class="vocab">'+wordArt(x,false,true)
-  +'<div class="grow"><span class="en bold" style="font-size:18px">'+esc(x.word)+'</span> <span class="mut small">'+esc(x.pos)+'</span>'
-  +'<div>'+esc(x.ar)+'</div><div class="en mut small">'+esc(x.ex)+'</div></div>'+speakBtn(x.speakText,false,null,x.speakVariant)+'</div>'}).join("");
+  return '<div class="vocab wc">'+wordArt(x,false,true)
+  +'<div class="wc-main"><div class="wc-head"><span class="wc-word en" dir="ltr">'+esc(x.word)+'</span>'
+  +wcPosHtml(x.pos)+'</div>'
+  +'<div class="wc-ar">'+esc(x.ar)+'</div>'
+  +(x.ex?'<div class="wc-ex en" dir="ltr">'+esc(x.ex)+'</div>':"")
+  +'</div>'+speakBtn(x.speakText,false,null,x.speakVariant)+'</div>'}).join("");
  if(!pool.length)rows=emptyStateHtml("layers","ما في كلمات مطابقة","جرّب كلمة تانية أو مستوى تاني.");
  return '<p class="mut small" style="margin:0 0 11px">عم تعرض '+Math.min(f.shown,pool.length)+' من '+pool.length+' عنصر تعلم</p>'+rows
  +(pool.length>f.shown?'<button class="btn ghost block" data-act="flu-more">عرض المزيد</button>':"")}
@@ -10847,12 +11112,13 @@ function idiomListHtml(){var f=UI.libLevel,q=normSearch((UI.libSearch||"").trim(
  if(f!=="all"&&levelLocked(f)){f="all";UI.libLevel="all"}
  var list=IDIOMS.filter(function(i){return !levelLocked(i.level)&&(f==="all"||i.level===f)&&searchHit(i._q,q)});
  if(!list.length)return '<section class="card">'+emptyStateHtml("bookopen","ما في نتائج مطابقة","جرّب كلمة تانية أو مستوى تاني.")+'</section>';
- return list.map(function(i){return '<div class="vocab">'+wordArt({word:i.expr,ar:i.ar,pos:i.type},false,true)+'<div class="grow">'
-  +'<span class="en word" style="font-size:19px">'+esc(i.expr)+'</span> '
-  +'<span class="badge">'+(i.type==="phrasal"?"فعل مركب":"تعبير")+'</span> <span class="badge teal" dir="ltr">'+i.level+'</span>'
-  +'<div><b>'+esc(i.ar)+'</b></div>'
-  +'<div class="row" style="gap:8px;margin-top:4px"><span class="en mut small grow">'+esc(i.ex)+'</span>'+speakBtn(i.ex)+'</div>'
-  +'<div class="mut small">'+rich(i.exAr)+'</div></div>'+speakBtn(i.expr)+'</div>'}).join("")}
+ return list.map(function(i){return '<div class="vocab wc">'+wordArt({word:i.expr,ar:i.ar,pos:i.type},false,true)
+  +'<div class="wc-main"><div class="wc-head"><span class="wc-word en" dir="ltr">'+esc(i.expr)+'</span>'
+  +wcPosHtml(i.type==="phrasal"?"فعل مركب":"تعبير")
+  +'<span class="wc-lvl" dir="ltr">'+i.level+'</span></div>'
+  +'<div class="wc-ar">'+esc(i.ar)+'</div>'
+  +'<div class="wc-ex en" dir="ltr">'+esc(i.ex)+speakBtn(i.ex,false,"اسمع المثال")+'</div>'
+  +'<div class="wc-exar">'+rich(i.exAr)+'</div></div>'+speakBtn(i.expr)+'</div>'}).join("")}
 function viewIdioms(){var f=UI.libLevel;
  if(f!=="all"&&levelLocked(f)){f="all";UI.libLevel="all"}
  var h='<div class="chips" style="margin-bottom:12px"><button class="chip'+(f==="all"?" on":"")+'" data-act="lib-level" data-v="all">المفتوح كله</button>'
@@ -10887,7 +11153,7 @@ function viewMistakes(){var q=UI.mistQuiz;
   var h='<section class="hero" style="margin-bottom:16px"><div class="bold" style="font-size:18px">مراجعة ذكية للأخطاء الشائعة</div>'
   +'<p class="small" style="color:var(--hero-dim);margin:6px 0 13px">10 أسئلة مرتبة حسب الأولوية: '+(ms.dueMist?ms.dueMist+' غلط مستحق للمراجعة اليوم، وبعده الأضعف عندك.':'الأغلاط اللي بتغلط فيها بترجعلك أسرع، واللي بتتقنها بتتباعد مراجعتها.')+'</p>'
   +'<button class="btn block" data-act="mist-start">'+icon("play",18)+' ابدأ المراجعة الذكية</button></section>';
- h+=openItems(MISTAKES).map(function(m){return '<div class="vocab"><div class="grow">'
+ h+=openItems(MISTAKES).map(function(m){return '<div class="vocab wc"><div class="wc-main">'
   +'<span class="badge" dir="ltr">'+m.level+'</span>'
   +'<div class="en" style="color:var(--danger);text-decoration:line-through;margin-top:5px">'+esc(m.wrong)+'</div>'
   +'<div class="en bold" style="color:var(--teal)">'+esc(m.right)+'</div>'
