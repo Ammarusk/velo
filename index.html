@@ -965,6 +965,18 @@ nav button{font-size:11.5px;padding:9px 2px 8px}
 .unit-lesson-btn{display:flex;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--border);cursor:pointer;font:inherit;padding:9px 2px;align-items:center;gap:9px;color:var(--dim);font-weight:700;font-size:14.5px}.unit-lesson-btn .st{color:var(--accent);display:flex;flex:none}.unit-lesson-btn.done{color:var(--text)}.unit-lesson-btn.cur{color:var(--accent)}.unit-lesson{display:flex;align-items:center;gap:9px;color:var(--dim);font-weight:700;font-size:14px;padding:5px 0 0}
 .unit-lesson .st{color:var(--accent);display:flex;flex:none}
 .unit-lesson.done{color:var(--text)}
+.unit-head{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:start}
+.unit-head:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.unit-card.locked .unit-num{background:transparent;border:1px solid var(--border);color:var(--dim);display:inline-flex;align-items:center;gap:5px}
+.unit-chev{display:flex;flex:none;color:var(--dim)}
+.unit-chev svg{transform:rotate(90deg);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.unit-card.open{content-visibility:visible}
+.unit-card.open .unit-chev{color:var(--accent)}
+.unit-card.open .unit-chev svg{transform:rotate(-90deg)}
+.unit-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s cubic-bezier(.2,.7,.3,1),visibility 0s linear .34s}
+.unit-card.open .unit-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .34s cubic-bezier(.2,.7,.3,1),visibility 0s}
+.unit-inner{overflow:hidden;min-height:0}
+@media(prefers-reduced-motion:reduce){.unit-body,.unit-card.open .unit-body,.unit-chev svg{transition:none}}
 @media(max-width:430px){.acad-badge{width:64px;height:64px;font-size:24px;border-radius:17px}.acad-name{font-size:19px}.acad-card{gap:12px;padding:16px}}
 @media(prefers-reduced-motion:reduce){.acad-card{animation:none}}
 /* ---- Lesson Experience: stepped activities with a gold continue ---- */
@@ -3831,7 +3843,7 @@ function understoodChips(a){
 
 function findCorrection(said){var all=findCorrections(said);return all.length?all[0]:null}
 /* ---------- UI state + router ---------- */
-var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:null,lab:null,lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"stories",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:"",settingsOpen:{},backTo:null};
+var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:null,lab:null,lessonId:null,quiz:null,cards:null,voiceMode:"conversation",pron:null,conv:null,lessonSearch:"",libMode:"stories",libLevel:"all",libSearch:"",writeId:null,showModel:false,writeFeedback:"",mistQuiz:null,checkingUpdate:false,updateMsg:"",updateKind:"",accMode:"signin",accEmail:"",settingsOpen:{},unitOpen:{},backTo:null};
 
 /* ---------- interface language: Arabic (default) / English ----------
    English translates menus, buttons, headings and system messages only.
@@ -4069,7 +4081,9 @@ UI_EN_PAIRS.push(
 ["ومنصحّحلك فوراً","and we correct you instantly"],["استمع وكرّر جمل من مستوى","Listen and repeat sentences from level"],
 ["مطعم، مطار، مقابلة شغل، فندق وأصدقاء","Restaurant, airport, job interview, hotel and friends"],
 ["تمريناً مفتوحاً إلك هلق مع نماذج جاهزة","exercises open to you now with ready models"],
-["تمرين مفتوح إلك هلق مع نماذج جاهزة","exercises open to you now with ready models"]);
+["تمرين مفتوح إلك هلق مع نماذج جاهزة","exercises open to you now with ready models"],
+["هالوحدة مقفلة","This unit is locked"],["بتفتح لما تخلّص","opens when you finish"],
+["كلها. خطوة خطوة!","in full. Step by step!"],["كلها.","in full."]);
 UI_EN_PAIRS.push(
 ["بتفهم وبتستعمل عبارات يومية بسيطة، وبتعرّف عن حالك وعن غيرك. بالامتحانات:","You understand and use simple everyday expressions and introduce yourself and others. In exams:"],
 ["أسئلة قصيرة عن الحياة اليومية","short questions about daily life"],
@@ -4187,7 +4201,7 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.010";
+var DISPLAY_VERSION="1.011";
 var APP_VERSION="6.1";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
@@ -4544,6 +4558,7 @@ function quickResultsHtml(){
 /* ---------- lessons list ---------- */
 function lessonState(l,nxIdx){if(lessonDone(l.id))return"done";
  if(levelLocked(l.level))return"locked";
+ if(lessonUnitLocked(l))return"locked";
  var nx=nextLesson();if(nx&&l.id===nx.id)return"cur";return"open"}
 function lessonRow(l,nxIdx){var r=S.lessons[l.id],st=lessonState(l,nxIdx);
  var node=st==="done"?icon("check",20):st==="cur"?icon("play",18):st==="locked"?icon("lock",18):'<span dir="ltr">'+l.level+'</span>';
@@ -4629,6 +4644,41 @@ function lockedLevelRowHtml(code,label,count){
  return '<button class="lesson locked-row" data-act="academy-locked" data-v="'+code+'" aria-label="مستوى '+code+' مقفل، بيفتح لما توصله بالدروس"><span class="lvl">'+icon("lock",22)+'</span><span class="grow"><span class="bold" style="display:block;font-size:16.5px"><span dir="ltr">'+code+'</span> · '+esc(label)+'</span><span class="mut small">'+count+' — بيفتح لما توصل لهالمستوى بالدروس</span></span><span class="acad-locked">'+icon("lock",16)+'مقفل</span></button>'}
 function showLevelLockedToast(){UI.toast="هالمستوى مقفل — مفتوح إلك مستواك الحالي "+currentLevel()+" والمستويات اللي خلّصتها بس. بيفتح لما توصله بالدروس، خطوة خطوة!";render(true);
  clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3500)}
+/* Units unlock in order inside a level: unit 1 is open, and each next
+   unit opens only when every lesson of the unit before it is done.
+   Locking never takes away progress already made: a unit with a finished
+   lesson (or the lesson being resumed) stays open, and every unit of a
+   level below the current one — passed, or placed past — stays open for
+   review. */
+function unitLessonsOf(code,unit){return LESSONS.filter(function(l){return l.level===code&&l.unit===unit})}
+function unitLocked(code,unit){
+ if(!unit||unit<=1)return false;
+ if(levelIdx(code)<currentLevelIdx())return false;
+ var uls=unitLessonsOf(code,unit);
+ if(uls.some(function(l){return lessonDone(l.id)}))return false;
+ var r=S.lessonResume;
+ if(r){var rl=LESSONS.find(function(x){return x.id===r.id});
+  if(rl&&rl.level===code&&rl.unit===unit)return false}
+ var prev=unitLessonsOf(code,unit-1);
+ if(!prev.length)return false;
+ return !prev.every(function(l){return lessonDone(l.id)})}
+function lessonUnitLocked(l){return !!(l&&l.unit&&unitLocked(l.level,l.unit))}
+function showUnitLockedToast(unit){UI.toast="هالوحدة مقفلة — بتفتح لما تخلّص الوحدة "+(unit-1)+" كلها. خطوة خطوة!";render(true);
+ clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3500)}
+/* Tap a unit title to open its lessons, tap again to close them. The
+   toggle happens in place (no re-render), so the page never jumps. */
+function toggleUnit(el,key){
+ if(!UI.unitOpen)UI.unitOpen={};
+ var open=!UI.unitOpen[key];UI.unitOpen[key]=open;
+ var wrap=el.closest?el.closest(".unit-card"):null;
+ if(!wrap){render(true);return}
+ wrap.classList.toggle("open",open);
+ el.setAttribute("aria-expanded",open?"true":"false");
+ var al=el.getAttribute("aria-label")||"";
+ el.setAttribute("aria-label",open?al.replace("اضغط لفتح الدروس","اضغط للتسكير")
+  :al.replace("اضغط للتسكير","اضغط لفتح الدروس"));
+ var body=wrap.querySelector(".unit-body");
+ if(body){if(open)body.removeAttribute("inert");else body.setAttribute("inert","")}}
 function academyPathHtml(){
  var q=normSearch((UI.lessonSearch||"").trim());
  if(q){ensureSearchIndex();
@@ -4700,39 +4750,65 @@ function viewAcademyLevel(code){
    var u=[uHead.unitTitleEn||"",uHead.unitTitleAr||uHead.themeAr||"",
     "",uHead.unitObj||uHead.goalAr||""];
    var uDone=uls.filter(function(l){return lessonDone(l.id)}).length;
-   h+='<section class="unit-card'+(uDone===uls.length&&uls.length?" done":"")+'">'
-    +'<span class="unit-top"><span class="unit-num">الوحدة '+(ui+1)+'</span>'
+   var uComplete=uDone===uls.length&&uls.length>0;
+   var uLocked=unitLocked(code,ui+1);
+   var uKey=LANG()+":"+code+":"+(ui+1);
+   var uOpen=!uLocked&&!!(UI.unitOpen&&UI.unitOpen[uKey]);
+   h+='<section class="unit-card'+(uComplete?" done":"")+(uLocked?" locked":"")+(uOpen?" open":"")+'">'
+    +'<button type="button" class="unit-head" data-act="'+(uLocked?"unit-locked":"unit-toggle")+'" data-v="'+(uLocked?(ui+1):uKey)+'" aria-expanded="'+uOpen+'"'
+    +(uLocked?"":' aria-controls="unit-body-'+code+'-'+(ui+1)+'"')
+    +' aria-label="'+(uLocked?"الوحدة "+(ui+1)+" مقفلة، بتفتح لما تخلّص الوحدة "+ui+" كلها"
+      :"الوحدة "+(ui+1)+" "+esc(u[1])+(uOpen?"، اضغط للتسكير":"، اضغط لفتح الدروس"))+'">'
+    +'<span class="unit-num">'+(uLocked?icon("lock",13):"")+'الوحدة '+(ui+1)+'</span>'
     +'<span class="unit-title grow">'+esc(u[1])+' <span class="en mut small" dir="ltr">'+esc(u[0])+'</span></span>'
-    +(uDone===uls.length&&uls.length?'<span class="dash-done">مكتملة</span>'
+    +(uComplete?'<span class="dash-done">مكتملة</span>'
+      :uLocked?'<span class="acad-locked">'+icon("lock",16)+'مقفلة</span>'
       :'<span class="mut small bold" dir="ltr">'+uDone+"/"+uls.length+'</span>')
-    +'</span>'
-    +'<p class="mut small" style="margin:8px 0 4px">'+esc(u[3])+'</p>'
-    +'<span class="bar acad-bar" style="display:block"><i style="width:'+(uls.length?uDone/uls.length*100:0)+'%"></i></span>'
-    +uls.map(function(l){var s2=lessonState(l,nxIdx),r2=S.lessons[l.id];
-      return '<button class="unit-lesson-btn'+(s2==="done"?" done":s2==="cur"?" cur":"")+'" data-act="open-lesson" data-v="'+l.id+'" aria-label="افتح درس '+esc(l.titleAr)+'">'
-      +'<span class="st">'+icon(s2==="done"?"check":s2==="cur"?"play":"book",16)+'</span>'
-      +'<span class="grow">'+esc(l.skillAr||l.titleAr)+' <span class="mut small">· '+l.minutes+' دقائق</span></span>'
-      +(r2&&r2.completed?starsHtml(r2.stars,13):"")+'</button>'}).join("")
+    +(uLocked?"":'<span class="unit-chev" aria-hidden="true">'+icon("chev",19)+'</span>')
+    +'</button>'
+    +(uLocked
+      ?'<p class="mut small" style="margin:8px 2px 0">بتفتح لما تخلّص الوحدة '+ui+' كلها.</p>'
+      :'<span class="bar acad-bar" style="display:block"><i style="width:'+(uls.length?uDone/uls.length*100:0)+'%"></i></span>'
+       +'<div class="unit-body" id="unit-body-'+code+'-'+(ui+1)+'" role="region" aria-label="دروس الوحدة '+(ui+1)+'"'+(uOpen?"":" inert")+'><div class="unit-inner">'
+       +'<p class="mut small" style="margin:10px 0 4px">'+esc(u[3])+'</p>'
+       +uls.map(function(l){var s2=lessonState(l,nxIdx),r2=S.lessons[l.id];
+         return '<button class="unit-lesson-btn'+(s2==="done"?" done":s2==="cur"?" cur":"")+'" data-act="open-lesson" data-v="'+l.id+'" aria-label="افتح درس '+esc(l.titleAr)+'">'
+         +'<span class="st">'+icon(s2==="done"?"check":s2==="cur"?"play":"book",16)+'</span>'
+         +'<span class="grow">'+esc(l.skillAr||l.titleAr)+' <span class="mut small">· '+l.minutes+' دقائق</span></span>'
+         +(r2&&r2.completed?starsHtml(r2.stars,13):"")+'</button>'}).join("")
+       +'</div></div>')
     +'</section>'}
  }else{
  /* ---- Units: two lessons per unit, from the level's own themes ---- */
  h+=acadSecHead("acad-units","layers","الوحدات","Units");
  for(var u=0;u<st.lessons.length;u+=2){
   var pair=st.lessons.slice(u,u+2),uDone=pair.filter(function(l){return lessonDone(l.id)}).length;
-  var target=null;
-  for(var k=0;k<pair.length;k++){var pst=lessonState(pair[k],nxIdx);
-   if(pst==="cur"||pst==="done"||pst==="open"){target=pair[k];if(pst==="cur")break}}
-  var uState=uDone===pair.length?"done":target?"cur":"locked";
-  h+='<button class="unit-card '+uState+'" data-act="'+(target?"open-lesson":"locked-lesson")+'" data-v="'+(target?target.id:pair[0].id)+'">'
-   +'<span class="unit-top"><span class="unit-num">الوحدة '+(u/2+1)+'</span>'
+  var uNo=u/2+1,uComplete2=uDone===pair.length&&pair.length>0;
+  var prevPair=u>0?st.lessons.slice(u-2,u):[];
+  var uLocked2=uNo>1&&levelIdx(code)>=currentLevelIdx()&&uDone===0
+   &&!(prevPair.length&&prevPair.every(function(l){return lessonDone(l.id)}));
+  var uKey2=LANG()+":"+code+":pair"+uNo;
+  var uOpen2=!uLocked2&&!!(UI.unitOpen&&UI.unitOpen[uKey2]);
+  h+='<section class="unit-card'+(uComplete2?" done":"")+(uLocked2?" locked":"")+(uOpen2?" open":"")+'">'
+   +'<button type="button" class="unit-head" data-act="'+(uLocked2?"unit-locked":"unit-toggle")+'" data-v="'+(uLocked2?uNo:uKey2)+'" aria-expanded="'+uOpen2+'"'
+   +(uLocked2?"":' aria-controls="unit-body-'+code+'-pair'+uNo+'"')
+   +' aria-label="'+(uLocked2?"الوحدة "+uNo+" مقفلة، بتفتح لما تخلّص الوحدة "+(uNo-1)+" كلها"
+     :"الوحدة "+uNo+(uOpen2?"، اضغط للتسكير":"، اضغط لفتح الدروس"))+'">'
+   +'<span class="unit-num">'+(uLocked2?icon("lock",13):"")+'الوحدة '+uNo+'</span>'
    +'<span class="unit-title grow">'+pair.map(function(l){return esc(l.themeAr)}).join(" · ")+'</span>'
-   +(uState==="done"?'<span class="dash-done">مكتملة</span>':uState==="locked"?'<span class="acad-locked">'+icon("lock",16)+'مقفلة</span>':'<span class="mut small bold" dir="ltr">'+uDone+"/"+pair.length+'</span>')
-   +'</span>'
-   +'<span class="bar acad-bar" style="display:block"><i style="width:'+(pair.length?uDone/pair.length*100:0)+'%"></i></span>'
-   +pair.map(function(l){var s2=lessonState(l,nxIdx);
-     return '<span class="unit-lesson'+(s2==="done"?" done":"")+'"><span class="st">'
-     +icon(s2==="done"?"check":s2==="cur"||s2==="open"?"play":"lock",16)+'</span>'+esc(l.titleAr)+'</span>'}).join("")
-   +'</button>'}
+   +(uComplete2?'<span class="dash-done">مكتملة</span>':uLocked2?'<span class="acad-locked">'+icon("lock",16)+'مقفلة</span>':'<span class="mut small bold" dir="ltr">'+uDone+"/"+pair.length+'</span>')
+   +(uLocked2?"":'<span class="unit-chev" aria-hidden="true">'+icon("chev",19)+'</span>')
+   +'</button>'
+   +(uLocked2
+     ?'<p class="mut small" style="margin:8px 2px 0">بتفتح لما تخلّص الوحدة '+(uNo-1)+' كلها.</p>'
+     :'<span class="bar acad-bar" style="display:block"><i style="width:'+(pair.length?uDone/pair.length*100:0)+'%"></i></span>'
+      +'<div class="unit-body" id="unit-body-'+code+'-pair'+uNo+'" role="region" aria-label="دروس الوحدة '+uNo+'"'+(uOpen2?"":" inert")+'><div class="unit-inner">'
+      +pair.map(function(l){var s2=lessonState(l,nxIdx);
+        return '<button class="unit-lesson-btn'+(s2==="done"?" done":s2==="cur"?" cur":"")+'" data-act="open-lesson" data-v="'+l.id+'" aria-label="افتح درس '+esc(l.titleAr)+'">'
+        +'<span class="st">'+icon(s2==="done"?"check":"play",16)+'</span>'
+        +'<span class="grow">'+esc(l.titleAr)+'</span></button>'}).join("")
+      +'</div></div>')
+   +'</section>'}
  /* ---- Lessons ---- */
  h+=acadSecHead("acad-lessons","book","الدروس","Lessons");
  h+='<div class="path">'+st.lessons.map(function(l){return lessonRow(l,nxIdx)}).join("")+'</div>';
@@ -10005,6 +10081,7 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="level-filter"){UI.levelFilter=v;render()}
  else if(act==="open-lesson"){var ol=LESSONS.find(function(x){return x.id===v});
    if(ol&&levelLocked(ol.level)){showLevelLockedToast()}
+   else if(ol&&!lessonDone(ol.id)&&lessonUnitLocked(ol)){showUnitLockedToast(ol.unit)}
    else{UI.lessonId=v;UI.quiz=null;UI.lessonFlow=null;
     if(ol&&restoreLessonResume(ol)){UI.toast="رجعناك لمكانك بالدرس — كمّل من وين وقفت.";
      clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3000)}
@@ -10013,6 +10090,8 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="academy-level"){if(levelLocked(v)){showLevelLockedToast()}else{UI.academyLevel=v;UI.assess=null;render()}}
  else if(act==="academy-back"){UI.academyLevel=null;UI.assess=null;render()}
  else if(act==="academy-locked"){showLevelLockedToast()}
+ else if(act==="unit-toggle"){toggleUnit(el,v)}
+ else if(act==="unit-locked"){showUnitLockedToast(parseInt(v,10)||2)}
  else if(act==="academy-jump"){var je=document.getElementById(v);if(je)je.scrollIntoView({behavior:"smooth",block:"start"})}
  else if(act==="academy-pron"){if(levelLocked(v)){showLevelLockedToast()}else{UI.tab="voice";UI.voiceMode="pronunciation";UI.pron={level:v,kind:"sentences",items:pronItems(v,"sentences"),idx:0,result:null,listening:false,interim:"",error:""};render()}}
  else if(act==="academy-cards"){if(levelLocked(v)){showLevelLockedToast()}else{UI.tab="cards";UI.cardsMode="lessons";UI.cards={queue:smartQueue(CARDS.filter(function(c){return c.level===v}),20),idx:0,flipped:false,known:0,done:false};render()}}
@@ -10285,8 +10364,10 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="name-skip"){if(!UI.nameModal){S.settings.nameAsked=true;S.settings.genderAsked=true}
   UI.nameModal=false;UI.nameGender=undefined;UI.nameDraft=undefined;UI.nameGenderErr=false;save();render(true)}
  else if(act==="set-gender"){S.settings.gender=v==="female"?"female":"male";S.settings.genderAsked=true;save();render(true)}
- else if(act==="locked-lesson"){UI.toast="هالدرس بيفتح بعد ما تخلّص الدرس اللي قبله. خطوة خطوة!";render(true);
-  clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3000)}
+ else if(act==="locked-lesson"){var ll=LESSONS.find(function(x){return x.id===v});
+  if(ll&&lessonUnitLocked(ll)){showUnitLockedToast(ll.unit)}
+  else{UI.toast="هالدرس بيفتح بعد ما تخلّص الدرس اللي قبله. خطوة خطوة!";render(true);
+   clearTimeout(UI.toastT);UI.toastT=setTimeout(function(){UI.toast="";render(true)},3000)}}
  else if(act==="toast-close"){UI.toast="";render(true)}
  else if(act==="save-settings-name"){var inp4=document.getElementById("settings-name");
   S.settings.name=inp4?inp4.value.trim().slice(0,24):"";S.settings.nameAsked=true;save();render(true)}
