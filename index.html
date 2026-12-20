@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.5.4 -->
-<meta name="velo-version" content="5.4">
+<!-- velo-version: 3000.5.5 -->
+<meta name="velo-version" content="5.5">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2165,6 +2165,10 @@ h1{letter-spacing:-.01em}
 .word-art .wa-ic{position:relative;z-index:1;display:flex;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
 .word-art.big{width:min(210px,58vw);height:132px;border-radius:30px;margin:4px auto 14px}
 .word-art.small{width:54px;height:54px;border-radius:17px}
+.word-art .wa-num{position:relative;z-index:1;font-size:34px;font-weight:800;color:#fff;letter-spacing:.5px;text-shadow:0 4px 14px rgba(0,0,0,.4)}
+.word-art.big .wa-num{font-size:56px}
+.word-art.small .wa-num{font-size:24px}
+.word-art .wa-color{position:relative;z-index:1;width:46%;aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 -6px 12px rgba(0,0,0,.25)}
 .vocab-hero{overflow:hidden;position:relative}
 .vocab-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
  background:radial-gradient(70% 52% at 50% 0,color-mix(in srgb,var(--gold) 24%,transparent),transparent 70%)}
@@ -2353,6 +2357,79 @@ html[dir="ltr"] .back svg,html[dir="ltr"] .back-btn svg,html[dir="ltr"] .dash-ch
 <symbol id="i-moonstar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/><path d="m18.5 3 .6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17.6 17.6 0 0 1-2.7 3.5M6.6 6.6A16.9 16.9 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 5.4-1.6"/><path d="m3 3 18 18"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-paw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.9"/><circle cx="14.5" cy="6.5" r="1.9"/><circle cx="19" cy="10" r="1.8"/><path d="M12 11.5c3.2 0 5.8 2.4 5.8 5 0 1.9-1.5 3-3.4 3-1 0-1.6-.4-2.4-.4s-1.4.4-2.4.4c-1.9 0-3.4-1.1-3.4-3 0-2.6 2.6-5 5.8-5z"/></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-7 11-7 3.5 0 6 2.5 7 7-1 4.5-3.5 7-7 7-4 0-8-2.5-11-7z"/><path d="M3 12l-1-5m1 5-1 5"/><circle cx="16.5" cy="10" r="1"/></symbol>
+<symbol id="i-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a3 3 0 0 1 3 3c2 .5 3 2 3 2l-3 .8c-.3 4-3 8.2-8 8.2-2.8 0-5-1.2-7-3l3-1c-1.5-1-2.5-2.8-2.5-5C4.5 6 7.5 4 10.5 4c1.8 0 3.4.8 4.5 2L16 4z"/><circle cx="15.5" cy="7" r=".8"/><path d="M9 18.5 8 21m4-2.5.5 2.5"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 7 10h3l-4 6h12l-4-6h3z"/><path d="M12 16v5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15"/><path d="M5 19c2-6 6-10 11-12"/></symbol>
+<symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2.4"/><path d="M12 2.8a2.4 2.4 0 0 1 2.4 2.4c0 1.5-1 2.4-2.4 2.4s-2.4-.9-2.4-2.4A2.4 2.4 0 0 1 12 2.8zM18.2 9a2.4 2.4 0 0 1-2.4 2.4c-1.5 0-2.4-1-2.4-2.4s.9-2.4 2.4-2.4A2.4 2.4 0 0 1 18.2 9zM5.8 9a2.4 2.4 0 0 1 2.4-2.4c1.5 0 2.4 1 2.4 2.4s-.9 2.4-2.4 2.4A2.4 2.4 0 0 1 5.8 9zM12 21v-6.5M12 18c-2.5 0-4.5-1.5-5-4 2.5 0 4.5 1.5 5 4z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.6 11 3.8 3.8 0 0 1 17.5 18z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3M4 6l3.8.6M4 6l.6 3.8M20 18l-3.8-.6M20 18l-.6-3.8M20 6l-3.8.6M20 6l-.6 3.8M4 18l3.8-.6M4 18l.6-3.8"/></symbol>
+<symbol id="i-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2 3"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 6-10 4 5 3-4 5 9z"/><circle cx="17.5" cy="5.5" r="2"/></symbol>
+<symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5-.5M2 14c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5-.5M2 20c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5-.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 5.6 9.5A2 2 0 0 1 7.5 8h9a2 2 0 0 1 1.9 1.5L20 16"/><path d="M3 16h18v3.5h-2.5M3 19.5h2.5M8 19.5h8"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/><path d="M8 12h8"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10.5h14M8.5 20l2-4m5 4-2-4"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17 10 9h5l3 8M10 9 8.5 6H6m9 3-1.5-4H16"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h16l-1.8 4H6.5z"/><path d="M12 16V5m0 0 5 7h-5m0-4-4 4h4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3m-6 0 2.5 2.5"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1.1"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8m0 5h18v3m0-3v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="12" r="1.8"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="M2.5 19.5h19l-1.8-4H4.3z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m9 21 3-3 3 3"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v9h13v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.2A6 6 0 1 1 9 20.8M9 6v6m-1.8-4.2c.5-.8 3.1-.8 3.6 0 .4.7-.3 1.4-1.8 1.7-1.5.3-2.2 1-1.8 1.7.5.8 3.1.8 3.6 0"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 4-5 3 2 4 2-1v10h9V10l2 1 2-4-5-3a3.5 3.5 0 0 1-7 0z"/></symbol>
+<symbol id="i-glasses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="15" r="3.5"/><circle cx="17.5" cy="15" r="3.5"/><path d="M10 15c.7-1 3.3-1 4 0M3 15l-1-6m19 6 1-6"/></symbol>
+<symbol id="i-umbrella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9c-1.8-1.4-3.6-1.4-5.4 0-1.2-1-2.4-1.4-3.6-1.4S9.6 11 8.4 12C6.6 10.6 4.8 10.6 3 12a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2.5 2.5 0 0 0 5 0"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-1-2.5.5-5 3.5-5.5C15.8 5.5 14 8 12 8z"/><path d="M12 8c-1.2-1-3-1.4-4.5-.6C5 8.7 4.3 12 5.5 15.5c1 3 2.8 5.5 4.5 5.5 1 0 1.2-.4 2-.4s1 .4 2 .4c1.7 0 3.5-2.5 4.5-5.5 1.2-3.5.5-6.8-2-8.1C15 6.6 13.2 7 12 8z"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.8 2.8 0 0 1 0 5.5H17M8.5 5.5c0-1 .8-1.2.8-2.2m3.4 2.2c0-1 .8-1.2.8-2.2"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7m-2.5-7v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-1.8 1.5-2.5 4-2.5 6.5 0 2 .8 3 2.5 3V21M17 3v9.5"/></symbol>
+<symbol id="i-bread" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a4.5 4.5 0 0 1 1-8.8A6 6 0 0 1 12 4a6 6 0 0 1 7-2.8A4.5 4.5 0 0 1 20 10c0 1.5-1 2.5-2 3v7H6v-7c-1-.5-2-1.5-2-3z"/><path d="m9 8 1.5 2M13.5 8 15 10"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 17c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 5 0M12 13V9.5"/><path d="M12 6.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.8 2.4 2.7 4 2.7s3-.9 4-2.7"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-frown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 17c1-1.8 2.4-2.7 4-2.7s3 .9 4 2.7"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.6-1.3 4.2h-4.4L8.5 9.6zM12 3v4m7.8 1.5-4.3 1.1m2.6 7-3.9-2.8m-7.4 2.8 3.9-2.8m-4.5-5.3 4.3 1.1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4c4-2 7 2 12 0v9c-5 2-8-2-12 0"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4.5 4.5 0 0 1 5.9-4.2l-3 3 1 2.7 2.7 1a4.5 4.5 0 0 1-5.6 5L7 22a2.1 2.1 0 0 1-3-3l8-8.5a4.5 4.5 0 0 1 2.5-4z"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 5 6 6M10.5 3.5a4 4 0 0 1 5.5 5L13 11.5l-3-3 3-3A4 4 0 0 1 10.5 3.5z"/><path d="m10 11-7.5 7.5a1.8 1.8 0 0 0 2.5 2.5L12.5 13.5"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 6.5 7.5 6.5zm0-2c0-4 3-6.5 7.5-6.5 0 4.5-2.5 6.5-7.5 6.5z"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 6V3m-6.5 4L4 5.5M18.5 7 20 5.5M3 20.5h18M6.5 17h11"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1L6.5 5M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+<symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-7-7 7 7 7"/></symbol>
+<symbol id="i-arrow-u" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-7 6 7-7 7 7"/></symbol>
+<symbol id="i-arrow-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m7-6-7 7-7-7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-equal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5h14M5 14.5h14"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3 7.5 21M16.5 3l-2 18M4 8.5h17M3 15.5h17"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 4-3.5 4.5-3.5 8a3 3 0 0 1-6 0"/><path d="M9.5 10a2.5 2.5 0 1 1 5 0c0 2-2 2.3-2 4"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.6 1.6 0 0 1 3.2 0V5a1.6 1.6 0 0 1 3.2 0v1a1.6 1.6 0 0 1 3.2 0v6.5c0 4.5-2.8 8-7 8S4.5 17.8 3.8 14L2.6 9.6A1.7 1.7 0 0 1 5.8 8.4L8 12z"/></symbol>
+<symbol id="i-thumb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21v-9M7 12l4.2-8.2c1.8 0 2.8 1.2 2.6 3L13.2 10H20a2 2 0 0 1 2 2.4l-1.2 6.8A2 2 0 0 1 18.8 21H7zM3.5 12H7v9H3.5z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 6v2m0 3.5v3m0 3.5v2"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5.5 2v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></symbol>
+<symbol id="i-chair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v10m10-10v10M7 13h10M5 13h14v3H5zM7 16v5m10-5v5"/></symbol>
+<symbol id="i-shoe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5V8l6 3.5c2.5 1.5 5 2.5 8 3l4 .7v2.3z"/><path d="M3 20.5h18M8 8.5l2 1.8M11 10.5l2 1.6"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.8-1.6-.8-2.6c0-1.2 1-2 2.4-2H18a3.5 3.5 0 0 0 3.5-3.5C21.3 6.4 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="12" cy="7.5" r="1.1"/><circle cx="16.5" cy="10.5" r="1.1"/></symbol>
+<symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5v1.5a3.5 3.5 0 0 1-6.2 2.2L14.5 15h-5l-1.3 1.7A3.5 3.5 0 0 1 2 14.5V13a5 5 0 0 1 5-5z"/><path d="M7.5 11v4M5.5 13h4"/><path d="M16 11.5h.01M18.5 14h.01"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4.5 3L12 5l4.5 6L21 8l-1.8 10H4.8z"/><path d="M5 21h14"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10L21 9l-9 11.5L3 9z"/><path d="M3 9h18M12 20.5 8.5 9l2-5.5m1 17L15.5 9l-2-5.5"/></symbol>
+<symbol id="i-medical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 4.5 9 9a4.2 4.2 0 0 1-6 6l-9-9a4.2 4.2 0 0 1 6-6z"/><path d="m8 8 8 8"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2"/><path d="m12.5 8-3 3 2.5 3-1 6M9.5 11l-4 1.5M12.5 8l3 2 3.5.5M12 14l3.5 2.5 1 4.5"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="M12 8v5l-3 7m3-7 3.5 3.5L17 21M12 10l-3.5 2M12 9.5 15 12"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M6.5 15h4"/></symbol>
 </defs></svg>
 <main class="wrap" id="app"></main>
 <nav id="nav" aria-label="التنقل"></nav>
@@ -2374,36 +2451,1089 @@ function lvlCls(code){return "lvl-"+String(code||"").toLowerCase().replace(/[^a-
 /* ---- illustrated word scenes: every word gets a visual, generated
    inline from its meaning so 5,000 items need no image downloads ---- */
 function artHash(s){var h=0;s=String(s||"");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+/* ---- word art: every icon is chosen from the word's meaning ----
+   numbers render as numerals, colours as their colour, concrete words
+   as the thing/action they name (Arabic meaning first, then the
+   English/German headword, then phrase keywords); only genuinely
+   abstract items fall back to a concept icon. Nothing is random. */
+var WA_NUM={zero:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",
+ seven:"7",eight:"8",nine:"9",ten:"10",eleven:"11",twelve:"12",thirteen:"13",
+ fourteen:"14",fifteen:"15",sixteen:"16",seventeen:"17",eighteen:"18",
+ nineteen:"19",twenty:"20",thirty:"30",forty:"40",fifty:"50",sixty:"60",
+ seventy:"70",eighty:"80",ninety:"90",hundred:"100",thousand:"1000",
+ million:"1M",billion:"1B",first:"1st",second:"2nd",third:"3rd",fourth:"4th",
+ fifth:"5th",sixth:"6th",seventh:"7th",eighth:"8th",ninth:"9th",tenth:"10th",
+ eleventh:"11th",twelfth:"12th",twentieth:"20th",once:"1×",twice:"2×",
+ null:"0",eins:"1",zwei:"2",drei:"3",vier:"4",fünf:"5",sechs:"6",sieben:"7",
+ acht:"8",neun:"9",zehn:"10",elf:"11",zwölf:"12",dreizehn:"13",vierzehn:"14",
+ fünfzehn:"15",sechzehn:"16",siebzehn:"17",achtzehn:"18",neunzehn:"19",
+ zwanzig:"20",dreißig:"30",vierzig:"40",fünfzig:"50",sechzig:"60",
+ siebzig:"70",achtzig:"80",neunzig:"90",hundert:"100",tausend:"1000",
+ erste:"1.",zweite:"2.",dritte:"3.",vierte:"4.",fünfte:"5.",sechste:"6.",
+ siebte:"7.",achte:"8.",neunte:"9.",zehnte:"10."};
+var WA_COLOR={red:"#e5484d",blue:"#3e7bfa",green:"#30a46c",yellow:"#f5d90a",
+ black:"#26262b",white:"#f4f4f5",orange:"#f76b15",purple:"#8e4ec6",
+ pink:"#e93d82",brown:"#8a5a33",grey:"#8b8d98",gray:"#8b8d98",gold:"#d6a419",
+ silver:"#c3c8d2",violet:"#6e56cf",turquoise:"#12a594",beige:"#d9c39a",
+ rot:"#e5484d",blau:"#3e7bfa",grün:"#30a46c",gelb:"#f5d90a",schwarz:"#26262b",
+ weiß:"#f4f4f5",lila:"#8e4ec6",rosa:"#e93d82",braun:"#8a5a33",grau:"#8b8d98",
+ أحمر:"#e5484d",أزرق:"#3e7bfa",أخضر:"#30a46c",أصفر:"#f5d90a",أسود:"#26262b",
+ أبيض:"#f4f4f5",برتقالي:"#f76b15",بنفسجي:"#8e4ec6",وردي:"#e93d82",
+ زهري:"#e93d82",بني:"#8a5a33",رمادي:"#8b8d98",ذهبي:"#d6a419",فضي:"#c3c8d2"};
+function waHead(word){
+ var w=String(word||"").toLowerCase().trim()
+  .replace(/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer)\s+/,"")
+  .replace(/^to\s+/,"").replace(/[.!?,;:"„“”«»()\[\]]/g,"").trim();
+ return w}
+function wordNumber(word,pos){
+ var w=waHead(word);
+ if(WA_NUM[w]&&(pos==="عدد"||w.split(/\s+/).length===1))return WA_NUM[w];
+ var m=w.match(/^(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[-\s](one|two|three|four|five|six|seven|eight|nine)$/);
+ if(m)return String(parseInt(WA_NUM[m[1]],10)+parseInt(WA_NUM[m[2]],10));
+ if(/^\d+$/.test(w))return w;
+ return null}
+function wordColor(word,ar,pos){
+ var w=waHead(word);
+ if(pos==="اسم"||pos==="noun"||/^noun/.test(pos||""))return null;
+ if(WA_COLOR[w])return WA_COLOR[w];
+ var toks=waArTokens(ar);
+ if(toks.length<=2)for(var i=0;i<toks.length;i++)
+  if(WA_COLOR[toks[i]])return WA_COLOR[toks[i]];
+ return null}
+function waArTokens(ar){
+ return String(ar||"").replace(/[ً-ٰٟ]/g,"")
+  .split(/[\s\/،,؛:()«»"'.!?؟\-–—]+/).filter(Boolean).map(function(t){
+   return t.replace(/^(وال|فال|بال|لل|ال)/,"")})}
+function waBuild(groups){var out={};
+ groups.forEach(function(g){g[1].split(/\s+/).forEach(function(w){
+  if(w&&!out[w])out[w]=g[0]})});return out}
+var WA_AR_NOUN=waBuild([
+["users","عائلة أهل أم أب أخت أخ أخوة أخوات والد والدة ابن ابنة بنت أولاد أطفال طفل رضيع زوج زوجة جد جدة حفيد عم عمة خال خالة قريب أقارب صديق صديقة أصدقاء رفيق رفاق زميل زميلة زملاء جار جارة جيران ناس بشر جمهور مجتمع فريق مجموعة طلاب تلاميذ ضيوف ضيف زوار أعضاء عضو سكان شعب أمة بشرية إنسانية والدين إخوة أخوي أختي أمي أبي ابني بنتي زوجي زوجتي صديقي"],
+["user","رجل امرأة شخص شاب شابة فتاة ولد صبي سيدة سيد آنسة ملك ملكة أمير أميرة رئيس مدير مديرة قائد زعيم بطل بطلة شخصية ذات نفس فرد مواطن زبون عميل مريض طبيب طبيبة معلم معلمة أستاذ طالب طالبة مهندس عامل عاملة موظف موظفة كاتب كاتبة فنان فنانة مغني مغنية ممثل ممثلة طباخ خباز بائع بائعة سائق شرطي جندي مزارع صياد نجار حلاق خياط رسام شاعر عالم علماء مؤلف قارئ متحدث مستمع لاعب حكم مدرب رياضي نجم مشهور شخصيات رجلاً امرأةً"],
+["grad","مدرسة جامعة كلية معهد درس دروس دراسة تعليم تربية امتحان اختبار واجب صف فصل محاضرة شهادة دبلوم تخرج طالبة تعلم معرفة علم علوم رياضيات فيزياء كيمياء أحياء تاريخ جغرافيا أدب فلسفة لغة لغات قواعد مفردات نطق ترجمة قاموس تمرين تمارين تدريب دورة منهج كتاب كتب دفتر قلم أقلام ورقة أوراق مكتبة قراءة كتابة"],
+["book","كتاب رواية قصة قصص حكاية مجلة جريدة صحيفة رسالة رسائل مقال نص نصوص صفحة صفحات عنوان مؤلف شعر قصيدة ديوان أدب مكتبة"],
+["pen","قلم كتابة خط توقيع ملاحظة ملاحظات قائمة وصف شرح تقرير تقارير وثيقة مستند عقد اتفاقية شهادة بطاقة تذكرة جواز هوية"],
+["msg","كلام حديث محادثة نقاش حوار سؤال أسئلة جواب أجوبة إجابة خبر أخبار معلومة معلومات إعلان دعوة طلب عرض اقتراح رأي آراء تعليق رسالة بريد اتصال مكالمة صوت أصوات لغة كلمة كلمات جملة جمل عبارة عبارات تعبير تعابير معنى معاني اسم أسماء صفة فعل أفعال"],
+["mail","بريد رسالة إيميل ظرف طرد طرود صندوق"],
+["phone","هاتف جوال موبايل تلفون اتصال مكالمة رقم"],
+["laptop","كمبيوتر حاسوب لابتوب شاشة لوحة مفاتيح برنامج برامج تطبيق تطبيقات موقع مواقع إنترنت شبكة تقنية تكنولوجيا جهاز أجهزة آلة آلات روبوت ذكاء اصطناعي بيانات ملف ملفات صورة صور فيديو"],
+["tv","تلفزيون تلفاز فيلم أفلام سينما مسلسل برنامج قناة شاشة عرض عروض مسرح مسرحية"],
+["camera","كاميرا صورة صور تصوير فيديو"],
+["music","موسيقى أغنية أغاني لحن ألحان غناء صوت آلة عود بيانو غيتار كمان طبل حفلة حفلات رقص"],
+["palette","فن فنون رسم لوحة لوحات لون ألوان تصميم صورة صور"],
+["ball","رياضة كرة قدم لعبة ألعاب لعب مباراة مباريات فريق بطولة سباق جري سباحة تنس ملعب هدف أهداف فوز خسارة تمرين لياقة عضلات"],
+["gamepad","لعبة ألعاب فيديو لعب"],
+["home","بيت منزل شقة سكن مسكن غرفة غرف مطبخ حمام صالون غرفة نوم شرفة حديقة سطح طابق طوابق درج مصعد باب أبواب نافذة نوافذ جدار جدران سقف أرضية عنوان حي شارع قرية مدينة بلدة بلد دولة عاصمة منطقة مكان أماكن موقع مواقع"],
+["bed","سرير نوم غرفة نوم وسادة بطانية حلم أحلام راحة"],
+["door","باب أبواب مدخل مخرج بوابة"],
+["window","نافذة نوافذ شباك"],
+["key","مفتاح مفاتيح قفل أقفال"],
+["chair","كرسي كراسي مقعد مقاعد كنبة أريكة طاولة طاولات مكتب مكاتب خزانة رف رفوف مرآة سجادة ستارة مصباح لمبة ضوء أضواء أثاث ثلاجة غسالة فرن موقد دش مغسلة مرحاض حوض"],
+["shirt","ملابس ثياب قميص فستان بنطلون تنورة معطف جاكيت حذاء أحذية قبعة وشاح قفازات جوارب نظارة نظارات ساعة حقيبة حقائب محفظة خاتم قلادة سوار ذهب فضة مجوهرات قماش قطن صوف جلد مقاس"],
+["bag","حقيبة حقائب كيس أكياس صندوق صناديق علبة علب سلة"],
+["glasses","نظارة نظارات عيون"],
+["umbrella","مظلة شمسية مطر"],
+["shoe","حذاء أحذية قدم أقدام"],
+["utensils","طعام أكل وجبة وجبات فطور غداء عشاء مطعم مطاعم مقهى مطبخ طبخ وصفة مذاق نكهة جوع شهية مائدة صحن أطباق طبق ملعقة شوكة سكين كأس كوب أكواب زجاجة قنينة"],
+["apple","تفاح تفاحة فاكهة فواكه برتقال برتقالة موز عنب فراولة ليمون بطيخ خوخ كمثرى أناناس مانجو خضار خضروات بطاطا طماطم بندورة خيار جزر بصل ثوم فلفل خس سبانخ ذرة فاصوليا بازلاء"],
+["bread","خبز كعك كعكة حلوى حلويات سكر ملح جبن جبنة زبدة بيض بيضة لحم دجاج سمك أرز معكرونة باستا بيتزا شوكولاتة عسل مربى"],
+["cup","قهوة شاي عصير حليب ماء مي شراب مشروب مشروبات كأس كوب بيرة نبيذ كحول"],
+["cake","كعكة كيك حلوى عيد ميلاد احتفال حفلة"],
+["paw","حيوان حيوانات كلب كلاب قطة قطط حصان خيل بقرة بقر خروف غنم ماعز دجاجة ديك أرنب فأر أسد نمر ذئب ثعلب دب قرد فيل زرافة جمل حمار خنزير ضفدع ثعبان حشرة نحلة فراشة عنكبوت نملة"],
+["fish","سمك سمكة أسماك بحر محيط نهر بحيرة صيد"],
+["bird","طائر طيور عصفور عصافير حمامة بطة إوزة دجاجة ديك نسر بومة بطريق"],
+["tree","شجرة أشجار غابة غابات خشب حديقة حدائق نبات نباتات عشب أرض طبيعة بيئة"],
+["flower","زهرة زهور ورد وردة ورود نبات ربيع حديقة"],
+["leaf","ورقة أوراق شجر نبات طبيعة بيئة خريف ربيع"],
+["mountain","جبل جبال تل تلال وادي صحراء جزيرة جزر شاطئ ساحل أرض أراضي حقل حقول مزرعة مزارع قرية ريف"],
+["waves","بحر محيط نهر أنهار بحيرة بحيرات شاطئ ساحل موج أمواج ماء مياه مطر ثلج نهر"],
+["droplet","ماء مي مياه قطرة مطر دمع دموع عرق دم"],
+["sun","شمس نهار صباح ضوء نور حرارة صيف جو طقس"],
+["moon","قمر ليل مساء نوم حلم ظلام"],
+["star","نجم نجوم سماء فضاء كوكب كواكب عالم عوالم"],
+["cloud","سحابة سحاب غيم غيوم سماء طقس جو ضباب دخان"],
+["cloudrain","مطر أمطار عاصفة عواصف برق رعد طقس شتاء"],
+["snow","ثلج جليد شتاء برد صقيع"],
+["flame","نار حريق لهب حرارة سخونة دخان رماد"],
+["globe","عالم أرض كوكب بلد بلدان دولة دول قارة خريطة طبيعة بيئة مناخ"],
+["map","خريطة خرائط طريق طرق اتجاه اتجاهات مكان أماكن منطقة مناطق حدود"],
+["pin","مكان أماكن موقع مواقع عنوان عناوين مدينة مدن قرية قرى منطقة مناطق حي أحياء شارع شوارع زاوية ركن جهة جهات اتجاه"],
+["building","مبنى مباني بناية عمارة مكتب مكاتب شركة شركات مصنع مصانع مستشفى مستشفيات مدرسة مدارس جامعة فندق فنادق متجر متاجر محل محلات سوق أسواق بنك بنوك مطار محطة محطات ميناء جسر جسور برج أبراج قصر قصور كنيسة مسجد معبد متحف متاحف مكتبة مكتبات مسرح سينما مطعم مقهى مخبز صيدلية مركز مراكز مؤسسة مؤسسات منظمة منظمات إدارة إدارات حكومة حكومات وزارة وزارات محكمة سجن مدينة مدن عاصمة"],
+["car","سيارة سيارات مركبة مركبات سائق قيادة طريق طرق شارع شوارع مرور إشارة وقود بنزين عجلة عجلات"],
+["bus","باص حافلة حافلات محطة موقف"],
+["train","قطار قطارات محطة سكة حديد رحلة سفر"],
+["bike","دراجة دراجات هوائية"],
+["ship","سفينة سفن قارب قوارب ميناء بحر إبحار"],
+["plane","طائرة طائرات مطار مطارات رحلة رحلات سفر طيران تذكرة تذاكر جواز"],
+["ticket","تذكرة تذاكر بطاقة بطاقات دعوة حجز مقعد"],
+["compass","اتجاه اتجاهات طريق طرق شارع شوارع يسار يمين شمال جنوب شرق غرب أمام خلف بجانب قرب بعيد مسافة مسافات سفر رحلة"],
+["briefcase","عمل أعمال شغل وظيفة وظائف مهنة مهن مكتب مكاتب شركة شركات مدير مديرة موظف موظفين اجتماع اجتماعات مشروع مشاريع مهمة مهام واجب واجبات مسؤولية مسؤوليات خبرة خبرات مهارة مهارات نجاح فشل هدف أهداف خطة خطط قرار قرارات نتيجة نتائج تقرير تقارير عرض عروض عميل عملاء زبون زبائن راتب رواتب أجر إجازة عطلة دوام"],
+["coins","مال أموال نقود مصاري سعر أسعار تكلفة تكاليف راتب رواتب أجر أجور دين ديون قرض قروض بنك بنوك حساب حسابات دفع مدفوعات فاتورة فواتير ضريبة ضرائب ميزانية ثروة غنى فقر ذهب فضة عملة عملات يورو دولار ليرة"],
+["cart","سوق أسواق متجر متاجر محل محلات تسوق شراء بيع بضاعة بضائع منتج منتجات زبون زبائن سعر أسعار عرض عروض تخفيض"],
+["tag","سعر أسعار بطاقة بطاقات اسم أسماء عنوان عناوين نوع أنواع صنف أصناف فئة فئات علامة علامات ملصق"],
+["card","بطاقة بطاقات حساب بنك دفع ائتمان هوية"],
+["gift","هدية هدايا عيد احتفال مفاجأة مناسبة مناسبات"],
+["clock","وقت أوقات ساعة ساعات دقيقة دقائق ثانية ثواني يوم أيام أسبوع أسابيع شهر شهور سنة سنوات صباح مساء ليل نهار ظهر عصر فجر غروب موعد مواعيد لحظة لحظات فترة فترات مدة تاريخ تواريخ تقويم جدول جداول روتين عادة عادات مستقبل ماضي حاضر ذكرى ذكريات عمر أعمار حياة موت بداية نهاية"],
+["calendar","يوم أيام أسبوع أسابيع شهر شهور سنة سنوات تاريخ تواريخ تقويم موعد مواعيد عطلة عطل إجازة إجازات عيد أعياد مناسبة مناسبات جدول جداول خطة خطط"],
+["sunrise","صباح فجر شروق بداية مستقبل أمل غداً"],
+["history","ماضي تاريخ ذكرى ذكريات قديم أصل أصول قصة قصص حدث أحداث"],
+["heart","قلب قلوب حب محبة عشق مشاعر شعور إحساس أحاسيس عاطفة عواطف سعادة فرح حزن غضب خوف قلق توتر راحة أمل يأس فخر خجل ندم شوق حنين كره غيرة صداقة علاقة علاقات زواج طلاق روح نفس حياة صحة مرض ألم وجع دم جسم جسد"],
+["smile","سعادة فرح ضحك ابتسامة سرور بهجة مرح متعة لذة رضا"],
+["frown","حزن أحزان بكاء دموع ألم وجع تعب إرهاق ملل ضجر خيبة أسف ندم قلق خوف غضب"],
+["medical","صحة مرض أمراض طبيب أطباء مستشفى مستشفيات دواء أدوية علاج علاجات ألم آلام وجع جرح جروح عملية عمليات عيادة صيدلية حمى سعال صداع إصابة إصابات حادث حوادث"],
+["pill","دواء أدوية حبة حبوب علاج فيتامين"],
+["activity","صحة جسم جسد قلب نبض حركة حركات نشاط أنشطة رياضة تمرين تمارين عضلة عضلات عظم عظام دم تنفس طاقة قوة ضعف"],
+["eye","عين عيون نظر رؤية بصر وجه وجوه نظرة نظرات منظر مناظر لون ألوان ضوء ظلام"],
+["ear","أذن آذان سمع صوت أصوات ضجيج هدوء موسيقى"],
+["hand","يد أيدي إصبع أصابع ذراع كتف لمس مساعدة عون دعم"],
+["user","رأس وجه شعر عين أنف فم أسنان لسان رقبة كتف ذراع يد إصبع صدر ظهر بطن ساق رجل قدم أصابع جسم جسد بشرة جلد عظم عضلة قلب دماغ عقل"],
+["shield","أمان سلامة حماية قانون قوانين قاعدة قواعد نظام أنظمة حق حقوق حرية عدالة محكمة شرطة جيش حرب سلام خطر أخطار مسؤولية واجب واجبات اتفاق اتفاقيات عقد عقود سياسة حكومة دولة مجتمع"],
+["scale","عدالة قانون محكمة ميزان وزن مقارنة مقارنة اختيار اختيارات قرار قرارات قيمة قيم سعر كمية كميات عدد أعداد نسبة نسب مستوى مستويات درجة درجات مقدار مقادير حجم أحجام طول عرض ارتفاع عمق مسافة وزن"],
+["hint","فكرة أفكار رأي آراء سبب أسباب نتيجة نتائج حل حلول مشكلة مشاكل سؤال أسئلة معرفة علم عقل تفكير ذكاء فهم انتباه تركيز ذاكرة حلم أحلام خطة خطط هدف أهداف معنى معاني حقيقة حقائق دليل أدلة مثال أمثلة تجربة تجارب معلومة معلومات خبر أخبار"],
+["target","هدف أهداف غاية غايات نتيجة نتائج نجاح فوز محاولة محاولات تركيز انتباه دقة نقطة نقاط مركز مراكز نهاية غرض أغراض قصد"],
+["trend","تطور نمو زيادة نقصان تحسن تقدم تراجع تغيير تغير اقتصاد سوق أسعار مبيعات أرباح خسارة إحصاء نسبة نسب مستوى مستويات درجة درجات"],
+["cog","نظام أنظمة عملية عمليات طريقة طرق أسلوب أساليب آلة آلات جهاز أجهزة تقنية إدارة تنظيم عمل وظيفة دور أدوار جزء أجزاء عنصر عناصر مكون مكونات"],
+["layers","جزء أجزاء قسم أقسام نوع أنواع صنف أصناف فئة فئات مستوى مستويات طبقة طبقات مجموعة مجموعات كمية كميات عدد أعداد سلسلة سلاسل نظام"],
+["list","قائمة قوائم خطة خطط جدول جداول ترتيب نظام خطوة خطوات مرحلة مراحل قاعدة قواعد شرط شروط سبب أسباب مثال أمثلة"],
+["box","صندوق صناديق علبة علب شيء أشياء غرض أغراض مادة مواد منتج منتجات بضاعة حجم محتوى محتويات"],
+["zap","طاقة قوة سرعة كهرباء ضوء برق نشاط حماس تأثير قوة قدرة قدرات مهارة مهارات"],
+["feather","حرية خفة نعومة هدوء سلام راحة طبيعة طائر"],
+["sprout","نمو تطور بداية نبات زراعة ربيع حياة طبيعة مستقبل تحسن"],
+["flag","بداية نهاية هدف فوز بلد دولة علم أعلام حدود وطن انتصار سباق"],
+["award","نجاح فوز جائزة جوائز شهادة شهادات إنجاز إنجازات تقدير فخر بطولة ميدالية كأس"],
+["crown","ملك ملكة أمير أميرة سلطة قوة قيادة زعيم رئيس حكومة مملكة"],
+["gem","ذهب فضة ألماس جوهرة مجوهرات قيمة ثروة كنز كنوز"],
+["wrench","إصلاح تصليح أداة أدوات آلة آلات تقنية صيانة"],
+["hammer","بناء إصلاح أداة أدوات ضرب عمل صناعة مصنع"],
+["scissors","قص شعر مقص ورق تصميم"],
+["link","علاقة علاقات ارتباط صلة صلات اتصال تواصل رابط روابط شبكة"],
+["repeat","عادة عادات تكرار روتين مرة مرات دائماً غالباً أحياناً"],
+["shuffle","تغيير تبديل اختلاف فرق فروق اختيار صدفة حظ"],
+["search","بحث بحوث دراسة دراسات اكتشاف اكتشافات سؤال أسئلة تحقيق تحقيقات دليل أدلة"],
+["lock","سر أسرار خصوصية أمان حماية قفل كلمة سر حساب حسابات باب"],
+["alert","خطر أخطار مشكلة مشاكل خطأ أخطاء حادث حوادث تحذير انتباه صعوبة صعوبات أزمة أزمات"],
+["check","صحة صواب نجاح موافقة قبول تأكيد حقيقة حقائق نتيجة"],
+["x","خطأ أخطاء رفض فشل منع إلغاء نهاية مشكلة"],
+["help","سؤال أسئلة مساعدة عون دعم مشكلة شك شكوك حيرة"],
+["quote","قول أقوال عبارة عبارات تعبير تعابير مثل أمثال حكمة كلام"],
+["type","كلمة كلمات حرف حروف اسم أسماء لغة لغات نص نصوص كتابة قراءة"],
+["sparkles","جمال سحر مفاجأة مناسبة احتفال نظافة لمعان نجم حلم أمل فرصة فرص حظ"],
+["wifi","إنترنت شبكة اتصال تواصل تقنية إشارة"],
+["hash","رقم أرقام عدد أعداد نسبة نسب كمية كميات حساب حسابات رياضيات"],
+["percent","نسبة نسب مئة جزء أجزاء كمية تخفيض"],
+["equal","مساواة نفس تشابه مقارنة قيمة كمية"],
+["plus","زيادة إضافة جمع أكثر فائدة فوائد ميزة مزايا"],
+["arrow-r","اتجاه مستقبل تقدم تالي بعد أمام يمين شرق نتيجة سبب"],
+["arrow-l","اتجاه ماضي سابق قبل خلف يسار غرب رجوع"],
+["arrow-u","ارتفاع زيادة صعود أعلى فوق قمة نجاح نمو"],
+["arrow-d","انخفاض نقصان نزول أسفل تحت قاع تراجع"],
+]);
+var WA_AR_ACT=waBuild([
+["run","يركض يجري ركض جري سريع بسرعة سرعة عاجل مستعجل فوري فوراً حالاً"],
+["walk","يمشي مشي يذهب يروح يأتي يجي يصل يوصل يغادر يترك يسافر يزور يعود يرجع يدخل يخرج يصعد ينزل يقف يجلس يقوم ينام يستيقظ يفيق يتحرك حركة خطوة خطوات طريق رحلة سفر زيارة وصول مغادرة عودة دخول خروج صعود نزول وقوف جلوس"],
+["plane","يسافر سفر رحلة يطير طيران يهاجر هجرة عطلة إجازة سياحة سائح"],
+["car","يقود قيادة يسوق سيارة"],
+["waves","يسبح سباحة يغوص غوص يبحر إبحار"],
+["ball","يلعب لعب يفوز فوز يخسر خسارة يتنافس منافسة يتدرب تدريب يتمرن تمرين يركل يرمي يمسك يقفز قفز يرقص رقص"],
+["music","يغني غناء يعزف عزف يرقص رقص يسمع استماع"],
+["utensils","يأكل أكل يطبخ طبخ يذوق طعم جائع جوعان يشبع شبع يفطر يتعشى يتغدى"],
+["cup","يشرب شرب عطشان عطش قهوة شاي"],
+["bed","ينام نوم يستريح راحة تعبان متعب إرهاق مرهق يستيقظ يفيق يحلم حلم نعسان"],
+["bookopen","يقرأ قراءة يدرس دراسة يتعلم تعلم يعلم تعليم يذاكر مذاكرة"],
+["pen","يكتب كتابة يرسم رسم يوقع توقيع يصف وصف يشرح شرح يترجم ترجمة"],
+["msg","يتكلم كلام يحكي حكي يتحدث حديث يقول قول يخبر خبر يسأل سؤال يجيب جواب يرد رد يناقش نقاش يحاور حوار يتصل اتصال يرسل إرسال يستقبل استقبال يدعو دعوة يطلب طلب يعرض عرض يقترح اقتراح ينصح نصيحة يعد وعد يعتذر اعتذار يشكر شكر يحيي تحية يودع وداع يشتكي شكوى يصرخ صراخ يهمس همس يضحك ضحك يبكي بكاء يبتسم ابتسامة"],
+["ear","يسمع سماع يستمع استماع ينصت إنصات صوت أصوات هادئ هدوء ضجيج صاخب"],
+["eye","يرى رؤية يشاهد مشاهدة ينظر نظر يلاحظ ملاحظة ينتبه انتباه يظهر ظهور يبدو يختفي اختفاء واضح وضوح غامض غموض مرئي مخفي ظاهر"],
+["hint","يفكر تفكير يعتقد اعتقاد يظن ظن يعرف معرفة يفهم فهم يتذكر تذكر ينسى نسيان يتخيل تخيل يحلم حلم يقرر قرار يختار اختيار يفضل تفضيل يتوقع توقع يفترض افتراض يشك شك يثق ثقة يتأكد تأكد يركز تركيز ينتبه ذكي ذكاء غبي حكمة حكيم فكرة رأي سبب معنى"],
+["heart","يحب حب يعشق عشق يكره كره يفضل يرغب رغبة يريد يود يتمنى أمنية يأمل أمل يخاف خوف يقلق قلق يتوتر توتر يغضب غضب يحزن حزن يفرح فرح يسعد سعادة يستمتع متعة يشتاق شوق يندم ندم يخجل خجل يفخر فخر يغار غيرة يحترم احترام يثق ثقة لطيف لطف حنون عطوف كريم بخيل أناني متواضع متكبر مهذب وقح صبور عصبي هادئ واثق خجول شجاع جبان"],
+["smile","سعيد سعادة فرحان مسرور مبسوط راضٍ راضي مرتاح ممتع لذيذ جميل رائع ممتاز جيد حسن لطيف مهذب مضحك مرح متفائل إيجابي ناجح مشهور معروف محبوب"],
+["frown","حزين تعبان متعب مريض ممل ضجر غاضب منزعج قلق خائف متوتر سيئ رديء قبيح صعب مؤلم مزعج خطير ضار سلبي متشائم وحيد فقير ضعيف فاشل خاسر"],
+["briefcase","يعمل عمل يشتغل شغل يوظف توظيف يدير إدارة ينظم تنظيم يخطط تخطيط يجتمع اجتماع يقابل مقابلة ينجز إنجاز يكمل إكمال يبدأ بداية ينتهي نهاية يستمر استمرار يتوقف توقف يحاول محاولة يجرب تجربة يمارس ممارسة يتدرب تدريب يطور تطوير يحسن تحسين يبني بناء يصنع صناعة ينتج إنتاج يصلح إصلاح ينظف تنظيف يغسل غسيل يطبخ يزرع زراعة يحصد حصاد يبيع بيع يشتري شراء يدفع دفع يكسب كسب يربح ربح يخسر خسارة يوفر توفير ينفق إنفاق يستثمر استثمار"],
+["cart","يشتري شراء يبيع بيع يتسوق تسوق يطلب طلب يدفع دفع يكلف تكلفة رخيص غالي مجاني سعر أسعار عرض عروض تخفيض"],
+["coins","يدفع دفع يكسب كسب يربح ربح يوفر توفير ينفق إنفاق يستثمر استثمار يقترض اقتراض يسدد سداد غني ثري فقير رخيص غالي مجاني مال نقود سعر تكلفة راتب أجر دين قرض"],
+["hand","يساعد مساعدة يعاون عون يدعم دعم يعطي عطاء يمنح منح يأخذ أخذ يستلم استلام يمسك إمساك يترك ترك يضع وضع يحمل حمل يرفع رفع ينزل إنزال يدفع دفع يسحب سحب يفتح فتح يغلق إغلاق يقفل قفل يكسر كسر يصلح إصلاح يبني بناء يصنع صنع يلمس لمس يضرب ضرب يقطع قطع يربط ربط يفصل فصل يجمع جمع يفرق تفريق يرتب ترتيب ينظف تنظيف يغسل غسل يلبس لبس يخلع خلع"],
+["door","يفتح فتح مفتوح يغلق إغلاق مغلق يدخل دخول يخرج خروج يصل وصول يغادر مغادرة يزور زيارة يستقبل استقبال يودع وداع"],
+["key","يفتح يغلق يقفل قفل مفتاح سر خصوصية"],
+["search","يبحث بحث يكتشف اكتشاف يجد إيجاد يفقد فقدان يضيع ضياع يفحص فحص يحقق تحقيق يدرس دراسة يلاحظ ملاحظة ينتبه انتباه يختبر اختبار يجرب تجربة"],
+["target","يحاول محاولة يجرب تجربة يهدف هدف يركز تركيز ينتبه انتباه دقيق دقة بالضبط تماماً حتماً أكيد بالتأكيد ضروري ضرورة مهم أهمية أساسي رئيسي حاسم"],
+["trend","يزيد زيادة ينقص نقصان ينمو نمو يتطور تطور يتحسن تحسن يتراجع تراجع يتقدم تقدم يرتفع ارتفاع ينخفض انخفاض يتغير تغيير يتبدل تبدل يصبح يصير يبقى بقاء يستمر استمرار"],
+["repeat","يكرر تكرار يعيد إعادة يمارس ممارسة يتدرب تدريب عادة عادات دائماً غالباً عادةً أحياناً نادراً أبداً كل يوم أسبوعياً يومياً"],
+["shuffle","يتغير تغيير يبدل تبديل مختلف اختلاف فرق فروق متنوع تنوع عشوائي صدفة حظ اختيار اختيارات بديل بدائل"],
+["scale","يقارن مقارنة يختار اختيار يقرر قرار يزن وزن يقيس قياس يحسب حساب يعد عد يقدر تقدير يقيم تقييم عادل عدالة متساوٍ مساواة مختلف أكبر أصغر أكثر أقل أفضل أسوأ أهم"],
+["shield","يحمي حماية يدافع دفاع يمنع منع يسمح سماح يرفض رفض يوافق موافقة يقبل قبول يعد وعد يضمن ضمان آمن أمان خطير خطر قانوني رسمي خاص عام سري"],
+["check","يوافق موافقة يقبل قبول يؤكد تأكيد يثبت إثبات ينجح نجاح يفوز فوز صحيح صواب حقيقي فعلاً أكيد بالتأكيد تماماً جاهز مستعد متأكد واثق"],
+["x","يرفض رفض يمنع منع يلغي إلغاء يفشل فشل يخسر خسارة خطأ خاطئ مستحيل أبداً لا شيء ممنوع"],
+["alert","يخاف خوف يقلق قلق يحذر تحذير ينتبه انتباه خطير خطر صعب صعوبة مشكلة خطأ حادث مفاجئ غريب عاجل ضروري مهم"],
+["zap","سريع سرعة قوي قوة نشيط نشاط حماسي متحمس فوري فوراً حالاً عاجل كهربائي مؤثر تأثير فعال فعّال"],
+["feather","خفيف سهل سهولة بسيط بساطة ناعم نعومة هادئ هدوء حر حرية لطيف رقيق ضعيف"],
+["mountain","صعب صعوبة عالي ارتفاع كبير ضخم عظيم قوي بعيد عميق واسع ثقيل"],
+["arrow-d","صغير قليل نقصان ينخفض انخفاض منخفض قصير ضيق خفيف بسيط أقل أدنى تحت أسفل"],
+["arrow-u","كبير كثير زيادة يزيد ارتفاع عالي طويل واسع ضخم عظيم أكثر أعلى فوق قمة"],
+["sun","حار حرارة دافئ دفء مشمس مضيء واضح نهار صباح صيفي جاف"],
+["snow","بارد برودة مثلج جليد شتوي قارس"],
+["droplet","مبلل رطب ماء مطر سائل نظيف غسيل استحمام"],
+["sparkles","جميل جمال رائع ممتاز نظيف نظافة جديد جدة لامع براق سحري مدهش مفاجئ خاص مميز فريد"],
+["history","قديم قدم ماضي سابق أخير أخيراً أمس منذ قبلاً تقليدي عتيق"],
+["sunrise","جديد بداية مستقبل قادم غداً صباح باكر مبكر أمل متفائل"],
+["clock","وقت الآن اليوم غداً أمس دائماً غالباً أحياناً نادراً أبداً مبكر متأخر قريباً حالاً فوراً لاحقاً سابقاً مؤخراً حديثاً قديماً يومياً أسبوعياً شهرياً سنوياً مؤقت دائم مؤقتاً"],
+["calendar","يوم أسبوع شهر سنة تاريخ موعد عطلة إجازة عيد مناسبة جدول خطة"],
+["pin","هنا هناك أين مكان موقع قريب بعيد بجانب أمام خلف فوق تحت داخل خارج بين حول عبر خلال عند لدى نحو باتجاه يسار يمين شمال جنوب شرق غرب مركز وسط طرف جانب جهة اتجاه"],
+["users","معاً جميعاً كلهم بعضهم أصدقاء عائلة فريق مجتمع اجتماعي عام مشترك متزوج"],
+["user","وحده وحيد منفرد خاص شخصي ذاتي نفسي أنا أنت هو هي نحن هم"],
+["link","و أو لكن لأن لذلك رغم بينما إذا عندما حتى ثم أيضاً كذلك بالإضافة علاوة بدلاً مع ذلك بالإضافة إلى علاوة على"],
+["help","ربما يمكن ممكن محتمل احتمال شك سؤال لماذا كيف متى أين ماذا من أي هل"],
+["tag","هذا هذه ذلك تلك كل بعض أي نفس آخر غير مختلف نوع صنف اسم عنوان"],
+["hash","عدد رقم كمية مقدار نسبة كثير قليل بعض كل عدة معظم أغلب نصف ربع ضعف مرة مرتين"],
+["equal","نفس متساوٍ مساواة مثل كذلك أيضاً تقريباً حوالي نحو بقدر"],
+["plus","أيضاً كذلك بالإضافة علاوة أكثر زيادة إضافي آخر"],
+["gift","مجاني هدية مفاجأة احتفال عيد مناسبة كريم سخي"],
+["lock","خاص سري خصوصية مغلق ممنوع آمن"],
+["globe","عالمي دولي عام طبيعي بيئي مناخي أجنبي محلي وطني"],
+["leaf","طبيعي بيئي أخضر عضوي صحي نباتي"],
+["medical","صحي مريض مرض ألم مؤلم علاج طبي"],
+["activity","صحي نشيط رياضي قوي حيوي متحرك حركة"],
+["cog","تقني عملي منهجي منظم رسمي إداري صناعي آلي"],
+["grad","تعليمي دراسي أكاديمي علمي ثقافي معرفي"],
+["briefcase","عملي مهني رسمي إداري تجاري اقتصادي مالي"],
+["coins","مالي اقتصادي تجاري غني فقير رخيص غالي مجاني"],
+["shield","قانوني رسمي سياسي حكومي عام آمن خطير"],
+["heart","عاطفي رومانسي اجتماعي إنساني شخصي محبوب لطيف"],
+["star","مشهور معروف مهم رئيسي أساسي مميز خاص رائع ممتاز"],
+["eye","واضح ظاهر مرئي مكشوف علني عام معروف"],
+["cloud","غامض ضبابي غير واضح مجهول غريب"],
+["box","ممتلئ فارغ كامل شامل عام تام كلي جزئي"],
+["door","مفتوح مغلق داخلي خارجي عام خاص"],
+["flag","أول أخير نهائي أخيراً بداية نهاية فائز"],
+["arrow-r","التالي قادم بعد أمام يمين مستقبلي متقدم"],
+["arrow-l","السابق ماضي قبل خلف يسار راجع"],
+]);
+/* meaning overrides: specific senses beat the broader groups above */
+[
+["calendar","اثنين ثلاثاء أربعاء خميس جمعة سبت أحد كانون شباط آذار نيسان أيار حزيران تموز آب أيلول تشرين يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر"],
+["droplet","ماء مي يغسل غسيل استحمام"],
+["book","كتاب كتب مكتبة"],
+["msg","لغة لغات إنجليزية عربية ألمانية فرنسية إسبانية تركية يقنع يدعي يفسر"],
+["briefcase","مكتب عامل"],
+["door","باب أبواب يهرب"],
+["compass","شارع شوارع يضلل"],
+["building","مدينة مدن سياسة"],
+["utensils","مطبخ بيض لحم دجاج جبن جبنة ملح"],
+["flower","حديقة حدائق"],
+["fish","سمك أسماك"],
+["gem","ذهب فاخر"],
+["bag","حقيبة حقائب شنطة"],
+["glasses","نظارة نظارات"],
+["ticket","تذكرة تذاكر"],
+["mail","رسالة رسائل بريد مرفقاً"],
+["tag","اسم أسماء معين رمز"],
+["help","سؤال أسئلة شك"],
+["medical","مستشفى مستشفيات صحة مرض أمراض ألم آلام طبيب طبيبة يعالج يشفي تشخيص"],
+["grad","مدرسة مدارس جامعة جامعات"],
+["cart","متجر متاجر محل محلات سوق أسواق"],
+["coins","بنك بنوك يدفع دفع يكسب كسب يربح ربح يوفر توفير ينفق إنفاق يستثمر استثمار صفقة رسوم أجرة مالية تمويل"],
+["plane","مطار مطارات"],
+["train","محطة محطات"],
+["tv","مسرح سينما"],
+["cup","مقهى شوربة"],
+["bread","مخبز سكر"],
+["pill","صيدلية"],
+["waves","شاطئ ساحل نهر أنهار بحر محيط بحيرة بحيرات"],
+["feather","حرية سلام"],
+["link","علاقة علاقات يعتمد تواصل اتصال"],
+["hint","معنى معاني مصدر علة سبب"],
+["lock","خاص خصوصية سري"],
+["users","عيلة عائلة جمعية صداقة اجتماع كلاهما ينتمي"],
+["globe","عالم عوالم"],
+["star","مشهور مشهورة خصوصاً يؤدي أداء عرض"],
+["crown","ملك ملكة أمير أميرة"],
+["cloud","سماء ريح هواء غائم وسخ متسخ"],
+["sun","ظهر"],
+["equal","نفس متوسط معدل"],
+["history","عمر أعمار أبدية تقليد"],
+["sprout","حياة مولود حصاد محصول"],
+["frown","موت ميت آسف مجنون قلق متوتر سخرية"],
+["flag","بداية نهاية يتوقف يوقف يبدأ واصل"],
+["bed","ينام نوم نائم يرتاح راحة"],
+["sunrise","يستيقظ يفيق مستيقظ فايق يوقظ عصري حديث"],
+["timer","بطيء بطء يستنى ينتظر انتظار صبر منتظر"],
+["heart","شكراً شكر يبوس زواج مراعاة حنين أمنية"],
+["hand","مرحباً أهلاً سهلاً وداعاً عفواً يحتاج يتعامل يجلب يحيي يرحب يساهم يعرض يقدم يملك"],
+["wrench","مكسور معطل يصلح تصليح"],
+["search","فضولي يحلل بحث"],
+["moon","مظلم غامق ليل"],
+["arrow-r","مباشر يشير لذلك"],
+["zap","مثير مشوق يؤثر تأثير"],
+["user","سن أسنان ركبة سمين أنثى يتصرف مستقل"],
+["leaf","طازج نضر مستدام بيئة"],
+["mountain","عملاق تحدي"],
+["scale","مذنب حجة تمييز"],
+["smile","متحمس فرح ودود ضاحك"],
+["cog","يستعمل يستخدم يتحكم"],
+["plus","يضيف إضافة"],
+["shield","يهاجم يسيطر يتجنب موثوق آمن رغم"],
+["flame","يحرق احتراق يدمر ينفجر غضب"],
+["cake","يحتفل احتفال كريمة قشطة"],
+["box","يحتوي يغطي"],
+["list","ينسخ طلب ترتيب أمر متطلب إجراء تدبير قائمة"],
+["sparkles","يخلق"],
+["hammer","ينشئ يصنع صناعة"],
+["alert","يضرر يتلف مهمل خوف"],
+["clock","يؤخر يتأخر تأخير أثناء"],
+["check","يوجد يقبل قبول يوافق موافقة يسمح سماح إذن كافي بالفعل فعلاً مناسب مسموح قابل تنفيذ أكيد"],
+["x","يعارض يقضي يستبعد فشل"],
+["send","يبعت يرسل"],
+["home","يسكن سكن"],
+["award","يتقن فخر شجاعة يتغلب"],
+["eye","يتعرف يميز ظاهرياً بوعي"],
+["target","يحدد يحاول محاولة يجرب تجربة مقصود محدد مهمة تماماً"],
+["arrow-r","التالي"],
+["layers","فئة فئات نوع أنواع قاعدة أساس"],
+["refresh","تحديث يحدث"],
+["gift","تذكار هدية"],
+["card","إيصال رخصة بطاقة"],
+["trend","ترقية يطور تطوير"],
+["hash","يعد يحسب حساب"],
+["vol","صوت أصوات نبرة عالي صاخب"],
+["activity","جسم جسد جسدي"],
+["apple","حمية"],
+["thumb","واثق مفيد"],
+["repeat","غالباً متكرر يستمر استمرار"],
+["shuffle","بالمقابل مختلف"],
+["pin","داخل مكان موقع"],
+["pen","سيرة مكتوب"],
+["palette","مرسوم رسم"],
+["calendar","عطلة إجازة"],
+].forEach(function(g){g[1].split(/\s+/).forEach(function(w){
+ if(w)WA_AR_NOUN[w]=g[0]})});
+var WA_EXACT=waBuild([
+["users","family mother father sister brother child children baby husband wife son daughter parent parents friend friends neighbour neighbor neighbors colleague colleagues team group people guest guests member members population society community familie mutter vater schwester bruder kind kinder baby ehemann ehefrau sohn tochter eltern freund freundin freunde nachbar nachbarn kollege kollegen team gruppe leute gäste mitglieder bevölkerung gesellschaft gemeinschaft großmutter großvater oma opa enkel tante onkel cousin cousine verwandte"],
+["user","man woman person boy girl lady gentleman king queen prince princess president manager leader chief hero student teacher doctor engineer worker employee writer artist singer actor cook baker seller driver policeman soldier farmer painter poet scientist author reader speaker listener player coach star person mann frau person junge mädchen dame herr könig königin prinz prinzessin präsident manager leiter chef held student studentin lehrer lehrerin arzt ärztin ingenieur arbeiter mitarbeiter schriftsteller künstler sänger schauspieler koch bäcker verkäufer fahrer polizist soldat bauer maler dichter wissenschaftler autor leser sprecher zuhörer spieler trainer stern"],
+["grad","school university college institute lesson lessons study education exam examination homework class course degree diploma graduation student teacher knowledge science mathematics physics chemistry biology history geography literature philosophy language languages grammar vocabulary pronunciation translation dictionary exercise training curriculum schule universität hochschule institut unterricht studium bildung prüfung hausaufgaben klasse kurs abschluss diplom student lehrer wissen wissenschaft mathematik physik chemie biologie geschichte geografie literatur philosophie sprache sprachen grammatik wortschatz aussprache übersetzung wörterbuch übung ausbildung lehrplan kindergarten gymnasium"],
+["book","book books novel story stories tale magazine newspaper letter letters article text page pages title author poem poetry library buch bücher roman geschichte geschichten märchen zeitschrift zeitung brief briefe artikel text seite seiten titel autor gedicht dichtung bibliothek"],
+["pen","pen pencil writing signature note notes list description report document contract agreement certificate ticket passport identity stift bleistift schreiben unterschrift notiz notizen liste beschreibung bericht dokument vertrag vereinbarung zertifikat fahrkarte reisepass ausweis"],
+["msg","talk conversation discussion dialogue question questions answer answers news information announcement invitation request offer suggestion opinion opinions comment message messages language word words sentence sentences phrase phrases expression expressions meaning meanings name names speech voice voices gespräch diskussion dialog frage fragen antwort antworten nachrichten information ankündigung einladung bitte angebot vorschlag meinung meinungen kommentar nachricht nachrichten sprache wort wörter satz sätze ausdruck ausdrücke bedeutung bedeutungen name namen rede stimme stimmen"],
+["mail","mail email letter parcel package post e-mail brief paket post"],
+["phone","phone telephone mobile smartphone call number handy telefon anruf nummer"],
+["laptop","computer laptop screen keyboard program programs app apps website internet network technology device devices machine machines robot data file files photo photos video computer laptop bildschirm tastatur programm programme app apps webseite internet netzwerk technologie gerät geräte maschine maschinen roboter daten datei dateien foto fotos video"],
+["tv","television tv film films movie movies cinema series program channel screen show shows theatre theater fernsehen film filme kino serie programm kanal bildschirm show shows theater"],
+["camera","camera photo photos photography video kamera foto fotos fotografie video"],
+["music","music song songs melody singing instrument piano guitar violin drum concert concerts dance musik lied lieder melodie gesang instrument klavier gitarre geige trommel konzert konzerte tanz"],
+["palette","art arts painting paintings colour colours color colors design photo photos kunst malerei gemälde farbe farben design foto fotos"],
+["ball","sport sports ball football game games match matches team championship race running swimming tennis stadium goal goals victory defeat exercise fitness muscle muscles sport ball fußball spiel spiele spiel spiele mannschaft meisterschaft rennen laufen schwimmen tennis stadion tor tore sieg niederlage übung fitness muskel muskeln"],
+["gamepad","game games video play spiel spiele video"],
+["home","home house flat apartment room rooms kitchen bathroom living bedroom balcony garden roof floor floors stairs lift elevator door doors window windows wall walls ceiling address neighbourhood neighborhood street village town city country capital region place places location locations haus wohnung zimmer küche badezimmer wohnzimmer schlafzimmer balkon garten dach stockwerk treppe aufzug tür türen fenster wand wände decke adresse viertel straße dorf stadt land hauptstadt region ort orte standort"],
+["bed","bed sleep bedroom pillow blanket dream dreams rest bett schlaf schlafzimmer kissen decke traum träume ruhe"],
+["door","door doors entrance exit gate tür türen eingang ausgang tor"],
+["window","window windows fenster"],
+["key","key keys lock locks schlüssel schloss schlösser"],
+["chair","chair chairs seat seats sofa table tables desk desks cupboard shelf shelves mirror carpet curtain lamp lamps light lights furniture fridge washing oven stove shower sink toilet bath stuhl stühle sitz sitze sofa tisch tische schreibtisch schrank regal regale spiegel teppich vorhang lampe lampen licht lichter möbel kühlschrank waschmaschine ofen herd dusche waschbecken toilette bad"],
+["shirt","clothes clothing shirt dress trousers pants skirt coat jacket shoe shoes hat scarf gloves socks glasses watch bag bags wallet ring necklace bracelet gold silver jewellery jewelry fabric cotton wool leather size kleidung hemd kleid hose rock mantel jacke schuh schuhe hut schal handschuhe socken brille uhr tasche taschen geldbörse ring halskette armband gold silber schmuck stoff baumwolle wolle leder größe"],
+["bag","bag bags sack box boxes basket tasche taschen sack kiste kisten korb"],
+["glasses","glasses eyes brille augen"],
+["umbrella","umbrella rain regenschirm regen"],
+["shoe","shoe shoes foot feet schuh schuhe fuß füße"],
+["utensils","food meal meals breakfast lunch dinner restaurant restaurants café cafe kitchen cooking recipe taste flavour flavor hunger appetite table plate plates dish spoon fork knife glass cup cups bottle essen mahlzeit mahlzeiten frühstück mittagessen abendessen restaurant restaurants café küche kochen rezept geschmack hunger appetit tisch teller gericht löffel gabel messer glas tasse tassen flasche"],
+["apple","apple apples fruit fruits orange oranges banana bananas grapes strawberry strawberries lemon lemons melon peach peaches pear pineapple mango vegetable vegetables potato potatoes tomato tomatoes cucumber cucumbers carrot carrots onion onions garlic pepper lettuce spinach corn beans peas apfel äpfel frucht früchte orange orangen banane bananen trauben erdbeere erdbeeren zitrone zitronen melone pfirsich birne ananas mango gemüse kartoffel kartoffeln tomate tomaten gurke gurken karotte karotten zwiebel zwiebeln knoblauch pfeffer salat spinat mais bohnen erbsen"],
+["bread","bread cake cakes sweet sweets sugar salt cheese butter egg eggs meat chicken fish rice pasta pizza chocolate honey jam brot kuchen süßigkeiten zucker salz käse butter ei eier fleisch hähnchen fisch reis pasta pizza schokolade honig marmelade"],
+["cup","coffee tea juice milk water drink drinks glass cup beer wine alcohol kaffee tee saft milch wasser getränk getränke glas tasse bier wein alkohol"],
+["cake","cake birthday celebration party kuchen geburtstag feier party"],
+["paw","animal animals dog dogs cat cats horse horses cow cows sheep goat chicken hen rabbit rabbits mouse lion lions tiger wolf wolves fox bear bears monkey monkeys elephant giraffe camel donkey pig frog snake insect bee bees butterfly spider ant tier tiere hund hunde katze katzen pferd pferde kuh kühe schaf ziege huhn henne kaninchen maus löwe tiger wolf wölfe fuchs bär bären affe affen elefant giraffe kamel esel schwein frosch schlange insekt biene bienen schmetterling spinne ameise"],
+["fish","fish sea ocean river lake fishing fisch meer ozean fluss see angeln"],
+["bird","bird birds pigeon duck goose hen rooster eagle owl penguin vogel vögel taube ente gans henne hahn adler eule pinguin"],
+["tree","tree trees forest forests wood garden gardens plant plants grass land nature environment baum bäume wald wälder holz garten gärten pflanze pflanzen gras land natur umwelt"],
+["flower","flower flowers rose roses plant spring garden blume blumen rose rosen pflanze frühling garten"],
+["leaf","leaf leaves tree plant nature environment autumn spring blatt blätter baum pflanze natur umwelt herbst frühling"],
+["mountain","mountain mountains hill hills valley desert island islands beach coast land field fields farm farms village countryside berg berge hügel tal wüste insel inseln strand küste land feld felder bauernhof dorf landschaft"],
+["waves","sea ocean river rivers lake lakes beach coast wave waves water rain snow meer ozean fluss flüsse see seen strand küste welle wellen wasser regen schnee"],
+["droplet","water drop rain tear tears sweat blood wasser tropfen regen träne tränen schweiß blut"],
+["sun","sun day morning light heat summer weather sonne tag morgen licht hitze sommer wetter"],
+["moon","moon night evening sleep dream darkness mond nacht abend schlaf traum dunkelheit"],
+["star","star stars sky space planet planets world worlds stern sterne himmel weltraum planet planeten welt welten"],
+["cloud","cloud clouds sky weather fog smoke wolke wolken himmel wetter nebel rauch"],
+["cloudrain","rain storm storms lightning thunder weather winter regen sturm stürme blitz donner wetter winter"],
+["snow","snow ice winter cold frost schnee eis winter kälte frost"],
+["flame","fire flame heat smoke ash feuer flamme hitze rauch asche"],
+["globe","world earth planet country countries state states continent map nature environment climate welt erde planet land länder staat staaten kontinent karte natur umwelt klima"],
+["map","map maps road roads direction directions place places region regions border borders karte karten straße straßen richtung richtungen ort orte region regionen grenze grenzen"],
+["pin","place places location locations address addresses city cities village villages region regions neighbourhood street streets corner side sides direction ort orte standort adresse adressen stadt städte dorf dörfer region regionen viertel straße straßen ecke seite seiten richtung"],
+["building","building buildings office offices company companies factory factories hospital hospitals school schools university hotel hotels shop shops store stores market markets bank banks airport station stations port bridge bridges tower towers palace church mosque temple museum museums library libraries theatre cinema restaurant café bakery pharmacy centre center centres institution institutions organisation organization organisations government governments ministry ministries court prison city cities capital gebäude büro büros firma firmen fabrik fabriken krankenhaus krankenhäuser schule schulen universität hotel hotels geschäft geschäfte laden läden markt märkte bank banken flughafen bahnhof bahnhöfe hafen brücke brücken turm türme palast kirche moschee tempel museum museen bibliothek bibliotheken theater kino restaurant café bäckerei apotheke zentrum zentren institution institutionen organisation organisationen regierung regierungen ministerium ministerien gericht gefängnis stadt städte hauptstadt"],
+["car","car cars vehicle vehicles driver driving road roads street streets traffic signal fuel petrol wheel wheels auto autos fahrzeug fahrzeuge fahrer fahren straße straßen verkehr signal kraftstoff benzin rad räder"],
+["bus","bus buses station stop bus busse haltestelle"],
+["train","train trains station railway journey travel zug züge bahnhof eisenbahn reise"],
+["bike","bicycle bicycles bike bikes fahrrad fahrräder rad"],
+["ship","ship ships boat boats port sea sailing schiff schiffe boot boote hafen meer segeln"],
+["plane","plane planes airport airports flight flights travel ticket tickets passport flugzeug flugzeuge flughafen flug flüge reise fahrkarte fahrkarten reisepass"],
+["ticket","ticket tickets card cards invitation booking seat fahrkarte fahrkarten karte karten einladung buchung sitz"],
+["compass","direction directions road roads street streets left right north south east west front behind beside near far distance distances travel journey richtung richtungen straße straßen links rechts nord süd ost west vorne hinten neben nah fern entfernung reise"],
+["briefcase","work job jobs profession professions office offices company companies manager managers employee employees meeting meetings project projects task tasks duty duties responsibility responsibilities experience experiences skill skills success failure goal goals plan plans decision decisions result results report reports presentation presentations client clients customer customers salary salaries wage holiday holidays arbeit beruf berufe büro büros firma firmen manager mitarbeiter treffen projekt projekte aufgabe aufgaben pflicht pflichten verantwortung erfahrung erfahrungen fähigkeit fähigkeiten erfolg misserfolg ziel ziele plan pläne entscheidung entscheidungen ergebnis ergebnisse bericht berichte präsentation präsentationen kunde kunden gehalt gehälter lohn urlaub"],
+["coins","money price prices cost costs salary salaries wage wages debt debts loan loans bank banks account accounts payment payments bill bills tax taxes budget wealth poverty gold silver currency currencies euro dollar geld preis preise kosten gehalt gehälter lohn schulden kredit kredite bank banken konto konten zahlung zahlungen rechnung rechnungen steuer steuern budget reichtum armut gold silber währung währungen euro dollar"],
+["cart","market markets shop shops store stores shopping purchase sale goods product products customer customers price prices offer offers discount markt märkte geschäft geschäfte laden läden einkaufen kauf verkauf waren produkt produkte kunde kunden preis preise angebot angebote rabatt"],
+["tag","price prices card cards name names title titles type types kind kinds category categories sign signs label labels preis preise karte karten name namen titel typ typen art arten kategorie kategorien zeichen etikett"],
+["card","card cards account bank payment credit identity karte karten konto bank zahlung kredit ausweis"],
+["gift","gift gifts celebration surprise occasion occasions geschenk geschenke feier überraschung anlass anlässe"],
+["clock","time hour hours minute minutes second seconds day days week weeks month months year years morning evening night noon afternoon dawn sunset appointment appointments moment moments period periods duration date dates calendar schedule schedules routine habit habits future past present memory memories age ages life death beginning end zeit stunde stunden minute minuten sekunde sekunden tag tage woche wochen monat monate jahr jahre morgen abend nacht mittag nachmittag dämmerung sonnenuntergang termin termine moment momente zeitraum dauer datum kalender zeitplan routine gewohnheit gewohnheiten zukunft vergangenheit gegenwart erinnerung erinnerungen alter leben tod anfang ende"],
+["calendar","day days week weeks month months year years date dates calendar appointment appointments holiday holidays celebration celebrations schedule schedules plan plans tag tage woche wochen monat monate jahr jahre datum kalender termin termine urlaub feier feiern zeitplan plan pläne"],
+["sunrise","morning dawn sunrise beginning future hope tomorrow morgen dämmerung sonnenaufgang anfang zukunft hoffnung morgen"],
+["history","past history memory memories origin origins story stories event events vergangenheit geschichte erinnerung erinnerungen ursprung geschichte geschichten ereignis ereignisse"],
+["heart","heart hearts love affection feeling feelings emotion emotions happiness joy sadness anger fear anxiety stress comfort hope despair pride shame regret longing hatred jealousy friendship relationship relationships marriage divorce soul life health illness pain blood body herz herzen liebe zuneigung gefühl gefühle emotion emotionen glück freude traurigkeit wut angst sorge stress trost hoffnung verzweiflung stolz scham bedauern sehnsucht hass eifersucht freundschaft beziehung beziehungen ehe scheidung seele leben gesundheit krankheit schmerz blut körper"],
+["smile","happiness joy laughter smile pleasure delight satisfaction glück freude lachen lächeln vergnügen zufriedenheit"],
+["frown","sadness tears pain tiredness fatigue boredom disappointment regret anxiety fear anger traurigkeit tränen schmerz müdigkeit langeweile enttäuschung bedauern sorge angst wut"],
+["medical","health illness diseases doctor doctors hospital hospitals medicine medicines treatment treatments pain wound wounds operation operations clinic pharmacy fever cough headache injury injuries accident accidents gesundheit krankheit krankheiten arzt ärzte krankenhaus krankenhäuser medizin behandlung behandlungen schmerz wunde wunden operation operationen klinik apotheke fieber husten kopfschmerzen verletzung verletzungen unfall unfälle"],
+["pill","medicine medicines pill pills treatment vitamin medikament medikamente tablette tabletten behandlung vitamin"],
+["activity","health body heart pulse movement movements activity activities sport exercise exercises muscle muscles bone bones blood breathing energy strength weakness gesundheit körper herz puls bewegung bewegungen aktivität aktivitäten sport übung übungen muskel muskeln knochen blut atmung energie stärke schwäche"],
+["eye","eye eyes sight vision face faces look looks view views colour colours light darkness auge augen sicht gesicht gesichter blick blicke aussicht farbe farben licht dunkelheit"],
+["ear","ear ears hearing sound sounds noise silence music ohr ohren hören klang klänge lärm stille musik"],
+["hand","hand hands finger fingers arm shoulder touch help support hand hände finger arm schulter berührung hilfe unterstützung"],
+["shield","safety protection law laws rule rules system systems right rights freedom justice court police army war peace danger dangers responsibility duty duties agreement agreements contract contracts politics government state society sicherheit schutz gesetz gesetze regel regeln system systeme recht rechte freiheit gerechtigkeit gericht polizei armee krieg frieden gefahr gefahren verantwortung pflicht pflichten vereinbarung vereinbarungen vertrag verträge politik regierung staat gesellschaft"],
+["scale","justice law court balance weight comparison choice choices decision decisions value values price quantity quantities number numbers ratio level levels degree degrees amount amounts size sizes length width height depth distance gerechtigkeit gesetz gericht waage gewicht vergleich wahl entscheidung entscheidungen wert werte preis menge mengen zahl zahlen verhältnis niveau stufe stufen grad grade betrag beträge größe größen länge breite höhe tiefe entfernung"],
+["hint","idea ideas opinion opinions reason reasons result results solution solutions problem problems question questions knowledge science mind thought intelligence understanding attention concentration memory dream dreams plan plans goal goals meaning meanings truth facts evidence example examples experience experiences information news idee ideen meinung meinungen grund gründe ergebnis ergebnisse lösung lösungen problem probleme frage fragen wissen wissenschaft verstand gedanke intelligenz verständnis aufmerksamkeit konzentration erinnerung traum träume plan pläne ziel ziele bedeutung bedeutungen wahrheit fakten beweis beispiel beispiele erfahrung erfahrungen information nachrichten"],
+["target","goal goals aim aims result results success victory attempt attempts concentration attention accuracy point points centre center centres end purpose purposes intention ziel ziele zweck ergebnis ergebnisse erfolg sieg versuch versuche konzentration aufmerksamkeit genauigkeit punkt punkte zentrum ende absicht"],
+["trend","development growth increase decrease improvement progress decline change economy market prices sales profit loss statistics ratio level levels degree degrees entwicklung wachstum zunahme abnahme verbesserung fortschritt rückgang veränderung wirtschaft markt preise verkauf gewinn verlust statistik verhältnis niveau stufe stufen grad grade"],
+["cog","system systems process processes method methods style styles machine machines device devices technology management organisation organization work function role roles part parts element elements component components system systeme prozess prozesse methode methoden stil stile maschine maschinen gerät geräte technologie management organisation arbeit funktion rolle rollen teil teile element elemente komponente komponenten"],
+["layers","part parts section sections type types kind kinds category categories level levels layer layers group groups quantity quantities number numbers series system teil teile abschnitt abschnitte typ typen art arten kategorie kategorien niveau stufe stufen schicht schichten gruppe gruppen menge mengen zahl zahlen reihe system"],
+["list","list lists plan plans schedule schedules order system step steps stage stages rule rules condition conditions reason reasons example examples liste listen plan pläne zeitplan reihenfolge system schritt schritte stufe stufen regel regeln bedingung bedingungen grund gründe beispiel beispiele"],
+["box","box boxes thing things object objects material materials product products goods size content contents kiste kisten ding dinge objekt objekte material materialien produkt produkte waren größe inhalt"],
+["zap","energy power speed electricity light lightning activity enthusiasm influence ability abilities skill skills energie kraft geschwindigkeit elektrizität licht blitz aktivität begeisterung einfluss fähigkeit fähigkeiten"],
+["feather","freedom lightness softness calm peace comfort nature bird freiheit leichtigkeit weichheit ruhe frieden trost natur vogel"],
+["sprout","growth development beginning plant agriculture spring life nature future improvement wachstum entwicklung anfang pflanze landwirtschaft frühling leben natur zukunft verbesserung"],
+["flag","beginning end goal victory country state flag flags border borders homeland triumph race anfang ende ziel sieg land staat flagge flaggen grenze grenzen heimat triumph rennen"],
+["award","success victory prize prizes certificate certificates achievement achievements appreciation pride championship medal cup erfolg sieg preis preise zertifikat zertifikate leistung leistungen anerkennung stolz meisterschaft medaille pokal"],
+["crown","king queen prince princess power authority leadership leader president government kingdom könig königin prinz prinzessin macht autorität führung führer präsident regierung königreich"],
+["gem","gold silver diamond jewel jewellery jewelry value wealth treasure treasures gold silber diamant juwel schmuck wert reichtum schatz schätze"],
+["wrench","repair tool tools machine machines technology maintenance reparatur werkzeug maschine maschinen technologie wartung"],
+["hammer","building repair tool tools blow work industry factory bau reparatur werkzeug schlag arbeit industrie fabrik"],
+["scissors","cut hair scissors paper design schnitt haar schere papier design"],
+["link","relationship relationships connection connections contact communication link links network beziehung beziehungen verbindung verbindungen kontakt kommunikation link links netzwerk"],
+["repeat","habit habits repetition routine time times always usually sometimes gewohnheit gewohnheiten wiederholung routine mal immer normalerweise manchmal"],
+["shuffle","change exchange difference differences choice chance luck veränderung austausch unterschied unterschiede wahl chance glück"],
+["search","search research study studies discovery discoveries question questions investigation investigations evidence suche forschung studie studien entdeckung entdeckungen frage fragen untersuchung untersuchungen beweis"],
+["lock","secret secrets privacy safety protection lock password account accounts door geheimnis geheimnisse privatsphäre sicherheit schutz schloss passwort konto konten tür"],
+["alert","danger dangers problem problems mistake mistakes accident accidents warning attention difficulty difficulties crisis crises gefahr gefahren problem probleme fehler unfall unfälle warnung aufmerksamkeit schwierigkeit schwierigkeiten krise krisen"],
+["check","correctness success agreement acceptance confirmation truth result richtigkeit erfolg zustimmung akzeptanz bestätigung wahrheit ergebnis"],
+["x","mistake mistakes refusal failure prevention cancellation end problem fehler ablehnung misserfolg verhinderung absage ende problem"],
+["hand","question questions help support problem doubt doubts confusion frage fragen hilfe unterstützung problem zweifel verwirrung"],
+["quote","saying sayings phrase phrases expression expressions proverb proverbs wisdom speech spruch sprüche ausdruck ausdrücke sprichwort sprichwörter weisheit rede"],
+["type","word words letter letters name names language languages text texts writing reading wort wörter buchstabe buchstaben name namen sprache sprachen text texte schreiben lesen"],
+["sparkles","beauty magic surprise occasion celebration cleanliness shine star dream hope opportunity opportunities luck schönheit magie überraschung anlass feier sauberkeit glanz stern traum hoffnung gelegenheit gelegenheiten glück"],
+["wifi","internet network connection communication technology signal internet netzwerk verbindung kommunikation technologie signal"],
+["hash","number numbers quantity quantities account accounts mathematics zahl zahlen menge mengen konto konten mathematik"],
+["percent","ratio percentage part parts quantity discount verhältnis prozent teil teile menge rabatt"],
+["equal","equality same similarity comparison value quantity gleichheit gleich ähnlichkeit vergleich wert menge"],
+["plus","increase addition more benefit benefits advantage advantages zunahme addition mehr vorteil vorteile"],
+["run","run running race fast quickly speed urgent immediately rennen laufen rennen schnell geschwindigkeit dringend sofort"],
+["walk","walk walking go goes come comes arrive arrives leave leaves travel visit return enter exit climb descend stand sit get sleep wake move movement step steps journey travel visit arrival departure return entrance exit walk gehen kommen ankommen verlassen reisen besuchen zurückkehren eintreten austreten steigen absteigen stehen sitzen aufstehen schlafen aufwachen bewegen bewegung schritt schritte reise besuch ankunft abfahrt rückkehr eingang ausgang"],
+["waves","swim swimming dive diving sail sailing schwimmen tauchen segeln"],
+["music","sing singing play dance listen singen spielen tanzen hören"],
+["utensils","eat eating cook cooking taste hungry hunger breakfast lunch dinner essen kochen schmecken hungrig hunger frühstück mittagessen abendessen"],
+["cup","drink drinking thirsty thirst coffee tea trinken durstig durst kaffee tee"],
+["bed","sleep sleeping rest tired fatigue wake dream schlafen ruhen müde müdigkeit aufwachen träumen"],
+["bookopen","read reading study studying learn learning teach teaching lesen studieren lernen lehren"],
+["pen","write writing draw drawing sign describe explain translate schreiben zeichnen unterschreiben beschreiben erklären übersetzen"],
+["msg","speak speaking talk talking say saying tell telling ask asking answer answering discuss discussing communicate call calling send sending receive receiving invite inviting request requesting offer offering suggest suggesting advise advising promise promising apologise apologize thank thanking greet greeting complain complaining shout shouting whisper whispering laugh laughing cry crying smile smiling sprechen reden sagen erzählen fragen antworten diskutieren kommunizieren anrufen senden empfangen einladen bitten anbieten vorschlagen raten versprechen entschuldigen danken grüßen beschweren schreien flüstern lachen weinen lächeln"],
+["ear","listen listening hear hearing quiet silence noise hören zuhören ruhig stille lärm"],
+["eye","see seeing watch watching look looking notice noticing appear appearing disappear disappearing clear clarity vague visible hidden sehen zuschauen schauen bemerken erscheinen verschwinden klar klarheit vage sichtbar versteckt"],
+["hint","think thinking believe believing suppose supposing know knowing understand understanding remember remembering forget forgetting imagine imagining dream dreaming decide deciding choose choosing prefer preferring expect expecting assume assuming doubt doubting trust trusting check checking focus focusing notice intelligent intelligence stupid wisdom wise idea opinion reason meaning denken glauben vermuten wissen verstehen erinnern vergessen vorstellen träumen entscheiden wählen bevorzugen erwarten annehmen zweifeln vertrauen prüfen konzentrieren bemerken intelligent intelligenz dumm weisheit weise idee meinung grund bedeutung"],
+["heart","love loving hate hating prefer preferring want wanting wish wishing hope hoping fear fearing worry worrying stress angry sadness happiness enjoy enjoying miss missing regret regretting shame pride jealousy respect respecting trust trusting kind kindness generous selfish humble arrogant polite rude patient nervous calm confident shy brave coward lieben hassen bevorzugen wollen wünschen hoffen fürchten sorgen stress wütend traurigkeit glück genießen vermissen bedauern scham stolz eifersucht respektieren vertrauen freundlich freundlichkeit großzügig egoistisch bescheiden arrogant höflich unhöflich geduldig nervös ruhig selbstbewusst schüchtern mutig feige"],
+["smile","happy happiness glad pleased satisfied comfortable enjoyable delicious beautiful wonderful excellent good nice kind polite funny cheerful optimistic positive successful famous known popular glücklich glück froh zufrieden bequem angenehm köstlich schön wunderbar ausgezeichnet gut nett freundlich höflich lustig fröhlich optimistisch positiv erfolgreich berühmt bekannt beliebt"],
+["frown","sad tired ill sick bored boring angry annoyed worried afraid nervous bad poor ugly difficult painful annoying dangerous harmful negative pessimistic lonely poor weak failed losing traurig müde krank gelangweilt langweilig wütend verärgert besorgt ängstlich nervös schlecht arm hässlich schwierig schmerzhaft ärgerlich gefährlich schädlich negativ pessimistisch einsam schwach gescheitert verlierend"],
+["briefcase","work working employ employing manage managing organise organize organising organizing plan planning meet meeting complete completing start starting finish finishing continue continuing stop stopping try trying practise practice practicing develop developing improve improving build building make making produce producing repair repairing clean cleaning wash washing cook cooking plant planting harvest harvesting sell selling buy buying pay paying earn earning profit profiting lose losing save saving spend spending invest investing arbeiten beschäftigen verwalten organisieren planen treffen abschließen beginnen beenden fortsetzen stoppen versuchen üben entwickeln verbessern bauen machen produzieren reparieren reinigen waschen kochen pflanzen ernten verkaufen kaufen zahlen verdienen profitieren verlieren sparen ausgeben investieren"],
+["cart","buy buying sell selling shop shopping order ordering pay paying cost costing cheap expensive free price prices offer offers discount kaufen verkaufen einkaufen bestellen zahlen kosten billig teuer kostenlos preis preise angebot angebote rabatt"],
+["coins","pay paying earn earning profit profiting save saving spend spending invest investing borrow borrowing repay repaying rich poor cheap expensive free money price cost salary wage debt loan zahlen verdienen profitieren sparen ausgeben investieren leihen zurückzahlen reich arm billig teuer kostenlos geld preis kosten gehalt lohn schulden kredit"],
+["hand","help helping support supporting give giving grant granting take taking receive receiving hold holding leave leaving put putting carry carrying lift lifting lower lowering push pushing pull pulling open opening close closing lock locking break breaking repair repairing build building make making touch touching hit hitting cut cutting tie tying separate separating collect collecting divide dividing arrange arranging clean cleaning wash washing wear wearing helfen unterstützen geben gewähren nehmen empfangen halten verlassen setzen tragen heben senken drücken ziehen öffnen schließen abschließen brechen reparieren bauen machen berühren schlagen schneiden binden trennen sammeln teilen anordnen reinigen waschen tragen"],
+["door","open opening opened close closing closed enter entering exit exiting arrive arriving leave leaving visit visiting receive receiving farewell öffnen geöffnet schließen geschlossen eintreten austreten ankommen verlassen besuchen empfangen abschied"],
+["search","find finding discover discovering search searching lose losing miss missing examine examining investigate investigating study studying notice noticing check checking try trying finden entdecken suchen verlieren vermissen untersuchen studieren bemerken prüfen versuchen"],
+["target","try trying attempt attempting aim aiming focus focusing notice noticing accurate accuracy exactly completely certainly definitely necessary necessity important importance essential main crucial versuchen versuch zielen konzentrieren bemerken genau genauigkeit genau vollständig sicherlich definitiv notwendig notwendigkeit wichtig wichtigkeit wesentlich haupt entscheidend"],
+["trend","increase increasing decrease decreasing grow growing develop developing improve improving decline declining progress progressing rise rising fall falling change changing become becoming remain remaining continue continuing zunehmen abnehmen wachsen entwickeln verbessern ablehnen fortschreiten steigen fallen verändern werden bleiben fortsetzen"],
+["repeat","repeat repeating practise practice practicing train training habit habits always usually sometimes rarely never daily weekly wiederholen üben trainieren gewohnheit gewohnheiten immer normalerweise manchmal selten nie täglich wöchentlich"],
+["shuffle","change changing exchange exchanging different difference differences varied variety random chance luck choice choices alternative alternatives verändern austauschen verschieden unterschied unterschiede vielfältig vielfalt zufällig chance glück wahl alternative alternativen"],
+["scale","compare comparing choose choosing decide deciding weigh weighing measure measuring calculate calculating count counting estimate estimating evaluate evaluating fair justice equal different bigger smaller more less better worse important vergleichen wählen entscheiden wiegen messen berechnen zählen schätzen bewerten fair gerechtigkeit gleich verschieden größer kleiner mehr weniger besser schlechter wichtig"],
+["shield","protect protecting defend defending prevent preventing allow allowing refuse refusing agree agreeing accept accepting promise promising guarantee guaranteeing safe safety dangerous danger legal official private public schützen verteidigen verhindern erlauben ablehnen zustimmen akzeptieren versprechen garantieren sicher sicherheit gefährlich gefahr legal offiziell privat öffentlich"],
+["check","agree agreeing accept accepting confirm confirming prove proving succeed succeeding win winning correct true really certainly definitely completely ready prepared sure confident zustimmen akzeptieren bestätigen beweisen gelingen gewinnen korrekt wahr wirklich sicherlich definitiv vollständig bereit vorbereitet sicher selbstbewusst"],
+["x","refuse refusing prevent preventing cancel cancelling fail failing lose losing mistake wrong impossible never nothing forbidden ablehnen verhindern absagen scheitern verlieren fehler falsch unmöglich nie nichts verboten"],
+["alert","fear fearing worry worrying warn warning notice noticing dangerous danger difficult difficulty problem mistake accident sudden strange urgent necessary important fürchten sorgen warnen bemerken gefährlich gefahr schwierig schwierigkeit problem fehler unfall plötzlich seltsam dringend notwendig wichtig"],
+["run","fast quick quickly strong strength active activity enthusiastic immediate immediately urgent electric influential effective schnell stark stärke aktiv aktivität begeistert sofort dringend elektrisch einflussreich wirksam"],
+["feather","light easy easily simple simplicity soft softness calm calmness free freedom kind gentle weak leicht einfach einfachkeit weich weichheit ruhig ruhe frei freiheit freundlich sanft schwach"],
+["mountain","difficult difficulty high height big huge great strong far deep wide heavy schwierig schwierigkeit hoch höhe groß riesig groß stark fern tief weit schwer"],
+["arrow-d","small little decrease decreasing low short narrow light simple less lower below bottom klein wenig abnehmen niedrig kurz eng leicht einfach weniger niedriger unten boden"],
+["arrow-u","big large many increase increasing high long wide huge great more higher above top groß viele zunehmen hoch lang weit riesig groß mehr höher oben spitze"],
+["flame","hot heat warm warmth sunny bright clear day morning summer dry heiß hitze warm wärme sonnig hell klar tag morgen sommer trocken"],
+["snow","cold icy winter freezing kalt eisig winter frierend"],
+["droplet","wet moist water rain liquid clean washing shower nass feucht wasser regen flüssig sauber waschen dusche"],
+["sparkles","beautiful beauty wonderful excellent clean cleanliness new novelty shiny magical amazing surprising special distinctive unique schön schönheit wunderbar ausgezeichnet sauber sauberkeit neu neuheit glänzend magisch erstaunlich überraschend besonders unverwechselbar einzigartig"],
+["history","old age past former last finally yesterday since traditional ancient alt alter vergangenheit ehemalig letzte schließlich gestern seit traditionell uralt"],
+["sunrise","new beginning future coming tomorrow morning early hope optimistic neu anfang zukunft kommend morgen früh hoffnung optimistisch"],
+["clock","now today tomorrow yesterday always usually sometimes rarely never early late soon immediately later previously recently newly daily weekly monthly yearly temporary permanent temporarily jetzt heute morgen gestern immer normalerweise manchmal selten nie früh spät bald sofort später zuvor kürzlich neu täglich wöchentlich monatlich jährlich vorübergehend dauerhaft vorübergehend"],
+["pin","here there where place location near far beside front behind above below inside outside between around through at towards left right north south east west centre center side direction hier dort wo ort standort nah fern neben vorne hinten oben unten innen außen zwischen um durch bei in richtung links rechts nord süd ost west zentrum seite richtung"],
+["users","together all friends family team society social public shared married zusammen alle freunde familie team gesellschaft sozial öffentlich gemeinsam verheiratet"],
+["user","alone lonely separate private personal self i you he she we they allein einsam getrennt privat persönlich selbst ich du er sie wir sie"],
+["link","and or but because therefore despite while if when until then also as well in addition moreover instead however und oder aber weil deshalb trotz während wenn bis dann auch sowie außerdem darüber hinaus stattdessen jedoch"],
+["help","maybe can could possible possibility probability doubt question why how when where what who which whether vielleicht kann könnte möglich möglichkeit wahrscheinlichkeit zweifel frage warum wie wann wo was wer welche ob"],
+["tag","this that these those each some any same other different type kind name title dies das diese jene jeder einige irgendein gleich andere verschieden typ art name titel"],
+["hash","number quantity amount ratio many few some each several most majority half quarter double time twice zahl menge betrag verhältnis viele wenige einige jeder mehrere die meisten mehrheit hälfte viertel doppelt mal zweimal"],
+["equal","same equal like also approximately about as gleich gleich wie auch ungefähr etwa als"],
+["plus","also as well in addition moreover more increase additional other auch sowie außerdem darüber hinaus mehr zunahme zusätzlich andere"],
+["gift","free gift surprise celebration occasion generous kostenlos geschenk überraschung feier anlass großzügig"],
+["lock","private secret privacy closed forbidden safe privat geheim privatsphäre geschlossen verboten sicher"],
+["globe","global international public natural environmental climatic foreign local national global international öffentlich natürlich umwelt klimatisch ausländisch lokal national"],
+["leaf","natural environmental green organic healthy vegetarian natürlich umwelt grün organisch gesund vegetarisch"],
+["medical","healthy ill disease pain painful medical gesund krank krankheit schmerz schmerzhaft medizinisch"],
+["activity","healthy active sporty strong lively moving movement gesund aktiv sportlich stark lebhaft bewegend bewegung"],
+["cog","technical practical systematic organised organized official administrative industrial automatic technisch praktisch systematisch organisiert offiziell administrativ industriell automatisch"],
+["grad","educational academic scientific cultural cognitive bildungs akademisch wissenschaftlich kulturell kognitiv"],
+["briefcase","practical professional official administrative commercial economic financial praktisch professionell offiziell administrativ kommerziell wirtschaftlich finanziell"],
+["coins","financial economic commercial rich poor cheap expensive free finanziell wirtschaftlich kommerziell reich arm billig teuer kostenlos"],
+["shield","legal official political governmental public safe dangerous legal offiziell politisch staatlich öffentlich sicher gefährlich"],
+["heart","emotional romantic social human personal popular kind emotional romantisch sozial menschlich persönlich beliebt freundlich"],
+["star","famous known important main essential distinctive special wonderful excellent berühmt bekannt wichtig haupt wesentlich unverwechselbar besonders wunderbar ausgezeichnet"],
+["eye","clear visible uncovered public known klar sichtbar unbedeckt öffentlich bekannt"],
+["cloud","vague foggy unclear unknown strange vage neblig unklar unbekannt seltsam"],
+["box","full empty complete comprehensive general total whole partial voll leer vollständig umfassend allgemein gesamt ganz teilweise"],
+["arrow-r","next coming after front right future advanced nächste kommend nach vorne rechts zukunft fortgeschritten"],
+["arrow-l","previous past before behind left returning vorherige vergangenheit vor hinten links zurückkehrend"],
+]);
+[
+["calendar","monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december montag dienstag mittwoch donnerstag freitag samstag sonntag januar februar märz april mai juni juli august september oktober november dezember holiday holidays urlaub"],
+["hand","hello hi goodbye bye please need handle bring greet greeting"],
+["heart","thanks thank kiss marriage"],
+["frown","sorry sad crazy anxious anxiety concern"],
+["timer","slow langsam wait warten"],
+["history","old alt tradition"],
+["cup","soup"],
+["cloud","wind sky cloudy dirty"],
+["user","tooth knee fat female act"],
+["msg","english arabic german french spanish turkish language sprache"],
+["bed","asleep sleep schlafen"],
+["sunrise","awake modern"],
+["sprout","born harvest"],
+["wrench","broken fix reparieren"],
+["search","curious analyse analyze analysieren"],
+["moon","dark"],
+["heart","dear"],
+["arrow-r","direct refer hence"],
+["zap","exciting affect"],
+["gem","fancy gold"],
+["heart","favourite favorite"],
+["leaf","fresh sustainable"],
+["mountain","giant"],
+["scale","guilty discrimination"],
+["hand","need"],
+["heart","feel"],
+["cog","use control"],
+["plus","add"],
+["shield","attack avoid vermeiden"],
+["users","belong association both"],
+["flame","burn destroy explode anger"],
+["cake","celebrate cream"],
+["hand","click"],
+["box","contain cover"],
+["list","copy order"],
+["sparkles","create"],
+["medical","cure disease health illness pain doctor arzt hospital krankenhaus gesundheit krankheit"],
+["alert","damage careless fear"],
+["clock","delay meanwhile"],
+["door","escape"],
+["smile","excited friendly joy"],
+["check","exist accept enough indeed"],
+["home","live wohnen"],
+["send","send schicken"],
+["hint","solve lösen source"],
+["target","identify mission"],
+["award","overcome pride courage"],
+["eye","recognise recognize clear"],
+["link","rely relationship relation"],
+["hand","acquire offer own"],
+["msg","communication"],
+["x","eliminate failure"],
+["shirt","fashionable"],
+["layers","category genre base"],
+["refresh","update"],
+["gift","souvenir"],
+["card","receipt licence license"],
+["trend","promotion develop"],
+["hash","count"],
+["vol","loud"],
+["star","perform performance"],
+["coins","deal fee finance gain invest"],
+["apple","diet"],
+["feather","peace freedom freiheit"],
+["check","let permission permit"],
+["building","policy politics politik city stadt"],
+["lock","private"],
+["activity","body physical körper"],
+["users","friendship meeting"],
+["thumb","confident"],
+["zap","do"],
+["hammer","make"],
+["flag","stop begin"],
+["sparkles","clean"],
+["droplet","wash water wasser"],
+["target","try"],
+["repeat","continue"],
+["crown","king queen könig königin"],
+["book","book buch library bibliothek"],
+["briefcase","office büro"],
+["door","door tür"],
+["compass","street straße"],
+["utensils","kitchen küche egg ei cheese käse salt salz meat fleisch chicken"],
+["flower","garden garten"],
+["fish","fish fisch"],
+["bag","bag tasche"],
+["glasses","glasses brille"],
+["ticket","ticket fahrkarte"],
+["mail","letter brief email"],
+["tag","name"],
+["help","question frage"],
+["plane","airport flughafen"],
+["cart","market markt shop geschäft"],
+["waves","beach strand river fluss sea meer"],
+["bread","sugar zucker"],
+["leaf","environment umwelt"],
+["equal","same"],
+["grad","school schule university universität"],
+["train","station bahnhof"],
+["cup","coffee kaffee tea tee"],
+["paw","dog hund cat katze"],
+["users","mother mutter father vater family familie child kind friend freund"],
+["home","house haus"],
+["car","car auto"],
+["sun","sun sonne morning morgen"],
+["moon","moon mond night nacht"],
+["cloudrain","rain regen"],
+["snow","snow schnee cold kalt"],
+["tree","tree baum forest wald"],
+["bird","bird vogel"],
+["key","key schlüssel"],
+["phone","phone handy"],
+["laptop","computer"],
+["music","music musik"],
+["ball","football fußball sport"],
+["coins","money geld price preis"],
+["clock","time zeit day tag week woche year jahr"],
+["heart","love liebe"],
+["briefcase","work arbeit job beruf"],
+["mountain","big groß mountain berg"],
+["arrow-d","small klein"],
+["run","fast schnell run laufen"],
+["flame","hot heiß"],
+["sparkles","new neu beautiful schön"],
+["smile","good gut happy glücklich"],
+["frown","bad schlecht sad traurig"],
+["pin","place ort city stadt"],
+["building","hotel museum"],
+["utensils","restaurant essen food"],
+["apple","apple apfel orange"],
+["bread","bread brot"],
+["grad","teacher lehrer student"],
+["grad","exam prüfung lesson unterricht"],
+["map","map karte"],
+["msg","word wort sentence satz story geschichte"],
+["shield","law gesetz government regierung"],
+["hint","idea idee problem"],
+["feather","freedom freiheit"],
+["leaf","environment umwelt nature natur"],
+["laptop","technology technologie"],
+["grad","education bildung"],
+["medical","health gesundheit"],
+["users","people leute woman frau man mann"],
+["shirt","shirt hemd clothes kleidung"],
+["shoe","shoe schuh"],
+["clock","watch uhr"],
+["umbrella","umbrella regenschirm"],
+["gift","gift geschenk"],
+["ticket","ticket fahrkarte"],
+["paw","animal tier"],
+["paw","horse pferd cow kuh"],
+["cup","milk milch"],
+["grad","homework hausaufgaben"],
+].forEach(function(g){g[1].split(/\s+/).forEach(function(w){
+ if(w)WA_EXACT[w]=g[0]})});
+/* second meaning pass: concrete senses found in the bank audit */
+[
+["vol","جرس نبرة صوت إعلان"],
+["list","لوح بند متطلب إجراء تدبير قائمة جدول أعمال"],
+["tree","غصن فرع"],
+["box","قفص يحتوي يغطي"],
+["flag","مخيم يؤسس يبدأ أولاً أخيراً"],
+["medical","سرطان تشخيص يتعافى يؤلم يجرح يصيب"],
+["flame","شمعة سيجارة يدمر ينفجر"],
+["ship","قبطان كابتن"],
+["heart","عناية اهتمام يواسي يسامح يغفر مراعاة فضيلة ممتن أمنية حنين"],
+["eye","انتباه يتعرف ظاهرياً مظهر منظور بوعي"],
+["coins","نقد كاش سنت راتب"],
+["building","قلعة سياسة"],
+["activity","خلية"],
+["target","دائرة يحدد مقصود محدد تماماً استراتيجية"],
+["users","نادي مؤتمر جمعية اجتماع مقابلة"],
+["scissors","مشط قص"],
+["shield","معركة يقاتل يتشاجر ملزم"],
+["user","بالغ راشد ذكر أنثى مستقل"],
+["target","انتباه"],
+["scale","يختار اختيار حجة تمييز أخلاقي يحاجج"],
+["sparkles","يفرش يمشط يلهم سحري"],
+["compass","يستكشف ضائع تائه"],
+["msg","يعبر ينقل خبراً خطاب مخاطبة لغة اختصاص"],
+["box","يملأ يعبئ"],
+["waves","يطفو بحر"],
+["layers","يطوي يتكون يتألف بنية مركبة إطار"],
+["walk","يتبع يلحق"],
+["snow","يتجمد يجمد جليد"],
+["alert","يخيف يرعب يؤذي يضر يزعج يعطل يؤثر سلباً فظيع مرعب"],
+["cog","يطحن تصرف عملي وظيفة عامل"],
+["pin","يعلق ساحة مكان موقع"],
+["eye-off","يخفي يختبئ يتجاهل"],
+["paw","يصطاد صيد"],
+["star","يعجب يبهر جودة مشهور عرض محاضرة"],
+["plus","يشمل يتضمن بما في ذلك إضافة"],
+["zap","تأثير أثر كهربائي مثير مشوق شديد قادر قدرة مهارة فعال"],
+["feather","بريء غير ضار"],
+["frown","قاس ظالم كسول سخرية محرج متردد"],
+["eye","مهتم اهتمام معروف"],
+["heart","غيور حسود"],
+["sunrise","أحدث جديد خبر جديد"],
+["bed","كسول نائم"],
+["compass","يقود قيادة"],
+["shirt","فضفاض مرتخ موضة"],
+["sparkles","محظوظ"],
+["tag","مجرد رمز شيفرة أيقونة ملصق اسم"],
+["music","موسيقي مغني أغنية"],
+["user","عار رأس بطن"],
+["list","مرتب أنيق"],
+["crown","نبيل ملك"],
+["zap","نووي"],
+["award","أولمبي خبير بطل"],
+["shuffle","مقابل عكس متغير تناقض بالمقابل بدلاً"],
+["equal","عادي مألوف متوسط معدل"],
+["cloud","شاحب باهت"],
+["globe","كوكب عالم"],
+["palette","ملصق بوستر مرسوم"],
+["help","غير محتمل محتمل ربما يمكن"],
+["users","عائلة صاحب مصلحة"],
+["hand","عفواً فضلك مساهمة عرض تنازل يفوض يحصل على"],
+["arrow-r","يتابع عاقبة نتيجة لذلك"],
+["link","تماسك سياق علاقة"],
+["pen","ينقح سيرة مؤلف شاعر"],
+["users","يتبنى"],
+["msg","اتصال تواصل خبر رسالة"],
+["cart","مشتري طلب تسوق يشتري"],
+["trend","مسيرة مهنية يعزز يحسن يطور"],
+["hammer","يبني يشيد بناء"],
+["search","اكتشاف نتيجة بحث"],
+["zap","يولد ينتج"],
+["crown","يحكم يدير"],
+["layers","يتكون يتألف"],
+["x","يتخلص بأي حال نفي ينفي"],
+["door","وصول مدخل"],
+["arrow-r","وراء أبعد"],
+["check","يمكن يتيح معقول ممكن مسموح"],
+["search","يبحث تحقيق"],
+["clock","لسا للتو هلق تأخير موعد"],
+["shuffle","بدلاً مقابل"],
+["pin","أين مكان"],
+["timer","صبر دقيق بالمواعيد"],
+["mountain","تحدي"],
+["hint","سبب علة مصدر سياق يعرف يفهم يفكر يعتقد يتذكر ينسى يقرر حل"],
+["star","قدر أبدية"],
+["history","أبدية ذكرى وقتها تقليد"],
+["arrow-d","تقليل تخفيف بالكاد"],
+["heart","فضيلة"],
+["msg","يقال خبر"],
+["mail","مرفقاً رسالة بريد"],
+["calendar","ربع سنة عطلة إجازة جدول مواعيد"],
+["train","جدول مواعيد قطار"],
+["target","تماماً"],
+["x","بأي حال"],
+["check","ممكن"],
+["heart","يواسي"],
+["user","يتظاهر يتصرف"],
+["briefcase","طلب توظيف وظيفة مهنة عمل شغل"],
+["tv","يمثل عرض محاضرة"],
+["cart","طلب"],
+["type","مركبة كلمات"],
+["hint","معلومات استعلامات"],
+["check","بالفعل"],
+["check","ينجز يخلص يقدر يعمل"],
+["scale","قرار"],
+["coins","راتب يوفر"],
+["award","نجاح"],
+["list","خطة"],
+["target","نتيجة"],
+["trend","يحسن"],
+["medical","نتيجة فحص"],
+["cog","عملي"],
+["calendar","عطلة نهاية الأسبوع إجازة"],
+["hammer","يبني"],
+["briefcase","وظيفة مكان"],
+["check","ينجز"],
+["hand","أهلاً سهلاً عرض"],
+["heart","ممتن"],
+["star","مشهور عرض"],
+["zap","مشوق مثير اهتمام"],
+["flag","يؤسس"],
+["shuffle","يغير تغيير"],
+["msg","ينقل خبراً يفيد"],
+["alert","يزعج يعطل"],
+["medical","مريض"],
+["music","مغني"],
+["pen","مؤلف كاتب شاعر"],
+["award","خبير بطل"],
+["msg","متحدث خطاب"],
+["user","يتظاهر"],
+].forEach(function(g){g[1].split(/\s+/).forEach(function(w){
+ if(w)WA_AR_NOUN[w]=g[0]})});
+[
+["vol","bell advertisement"],
+["list","board clause agenda"],
+["tree","branch"],
+["box","cage contain cover fill"],
+["flag","camp found begin first finally zuerst endlich gründen"],
+["medical","cancer diagnosis cure hurt injure krank"],
+["flame","candle cigarette destroy explode"],
+["ship","captain"],
+["heart","care forgive comfort trösten dankbar"],
+["eye","attention scheinbar"],
+["coins","cash cent salary gehalt sparen"],
+["building","castle politics politik"],
+["activity","cell"],
+["target","circle strategy strategie"],
+["users","club conference association meeting treffen"],
+["scissors","comb"],
+["shield","battle fight bound"],
+["user","adult male female selbstständig"],
+["scale","choose argumentieren"],
+["sparkles","brush inspire"],
+["compass","explore lost"],
+["msg","express berichten rede"],
+["waves","float"],
+["layers","fold consist comprise structure struktur framework"],
+["walk","follow"],
+["snow","freeze"],
+["alert","frighten harm stören horrible"],
+["cog","grind function faktor praktisch"],
+["pin","hang platz"],
+["eye-off","hide ignore"],
+["paw","hunt"],
+["star","impress quality berühmt vortrag"],
+["plus","include including"],
+["zap","effect electric exciting intense able fähigkeit einfluss auswirkung spannend interessant"],
+["feather","innocent harmless"],
+["frown","cruel lazy awkward reluctant ironie"],
+["eye","interested"],
+["heart","jealous"],
+["sunrise","latest neuigkeit"],
+["compass","lead"],
+["shirt","loose fashionable"],
+["sparkles","lucky"],
+["tag","mere code icon label poster brand symbol note name"],
+["music","musical sänger"],
+["user","naked kopf bauch"],
+["list","neat maßnahme anforderung"],
+["crown","noble"],
+["zap","nuclear"],
+["award","olympic meister"],
+["shuffle","opposite variable contradiction hingegen ändern"],
+["equal","ordinary average durchschnitt"],
+["cloud","pale"],
+["globe","planet welt"],
+["help","unlikely possible möglich vielleicht wahrscheinlich"],
+["users","surname stakeholder"],
+["hand","excuse delegate obtain beitrag angebot willkommen"],
+["arrow-r","follow-up konsequenz"],
+["link","coherence zusammenhang"],
+["pen","revise autor dichter"],
+["users","adopt"],
+["msg","connection communication nachricht auskunft fachsprache anrede"],
+["cart","buyer nachfrage kaufen"],
+["trend","career enhance verbessern"],
+["hammer","construct bauen"],
+["search","finding"],
+["zap","generate"],
+["crown","govern"],
+["x","rid keineswegs dementieren"],
+["door","accessible"],
+["arrow-r","beyond"],
+["check","enable plausible schaffen erledigen"],
+["search","look-into"],
+["clock","yet just verspätung"],
+["shuffle","instead"],
+["pin","where"],
+["timer","geduld pünktlich"],
+["mountain","herausforderung"],
+["hint","grund ursache quelle kontext definieren"],
+["star","schicksal"],
+["history","ewigkeit erinnerung damals"],
+["arrow-d","untertreibung"],
+["heart","tugend rücksicht"],
+["eye","schein perspektive"],
+["msg","angeblich"],
+["mail","anbei"],
+["calendar","quartal wochenende urlaub"],
+["train","fahrplan"],
+["target","durchaus"],
+["heart","trösten"],
+["user","vortäuschen"],
+["briefcase","bewerbung beruf arbeit stelle"],
+["tv","darstellen vortrag"],
+["type","komposita"],
+["check","schon"],
+["scale","entscheidung"],
+["award","erfolg"],
+["list","plan"],
+["target","ergebnis"],
+["arrow-r","infolgedessen"],
+["medical","befund"],
+["zap","effektiv"],
+["check","erledigen schaffen"],
+].forEach(function(g){g[1].split(/\s+/).forEach(function(w){
+ if(w)WA_EXACT[w]=g[0]})});
+var WA_CONCRETE={users:1,user:1,grad:1,book:1,bookopen:1,pen:1,mail:1,phone:1,
+ laptop:1,tv:1,camera:1,music:1,palette:1,ball:1,gamepad:1,home:1,bed:1,
+ door:1,window:1,key:1,chair:1,shirt:1,bag:1,glasses:1,umbrella:1,shoe:1,
+ utensils:1,apple:1,bread:1,cup:1,cake:1,paw:1,fish:1,bird:1,tree:1,
+ flower:1,leaf:1,mountain:1,waves:1,droplet:1,sun:1,moon:1,star:1,cloud:1,
+ cloudrain:1,snow:1,flame:1,globe:1,map:1,pin:1,building:1,car:1,bus:1,
+ train:1,bike:1,ship:1,plane:1,ticket:1,briefcase:1,coins:1,cart:1,tag:1,
+ card:1,gift:1,clock:1,calendar:1,heart:1,smile:1,frown:1,medical:1,pill:1,
+ eye:1,ear:1,hand:1,shield:1,scale:1,hint:1,target:1,trend:1,cog:1,
+ layers:1,list:1,box:1,zap:1,feather:1,sprout:1,flag:1,award:1,crown:1,
+ gem:1,wrench:1,hammer:1,scissors:1,link:1,repeat:1,shuffle:1,search:1,
+ lock:1,alert:1,check:1,x:1,help:1,quote:1,type:1,sparkles:1,wifi:1,hash:1,
+ percent:1,equal:1,plus:1,run:1,walk:1,msg:1,compass:1,activity:1,
+ sunrise:1,history:1,thumb:1,mic:1,vol:1,play:1,book:1};
+var WA_DE_SUFFIX=[["krankenhaus","medical"],["kindergarten","grad"],
+ ["flughafen","plane"],["bahnhof","train"],["wochenende","calendar"],
+ ["geburtstag","cake"],["frühstück","cup"],["abendessen","utensils"],
+ ["mittagessen","utensils"],["handy","phone"],["computer","laptop"],
+ ["fernsehen","tv"],["zeitung","book"],["zeitschrift","book"],
+ ["schule","grad"],["universität","grad"],["prüfung","grad"],
+ ["arbeit","briefcase"],["beruf","briefcase"],["büro","briefcase"],
+ ["firma","building"],["geschäft","cart"],["markt","cart"],["laden","cart"],
+ ["geld","coins"],["preis","tag"],["kosten","coins"],["reise","plane"],
+ ["urlaub","plane"],["hotel","bed"],["zimmer","door"],["küche","utensils"],
+ ["garten","flower"],["haus","home"],["wohnung","home"],["stadt","building"],
+ ["dorf","home"],["straße","compass"],["platz","pin"],["brücke","compass"],
+ ["auto","car"],["zug","train"],["bus","bus"],["schiff","ship"],
+ ["flugzeug","plane"],["fahrrad","bike"],["verkehr","car"],
+ ["wasser","droplet"],["meer","waves"],["fluss","waves"],["see","waves"],
+ ["berg","mountain"],["wald","tree"],["baum","tree"],["blume","flower"],
+ ["tier","paw"],["hund","paw"],["katze","paw"],["vogel","bird"],
+ ["fisch","fish"],["pferd","paw"],["wetter","cloud"],["regen","cloudrain"],
+ ["schnee","snow"],["sonne","sun"],["mond","moon"],["stern","star"],
+ ["zeit","clock"],["tag","calendar"],["woche","calendar"],["monat","calendar"],
+ ["jahr","calendar"],["morgen","sunrise"],["abend","moon"],["nacht","moon"],
+ ["frühling","flower"],["sommer","sun"],["herbst","leaf"],["winter","snow"],
+ ["buch","book"],["brief","mail"],["karte","ticket"],["sprache","msg"],
+ ["wort","type"],["satz","type"],["frage","help"],["antwort","msg"],
+ ["geschichte","bookopen"],["nachricht","mail"],["musik","music"],
+ ["lied","music"],["film","tv"],["kunst","palette"],["sport","ball"],
+ ["spiel","ball"],["essen","utensils"],["trinken","cup"],["kaffee","cup"],
+ ["brot","bread"],["kuchen","cake"],["kleidung","shirt"],["schuh","shoe"],
+ ["tasche","bag"],["schlüssel","key"],["tür","door"],["fenster","window"],
+ ["tisch","chair"],["stuhl","chair"],["bett","bed"],["licht","hint"],
+ ["uhr","clock"],["kalender","calendar"],["gesundheit","medical"],
+ ["krankheit","medical"],["arzt","medical"],["körper","activity"],
+ ["kopf","user"],["hand","hand"],["auge","eye"],["ohr","ear"],
+ ["herz","heart"],["liebe","heart"],["angst","alert"],["freude","smile"],
+ ["glück","smile"],["traum","moon"],["schlaf","bed"],["familie","users"],
+ ["freund","users"],["kind","users"],["frau","user"],["mann","user"],
+ ["leben","sprout"],["welt","globe"],["land","globe"],["natur","leaf"],
+ ["umwelt","leaf"],["energie","zap"],["kraft","zap"],["problem","alert"],
+ ["lösung","hint"],["idee","hint"],["grund","hint"],["ergebnis","target"],
+ ["ziel","target"],["plan","list"],["entscheidung","scale"],["wahl","check"],
+ ["chance","sparkles"],["risiko","alert"],["erfolg","award"],["fehler","x"],
+ ["erfahrung","history"],["wissen","hint"],["bildung","grad"],
+ ["information","hint"],["sicherheit","shield"],["freiheit","feather"],
+ ["macht","shield"],["entwicklung","trend"],["zukunft","sunrise"],
+ ["vergangenheit","history"],["anfang","flag"],["ende","flag"],
+ ["mitte","target"],["teil","layers"],["system","cog"],["qualität","star"],
+ ["wert","coins"],["menge","layers"],["zahl","hash"],["nummer","hash"],
+ ["name","tag"],["adresse","pin"],["ort","pin"],["weg","compass"],
+ ["richtung","compass"],["grenze","flag"],["insel","waves"],
+ ["polizei","shield"],["feuer","flame"],["krieg","shield"],
+ ["frieden","feather"],["hilfe","hand"],["wunsch","star"],
+ ["hoffnung","sunrise"],["glaube","heart"],["kirche","building"],
+ ["moschee","building"],["recht","scale"],["gesetz","scale"],
+ ["regierung","building"],["gesellschaft","users"],["politik","building"],
+ ["wirtschaft","trend"]];
+var WA_PRON={i:"user",you:"user",he:"user",she:"user",me:"user",him:"user",
+ her:"user",we:"users",they:"users",us:"users",them:"users",ich:"user",
+ du:"user",er:"user",sie:"user",wir:"users",ihr:"users",mich:"user",
+ dich:"user",uns:"users",euch:"users",ihn:"user",ihnen:"users"};
+var WA_PREP={in:"pin",on:"arrow-u",at:"pin",under:"arrow-d",over:"arrow-u",
+ behind:"arrow-l",between:"equal",near:"pin",far:"compass",from:"arrow-l",
+ to:"arrow-r",with:"users",without:"x",before:"arrow-l",after:"arrow-r",
+ during:"clock",through:"arrow-r",across:"arrow-r",along:"arrow-r",
+ against:"shield",towards:"arrow-r",toward:"arrow-r",into:"arrow-r",
+ out:"arrow-l",up:"arrow-u",down:"arrow-d",off:"x",about:"hint",for:"target",
+ of:"layers",by:"pin",an:"pin",auf:"arrow-u",unter:"arrow-d",über:"arrow-u",
+ hinter:"arrow-l",zwischen:"equal",neben:"pin",vor:"arrow-l",nach:"arrow-r",
+ von:"arrow-l",zu:"arrow-r",mit:"users",ohne:"x",durch:"arrow-r",
+ gegen:"shield",um:"repeat",aus:"arrow-l",bei:"pin",seit:"history",
+ bis:"arrow-r",während:"clock",wegen:"hint",trotz:"shield"};
+var WA_MODAL={can:"zap",could:"zap",must:"alert",should:"hint",will:"sunrise",
+ would:"help",may:"help",might:"help",shall:"flag",können:"zap",
+ müssen:"alert",sollen:"hint",wollen:"heart",dürfen:"check",mögen:"heart"};
+function waArLookup(tok,map){
+ if(map[tok])return map[tok];
+ var vars=[tok.replace(/^(و|ف|ب|ل)/,""),tok.replace(/(ها|هم|هن|نا|كم|كن|ه|ي|ك)$/,""),
+  tok.replace(/^(و|ف|ب|ل)/,"").replace(/(ها|هم|هن|نا|كم|كن|ه|ي|ك)$/,""),
+  tok.replace(/ة$/,""),tok.replace(/ين$/,""),tok.replace(/ون$/,""),
+  tok.replace(/ات$/,"ة")];
+ for(var i=0;i<vars.length;i++)if(vars[i]&&map[vars[i]])return map[vars[i]];
+ return null}
+function waArScan(ar){
+ var toks=waArTokens(ar),i,ic;
+ for(i=0;i<toks.length;i++){ic=waArLookup(toks[i],WA_AR_NOUN);if(ic)return ic}
+ for(i=0;i<toks.length;i++){ic=waArLookup(toks[i],WA_AR_ACT);if(ic)return ic}
+ return null}
+function waLatinLookup(tok){
+ if(WA_EXACT[tok])return WA_EXACT[tok];
+ var vars=[tok.replace(/ies$/,"y"),tok.replace(/ing$/,""),tok.replace(/ing$/,"e"),
+  tok.replace(/ed$/,""),tok.replace(/ed$/,"e"),tok.replace(/es$/,""),
+  tok.replace(/s$/,""),tok.replace(/ly$/,""),tok.replace(/er$/,""),
+  tok.replace(/est$/,""),tok.replace(/ness$/,""),tok.replace(/([a-z])\1(ing|ed)$/,"$1")];
+ for(var i=0;i<vars.length;i++)if(vars[i]&&WA_EXACT[vars[i]])return WA_EXACT[vars[i]];
+ for(var j=0;j<WA_DE_SUFFIX.length;j++)
+  if(tok.length>WA_DE_SUFFIX[j][0].length&&tok.endsWith(WA_DE_SUFFIX[j][0]))
+   return WA_DE_SUFFIX[j][1];
+ return null}
+function waLatinScan(word){
+ var toks=waHead(word).split(/[\s\-\/]+/).filter(Boolean),i,ic,first=null;
+ var stop={the:1,a:1,an:1,is:1,are:1,was:1,were:1,be:1,been:1,am:1,der:1,
+  die:1,das:1,den:1,dem:1,des:1,ein:1,eine:1,einen:1,einem:1,einer:1,
+  und:1,ist:1,sind:1,war:1,waren:1,im:1,am:1,vom:1,zum:1,zur:1};
+ for(i=0;i<toks.length;i++){if(stop[toks[i]])continue;
+  ic=waLatinLookup(toks[i]);if(!ic)continue;
+  if(WA_CONCRETE[ic])return ic;if(!first)first=ic}
+ return first}
 function wordArtIcon(word,ar,pos){
- var t=(String(word||"")+" "+String(ar||"")+" "+String(pos||"")).toLowerCase();
- var rules=[
-  [/family|mother|father|sister|brother|child|husband|wife|familie|mutter|vater|schwester|bruder|kind|عائل|أم|أب|أخت|أخ|طفل|زوج/,"users"],
-  [/food|eat|drink|coffee|tea|bread|cheese|restaurant|hungry|essen|trinken|kaffee|tee|brot|أكل|طعام|قهوة|شاي|خبز|مطعم|جوع/,"cart"],
-  [/travel|journey|train|bus|plane|airport|hotel|ticket|reise|zug|flug|bahnhof|سفر|رحلة|قطار|طائرة|مطار|فندق|تذكرة/,"plane"],
-  [/home|house|flat|room|kitchen|garden|door|window|wohnung|haus|zimmer|küche|بيت|شقة|غرفة|مطبخ|حديقة|باب|نافذة/,"home"],
-  [/health|doctor|hospital|pain|ill|sick|body|gesund|arzt|krankenhaus|schmerz|صحة|طبيب|مستشفى|ألم|مريض|جسم/,"heart"],
-  [/work|job|office|company|manager|business|arbeit|beruf|büro|firma|شغل|عمل|وظيفة|مكتب|شركة|مدير/,"briefcase"],
-  [/school|student|teacher|study|learn|book|exam|university|schule|lernen|buch|prüfung|مدرسة|طالب|معلم|يدرس|يتعلم|كتاب|امتحان|جامعة/,"grad"],
-  [/time|day|week|month|year|hour|morning|evening|night|zeit|tag|woche|jahr|stunde|morgen|abend|وقت|يوم|أسبوع|شهر|سنة|ساعة|صباح|مساء|ليل/,"clock"],
-  [/money|price|cheap|expensive|buy|sell|pay|shop|market|geld|preis|kaufen|verkaufen|مال|سعر|رخيص|غالي|يشتري|يبيع|يدفع|محل|سوق/,"cart"],
-  [/nature|sea|river|mountain|tree|rain|sun|weather|animal|natur|meer|fluss|berg|baum|regen|sonne|wetter|طبيعة|بحر|نهر|جبل|شجرة|مطر|شمس|طقس|حيوان/,"globe"],
-  [/computer|phone|internet|technology|media|message|photo|video|handy|technik|كمبيوتر|هاتف|إنترنت|تقنية|إعلام|رسالة|صورة|فيديو/,"zap"],
-  [/happy|sad|angry|afraid|love|feel|nervous|confident|glücklich|traurig|angst|liebe|سعيد|حزين|غاضب|خائف|يحب|يشعر|متوتر|واثق/,"heart"],
-  [/city|street|road|place|direction|left|right|stadt|straße|weg|platz|مدينة|شارع|طريق|مكان|اتجاه|يسار|يمين/,"compass"],
-  [/speak|talk|say|tell|ask|question|answer|sprechen|sagen|fragen|antwort|يتكلم|يقول|يسأل|سؤال|جواب|محادثة/,"msg"],
-  [/write|read|letter|story|text|schreiben|lesen|brief|geschichte|يكتب|يقرأ|رسالة|قصة|نص/,"pen"],
-  [/music|song|film|movie|art|musik|lied|film|kunst|موسيقى|أغنية|فيلم|فن/,"sparkles"],
-  [/sport|run|swim|football|game|play|sport|laufen|schwimmen|fußball|spielen|رياضة|يركض|يسبح|كرة|لعبة|يلعب/,"zap"],
-  [/law|rule|government|society|public|gesetz|regierung|gesellschaft|قانون|قاعدة|حكومة|مجتمع|عام/,"shield"],
-  [/idea|think|reason|result|problem|solution|change|idee|denken|grund|ergebnis|problem|lösung|فكرة|يفكر|سبب|نتيجة|مشكلة|حل|تغيير/,"hint"],
-  [/big|small|good|bad|new|old|important|groß|klein|gut|schlecht|neu|alt|wichtig|كبير|صغير|جيد|سيئ|جديد|قديم|مهم/,"scale"]];
- for(var i=0;i<rules.length;i++)if(rules[i][0].test(t))return rules[i][1];
- if(/verb|فعل/.test(t))return "zap";
- if(/adjective|صفة/.test(t))return "sparkles";
- if(/adverb|ظرف/.test(t))return "clock";
- if(/phrase|idiom|تعبير|عبارة/.test(t))return "quote";
- var pool=["book","feather","target","globe","sparkles","quote","layers","compass"];
- return pool[artHash(word)%pool.length]}
+ var head=waHead(word),toks=waArTokens(ar),ic=null;
+ if(WA_PRON[head])return WA_PRON[head];
+ if(WA_PREP[head]&&/جر|preposition/.test(pos||""))return WA_PREP[head];
+ if(WA_MODAL[head]&&(/modal|مساعد/.test(pos||"")||/يمكن|ربما|يستطيع|يقدر|يجب|ينبغي|سوف|يريد|يسمح|قد /.test(ar||"")))return WA_MODAL[head];
+ if(toks.length<=4){ic=waArScan(ar);if(ic)return ic}
+ ic=waLatinLookup(head);if(ic)return ic;
+ ic=waLatinScan(word);if(ic)return ic;
+ ic=waArScan(ar);if(ic)return ic;
+ var p=String(pos||"");
+ if(/ضمير|pronoun/.test(p))return "user";
+ if(/جر|preposition/.test(p))return WA_PREP[head]||"compass";
+ if(/عطف|conjunction/.test(p))return "link";
+ if(/محدِّد|determiner/.test(p))return "tag";
+ if(/question/.test(p))return "help";
+ if(/modal/.test(p))return "help";
+ if(/جملة حوار/.test(p))return "msg";
+ if(/جملة نطق/.test(p))return "mic";
+ if(/جملة صحيحة/.test(p))return "check";
+ if(/جملة مثال/.test(p))return "pen";
+ if(/عبارة|phrase/.test(p))return "quote";
+ if(/تعبير|idiom/.test(p))return "sparkles";
+ if(/فعل مركب|phrasal/.test(p))return "zap";
+ if(/متلازمة|collocation/.test(p))return "link";
+ if(/ظرف|adverb/.test(p))return "clock";
+ if(/صفة|adjective/.test(p))return "star";
+ if(/فعل|verb/.test(p))return "zap";
+ if(/اسم|noun/.test(p))return "hint";
+ return "tag"}
 function sceneSvg(seed,cls){
  var h=artHash(seed),v=h%4,stars="";
  for(var i=0;i<7;i++){var x=6+((h>>(i*3))%88),y=7+((h>>(i*2+1))%34),r=1+((h>>i)%3);
@@ -2417,12 +3547,16 @@ function sceneSvg(seed,cls){
 function wordArt(item,big,small){
  var word=typeof item==="string"?item:(item.word||item.expr||"");
  var ar=typeof item==="string"?"":(item.ar||"");
- var pos=typeof item==="string"?"":(item.pos||"");
- var hue=artHash(word+"|"+ar)%360;
+ var pos=typeof item==="string"?"":(item.pos||item.type||"");
+ var num=wordNumber(word,pos),col=num?null:wordColor(word,ar,pos);
+ var ic=num||col?null:wordArtIcon(word,ar,pos);
+ var hue=num?42:col?artHash(col)%360:artHash(ic)%360;
+ var inner=num?'<span class="wa-num">'+esc(num)+'</span>'
+  :col?'<span class="wa-color" style="background:'+col+'"></span>'
+  :'<span class="wa-ic">'+icon(ic,big?54:small?27:36)+'</span>';
  return '<span class="word-art'+(big?" big":"")+(small?" small":"")+'" style="--wh:'+hue
   +'" role="img" aria-label="صورة توضيحية لكلمة '+esc(word)+'">'
-  +sceneSvg(word+"|"+ar)
-  +'<span class="wa-ic">'+icon(wordArtIcon(word,ar,pos),big?54:small?27:36)+'</span></span>'}
+  +sceneSvg(num?"num":col?"color":ic)+inner+'</span>'}
 
 function lessonArtIcon(l){
  if(LESSON_ICONS[l.id])return LESSON_ICONS[l.id];
@@ -3355,6 +4489,7 @@ var UI_EN_PAIRS=[
 ["تسجيل الخروج","Sign out"],["عم نزامن تقدمك…","Syncing your progress…"],["تقدمك متزامن مع حسابك","Your progress is synced with your account"],
 ["آخر مزامنة","last synced"],["بانتظار الإنترنت للمزامنة — تقدمك محفوظ على الجهاز","Waiting for internet to sync — your progress is saved on this device"],
 ["المزامنة واقفة هلق — تقدمك محفوظ على الجهاز","Sync is paused — your progress is saved on this device"],
+["المزامنة واقفة هلق — رح نعيد المحاولة لحالنا، وتقدمك محفوظ على الجهاز","Sync is paused — we will retry automatically, and your progress is saved on this device"],
 ["حسابك مربوط","Your account is linked"],["اكتب إيميل صحيح","Enter a valid email"],["كلمة السر لازم تكون 6 أحرف على الأقل.","Password must be at least 6 characters."],
 ["اختبار تحديد مستوى حقيقي","A real placement test"],["مستواك الإجمالي المقدّر على معايير CEFR","Your estimated overall CEFR level"],
 ["نقاط قوتك:","Your strengths:"],["بيحتاج تطوير:","Needs work:"],["خطة بداية مقترحة","Suggested starting plan"],
@@ -3586,8 +4721,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.003";
-var APP_VERSION="5.4";
+var DISPLAY_VERSION="1.004";
+var APP_VERSION="5.5";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -9706,7 +10841,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;
    Local progress stays the offline source of truth; the cloud copy is merged
    (union / max) so linking or syncing can never lose progress. */
 var FB_CONFIG={apiKey:"AIzaSyAHnxbQwlfymM29E962QxJYA99hO4-4lf4",authDomain:"velo-48861.firebaseapp.com",projectId:"velo-48861",storageBucket:"velo-48861.firebasestorage.app",messagingSenderId:"603277034764",appId:"1:603277034764:web:3085b4dcf484218b4db529"};
-var ACC={status:"idle",user:null,busy:"",msg:"",err:"",resetAt:0,sync:"",lastSync:0,ready:false,listening:false,loadFailed:false,unsub:null,syncUid:"",lastHash:"",timer:null,uploading:false,pending:false};
+var ACC={status:"idle",user:null,busy:"",msg:"",err:"",resetAt:0,sync:"",lastSync:0,ready:false,listening:false,loadFailed:false,unsub:null,syncUid:"",lastHash:"",timer:null,uploading:false,pending:false,retryT:null,retryN:0,needStart:false,starting:false,uploadPromise:null,uploadSeq:0};
 function accRender(){if(UI.tab==="settings"&&!UI.lessonId)render(true)}
 function accErrAr(e){var c=(e&&e.code)||"";
  var M={
@@ -9730,22 +10865,31 @@ function accErrAr(e){var c=(e&&e.code)||"";
  "permission-denied":"ما قدرنا نوصل لتقدمك بالسحابة. تأكد إنو Firestore مفعّل وإنو قواعد الأمان بتسمح لكل مستخدم يقرأ ويكتب بياناتو هو بس.",
  "unavailable":"خدمة المزامنة مو متاحة هلق. تقدمك محفوظ على الجهاز ورح يتزامن بس ترجع الخدمة.",
  "invalid-argument":"ما قدرنا نزامن تقدمك هلق. تقدمك محفوظ على الجهاز، وجرّب المزامنة مرة تانية بعد شوي.",
+ "deadline-exceeded":"الاتصال بطيء والمزامنة أخدت وقت طويل. تقدمك محفوظ على الجهاز ورح نعيد المحاولة لحالنا.",
  "not-found":"ما لقينا قاعدة البيانات بالسحابة. تأكد إنو Firestore Database منشأة بمشروع Firebase."};
  if(M[c])return M[c];
  if(navigator.onLine===false)return "ما في اتصال بالإنترنت هلق. اتصل وجرّب مرة تانية، وتقدمك محفوظ على الجهاز.";
  return "صار خطأ غير متوقع"+(c?" ("+c+")":"")+". جرّب مرة تانية بعد شوي، وتقدمك محفوظ على الجهاز."}
 function loadScriptOnce(src){return new Promise(function(res,rej){
+ /* a hung script load (slow line / VPN) must not stall sync forever */
  var el=document.createElement("script");el.src=src;el.async=true;
- el.onload=function(){res()};el.onerror=function(){rej(new Error("load "+src))};
+ var done=false;
+ var to=setTimeout(function(){fail(new Error("timeout "+src))},25000);
+ function fail(e){if(done)return;done=true;clearTimeout(to);
+  if(el.parentNode)el.parentNode.removeChild(el);rej(e)}
+ el.onload=function(){if(done)return;done=true;clearTimeout(to);res()};
+ el.onerror=function(){fail(new Error("load "+src))};
  document.head.appendChild(el)})}
+function loadFbFile(file){
+ return loadScriptOnce("https://www.gstatic.com/firebasejs/10.14.1/"+file)
+  .catch(function(){return loadScriptOnce("https://cdn.jsdelivr.net/npm/firebase@10.14.1/"+file)})}
 var fbLoadPromise=null;
 function loadFirebase(){
  if(window.firebase&&firebase.auth&&firebase.firestore)return Promise.resolve();
  if(fbLoadPromise)return fbLoadPromise;
- var base="https://www.gstatic.com/firebasejs/10.14.1/";
- fbLoadPromise=loadScriptOnce(base+"firebase-app-compat.js")
-  .then(function(){return loadScriptOnce(base+"firebase-auth-compat.js")})
-  .then(function(){return loadScriptOnce(base+"firebase-firestore-compat.js")})
+ fbLoadPromise=loadFbFile("firebase-app-compat.js")
+  .then(function(){return loadFbFile("firebase-auth-compat.js")})
+  .then(function(){return loadFbFile("firebase-firestore-compat.js")})
   .then(function(){if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);try{firebase.firestore().settings({experimentalForceLongPolling:true})}catch(e){}ACC.ready=true;ACC.loadFailed=false})
   .catch(function(e){fbLoadPromise=null;ACC.loadFailed=true;throw e});
  return fbLoadPromise}
@@ -9763,9 +10907,10 @@ function initAccount(){
  else setTimeout(start,1200);
  window.addEventListener("online",function(){
   if(!ACC.ready)ensureAccount().catch(function(){});
-  else if(ACC.user)uploadCloud()});
+  else if(ACC.user)retrySyncNow()});
  document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="hidden"&&ACC.user){clearTimeout(ACC.timer);uploadCloud()}});
+  if(document.visibilityState==="hidden"&&ACC.user){clearTimeout(ACC.timer);uploadCloud()}
+  else if(document.visibilityState==="visible"&&ACC.user&&(ACC.sync==="error"||ACC.sync==="wait"))retrySyncNow()});
  window.addEventListener("pagehide",function(){
   if(ACC.user){clearTimeout(ACC.timer);uploadCloud()}})}
 function onAccUser(user){
@@ -9775,6 +10920,7 @@ function onAccUser(user){
   if(ACC.syncUid!==user.uid){ACC.syncUid=user.uid;startCloudSync()}
  }else{
   ACC.user=null;ACC.status="signedout";ACC.sync="";ACC.syncUid="";ACC.lastHash="";
+  clearTimeout(ACC.retryT);ACC.retryT=null;ACC.retryN=0;ACC.needStart=false;
   if(ACC.unsub){try{ACC.unsub()}catch(e){}ACC.unsub=null}
  }
  accRender()}
@@ -9868,39 +11014,84 @@ function applyRemote(remote){
   if(!UI.lessonId&&!UI.cards&&!UI.conv&&!UI.pron)render(true);else accRender();
  return true}
 function cloudRef(){return firebase.firestore().collection("users").doc(ACC.user.uid)}
+/* Firestore promises can hang indefinitely on a slow/VPN line; without a
+   timeout one stuck request froze sync ("syncing" forever, every later
+   upload queued behind it) and a failed first read/listener was never
+   retried, so sync stayed stopped for the whole session. Every cloud
+   call now times out and failures retry automatically with backoff. */
+function withTimeout(promise,ms){return new Promise(function(res,rej){
+ var done=false;
+ var to=setTimeout(function(){if(done)return;done=true;
+  var e=new Error("deadline-exceeded");e.code="deadline-exceeded";rej(e)},ms);
+ promise.then(function(v){if(done)return;done=true;clearTimeout(to);res(v)},
+              function(e){if(done)return;done=true;clearTimeout(to);rej(e)})})}
+function scheduleSyncRetry(){
+ if(!ACC.user||ACC.retryT)return;
+ var delay=Math.min(60000,5000*Math.pow(2,Math.min(ACC.retryN,4)));
+ ACC.retryN++;
+ ACC.retryT=setTimeout(function(){ACC.retryT=null;
+  if(!ACC.user)return;
+  if(ACC.needStart)startCloudSync();else uploadCloud()},delay)}
+function clearSyncRetry(){clearTimeout(ACC.retryT);ACC.retryT=null;ACC.retryN=0}
+function retrySyncNow(){
+ clearSyncRetry();
+ if(!ACC.user)return;
+ if(ACC.needStart||!ACC.unsub)startCloudSync();else uploadCloud()}
 function startCloudSync(){
- if(!ACC.user||!ACC.ready)return;
+ if(!ACC.user||!ACC.ready||ACC.starting)return;
+ ACC.starting=true;ACC.needStart=false;
  ACC.sync="syncing";accRender();
  var ref=cloudRef();
- ref.get().then(function(snap){
-  if(snap.exists){var d=snap.data();if(d&&d.data)applyRemote(sanitizeState(d.data))}
-  return uploadCloud(true);
- }).then(function(){
-  if(ACC.unsub){try{ACC.unsub()}catch(e){}}
+ if(!ACC.unsub){
   ACC.unsub=ref.onSnapshot(function(snap){
    if(!snap.exists||!ACC.user)return;
    var d=snap.data();if(!d||!d.data)return;
    applyRemote(sanitizeState(d.data));uploadCloud();
-  },function(e){ACC.sync="error";ACC.err=accErrAr(e);accRender()});
+  },function(e){ACC.unsub=null;ACC.needStart=true;
+   ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);
+   accRender();scheduleSyncRetry()})}
+ withTimeout(ref.get(),25000).then(function(snap){
+  ACC.starting=false;
+  if(snap.exists){var d=snap.data();if(d&&d.data)applyRemote(sanitizeState(d.data))}
+  return uploadCloud(true);
  }).catch(function(e){
-  ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);accRender()})}
+  ACC.starting=false;ACC.needStart=true;
+  ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);
+  accRender();scheduleSyncRetry()})}
+function slimCloudData(data,stage){
+ /* progressively drop the bulky/optional parts (merge:true keeps the
+    cloud copies of omitted keys) so progress itself always syncs */
+ var out=Object.assign({},data);
+ if(stage>=1)out.lessonResume=null;
+ if(stage>=2&&out.settings){out.settings=Object.assign({},out.settings);delete out.settings.photo}
+ if(stage>=3){delete out.writing;delete out.errorBank;delete out.testHistory;delete out.placementHistory}
+ return out}
 function uploadCloud(force){
  if(!ACC.user||!ACC.ready)return Promise.resolve();
  var data=sanitizeState(S),hash=JSON.stringify(data);
  if(!force&&hash===ACC.lastHash){if(ACC.sync!=="ok"){ACC.sync="ok";accRender()}return Promise.resolve()}
- if(ACC.uploading){ACC.pending=true;return Promise.resolve()}
+ if(ACC.uploading&&!force){ACC.pending=true;return ACC.uploadPromise||Promise.resolve()}
+ /* a forced upload supersedes a stuck one; the sequence guard below
+    stops the stale request flipping the status back when it settles */
+ var seq=++ACC.uploadSeq;
  ACC.uploading=true;ACC.sync="syncing";accRender();
- var payload={v:1,email:ACC.user.email||"",updatedAt:Date.now(),data:data};
- return cloudRef().set(payload,{merge:true})
-  .catch(function(e){
-   if(e&&e.code==="invalid-argument"&&data.lessonResume){
-    var slim=Object.assign({},data,{lessonResume:null});
-    return cloudRef().set(Object.assign({},payload,{data:slim}),{merge:true})}
-   throw e})
-  .then(function(){ACC.lastHash=hash;ACC.lastSync=Date.now();ACC.sync="ok";ACC.err=""})
-  .catch(function(e){ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e)})
-  .then(function(){ACC.uploading=false;accRender();
-   if(ACC.pending){ACC.pending=false;uploadCloud()}})}
+ function attempt(stage){
+  var payload={v:1,email:ACC.user.email||"",updatedAt:Date.now(),
+   data:stage?slimCloudData(data,stage):data};
+  return withTimeout(cloudRef().set(payload,{merge:true}),25000)
+   .catch(function(e){
+    if(e&&e.code==="invalid-argument"&&stage<3)return attempt(stage+1);
+    throw e})}
+ var p=attempt(0)
+  .then(function(){if(seq!==ACC.uploadSeq)return;
+   ACC.lastHash=hash;ACC.lastSync=Date.now();ACC.sync="ok";ACC.err="";clearSyncRetry()})
+  .catch(function(e){if(seq!==ACC.uploadSeq)return;
+   ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);scheduleSyncRetry()})
+  .then(function(){if(seq!==ACC.uploadSeq)return;
+   ACC.uploading=false;if(ACC.uploadPromise===p)ACC.uploadPromise=null;accRender();
+   if(ACC.pending){ACC.pending=false;uploadCloud()}});
+ ACC.uploadPromise=p;
+ return p}
 window.__veloCloudSync=function(){
  if(!ACC.user)return;
  clearTimeout(ACC.timer);
@@ -9941,12 +11132,19 @@ function accReset(){
  }).catch(accFail)}
 function accSyncNow(){
  if(!ACC.user)return;
- accBusy("sync");
- ensureAccount().then(function(){return cloudRef().get()}).then(function(snap){
+ accBusy("sync");clearSyncRetry();
+ ensureAccount()
+ .then(function(){return withTimeout(cloudRef().get(),25000)})
+ .then(function(snap){
   if(snap.exists){var d=snap.data();if(d&&d.data)applyRemote(sanitizeState(d.data))}
+  if(!ACC.unsub)ACC.needStart=true;
   return uploadCloud(true);
- }).then(function(){
-  ACC.busy="";if(ACC.sync==="ok")ACC.msg="تقدّمك متزامن مع حسابك ✓";accRender();
+ },function(){return uploadCloud(true)})
+ .then(function(){
+  ACC.busy="";if(ACC.sync==="ok")ACC.msg="تقدّمك متزامن مع حسابك ✓";
+  else if(ACC.err)ACC.msg="";
+  if(ACC.needStart)startCloudSync();
+  accRender();
  }).catch(accFail)}
 function accSignOut(){
  accBusy("out");
@@ -9959,7 +11157,7 @@ function accSignOut(){
 function syncStatusHtml(){
  if(ACC.sync==="syncing")return '<span class="sync-dot wait"></span>عم نزامن تقدمك…';
  if(ACC.sync==="wait")return '<span class="sync-dot wait"></span>بانتظار الإنترنت للمزامنة — تقدمك محفوظ على الجهاز';
- if(ACC.sync==="error")return '<span class="sync-dot err"></span>المزامنة واقفة هلق — تقدمك محفوظ على الجهاز';
+ if(ACC.sync==="error")return '<span class="sync-dot err"></span>المزامنة واقفة هلق — رح نعيد المحاولة لحالنا، وتقدمك محفوظ على الجهاز';
  var t=ACC.lastSync?new Date(ACC.lastSync).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
  return '<span class="sync-dot"></span>تقدمك متزامن مع حسابك'+(t?' · آخر مزامنة <span dir="ltr">'+esc(t)+'</span>':"")}
 function accountHtml(){
