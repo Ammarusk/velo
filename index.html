@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.6.4 -->
-<meta name="velo-version" content="6.4">
+<!-- velo-version: 3000.6.5 -->
+<meta name="velo-version" content="6.5">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -4195,8 +4195,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.014";
-var APP_VERSION="6.4";
+var DISPLAY_VERSION="1.015";
+var APP_VERSION="6.5";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -10436,6 +10436,8 @@ function accErrAr(e){var c=(e&&e.code)||"";
  "auth/quota-exceeded":"توقّف إرسال الإيميلات مؤقتاً من كترة الطلبات. استنى شوي وجرّب مرة تانية.",
  "auth/internal-error":"صار خطأ بخدمة الحساب. جرّب مرة تانية بعد شوي.",
  "auth/user-disabled":"هالحساب موقوف. جرّب حساب تاني.",
+ "auth/user-token-expired":"انتهت جلسة الدخول. سجّل خروج وبعدها سجّل دخول مرة تانية لترجع المزامنة، وتقدمك محفوظ على الجهاز.",
+ "unauthenticated":"انتهت جلسة الدخول. سجّل خروج وبعدها سجّل دخول مرة تانية لترجع المزامنة، وتقدمك محفوظ على الجهاز.",
  "auth/account-exists-with-different-credential":"في حساب بهالإيميل بس بطريقة دخول تانية. سجّل بالإيميل وكلمة السر.",
  "auth/operation-not-allowed":"تسجيل الإيميل وكلمة السر لسا مو مفعّل من إعدادات Firebase. فعّل Email/Password من Authentication ثم Sign-in method، وبعدها جرّب مرة تانية.",
  "auth/configuration-not-found":"ربط الحساب لسا مو مفعّل من إعدادات Firebase. فعّل Authentication وطريقة Email/Password من لوحة Firebase، وبعدها جرّب مرة تانية.",
@@ -10526,7 +10528,7 @@ function onAccUser(user){
   ACC.status="signedin";
   if(ACC.syncUid!==user.uid){ACC.syncUid=user.uid;restoreSyncState(user.uid);startCloudSync()}
  }else{
-  ACC.user=null;ACC.status="signedout";ACC.sync="";ACC.syncUid="";ACC.lastHash="";ACC.sectionHashes={};ACC.lastSync=0;
+  ACC.user=null;ACC.status="signedout";ACC.sync="";ACC.syncUid="";ACC.lastHash="";ACC.sectionHashes={};ACC.lastSync=0;tokClear();
   clearTimeout(ACC.retryT);ACC.retryT=null;ACC.retryN=0;ACC.needStart=false;
   if(ACC.unsub){try{ACC.unsub()}catch(e){}ACC.unsub=null}
  }
@@ -10681,12 +10683,88 @@ function fsRestError(status,body){
  var code=st?st.toLowerCase().replace(/_/g,"-"):
   status===404?"not-found":status===403?"permission-denied":
   status===400?"invalid-argument":"unavailable";
- if(code==="unauthenticated")code="permission-denied";
  var e=new Error(code);e.code=code;return e}
-function fsRest(method,payload,paths){
+/* ---- sync token: cached reuse + retried refresh ----
+   auth/network-request-failed during sync means the ID-token refresh
+   (securetoken.googleapis.com) failed at network level, which happens
+   on slow/VPN lines and hit hardest right after an update, when the
+   first sync after the reload had to refresh an expired token before
+   anything could move. So: reuse a still-valid cached token with
+   zero network, refresh through several attempts (SDK, then a direct
+   fetch, then both again after a pause), and only fail when every
+   attempt fails. A definitive answer (refresh token revoked /
+   account disabled) stops the retries at once. */
+var TOK_KEY="veloTok.v1",tokCache=null,tokPromise=null;
+function delayMs(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function tokExp(token){try{var p=String(token).split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+ while(p.length%4)p+="=";return (JSON.parse(atob(p)).exp||0)*1000}catch(e){return 0}}
+function tokStore(token,uid){var exp=tokExp(token);if(!token||!exp)return;
+ tokCache={token:token,exp:exp,uid:uid};
+ try{localStorage.setItem(TOK_KEY,JSON.stringify(tokCache))}catch(e){}}
+function tokLoad(uid){
+ if(tokCache&&tokCache.uid===uid)return tokCache;
+ try{var p=JSON.parse(localStorage.getItem(TOK_KEY)||"null");
+  if(p&&p.uid===uid&&p.token){tokCache=p;return p}}catch(e){}
+ return null}
+function tokClear(){tokCache=null;tokPromise=null;
+ try{localStorage.removeItem(TOK_KEY)}catch(e){}}
+function refreshTokenDirect(user){
+ var rt=user&&user.refreshToken;
+ if(!rt){var e0=new Error("auth/user-token-expired");
+  e0.code="auth/user-token-expired";e0.definitive=true;return Promise.reject(e0)}
+ var ctl=("AbortController" in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},12000):null;
+ return fetch("https://securetoken.googleapis.com/v1/token?key="+FB_CONFIG.apiKey,{
+  method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+  body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(rt),
+  signal:ctl?ctl.signal:undefined}).then(function(r){
+  if(timer)clearTimeout(timer);
+  return r.json().catch(function(){return null}).then(function(body){
+   if(r.ok&&body&&body.id_token)return body.id_token;
+   var m=(body&&body.error&&body.error.message)||"";
+   var e=new Error(m||("http "+r.status));
+   e.code=(m==="INVALID_REFRESH_TOKEN"||m==="TOKEN_EXPIRED"||m==="USER_NOT_FOUND")
+     ?"auth/user-token-expired"
+    :m==="USER_DISABLED"?"auth/user-disabled":"auth/network-request-failed";
+   e.definitive=e.code!=="auth/network-request-failed";
+   throw e})},function(){
+  if(timer)clearTimeout(timer);
+  var n=new Error("auth/network-request-failed");
+  n.code="auth/network-request-failed";throw n})}
+function getSyncToken(force){
+ var user=firebase.auth().currentUser;
+ if(!user||!ACC.user)return Promise.reject(fsRestError(403,null));
+ var uid=ACC.user.uid,cached=tokLoad(uid);
+ if(!force&&cached&&cached.exp>Date.now()+120000)
+  return Promise.resolve(cached.token);
+ if(tokPromise&&!force)return tokPromise;
+ var attempts=[
+  function(){return withTimeout(user.getIdToken(!!force),12000)},
+  function(){return refreshTokenDirect(user)},
+  function(){return delayMs(2500).then(function(){
+   return withTimeout(user.getIdToken(true),12000)})},
+  function(){return delayMs(5000).then(function(){
+   return refreshTokenDirect(user)})}];
+ var i=0,lastErr=null;
+ function next(){
+  if(i>=attempts.length){
+   /* a token with a little life left beats no sync at all */
+   if(cached&&cached.exp>Date.now()+20000)return Promise.resolve(cached.token);
+   throw lastErr||new Error("auth/network-request-failed")}
+  return attempts[i++]().then(function(token){
+   tokStore(token,uid);return token},function(e){
+   lastErr=e;
+   if(e&&(e.definitive||e.code==="auth/user-token-expired"||
+          e.code==="auth/user-disabled"))throw e;
+   return next()})}
+ var p=next();tokPromise=p;
+ p.then(function(){if(tokPromise===p)tokPromise=null},
+        function(){if(tokPromise===p)tokPromise=null});
+ return p}
+function fsRest(method,payload,paths,retried){
  var user=firebase.auth().currentUser;
  if(!user)return Promise.reject(fsRestError(403,null));
- return withTimeout(user.getIdToken(),15000).then(function(token){
+ return getSyncToken(!!retried).then(function(token){
   var url="https://firestore.googleapis.com/v1/projects/"+FB_CONFIG.projectId+
    "/databases/(default)/documents/users/"+encodeURIComponent(ACC.user.uid);
   var opts={method:method,headers:{Authorization:"Bearer "+token}};
@@ -10709,6 +10787,9 @@ function fsRest(method,payload,paths){
    if(timer)clearTimeout(timer);
    return r.json().catch(function(){return null}).then(function(body){
     if(method==="GET"&&r.status===404)return null;
+    if(!r.ok&&(r.status===401||(body&&body.error&&
+       body.error.status==="UNAUTHENTICATED"))&&!retried)
+     return fsRest(method,payload,paths,true);
     if(!r.ok)throw fsRestError(r.status,body);
     return body})},function(e){
    if(timer)clearTimeout(timer);
@@ -10722,6 +10803,9 @@ function cloudGet(){
   var d=fsFromValue({mapValue:{fields:body.fields||{}}});
   return{exists:true,data:d}
  }).catch(function(restErr){
+  if(restErr&&(restErr.code==="unauthenticated"||
+     restErr.code==="auth/user-token-expired"||
+     restErr.code==="auth/user-disabled"))throw restErr;
   if(!(window.firebase&&firebase.firestore))throw restErr;
   return withTimeout(cloudRef().get(),15000).then(function(snap){
    return{exists:snap.exists,data:snap.exists?snap.data():null}
@@ -10730,7 +10814,9 @@ function cloudSet(payload,paths){
  return fsRest("PATCH",payload,paths).then(function(){return true})
  .catch(function(restErr){
   if(restErr&&(restErr.code==="permission-denied"||
-     restErr.code==="invalid-argument"))throw restErr;
+     restErr.code==="invalid-argument"||restErr.code==="unauthenticated"||
+     restErr.code==="auth/user-token-expired"||
+     restErr.code==="auth/user-disabled"))throw restErr;
   if(!(window.firebase&&firebase.firestore))throw restErr;
   return withTimeout(cloudRef().set(payload,{merge:true}),15000)
    .then(function(){return true})
@@ -10749,6 +10835,14 @@ function scheduleSyncRetry(){
   if(!ACC.user)return;
   if(ACC.needStart)startCloudSync();else uploadCloud()},delay)}
 function clearSyncRetry(){clearTimeout(ACC.retryT);ACC.retryT=null;ACC.retryN=0}
+function noteSyncError(e){
+ var c=(e&&e.code)||"";
+ var net=c==="auth/network-request-failed"||c==="unavailable"||
+  c==="deadline-exceeded"||navigator.onLine===false;
+ ACC.sync=net?"wait":"error";
+ ACC.err=net?"":accErrAr(e);
+ ACC.errCode=c||((e&&e.message)||"").slice(0,60);
+ scheduleSyncRetry()}
 function retrySyncNow(){
  clearSyncRetry();
  if(!ACC.user)return;
@@ -10783,9 +10877,7 @@ function startCloudSync(){
   return uploadCloud();
  }).catch(function(e){
   ACC.starting=false;ACC.needStart=true;
-  ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);
-  ACC.errCode=(e&&e.code)||((e&&e.message)||"").slice(0,60);
-  accRender();scheduleSyncRetry()})}
+  noteSyncError(e);accRender()})}
 function slimCloudData(data,stage){
  /* progressively drop the bulky/optional parts (merge:true keeps the
     cloud copies of omitted keys) so progress itself always syncs */
@@ -10827,8 +10919,7 @@ function uploadCloud(force,full){
    ACC.lastSync=Date.now();ACC.sync="ok";ACC.err="";ACC.errCode="";
    clearSyncRetry();persistSyncState()})
   .catch(function(e){if(seq!==ACC.uploadSeq)return;
-   ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);
-   ACC.errCode=(e&&e.code)||((e&&e.message)||"").slice(0,60);scheduleSyncRetry()})
+   noteSyncError(e)})
   .then(function(){if(seq!==ACC.uploadSeq)return;
    ACC.uploading=false;if(ACC.uploadPromise===p)ACC.uploadPromise=null;accRender();
    if(ACC.pending){ACC.pending=false;uploadCloud()}});
@@ -10843,6 +10934,10 @@ function accFail(e){ACC.busy="";ACC.msg="";ACC.err=accErrAr(e);ACC.errCode=(e&&e
 function accReadEmail(){var el=document.getElementById("acc-email");
  var v=(el?el.value.trim():(UI.accEmail||"").trim()).toLowerCase();UI.accEmail=v;return v}
 function accValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function authRetry(fn){return fn().catch(function(e){
+ if(e&&e.code==="auth/network-request-failed")
+  return delayMs(2500).then(fn);
+ throw e})}
 function accEmailSubmit(mode){
  var email=accReadEmail(),pwEl=document.getElementById("acc-pass"),pw=pwEl?pwEl.value:"";
  if(!accValidEmail(email)){ACC.err="اكتب إيميل صحيح، متل name@example.com.";ACC.msg="";accRender();return}
@@ -10850,8 +10945,13 @@ function accEmailSubmit(mode){
  accBusy(mode);
  ensureAccount().then(function(){
   var auth=firebase.auth();
-  return mode==="signup"?auth.createUserWithEmailAndPassword(email,pw)
-                        :auth.signInWithEmailAndPassword(email,pw);
+  var op=function(){return mode==="signup"
+   ?auth.createUserWithEmailAndPassword(email,pw)
+   :auth.signInWithEmailAndPassword(email,pw)};
+  return authRetry(op).catch(function(e){
+   if(mode==="signup"&&e&&e.code==="auth/email-already-in-use")
+    return auth.signInWithEmailAndPassword(email,pw);
+   throw e});
  }).then(function(){
   ACC.busy="";
   ACC.msg=mode==="signup"?"انعمل حسابك وارتبط تقدمك فيه. عم نزامن هلق…"
@@ -10866,7 +10966,7 @@ function accReset(){
  accBusy("reset");
  ensureAccount().then(function(){
   var auth=firebase.auth();auth.languageCode="ar";
-  return auth.sendPasswordResetEmail(email);
+  return authRetry(function(){return auth.sendPasswordResetEmail(email)});
  }).then(function(){
   ACC.busy="";ACC.resetAt=Date.now();
   ACC.msg="إذا في حساب مسجّل بالإيميل "+email+"، رح يوصلك رابط تغيير كلمة السر خلال دقائق. دقّق البريد الوارد ومجلد الرسائل غير المرغوبة (Spam) أو العروض، وتأكد إنو هاد نفس الإيميل اللي عملت فيه حسابك — إذا الإيميل مختلف عن إيميل الحساب ما رح يوصل شي. افتح الرابط واختار كلمة سر جديدة، وبعدها سجّل دخول هون.";
@@ -10881,10 +10981,14 @@ function accSyncNow(){
  .then(function(snap){
   noteCloudDoc(snap);
   return uploadCloud(true);
- },function(){return uploadCloud(true)})
+ },function(e){
+  if(e&&(e.code==="auth/user-token-expired"||e.code==="unauthenticated"||
+         e.code==="auth/user-disabled"))throw e;
+  return uploadCloud(true)})
  .then(function(){
   ACC.busy="";if(ACC.sync==="ok")ACC.msg="تقدّمك متزامن مع حسابك ✓";
   else if(ACC.err)ACC.msg="";
+  else ACC.msg="ما قدرنا نوصل لخدمة المزامنة هلق. رح نعيد المحاولة لحالنا، وتقدمك محفوظ على الجهاز.";
   attachListener();
   accRender();
  }).catch(accFail)}
@@ -10898,7 +11002,8 @@ function accSignOut(){
  else done()}
 function syncStatusHtml(){
  if(ACC.sync===""||ACC.sync==="syncing")return '<span class="sync-dot wait"></span>عم نزامن تقدمك…';
- if(ACC.sync==="wait")return '<span class="sync-dot wait"></span>بانتظار الإنترنت للمزامنة — تقدمك محفوظ على الجهاز';
+ if(ACC.sync==="wait")return '<span class="sync-dot wait"></span>الاتصال بخدمة المزامنة عم يقطع هلق — عم نعيد المحاولة لحالنا، وتقدمك محفوظ على الجهاز'
+  +(ACC.errCode?' <span dir="ltr">('+esc(ACC.errCode)+')</span>':"");
  if(ACC.sync==="error")return '<span class="sync-dot err"></span>المزامنة واقفة هلق — رح نعيد المحاولة لحالنا، وتقدمك محفوظ على الجهاز'
   +(ACC.errCode?' <span dir="ltr">('+esc(ACC.errCode)+')</span>':"");
  var t=ACC.lastSync?new Date(ACC.lastSync).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
