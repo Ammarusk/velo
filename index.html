@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.5.9 -->
-<meta name="velo-version" content="5.9">
+<!-- velo-version: 3000.6.0 -->
+<meta name="velo-version" content="6.0">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2404,104 +2404,6 @@ body{padding-bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--botto
 .fc-ar{font-size:30px;font-weight:700;color:var(--accent);line-height:1.5}
 .fc-ex{font-family:Georgia,"Times New Roman","Noto Serif",serif;font-style:italic;
  font-size:16.5px;line-height:1.7;color:var(--dim);max-width:34ch}
-
-/* ---- calm luxury: one clear goal per screen ----
-   Quieter ground, flat hairline cards, gold spent only on the
-   primary action, more air between sections, no glow anywhere. */
-body:before{background:
-  radial-gradient(100% 460px at 88% -280px,color-mix(in srgb,var(--gold) 8%,transparent),transparent 66%),
-  linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--surface2) 22%,var(--bg)) 30%,var(--bg) 62%,var(--bg) 100%)}
-body:after{opacity:.16}
-:root[data-theme="light"] body:after{opacity:.11}
-.wrap{max-width:680px;padding:18px 18px 10px}
-h1{font-weight:800;letter-spacing:0}
-h2{font-weight:800;margin:30px 2px 13px}
-.card,.tile,.acad-card,.unit-card,.lesson,.step,.vocab,.feat-row,.feat-week,
-.feat-daily,.day-sum,.prof-row,.set-acc-btn,.dash-ai,.opt,.scen-card,.story-card{
- background:color-mix(in srgb,var(--surface) 92%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 13%,var(--border));
- box-shadow:0 10px 26px -22px rgba(0,0,0,.55)}
-.btn{box-shadow:none}
-.btn.ghost{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 26%,var(--border));box-shadow:none}
-.chip{box-shadow:none;border:1px solid color-mix(in srgb,var(--gold) 16%,var(--border))}
-.seg{background:color-mix(in srgb,var(--surface) 66%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 14%,var(--border));padding:5px}
-.seg button{font-weight:800;min-height:46px}
-.seg button.on{background:var(--accent-soft);color:var(--accent);box-shadow:none}
-.feat-ic,.branch-ic{background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--accent)}
-.bar{height:5px;border-radius:99px}
-.bar i{border-radius:99px}
-/* search: a slim quiet field, no avatar competing with it */
-.qs{margin:0 0 20px}
-.qs-box{border-radius:16px;padding:4px 8px 4px 15px;box-shadow:none;
- background:color-mix(in srgb,var(--surface) 78%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 14%,var(--border))}
-.qs-box .qs-ic{color:var(--dim)}
-.qs-box input{font-size:15.5px;padding:9px 0}
-/* home */
-.dash-head{padding:calc(10px + env(safe-area-inset-top,0px)) 2px 18px}
-.dash-name{font-size:21px;font-weight:800}
-.dash-sub{font-size:13px;color:var(--dim);margin-top:2px}
-.dash-goalbar{height:3px;border-radius:99px;margin-top:11px;max-width:230px;
- background:color-mix(in srgb,var(--gold) 16%,var(--border));overflow:hidden}
-.dash-goalbar i{display:block;height:100%;border-radius:99px;background:var(--gold);
- transition:width .5s cubic-bezier(.2,.7,.3,1)}
-.btn.dash-continue{padding:22px;border-radius:24px;gap:16px;margin-top:0;
- box-shadow:0 16px 34px -24px color-mix(in srgb,var(--gold) 80%,transparent)}
-.dash-cont-title{font-size:13px;font-weight:800;letter-spacing:.04em;opacity:.72}
-.dash-cont-lesson{display:block;font-size:21px;font-weight:900;margin-top:3px;line-height:1.45}
-.dash-cont-sub{font-size:13.5px;opacity:.8}
-.dash-plan-head{margin:30px 2px 12px}
-.dash-plan-head h2{margin:0;font-size:19px}
-.dash-plan-count{color:var(--dim);font-weight:700;font-size:13px}
-.dash-plan{background:color-mix(in srgb,var(--surface) 92%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 13%,var(--border));
- border-radius:22px;overflow:hidden}
-.dash-task{background:transparent;border:0;border-radius:0;box-shadow:none;
- margin:0;padding:16px 18px}
-.dash-task+.dash-task{border-top:1px solid color-mix(in srgb,var(--gold) 10%,var(--border))}
-.dash-task:active{transform:none;background:color-mix(in srgb,var(--gold) 6%,transparent)}
-.dash-check{width:30px;height:30px;border-width:1.5px}
-.dash-task.done .dash-check{background:var(--accent-soft);color:var(--accent);
- border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
-.dash-task.done .dash-task-title{color:var(--dim)}
-.home-more{margin-top:26px;border-top:1px solid color-mix(in srgb,var(--gold) 14%,var(--border))}
-.home-more>summary{display:flex;align-items:center;gap:12px;cursor:pointer;
- list-style:none;padding:18px 2px 6px;min-height:56px}
-.home-more>summary::-webkit-details-marker{display:none}
-.home-more-title{display:block;font-size:16.5px;font-weight:800}
-.home-more-sub{display:block;font-size:13px;color:var(--dim);font-weight:600;margin-top:1px}
-.home-more-chev{display:flex;color:var(--dim);transition:transform .25s ease}
-.home-more-chev svg{transform:rotate(90deg)}
-html[dir="ltr"] .home-more-chev svg{transform:rotate(-90deg)}
-.home-more[open ] .home-more-chev{transform:rotate(180deg)}
-.home-more-body{padding-top:6px}
-.home-more .dash-level{margin-top:14px}
-.home-more .mega-hub{margin-top:30px}
-.mega-tile{background:color-mix(in srgb,var(--surface) 92%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 13%,var(--border));
- box-shadow:none;min-height:128px}
-.dash-stat{background:color-mix(in srgb,var(--surface) 92%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 13%,var(--border));box-shadow:none}
-.dash-ai{background:color-mix(in srgb,var(--surface) 92%,transparent)}
-/* bottom nav: flat, hairline, gold only on the active label */
-nav{inset-inline:14px;border-radius:26px;
- background:color-mix(in srgb,var(--surface) 94%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 16%,var(--border));
- box-shadow:0 14px 34px -22px rgba(0,0,0,.6)}
-nav .in{padding:5px}
-nav button{min-height:58px;border-radius:20px;font-weight:700;color:var(--dim)}
-nav button svg.ic{width:23px;height:23px}
-nav button.on{background:color-mix(in srgb,var(--gold) 11%,transparent);
- color:var(--accent);box-shadow:none}
-nav button.on svg.ic{transform:none}
-nav button.on:before{content:none}
-nav .bdg{min-width:18px;height:18px;font-size:10px;box-shadow:none}
-/* gentler screen change: a fade, not a slide */
-@keyframes screenIn{from{opacity:.35}to{opacity:1}}
-@keyframes viewIn{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){
- .home-more-chev,.dash-goalbar i{transition:none}}
 </style>
 </head>
 <body>
@@ -3580,12 +3482,6 @@ var UI={tab:"home",levelFilter:"all",academyLevel:null,assess:null,lessonFlow:nu
    on mid-range phones; textarea content (the learner's own writing) is
    never touched. */
 var UI_EN_PAIRS=[
-["نظرة أوسع","A wider view"],
-["مستواك وأرقامك ومسارات التعلم","Your level, numbers and learning paths"],
-["كمّل من وين وقفت","Continue where you left off"],
-["مسارك من A1 لـ C2 — اختر مستواك وتابع.","Your path from A1 to C2 — pick your level and continue."],
-["قارن صوتك مع النموذج، ودرّب الأصوات الصعبة.","Compare your voice with the model and train the hard sounds."],
-["احكي بصوتك وخود تصحيح فوري.","Speak out loud and get instant correction."],
 ["دوّر عن درس، كلمة، تعبير أو قسم…","Search for a lesson, word, expression or section…"],
 ["القوائم والأزرار فقط — الدروس تبقى كما هي","Menus and buttons only — lessons stay as they are"],
 ["المكتبة للمراجعة والقراءة، مو بديل عن الدروس: القصص للقراءة الطويلة والاستنتاج، التعابير للمتلازمات والأفعال المركبة (تبدأ من A2)، الأخطاء الشائعة لتصحيح أخطاء متكررة، والكتابة لتمارين مع نموذج. القواعد موجودة بشرح كل درس، الكلمات بتبويب «كلمات»، ودليل النطق بمختبر النطق بتبويب «الصوت».","The library is for review and reading, not a replacement for lessons: stories for long reading and inference, expressions for collocations and phrasal verbs (starting at A2), common mistakes for fixing repeated errors, and writing for exercises with a model. Grammar lives in each lesson's explanation, words in the Words tab, and the pronunciation guide in the Pronunciation Lab in the Voice tab."],
@@ -3902,8 +3798,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.008";
-var APP_VERSION="5.9";
+var DISPLAY_VERSION="1.009";
+var APP_VERSION="6.0";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -4094,26 +3990,15 @@ function viewHome(){
  var doneN=tasks.filter(function(x){return x.done}).length;
  var sug=aiSuggestion(sk,next,sr);
  var h='<div class="dash">';
- /* quiet header: who you are, where you are, today's goal as a hairline */
+ /* user + today's goal */
  h+='<div class="dash-head">'
   +'<div class="grow"><div class="dash-name">'+(name?esc(name):'<span class="en">Velo</span>')+'</div>'
-  +'<div class="dash-sub">'+langNameAr()+' · <span dir="ltr">'+cur+'</span> · هدف اليوم '+pts+'/'+goal+'</div>'
-  +'<div class="dash-goalbar" role="progressbar" aria-valuenow="'+Math.min(100,Math.round(pts/goal*100))+'" aria-valuemin="0" aria-valuemax="100" aria-label="هدف اليوم"><i style="width:'+Math.min(100,pts/goal*100)+'%"></i></div>'
-  +'</div></div>';
+  +'<div class="dash-sub">'+langNameAr()+' · <span dir="ltr">'+cur+'</span> · هدف اليوم '+pts+'/'+goal+'</div></div>'
+   +'</div>';
  h+=quickSearchHtml();
- /* the one clear goal of this screen: your next step.
-    A lesson left mid-way is that step; otherwise the next lesson. */
- var resume=null,r=S.lessonResume;
- if(r){var rl=LESSONS.find(function(x){return x.id===r.id});
-  if(rl&&!levelLocked(rl.level))resume={l:rl,where:r.quiz?"بالاختبار النهائي، سؤال "+((r.quiz.pos||0)+1)
-   :"خطوة "+((r.step||0)+1)+" من "+LESSON_STEPS.length+" · "+LESSON_STEPS[Math.min(LESSON_STEPS.length-1,r.step||0)].ar}}
- if(resume)h+='<button class="btn dash-continue" data-act="open-lesson" data-v="'+resume.l.id+'">'
-  +lessonArt(resume.l,true,"daily-art")
-  +'<span class="grow"><span class="dash-cont-title">كمّل من وين وقفت</span>'
-  +'<span class="dash-cont-lesson">'+esc(resume.l.titleAr)+'</span>'
-  +'<span class="dash-cont-sub">'+esc(resume.where)+' — مكانك محفوظ</span></span>'
-  +'<span class="dash-chev">'+icon("chev",22)+'</span></button>';
- else if(next)h+='<button class="btn dash-continue" data-act="open-lesson" data-v="'+next.id+'">'
+ h+=resumeCardHtml();
+ /* continue: the most prominent action on the page */
+ if(next)h+='<button class="btn dash-continue" data-act="open-lesson" data-v="'+next.id+'">'
   +lessonArt(next,true,"daily-art")
   +'<span class="grow"><span class="dash-cont-title">تابع تعلّمك</span>'
   +'<span class="dash-cont-lesson">'+esc(next.titleAr)+'</span>'
@@ -4125,7 +4010,20 @@ function viewHome(){
   +'<span class="dash-cont-lesson">موقف من الحياة</span>'
   +'<span class="dash-cont-sub">احكي بصوتك وحافظ على مستواك</span></span>'
   +'<span class="dash-chev">'+icon("chev",22)+'</span></button>';
- /* today's plan: one grouped list, not four floating cards */
+ /* circular level progress */
+ h+='<section class="dash-level '+lvlCls(cur)+'"><div class="dash-lvl-flex">'
+  +'<span class="lvl-ring" style="--ring-grow:'+(78+Math.round(lvlPct*.34))+'px;--ring-grow-sm:'+(70+Math.round(lvlPct*.3))+'px">'+ringHtml(lvlPct,"من "+cur,"var(--lvl)")+'</span>'
+  +'<span class="grow"><span class="dash-lvl-code" dir="ltr">'+cur+'</span> '
+  +'<span class="dash-lvl-name">'+(lvlNames[cur]||"")+'</span>'
+  +'<p class="dash-lvl-cap">'+(next?lvlDone+" من "+lvlLessons.length+" دروس مكتملة بمستواك":"كل الدروس مكتملة، أحسنت!")+'</p>'
+  +'</span></div>'+levelStripHtml(cur)+'</section>';
+ /* brief stats */
+ h+='<div class="dash-stats">'
+  +'<div class="dash-stat"><span class="ic">'+icon("flame",19)+'</span><b>'+streak()+'</b><span>يوم متواصل</span></div>'
+  +'<div class="dash-stat"><span class="ic">'+icon("award",19)+'</span><b dir="ltr">'+fmtNum(S.totalPoints)+'</b><span>نقاط XP</span></div>'
+  +'<div class="dash-stat"><span class="ic">'+icon("book",19)+'</span><b dir="ltr">'+fmtNum(sk.known)+'</b><span>كلمة مكتسبة</span></div></div>';
+ /* today's plan */
+ h+=homeFeatHtml();
  h+='<div class="dash-plan-head"><h2>خطة اليوم</h2><span class="dash-plan-count">'+doneN+' من '+tasks.length+' مكتملة</span></div>';
  h+='<div class="dash-plan">'+tasks.map(function(x){
   return '<button class="dash-task'+(x.done?" done":"")+'" data-act="'+x.act+'" data-v="'+x.v+'">'
@@ -4134,27 +4032,12 @@ function viewHome(){
   +'<span class="dash-task-sub">'+esc(x.sub)+'</span></span>'
   +(x.done?"":'<span class="dash-chev">'+icon("chev",18)+'</span>')
   +'</button>'}).join("")+'</div>';
- h+=daySummaryHtml(tasks,doneN);
- /* everything else, one tap away instead of all at once */
- h+='<details class="home-more"><summary><span class="grow"><span class="home-more-title">نظرة أوسع</span>'
-  +'<span class="home-more-sub">مستواك وأرقامك ومسارات التعلم</span></span>'
-  +'<span class="home-more-chev">'+icon("chev",19)+'</span></summary><div class="home-more-body">';
- h+='<section class="dash-level '+lvlCls(cur)+'"><div class="dash-lvl-flex">'
-  +'<span class="lvl-ring" style="--ring-grow:'+(78+Math.round(lvlPct*.34))+'px;--ring-grow-sm:'+(70+Math.round(lvlPct*.3))+'px">'+ringHtml(lvlPct,"من "+cur,"var(--lvl)")+'</span>'
-  +'<span class="grow"><span class="dash-lvl-code" dir="ltr">'+cur+'</span> '
-  +'<span class="dash-lvl-name">'+(lvlNames[cur]||"")+'</span>'
-  +'<p class="dash-lvl-cap">'+(next?lvlDone+" من "+lvlLessons.length+" دروس مكتملة بمستواك":"كل الدروس مكتملة، أحسنت!")+'</p>'
-  +'</span></div>'+levelStripHtml(cur)+'</section>';
- h+='<div class="dash-stats">'
-  +'<div class="dash-stat"><span class="ic">'+icon("flame",19)+'</span><b>'+streak()+'</b><span>يوم متواصل</span></div>'
-  +'<div class="dash-stat"><span class="ic">'+icon("award",19)+'</span><b dir="ltr">'+fmtNum(S.totalPoints)+'</b><span>نقاط XP</span></div>'
-  +'<div class="dash-stat"><span class="ic">'+icon("book",19)+'</span><b dir="ltr">'+fmtNum(sk.known)+'</b><span>كلمة مكتسبة</span></div></div>';
- h+=homeFeatHtml();
  h+=megaHubHtml();
+ h+=daySummaryHtml(tasks,doneN);
+ /* daily AI suggestion, from the weakest skill */
  h+='<section class="dash-ai"><div class="dash-ai-title">'+icon("sparkles",20)+'<span>مساعد التعلم الذكي</span></div>'
   +'<p>'+esc(sug.text)+'</p>'
   +'<button class="btn" data-act="'+sug.act+'" data-v="'+sug.v+'">'+sug.cta+'</button></section>';
- h+='</div></details>';
  h+='</div>';
  return h}
 /* ---------- end-of-day achievement card ---------- */
@@ -4183,10 +4066,12 @@ function emptyStateHtml(ic,title,sub){
  return '<div class="empty-state"><span class="es-ic" aria-hidden="true">'+icon(ic,32)+'</span><b>'+title+'</b>'
   +(sub?'<p>'+sub+'</p>':"")+'</div>'}
 function quickSearchHtml(){
- return '<div class="qs"><div class="qs-box"><span class="qs-ic">'+icon("search",19)+'</span>'
+ return '<div class="qs"><div class="qs-bar"><div class="qs-box"><span class="qs-ic">'+icon("search",20)+'</span>'
   +'<input id="quick-search" type="search" autocomplete="off" placeholder="دوّر عن درس، كلمة، تعبير أو قسم…" aria-label="بحث سريع" value="'+esc(UI.quickSearch||"")+'">'
   +(UI.quickSearch?'<button class="qs-clear" data-act="qs-clear" aria-label="امسح البحث">'+icon("x",17)+'</button>':"")
-  +'</div><div id="quick-results">'+quickResultsHtml()+'</div></div>'}
+  +'</div><span class="qs-ava-wrap"><span class="qs-ava'+(streak()>=7?" gold-ring":"")+'" aria-hidden="true">'+avatarInner()+'</span>'
+  +'<input class="photo-overlay" type="file" accept="image/*" aria-label="'+(profilePhoto()?"غيّر صورتك الشخصية":"ضيف صورتك الشخصية")+'"></span></div>'
+  +'<div id="quick-results">'+quickResultsHtml()+'</div></div>'}
 function quickResultsHtml(){
  var raw=(UI.quickSearch||"").trim(),q=normSearch(raw);
  if(!q)return "";
@@ -4572,7 +4457,7 @@ function viewLessons(){
  if(UI.assess)return viewAssessment();
  if(UI.academyLevel)return viewAcademyLevel(UI.academyLevel);
  var h='<h1 class="acad-title">مسار تعلم '+(LANG()==="de"?"الألمانية":"الإنجليزية")+'</h1>'
-  +'<p class="acad-sub">مسارك من A1 لـ C2 — اختر مستواك وتابع.</p>'
+  +'<p class="acad-sub">اختر مستواك وتابع مسارك التعليمي بـ'+langNameAr()+' — وحدات ودروس وتدريب وتقييم ومراجعة بكل مستوى.</p>'
   +quickSearchHtml()
    +(UI.lessonSearch?'<div class="row" style="margin-bottom:14px"><span class="chip on">دروس مطابقة لـ «'+esc(UI.lessonSearch)+'»</span><button class="chip" data-act="lesson-search-clear">امسح الفلتر</button></div>':"")
   +'<div id="lesson-list">'+academyPathHtml()+'</div>';
@@ -5185,10 +5070,10 @@ function viewVoice(){var m=UI.voiceMode;
  var seg='<div class="seg" style="margin-bottom:16px"><button class="'+(m==="conversation"?"on":"")+'" data-act="voice-mode" data-v="conversation">'+icon("msg",16)+' محادثة</button>'
  +'<button class="'+(m==="pronunciation"?"on":"")+'" data-act="voice-mode" data-v="pronunciation">'+icon("mic",16)+' تمارين نطق</button>'
  +'<button class="'+(m==="lab"?"on":"")+'" data-act="voice-mode" data-v="lab">'+icon("target",16)+' مختبر النطق</button></div>';
- if(m==="lab")return '<h1 class="lab-title">مختبر النطق</h1>'
-  +'<p class="acad-sub">قارن صوتك مع النموذج، ودرّب الأصوات الصعبة.</p>'
+ if(m==="lab")return quickSearchHtml()+'<h1 class="lab-title">مختبر النطق</h1>'
+  +'<p class="acad-sub">طوّر مهارة النطق والاستماع بـ'+langNameAr()+' — قارن صوتك مع النموذج، ودرّب الأصوات الصعبة.</p>'
   +seg+viewLab();
- var h='<h1>التدرّب الصوتي</h1><p class="mut small" style="margin:4px 0 14px">احكي بصوتك وخود تصحيح فوري.</p>'+seg;
+ var h=quickSearchHtml()+'<h1>التدرّب الصوتي</h1><p class="mut small" style="margin:4px 0 14px">احكي بصوتك، اسمع نطق طبيعي، وخود تصحيح فوري.</p>'+seg;
  return h+(m==="conversation"?viewConv():viewPron())}
 function pronItems(level,kind){var ls=LESSONS.filter(function(l){return l.level===level}),pool=[];
  if(kind==="challenge"){PRON_SENT.filter(function(p){return p.level===level}).forEach(function(p){pool.push({text:p.text,ar:p.ar,focusAr:p.focusAr,lessonTitleAr:"جمل التحدي "+level})});return shuffle(pool)}
@@ -9212,7 +9097,7 @@ function viewSkills(){
  var insight=sk.overall===0
   ?"لسا ما بلّشت بـ"+langNameAr()+". خلّص أول درس اليوم ورح تظهر مهاراتك وتوصياتك هون من نتائجك الحقيقية."
   :"أداء "+strongest.ar+" هو الأقوى عندك ("+strongest.pct+"%)، لكن مهارة "+weakest6.ar+" تحتاج إلى مزيد من التدريب ("+weakest6.pct+"%). نقترح 10 دقائق يومياً من "+weakest6.ar+" لتتوازن مهاراتك الست.";
- var h=backBtnHtml()+'<h1 style="margin-bottom:2px">تحليلات التعلم</h1>'
+ var h=backBtnHtml()+quickSearchHtml()+'<h1 style="margin-bottom:2px">تحليلات التعلم</h1>'
  +'<p class="mut" style="margin:0 0 6px">ملخص الأداء خلال آخر 7 أيام بـ'+langNameAr()+' — تطورك ملموساً بالأرقام.</p>'
  +langSegHtml()
  +'<div class="an-top">'
@@ -9296,7 +9181,7 @@ function viewSkills(){
 function viewProgress(){
  var cur=currentLevel(),lst=levelStats(cur);
  var pname=(S.settings.name||"").trim()||((ACC.user&&ACC.user.name)||"").trim()||"Velo";
- var h='<div class="prof">'+'<section class="prof-hero"><h1 class="prof-title">ملفي</h1>'
+ var h='<div class="prof">'+quickSearchHtml()+'<section class="prof-hero"><h1 class="prof-title">ملفي</h1>'
   +'<div class="prof-ava-wrap"><span class="prof-ava" aria-hidden="true">'+(profilePhoto()?'<img src="'+profilePhoto()+'" alt="">':esc(pname.charAt(0).toUpperCase()))+'</span>'
   +'<input class="photo-overlay" type="file" accept="image/*" aria-label="'+(profilePhoto()?"غيّر صورتك الشخصية":"ضيف صورتك الشخصية")+'">'
   +'</div>'
@@ -9328,7 +9213,7 @@ function viewProgressDetail(){
  for(var i=6;i>=0;i--){var d=addDays(todayStr(),-i);last7.push({label:i===0?"اليوم":days[new Date(d+"T12:00:00").getDay()],points:(S.activity[d]||{}).points||0})}
  var maxP=Math.max(10,Math.max.apply(null,last7.map(function(x){return x.points})));
  var sk=skillData(),il=internalLevel(sk),wk=weeklyStats(),missions=dailyMissions();
- var h=backBtnHtml()+'<h1>تقدمي</h1>'
+ var h=backBtnHtml()+quickSearchHtml()+'<h1>تقدمي</h1>'
   +'<section class="hero pop" style="margin-top:14px"><div class="stats">'
   +'<div class="stat"><b dir="ltr">'+fmtNum(S.totalPoints)+'</b><span>نقطة XP</span></div>'
   +'<div class="stat"><b>'+streak()+'</b><span>يوم متتالي</span></div>'
@@ -9427,7 +9312,7 @@ function toggleSettingsSection(el,id){
  var body=wrap.querySelector(".set-acc-body");
  if(body){if(open)body.removeAttribute("inert");else body.setAttribute("inert","")}}
 function viewSettings(){
- var h=backBtnHtml()+'<h1>الإعدادات</h1>'+accountHtml()+setAccHead("general","عام","cog")+'<section class="card">'
+ var h=backBtnHtml()+quickSearchHtml()+'<h1>الإعدادات</h1>'+accountHtml()+setAccHead("general","عام","cog")+'<section class="card">'
  +'<b>اسمك</b><div class="row" style="margin:9px 0 16px"><input class="txt" id="settings-name" maxlength="24" style="direction:rtl;text-align:start" placeholder="اسمك" aria-label="اسمك" value="'+esc(S.settings.name||"")+'"><button class="btn" data-act="save-settings-name" style="flex:none">حفظ</button></div>'
  +'<b>الصورة الشخصية</b><div class="photo-row"><span class="photo-ava" aria-hidden="true">'+avatarInner()+'</span>'
  +'<span class="grow"><span class="photo-btns"><span class="photo-pick"><span class="btn" aria-hidden="true">'+icon("camera",17)+(profilePhoto()?"غيّر الصورة":"اختر صورة")+'</span><input class="photo-overlay" type="file" accept="image/*" aria-label="'+(profilePhoto()?"غيّر الصورة":"اختر صورة")+'"></span>'
