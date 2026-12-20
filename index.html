@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.6.3 -->
-<meta name="velo-version" content="6.3">
+<!-- velo-version: 3000.6.4 -->
+<meta name="velo-version" content="6.4">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -4195,8 +4195,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.013";
-var APP_VERSION="6.3";
+var DISPLAY_VERSION="1.014";
+var APP_VERSION="6.4";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -10418,7 +10418,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;
    Local progress stays the offline source of truth; the cloud copy is merged
    (union / max) so linking or syncing can never lose progress. */
 var FB_CONFIG={apiKey:"AIzaSyAHnxbQwlfymM29E962QxJYA99hO4-4lf4",authDomain:"velo-48861.firebaseapp.com",projectId:"velo-48861",storageBucket:"velo-48861.firebasestorage.app",messagingSenderId:"603277034764",appId:"1:603277034764:web:3085b4dcf484218b4db529"};
-var ACC={status:"idle",user:null,busy:"",msg:"",err:"",resetAt:0,sync:"",lastSync:0,ready:false,listening:false,loadFailed:false,unsub:null,syncUid:"",lastHash:"",timer:null,uploading:false,pending:false,retryT:null,retryN:0,needStart:false,starting:false,uploadPromise:null,uploadSeq:0};
+var ACC={status:"idle",user:null,busy:"",msg:"",err:"",resetAt:0,sync:"",lastSync:0,ready:false,listening:false,loadFailed:false,unsub:null,syncUid:"",lastHash:"",timer:null,uploading:false,pending:false,retryT:null,retryN:0,needStart:false,starting:false,uploadPromise:null,uploadSeq:0,sectionHashes:{},sdkRetryT:null,sdkRetryN:0};
 function accRender(){if(UI.tab==="settings"&&!UI.lessonId)render(true)}
 function accErrAr(e){var c=(e&&e.code)||"";
  var M={
@@ -10458,20 +10458,36 @@ function loadScriptOnce(src){return new Promise(function(res,rej){
  el.onerror=function(){fail(new Error("load "+src))};
  document.head.appendChild(el)})}
 function loadFbFile(file){
- return loadScriptOnce("https://www.gstatic.com/firebasejs/10.14.1/"+file)
+ /* the SDKs ship inside the app (assets/firebase) so an update never
+    has to re-download them from a CDN over a slow/VPN line before sync
+    can start; CDNs stay as fallback for installs whose shell predates
+    the bundled copies */
+ return loadScriptOnce("assets/firebase/"+file)
+  .catch(function(){return loadScriptOnce("https://www.gstatic.com/firebasejs/10.14.1/"+file)})
   .catch(function(){return loadScriptOnce("https://cdn.jsdelivr.net/npm/firebase@10.14.1/"+file)})
   .catch(function(){return loadScriptOnce("https://unpkg.com/firebase@10.14.1/"+file)})}
-var fbLoadPromise=null;
+var fbLoadPromise=null,fsLoadPromise=null;
+function loadFirestoreSdk(){
+ /* the Firestore SDK only powers the live listener and the SDK
+    fallback; reads/writes run over REST, so this heavy file loads
+    after sync is already running and can never block or break it */
+ if(window.firebase&&firebase.firestore){attachListener();return Promise.resolve()}
+ if(fsLoadPromise)return fsLoadPromise;
+ fsLoadPromise=loadFbFile("firebase-firestore-compat.js").then(function(){
+  try{firebase.firestore().settings({experimentalForceLongPolling:true})}catch(e){}
+  attachListener()}).catch(function(){fsLoadPromise=null});
+ return fsLoadPromise}
 function loadFirebase(){
- if(window.firebase&&firebase.auth&&firebase.firestore)return Promise.resolve();
+ if(window.firebase&&firebase.auth)return Promise.resolve();
  if(fbLoadPromise)return fbLoadPromise;
  fbLoadPromise=loadFbFile("firebase-app-compat.js")
   .then(function(){return loadFbFile("firebase-auth-compat.js")})
-  .then(function(){return loadFbFile("firebase-firestore-compat.js")})
   .then(function(){if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);
-  try{firebase.firestore().settings({experimentalForceLongPolling:true})}catch(e){}
   try{firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){})}catch(e){}
-  ACC.ready=true;ACC.loadFailed=false})
+  ACC.ready=true;ACC.loadFailed=false;ACC.sdkRetryN=0;
+  var later=function(){loadFirestoreSdk()};
+  if(window.requestIdleCallback)requestIdleCallback(later,{timeout:4000});
+  else setTimeout(later,2500)})
   .catch(function(e){fbLoadPromise=null;ACC.loadFailed=true;throw e});
  return fbLoadPromise}
 function ensureAccount(){
@@ -10483,7 +10499,14 @@ function initAccount(){
     become usable first, then load them in idle time (opening Settings
     loads them straight away). Local progress never waits on this. */
  var start=function(){ensureAccount().catch(function(){
-  if(ACC.status==="idle")ACC.status="signedout";accRender()})};
+  if(ACC.status==="idle")ACC.status="signedout";accRender();
+  /* one failed SDK load after an update used to kill sync for the
+     whole session (fresh page, slow line, nothing retried). Keep
+     retrying with backoff until it loads. */
+  var delay=Math.min(60000,5000*Math.pow(2,Math.min(ACC.sdkRetryN,4)));
+  ACC.sdkRetryN++;
+  clearTimeout(ACC.sdkRetryT);
+  ACC.sdkRetryT=setTimeout(start,delay)})};
  if(window.requestIdleCallback)requestIdleCallback(start,{timeout:2500});
  else setTimeout(start,1200);
  window.addEventListener("online",function(){
@@ -10491,16 +10514,19 @@ function initAccount(){
   else if(ACC.user)retrySyncNow()});
  document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden"&&ACC.user){clearTimeout(ACC.timer);uploadCloud()}
-  else if(document.visibilityState==="visible"&&ACC.user&&(ACC.sync==="error"||ACC.sync==="wait"))retrySyncNow()});
+  else if(document.visibilityState==="visible"){
+   if(!ACC.ready)ensureAccount().catch(function(){});
+   else if(ACC.user&&(ACC.sync==="error"||ACC.sync==="wait"||ACC.needStart))retrySyncNow();
+   else if(ACC.user&&Date.now()-ACC.lastSync>60000)startCloudSync()}});
  window.addEventListener("pagehide",function(){
   if(ACC.user){clearTimeout(ACC.timer);uploadCloud()}})}
 function onAccUser(user){
  if(user){
   ACC.user={uid:user.uid,email:user.email||"",name:user.displayName||"",photo:user.photoURL||""};
   ACC.status="signedin";
-  if(ACC.syncUid!==user.uid){ACC.syncUid=user.uid;startCloudSync()}
+  if(ACC.syncUid!==user.uid){ACC.syncUid=user.uid;restoreSyncState(user.uid);startCloudSync()}
  }else{
-  ACC.user=null;ACC.status="signedout";ACC.sync="";ACC.syncUid="";ACC.lastHash="";
+  ACC.user=null;ACC.status="signedout";ACC.sync="";ACC.syncUid="";ACC.lastHash="";ACC.sectionHashes={};ACC.lastSync=0;
   clearTimeout(ACC.retryT);ACC.retryT=null;ACC.retryN=0;ACC.needStart=false;
   if(ACC.unsub){try{ACC.unsub()}catch(e){}ACC.unsub=null}
  }
@@ -10594,6 +10620,27 @@ function applyRemote(remote){
  applyTheme();applyFontScale();applyDensity();applyLang();
   if(!UI.lessonId&&!UI.cards&&!UI.conv&&!UI.pron)render(true);else accRender();
  return true}
+/* what was last uploaded (per account) survives app updates, so opening
+   the app after an update no longer re-uploads the whole progress doc
+   before sync can show as done */
+var SYNC_KEY="veloSync.v1";
+function syncDigest(str){var h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;
+ for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);
+  h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+ h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+ return str.length+":"+(h2>>>0).toString(16)+(h1>>>0).toString(16)}
+function sectionDigests(data){var out={};
+ Object.keys(data).forEach(function(k){out[k]=syncDigest(JSON.stringify(data[k]))});
+ return out}
+function persistSyncState(){if(!ACC.user)return;
+ try{localStorage.setItem(SYNC_KEY,JSON.stringify({uid:ACC.user.uid,
+  hash:ACC.lastHash,sections:ACC.sectionHashes,lastSync:ACC.lastSync}))}catch(e){}}
+function restoreSyncState(uid){ACC.lastHash="";ACC.sectionHashes={};ACC.lastSync=0;
+ try{var p=JSON.parse(localStorage.getItem(SYNC_KEY)||"null");
+  if(p&&p.uid===uid){ACC.lastHash=p.hash||"";
+   ACC.sectionHashes=isPlainObj(p.sections)?p.sections:{};
+   ACC.lastSync=p.lastSync||0}}catch(e){}}
 function cloudRef(){return firebase.firestore().collection("users").doc(ACC.user.uid)}
 /* Firestore promises can hang indefinitely on a slow/VPN line; without a
    timeout one stuck request froze sync ("syncing" forever, every later
@@ -10636,7 +10683,7 @@ function fsRestError(status,body){
   status===400?"invalid-argument":"unavailable";
  if(code==="unauthenticated")code="permission-denied";
  var e=new Error(code);e.code=code;return e}
-function fsRest(method,payload){
+function fsRest(method,payload,paths){
  var user=firebase.auth().currentUser;
  if(!user)return Promise.reject(fsRestError(403,null));
  return withTimeout(user.getIdToken(),15000).then(function(token){
@@ -10644,7 +10691,7 @@ function fsRest(method,payload){
    "/databases/(default)/documents/users/"+encodeURIComponent(ACC.user.uid);
   var opts={method:method,headers:{Authorization:"Bearer "+token}};
   if(method==="PATCH"){
-   url+="?"+Object.keys(payload).map(function(k){
+   url+="?"+(paths||Object.keys(payload)).map(function(k){
     return "updateMask.fieldPaths="+encodeURIComponent(k)}).join("&");
    opts.headers["Content-Type"]="application/json";
    var fields={};Object.keys(payload).forEach(function(k){
@@ -10654,7 +10701,7 @@ function fsRest(method,payload){
       one fails the whole request — progress with a photo passes that
       easily, which silently stopped every sync. Only small uploads
       (the pagehide flush) may use it. */
-   if(opts.body.length<60000)opts.keepalive=true}
+   try{if(new Blob([opts.body]).size<60000)opts.keepalive=true}catch(e){}}
   var ctl=("AbortController" in window)?new AbortController():null;
   if(ctl)opts.signal=ctl.signal;
   var timer=ctl?setTimeout(function(){ctl.abort()},25000):null;
@@ -10675,14 +10722,16 @@ function cloudGet(){
   var d=fsFromValue({mapValue:{fields:body.fields||{}}});
   return{exists:true,data:d}
  }).catch(function(restErr){
+  if(!(window.firebase&&firebase.firestore))throw restErr;
   return withTimeout(cloudRef().get(),15000).then(function(snap){
    return{exists:snap.exists,data:snap.exists?snap.data():null}
   }).catch(function(){throw restErr})})}
-function cloudSet(payload){
- return fsRest("PATCH",payload).then(function(){return true})
+function cloudSet(payload,paths){
+ return fsRest("PATCH",payload,paths).then(function(){return true})
  .catch(function(restErr){
   if(restErr&&(restErr.code==="permission-denied"||
      restErr.code==="invalid-argument"))throw restErr;
+  if(!(window.firebase&&firebase.firestore))throw restErr;
   return withTimeout(cloudRef().set(payload,{merge:true}),15000)
    .then(function(){return true})
    .catch(function(){throw restErr})})}
@@ -10703,28 +10752,34 @@ function clearSyncRetry(){clearTimeout(ACC.retryT);ACC.retryT=null;ACC.retryN=0}
 function retrySyncNow(){
  clearSyncRetry();
  if(!ACC.user)return;
- if(ACC.needStart||!ACC.unsub)startCloudSync();else uploadCloud()}
+ attachListener();
+ if(ACC.needStart)startCloudSync();else uploadCloud()}
+function attachListener(){
+ /* live updates only; REST owns the sync status, so a stalled
+    realtime channel (VPN/slow line) can never break syncing */
+ if(!ACC.user||ACC.unsub||!(window.firebase&&firebase.firestore))return;
+ try{ACC.unsub=cloudRef().onSnapshot(function(snap){
+   if(!snap.exists||!ACC.user)return;
+   var d=snap.data();if(!d||!d.data)return;
+   applyRemote(sanitizeState(d.data));uploadCloud();
+  },function(e){ACC.unsub=null})}catch(e){ACC.unsub=null}}
+function noteCloudDoc(snap){
+ if(snap.exists&&snap.data&&snap.data.data){
+  var raw=snap.data.data;
+  /* a section missing from the cloud doc must be re-uploaded even if
+     its digest matches what we last sent (partial or recreated doc) */
+  Object.keys(ACC.sectionHashes).forEach(function(k){
+   if(!(k in raw))delete ACC.sectionHashes[k]});
+  applyRemote(sanitizeState(raw));
+ }else{ACC.lastHash="";ACC.sectionHashes={}}}
 function startCloudSync(){
  if(!ACC.user||!ACC.ready||ACC.starting)return;
  ACC.starting=true;ACC.needStart=false;
  ACC.sync="syncing";accRender();
- var ref=cloudRef();
- if(!ACC.unsub){
-  ACC.unsub=ref.onSnapshot(function(snap){
-   if(!snap.exists||!ACC.user)return;
-   var d=snap.data();if(!d||!d.data)return;
-   applyRemote(sanitizeState(d.data));uploadCloud();
-  },function(e){ACC.unsub=null;ACC.needStart=true;
-   /* The realtime channel is the part that stalls on VPN/slow lines
-      while REST reads/writes still succeed. Its failure must not flip
-      a working sync to "stopped": the REST path below owns the status
-      and the visible error code, and the listener is retried on the
-      next manual/online/visible sync. */
-   if(ACC.sync!=="ok")scheduleSyncRetry()})}
+ attachListener();
  cloudGet().then(function(snap){
   ACC.starting=false;
-  if(snap.exists&&snap.data&&snap.data.data)
-   applyRemote(sanitizeState(snap.data.data));
+  noteCloudDoc(snap);
   return uploadCloud();
  }).catch(function(e){
   ACC.starting=false;ACC.needStart=true;
@@ -10739,9 +10794,10 @@ function slimCloudData(data,stage){
  if(stage>=2&&out.settings){out.settings=Object.assign({},out.settings);delete out.settings.photo}
  if(stage>=3){delete out.writing;delete out.errorBank;delete out.testHistory;delete out.placementHistory}
  return out}
-function uploadCloud(force){
+function uploadCloud(force,full){
  if(!ACC.user||!ACC.ready)return Promise.resolve();
- var data=sanitizeState(S),hash=JSON.stringify(data);
+ var data=sanitizeState(S);if(!data)return Promise.resolve();
+ var hash=syncDigest(JSON.stringify(data));
  if(!force&&hash===ACC.lastHash){if(ACC.sync!=="ok"){ACC.sync="ok";accRender()}return Promise.resolve()}
  if(ACC.uploading&&!force){ACC.pending=true;return ACC.uploadPromise||Promise.resolve()}
  /* a forced upload supersedes a stuck one; the sequence guard below
@@ -10749,15 +10805,27 @@ function uploadCloud(force){
  var seq=++ACC.uploadSeq;
  ACC.uploading=true;ACC.sync="syncing";accRender();
  function attempt(stage){
-  var payload={v:1,email:ACC.user.email||"",updatedAt:Date.now(),
-   data:stage?slimCloudData(data,stage):data};
-  return cloudSet(payload)
+  /* only the sections that changed since the last successful upload
+     are sent (updateMask per section), so a lesson answer no longer
+     re-uploads the whole progress doc — photo included — over a slow
+     line; first upload / unknown state sends every section */
+  var sendData=stage?slimCloudData(data,stage):data;
+  var digests=sectionDigests(sendData);
+  var changed=Object.keys(sendData).filter(function(k){
+   return full||!ACC.sectionHashes[k]||ACC.sectionHashes[k]!==digests[k]});
+  if(!changed.length)return Promise.resolve();
+  var partial={},paths=["v","email","updatedAt"];
+  changed.forEach(function(k){partial[k]=sendData[k];paths.push("data."+k)});
+  var payload={v:1,email:ACC.user.email||"",updatedAt:Date.now(),data:partial};
+  return cloudSet(payload,paths)
    .catch(function(e){
     if(e&&e.code==="invalid-argument"&&stage<3)return attempt(stage+1);
     throw e})}
  var p=attempt(0)
   .then(function(){if(seq!==ACC.uploadSeq)return;
-   ACC.lastHash=hash;ACC.lastSync=Date.now();ACC.sync="ok";ACC.err="";ACC.errCode="";clearSyncRetry()})
+   ACC.lastHash=hash;ACC.sectionHashes=sectionDigests(data);
+   ACC.lastSync=Date.now();ACC.sync="ok";ACC.err="";ACC.errCode="";
+   clearSyncRetry();persistSyncState()})
   .catch(function(e){if(seq!==ACC.uploadSeq)return;
    ACC.sync=navigator.onLine===false?"wait":"error";ACC.err=accErrAr(e);
    ACC.errCode=(e&&e.code)||((e&&e.message)||"").slice(0,60);scheduleSyncRetry()})
@@ -10807,17 +10875,17 @@ function accReset(){
 function accSyncNow(){
  if(!ACC.user)return;
  accBusy("sync");clearSyncRetry();
+ loadFirestoreSdk();
  ensureAccount()
  .then(function(){return cloudGet()})
  .then(function(snap){
-  if(snap.exists&&snap.data&&snap.data.data)applyRemote(sanitizeState(snap.data.data))
-  if(!ACC.unsub)ACC.needStart=true;
+  noteCloudDoc(snap);
   return uploadCloud(true);
  },function(){return uploadCloud(true)})
  .then(function(){
   ACC.busy="";if(ACC.sync==="ok")ACC.msg="تقدّمك متزامن مع حسابك ✓";
   else if(ACC.err)ACC.msg="";
-  if(ACC.needStart)startCloudSync();
+  attachListener();
   accRender();
  }).catch(accFail)}
 function accSignOut(){
@@ -10826,10 +10894,10 @@ function accSignOut(){
   ensureAccount().then(function(){return firebase.auth().signOut()})
   .then(function(){ACC.busy="";ACC.msg="تسجّلت خروجك. تقدمك ضل محفوظ على هالجهاز وبحسابك.";accRender()})
   .catch(accFail)};
- if(ACC.user&&ACC.ready){clearTimeout(ACC.timer);uploadCloud(true).then(done,done)}
+ if(ACC.user&&ACC.ready){clearTimeout(ACC.timer);uploadCloud(true,true).then(done,done)}
  else done()}
 function syncStatusHtml(){
- if(ACC.sync==="syncing")return '<span class="sync-dot wait"></span>عم نزامن تقدمك…';
+ if(ACC.sync===""||ACC.sync==="syncing")return '<span class="sync-dot wait"></span>عم نزامن تقدمك…';
  if(ACC.sync==="wait")return '<span class="sync-dot wait"></span>بانتظار الإنترنت للمزامنة — تقدمك محفوظ على الجهاز';
  if(ACC.sync==="error")return '<span class="sync-dot err"></span>المزامنة واقفة هلق — رح نعيد المحاولة لحالنا، وتقدمك محفوظ على الجهاز'
   +(ACC.errCode?' <span dir="ltr">('+esc(ACC.errCode)+')</span>':"");
