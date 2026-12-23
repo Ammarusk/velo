@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.6.5 -->
-<meta name="velo-version" content="6.5">
+<!-- velo-version: 3000.6.6 -->
+<meta name="velo-version" content="6.6">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -4195,8 +4195,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.017";
-var APP_VERSION="6.5";
+var DISPLAY_VERSION="1.018";
+var APP_VERSION="6.6";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -4209,11 +4209,10 @@ function checkForUpdate(){
  function fail(msg){UI.checkingUpdate=false;UI.updateKind="err";UI.updateMsg=msg;render(true)}
  var ctl=("AbortController" in window)?new AbortController():null;
  var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;
- fetch(window.location.pathname+"?velo-check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Range":"bytes=0-4095"},signal:ctl?ctl.signal:undefined})
- .then(function(r){if(timer)clearTimeout(timer);return r})
- .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text()})
- .then(function(txt){
-  var m=txt.match(/velo-version:\s*([0-9A-Za-z.\-]+)/);
+ fetch("version.json?velo-check="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undefined})
+ .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error("http "+r.status);return r.json()})
+ .then(function(j){
+  var m=j&&j.version?[null,String(j.version)]:null;
   if(!m){fail("ما قدرنا نعرف إذا في تحديث. جرّب مرة تانية بعد شوي.");return}
   if(cmpVersion(m[1],APP_VERSION)<=0){
    UI.checkingUpdate=false;UI.updateKind="ok";
@@ -10488,8 +10487,8 @@ function loadFirebase(){
   try{firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){})}catch(e){}
   ACC.ready=true;ACC.loadFailed=false;ACC.sdkRetryN=0;
   var later=function(){loadFirestoreSdk()};
-  if(window.requestIdleCallback)requestIdleCallback(later,{timeout:4000});
-  else setTimeout(later,2500)})
+  if(window.requestIdleCallback)requestIdleCallback(later,{timeout:20000});
+  else setTimeout(later,15000)})
   .catch(function(e){fbLoadPromise=null;ACC.loadFailed=true;throw e});
  return fbLoadPromise}
 function ensureAccount(){
@@ -13163,5 +13162,6 @@ applyTheme();applyFontScale();
 applyLang();render();
 initAccount();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){var _reg=function(){navigator.serviceWorker.register("sw.js").catch(function(){})};if(window.requestIdleCallback)requestIdleCallback(_reg,{timeout:8000});else setTimeout(_reg,4000)}</script>
 </body>
 </html>
