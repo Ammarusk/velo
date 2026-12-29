@@ -3486,10 +3486,23 @@ var AUDIO_INDEX={"a0000":[0,0.0,2.8],"a0001":[0,3.15,2.475],"a0002":[0,5.975,1.0
    - "waiting" (stall) suspends the exact timer; it is re-armed on resume
      from the real position, so a stall can never cut the tail either */
 var spriteEls={},curAudio=null,activeAudioFin=null;
+/* Bundled audio must bypass the service worker: SW-controlled requests
+   never reach the APK shell intercept, so same-origin sprite URLs went
+   to the network/cache instead of the embedded packs (silent on slow
+   connections after the cache rollover). A dedicated local host is not
+   SW-controlled and the shell serves it from the package. Only shells
+   that advertise bundledAudio() get it; older shells keep network URLs. */
+function bundledAudioUrl(rel){
+ try{if(window.VeloNative&&VeloNative.bundledAudio&&VeloNative.bundledAudio())
+  return "https://velo-audio.local/"+rel}catch(e){}
+ return rel}
 function spriteEl(n){var a=spriteEls[n];
  var blob=window.__veloSpriteBlob&&window.__veloSpriteBlob[n];
- if(!a){a=new Audio();a.preload="auto";a.src=blob||"assets/audio/sprite"+n+".ogg";spriteEls[n]=a}
- else if(blob&&a.paused&&a.src!==blob)a.src=blob;
+ var bundled=bundledAudioUrl("assets/audio/sprite"+n+".ogg");
+ var want=bundled.indexOf("velo-audio.local")>=0?bundled:(blob||bundled);
+ if(!a){a=new Audio();a.preload="auto";a.src=want;spriteEls[n]=a}
+ else if(a.paused&&a.src!==want&&a.src.indexOf("blob:")!==0)a.src=want;
+ else if(blob&&bundled.indexOf("velo-audio.local")<0&&a.paused&&a.src!==blob)a.src=blob;
  return a}
 function preloadRecorded(text,variant){var f=recordedFor(text,variant),seg=f&&AUDIO_INDEX[f];
  if(seg)spriteEl(seg[0])}
@@ -3497,7 +3510,7 @@ function playRecorded(file,slow,token,done,variant){
  var prof=VOICE_PROFILES[variant];
  var rate=(slow?0.72:Math.min(1.12,Math.max(0.85,(S.settings.rate||0.92)/0.92)))*(prof?prof.rate:1);
  var seg=AUDIO_INDEX[file];
- if(!seg){var a0=new Audio("assets/audio/"+file+".ogg");curAudio=a0;
+ if(!seg){var a0=new Audio(bundledAudioUrl("assets/audio/"+file+".ogg"));curAudio=a0;
   try{a0.preservesPitch=!prof;a0.playbackRate=rate}catch(e){}
   var fin0=false;function done0(ok){if(fin0)return;fin0=true;if(activeAudioFin===done0)activeAudioFin=null;done(ok)}
   activeAudioFin=function(){try{a0.pause()}catch(e){}done0(true)};
@@ -4212,8 +4225,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.019";
-var APP_VERSION="6.7";
+var DISPLAY_VERSION="1.020";
+var APP_VERSION="6.8";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
