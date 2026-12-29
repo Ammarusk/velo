@@ -4245,7 +4245,7 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.022";
+var DISPLAY_VERSION="1.023";
 var APP_VERSION="7.0";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
@@ -4289,7 +4289,7 @@ function backDest(){var d=UI.backTo;if(!d||d===UI.tab||!TAB_NAMES[d])d=SUB_TABS[
 function backBtnHtml(){var d=backDest();
  return '<button class="back-btn" data-act="go-back" aria-label="رجوع إلى '+TAB_NAMES[d]+'">'+icon("chev",18)+'رجوع<span class="mut" style="font-weight:800">· '+TAB_NAMES[d]+'</span></button>'}
 function goBackOne(){
- if(UI.quiz){UI.quiz=null;if(UI.lessonFlow)UI.lessonFlow.step=LESSON_STEPS.length-1}
+ if(UI.quiz){UI.quiz=null;if(UI.lessonFlow)UI.lessonFlow.step=lessonStepsFor(LESSONS.find(function(x){return x.id===UI.lessonId})).length-1}
  else if(UI.lessonId){var bl=LESSONS.find(function(x){return x.id===UI.lessonId});UI.lessonId=null;UI.tab="lessons";if(bl)UI.academyLevel=bl.level}
  else if(UI.assess){UI.assess=null}
  else if(UI.conv){UI.conv=null}
@@ -4986,6 +4986,20 @@ var LESSON_STEPS=[
  {id:"reading",ar:"القراءة",en:"Reading",icon:"book"},
  {id:"conv",ar:"المحادثة",en:"Conversation",icon:"msg"},
  {id:"quiz",ar:"الاختبار النهائي",en:"Final Quiz",icon:"target"}];
+/* 1.023: each skill lesson has its OWN step path and content, so the eight
+   lessons under a unit no longer walk through identical material. */
+var SKILL_STEPS={vocab:["teach","vocab","order","quiz"],
+ grammar:["teach","order","writing","quiz"],
+ reading:["teach","reading","quiz"],
+ listening:["teach","listening","conv","quiz"],
+ speaking:["teach","pron","conv","quiz"],
+ writing:["teach","writing","order","quiz"],
+ practical:["teach","conv","order","quiz"],
+ assessment:["teach","quiz"]};
+function lessonStepsFor(l){
+ var ids=(l&&SKILL_STEPS[l.skill])||null;
+ if(!ids)return LESSON_STEPS;
+ return LESSON_STEPS.filter(function(s){return ids.indexOf(s.id)>=0})}
 function uniq(a){var out=[];a.forEach(function(x){if(x&&out.indexOf(x)<0)out.push(x)});return out}
 var OPT_V=4; /* bump when option generation changes materially */
 function ensureLessonFlow(l){
@@ -5148,19 +5162,19 @@ function viewLesson(){
  var f=ensureLessonFlow(l),r=S.lessons[l.id];
  var lvlLessons=LESSONS.filter(function(x){return x.level===l.level});
  var idxInLevel=lvlLessons.indexOf(l),unitNo=l.unit||(Math.floor(idxInLevel/2)+1);
- var step=LESSON_STEPS[f.step];
+ var STEPS=lessonStepsFor(l);f.step=Math.max(0,Math.min(STEPS.length-1,f.step));var step=STEPS[f.step];
  var h='<div class="lesson-head"><div class="lesson-unit"><span>'
   +(l.unitTitleAr?esc(l.unitTitleAr)+" · ":"")+"الوحدة "+unitNo
   +(l.skillAr?" · "+esc(l.skillAr):" · الدرس "+(idxInLevel+1))+'</span>'
   +'<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'
   +'<button class="read-toggle'+(S.settings.readingMode?" on":"")+'" data-act="reading-toggle" aria-pressed="'+!!S.settings.readingMode+'">'+icon("bookopen",16)+'قراءة مريحة</button>'
   +'<button class="back" style="margin:0" data-act="back-lessons">'+icon("chev",17)+'رجوع · مستوى '+l.level+'</button></span></div>'
-  +'<div class="bar lesson-bar"><i style="width:'+((f.step+1)/LESSON_STEPS.length*100)+'%"></i></div>'
+  +'<div class="bar lesson-bar"><i style="width:'+((f.step+1)/STEPS.length*100)+'%"></i></div>'
   +'<div class="lesson-head-art">'+lessonArt(l,true)
   +'<span class="grow"><h1 class="lesson-title">'+esc(l.titleAr)+'</h1>'
   +'<p class="lesson-sub"><span class="en">'+esc(l.titleEn)+'</span> · '+esc(l.themeAr)+' · '+l.minutes+' دقائق'
    +(r&&r.completed?" · "+starsHtml(r.stars,14):"")+'</p></span></div>'
-  +'<div class="lesson-steps">'+LESSON_STEPS.map(function(s,i){
+  +'<div class="lesson-steps">'+STEPS.map(function(s,i){
     return '<button class="lesson-dot'+(i===f.step?" on":f.done[s.id]?" done":"")
     +'" data-act="lesson-goto" data-v="'+i+'" aria-label="'+s.ar+'">'+icon(f.done[s.id]&&i!==f.step?"check":s.icon,16)+'</button>'}).join("")
   +'</div>'
@@ -5330,7 +5344,7 @@ function viewLesson(){
    +l.dialogue.lines.map(function(line){return '<div class="ex">'+speakBtn(line.en,false,null,dlgVars[line.who])+'<div class="grow"><span class="badge'+(spkOrder.indexOf(line.who)%2===1?" teal":"")+'">'+esc(line.who)+'</span><div class="en bold" style="margin-top:3px">'+esc(line.en)+'</div><div class="mut small">'+esc(line.ar)+'</div></div></div>'}).join("")
    +'</section>'}
  else if(step.id==="quiz"){
-  var doneActs=LESSON_STEPS.filter(function(s){return f.done[s.id]}).length;
+  var doneActs=lessonStepsFor(l).filter(function(s){return f.done[s.id]}).length;
   h+='<section class="hero pop" style="text-align:center;padding:28px 20px">'
    +'<div style="color:var(--gold);display:flex;justify-content:center">'+icon("target",52)+'</div>'
    +'<div class="bold" style="font-size:21px;margin-top:10px">جاهز للاختبار النهائي؟</div>'
@@ -5400,7 +5414,7 @@ function lessonSummaryHtml(l,q){
   var item=l.quiz[qi];if(!item)return;
   mist.push({wrong:item.q.replace(/\s+/g," ").slice(0,120),
    right:item.options[item.answer],note:item.why})});
- var doneActs=f?LESSON_STEPS.filter(function(st){return f.done[st.id]}).length:0;
+ var doneActs=f?lessonStepsFor(l).filter(function(st){return f.done[st.id]}).length:0;
  var h='<section class="card sum-sec"><h2>ملخص الدرس</h2>'
   +'<p style="margin:0 0 6px"><b>شو تعلمت:</b> '+rich(l.goalAr)+'</p>'
   +'<p class="mut" style="margin:0 0 12px">القاعدة: '+esc(l.grammarTitleAr)
@@ -5920,6 +5934,70 @@ Object.assign(LESSON_ICONS,{"de-a1-hallo":"user","de-a1-familie":"users","de-a1-
    are generated from unit packs, so new units need data, not new screens.
    The 48 original grammar lessons are preserved as each unit's Grammar
    lesson with their original ids, so learner progress carries over. */
+
+/* 1.023: no question repeats inside a unit; duplicates are replaced with a
+   freshly generated question of a different form from the same lesson's own
+   material, or dropped while the quiz stays long enough. Explain text gets
+   a lesson-specific closing paragraph built from that lesson's real items. */
+function currUnitDedupe(lessons,lang,pool){
+ var seen={};
+ lessons.forEach(function(l){
+  var rnd=currRng(l.id+"-dedupe"),kept=[],poolCache=null;
+  (l.quiz||[]).forEach(function(q){
+   var k=q.q+"|"+(q.options?q.options[q.answer]:"");
+   if(!seen[k]){seen[k]=1;kept.push(q);return}
+   if(poolCache){var cands=poolCache}
+   else{var cands=[];
+   for(var seed=0;seed<1;seed++){var r2=currRng(l.id+"-rep-"+seed);
+    try{cands=cands.concat(genMatch(l.vocab||[],r2,20,pool))}catch(e){}
+    try{cands=cands.concat(genFill(l.vocab||[],r2,20,pool))}catch(e){}
+    try{cands=cands.concat(genTrans((l.phrases||[]).concat(l.examples||[]),r2,6,lang))}catch(e){}
+    try{cands=cands.concat(genDialogue((l.dialogue&&l.dialogue.lines)||[],r2,4,lang))}catch(e){}
+    try{cands=cands.concat(genListen((l.dialogue&&l.dialogue.lines)||[],r2,4))}catch(e){}
+    (l.vocab||[]).forEach(function(v){
+     var dis=currShuffle((l.vocab||[]).filter(function(x){return x.word!==v.word}),r2)
+      .slice(0,3).map(function(x){return x.word});
+     if(dis.length<3)return;
+     var o=currOpts(v.word,dis,r2);
+     cands.push(currQ("vocab","أي كلمة معناها «"+v.ar+"»؟",o.options,o.answer,
+      v.word+" = "+v.ar+(v.ex?" · "+v.ex:""),"",o.traps));
+     if(v.ex)cands.push(currQ("reading","شو معنى هالجملة: \""+v.ex+"\"؟",
+      currOpts(v.ar,currShuffle((l.vocab||[]).filter(function(x){return x.ar!==v.ar}),r2)
+       .slice(0,3).map(function(x){return x.ar}),r2).options,
+      currOpts(v.ar,currShuffle((l.vocab||[]).filter(function(x){return x.ar!==v.ar}),r2)
+       .slice(0,3).map(function(x){return x.ar}),r2).answer,
+      v.ex+" — الكلمة المفتاحية "+v.word+" يعني "+v.ar,"",null))});
+   }poolCache=cands}
+   var rep=null;
+   for(var i=0;i<cands.length;i++){var c=cands[i];
+    if(!c||!c.options||c.answer==null)continue;
+    var ck=c.q+"|"+c.options[c.answer];
+    if(!seen[ck]){rep=c;seen[ck]=1;break}}
+   if(rep)kept.push(rep);
+   else if(kept.length<6){kept.push(q)}
+  });
+  l.quiz=kept;
+  var items=[];
+  if(l.skill==="vocab")items=(l.vocab||[]).slice(0,5).map(function(v){return v.word+" = "+v.ar});
+  else if(l.skill==="reading")items=[(l.reading&&l.reading.title)||""];
+  else if(l.skill==="listening"||l.skill==="speaking"||l.skill==="practical")
+   items=((l.dialogue&&l.dialogue.lines)||[]).slice(0,2).map(function(d){return d.who+": "+d.en});
+  else if(l.skill==="writing")items=(l.examples||[]).slice(0,1).map(function(e){return e.en});
+  else if(l.skill==="grammar")items=[l.formula||""];
+  else items=(l.vocab||[]).slice(0,4).map(function(v){return v.word});
+  items=items.filter(Boolean);
+  if(items.length&&(l.explain||[]).length)
+   l.explain=l.explain.concat(["محتوى هالدرس تحديداً («"+(l.titleAr||"")+"»): "+items.join(" · ")+". هاد المحتوى خاص بهالمهارة وبهالوحدة، ومو مكرر بدرس تاني."]);
+ });
+ return lessons}
+
+function currUnitDedupeAll(out,lang){
+ var byUnit={};
+ out.forEach(function(l){var k=l.level+"-"+l.unit;(byUnit[k]=byUnit[k]||[]).push(l)});
+ Object.keys(byUnit).forEach(function(k){
+  var ls=byUnit[k];
+  currUnitDedupe(ls,lang,vocabPoolFor(lang,ls[0].level))});
+ return out}
 var CURR_SKILLS=[
  {id:"vocab",en:"Vocabulary",ar:"المفردات",icon:"book"},
  {id:"grammar",en:"Grammar",ar:"القواعد",icon:"type"},
@@ -8538,7 +8616,7 @@ function buildEnglishCurriculum(){
       .concat(genDialogue(dlgLines,rnd,1)))}
     l.quiz=l.quiz.map(function(q){return hardenQuiz(q,"en",levelPool,currRng(l.id+q.q))});
     out.push(l)})})});
- CURR_CACHE=out;return out}
+ CURR_CACHE=currUnitDedupeAll(out,"en");return CURR_CACHE}
 
 var FLU_CACHE={};
 
@@ -8671,7 +8749,7 @@ function buildGermanCurriculum(){
     l.quiz=l.quiz.map(function(q){
      return hardenQuiz(q,"de",pool,currRng(l.id+q.q))});
     out.push(l)})})});
- DE_CURR_CACHE=out;return out}
+ DE_CURR_CACHE=currUnitDedupeAll(out,"de");return DE_CURR_CACHE}
 /* English reading lessons get a second, exam-style passage too */
 function englishReading2(coreId){
  var core=DATA.lessons.find(function(l){return l.id===coreId});
@@ -10188,10 +10266,10 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
    recordTest("assessment","اختبار مستوى "+as2.level,as2.level,as2.score,as2.items.length);
    if(passed)fx("done")}
   else{as2.idx++;as2.picked=null}render()}
- else if(act==="back-lesson"){UI.quiz=null;if(UI.lessonFlow)UI.lessonFlow.step=LESSON_STEPS.length-1;render()}
- else if(act==="lesson-next"){var lf=UI.lessonFlow;if(lf&&lf.step<LESSON_STEPS.length-1){if(lf.step===0)lf.done.teach=true;lf.step++;render()}}
+ else if(act==="back-lesson"){UI.quiz=null;if(UI.lessonFlow)UI.lessonFlow.step=lessonStepsFor(LESSONS.find(function(x){return x.id===UI.lessonId})).length-1;render()}
+ else if(act==="lesson-next"){var lf=UI.lessonFlow,ll=LESSONS.find(function(x){return x.id===UI.lessonId}),ln=lessonStepsFor(ll).length;if(lf&&lf.step<ln-1){if(lf.step===0)lf.done.teach=true;lf.step++;render()}}
  else if(act==="lesson-prev"){var lf2=UI.lessonFlow;if(lf2&&lf2.step>0){lf2.step--;render()}}
- else if(act==="lesson-goto"){var lf3=UI.lessonFlow;if(lf3){lf3.step=Math.max(0,Math.min(LESSON_STEPS.length-1,parseInt(v,10)||0));render()}}
+ else if(act==="lesson-goto"){var lf3=UI.lessonFlow,ll3=LESSONS.find(function(x){return x.id===UI.lessonId});if(lf3){lf3.step=Math.max(0,Math.min(lessonStepsFor(ll3).length-1,parseInt(v,10)||0));render()}}
  else if(act==="vocab-prev"){var lf4=UI.lessonFlow;if(lf4&&lf4.vocabIdx>0){lf4.vocabIdx--;render(true)}}
  else if(act==="vocab-next"){var lf5=UI.lessonFlow,ll5=LESSONS.find(function(x){return x.id===UI.lessonId});
   if(lf5&&ll5&&lf5.vocabIdx<ll5.vocab.length-1){lf5.vocabIdx++;render(true)}}
