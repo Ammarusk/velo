@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.6.6 -->
-<meta name="velo-version" content="6.6">
+<!-- velo-version: 3000.6.7 -->
+<meta name="velo-version" content="6.7">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -3046,7 +3046,15 @@ var DAILY_GOAL=100; /* fixed daily goal in points; not user-selectable */
 var S={lessons:{},cards:{},activity:{},totalPoints:0,voiceCount:0,writing:{},scenDone:{},mistSrs:{},errorBank:[],testHistory:[],voiceByLang:{en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}},placement:{en:null,de:null},placementUsed:{en:[],de:[]},placementHistory:[],levelPass:{en:{},de:{}},hearts:{date:"",left:5},dailyDone:{},reviewDone:{},weeklyClaim:{},certs:{},lastRemind:"",lessonResume:null,settings:{lang:"en",uiLang:"ar",uiLangUpdatedAt:0,accent:"en-GB",rate:0.92,goal:100,fontScale:"m",density:"comfortable",readingMode:false,palette:"midnight",appearanceUpdatedAt:0,name:"",nameAsked:false,gender:"",genderAsked:false,photo:"",photoUpdatedAt:0,reminder:{on:false,time:"19:00",at:0},offline:{en:[],de:[]}}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){S.lessons=p.lessons||{};S.cards=p.cards||{};S.activity=p.activity||{};S.totalPoints=p.totalPoints||0;S.voiceCount=p.voiceCount||0;S.writing=p.writing||{};S.scenDone=p.scenDone||{};S.mistSrs=p.mistSrs||{};S.errorBank=Array.isArray(p.errorBank)?p.errorBank:[];S.testHistory=Array.isArray(p.testHistory)?p.testHistory:[];S.goalBonusDate=p.goalBonusDate||"";S.challengeDate=p.challengeDate||"";S.missionsDone=(p.missionsDone&&typeof p.missionsDone==="object")?p.missionsDone:{};S.placement=(p.placement&&typeof p.placement==="object")?p.placement:{en:null,de:null};S.placementUsed=(p.placementUsed&&typeof p.placementUsed==="object")?p.placementUsed:{en:[],de:[]};S.placementHistory=Array.isArray(p.placementHistory)?p.placementHistory:[];S.levelPass=(p.levelPass&&typeof p.levelPass==="object")?p.levelPass:{en:{},de:{}};S.hearts=(p.hearts&&typeof p.hearts==="object")?p.hearts:{date:"",left:5};S.dailyDone=(p.dailyDone&&typeof p.dailyDone==="object")?p.dailyDone:{};S.reviewDone=(p.reviewDone&&typeof p.reviewDone==="object")?p.reviewDone:{};S.weeklyClaim=(p.weeklyClaim&&typeof p.weeklyClaim==="object")?p.weeklyClaim:{};S.certs=(p.certs&&typeof p.certs==="object")?p.certs:{};S.lessonResume=(p.lessonResume&&typeof p.lessonResume==="object"&&typeof p.lessonResume.id==="string")?p.lessonResume:null;S.lastRemind=typeof p.lastRemind==="string"?p.lastRemind:"";if(p.settings)S.settings=Object.assign(S.settings,p.settings);S.voiceByLang=(p.voiceByLang&&typeof p.voiceByLang==="object")?p.voiceByLang:null;if(!S.voiceByLang){S.voiceByLang={en:{total:0,conv:0,pron:0},de:{total:0,conv:0,pron:0}};S.voiceByLang[S.settings.lang==="de"?"de":"en"].total=S.voiceCount||0}}}}catch(e){}
 var _curIdxCache=null,_stateVer=0;/* memos cleared/bumped by save() */
-function save(){_curIdxCache=null;_stateVer++;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__veloCloudSync)__veloCloudSync()}
+var _saveWarned=false;
+window.addEventListener("pagehide",function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}});
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="hidden")try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}});
+function save(){_curIdxCache=null;_stateVer++;
+ try{localStorage.setItem(KEY,JSON.stringify(S));_saveWarned=false}
+ catch(e){if(!_saveWarned){_saveWarned=true;
+  try{showToast("مساحة التخزين ممتلئة، تقدمك ما عم ينحفظ على هالجهاز. فضّي شوية مساحة.")}catch(e2){}}}
+ if(window.__veloCloudSync)__veloCloudSync()}
 /* ---------- gender: correct Arabic forms when addressing the user ---------- */
 function isFemale(){return S.settings.gender==="female"}
 function g(m,f){return isFemale()?f:m}
@@ -3712,7 +3720,7 @@ var DE_CORRECTIONS=[
 [/\bich komme von (syrien|ägypten|jordanien|libanon|irak)\b/i,function(s){return s.replace(/von/i,"aus")},"للبلد منقول aus مو von: aus Syrien."],
 [/\bich warte für\b/i,function(s){return s.replace(/warte für/i,"warte auf")},"warten بياخد auf: Ich warte auf dich."],
 [/\binteressiere mich auf\b/i,function(s){return s.replace(/interessiere mich auf/i,"interessiere mich für")},"sich interessieren für: Ich interessiere mich für Musik."],
-[/\b(trotz|wegen) dem\b/i,function(s){return s.replace(/(trotz|wegen) dem/i,"$1 des")},"trotz وwegen بياخدوا Genitiv: trotz des Regens."],
+[/\b(trotz|wegen) dem (\w+)\b/i,function(s){return s.replace(/(trotz|wegen) dem (\w+)/i,function(m,p,n){return p+" des "+n+(/s$/.test(n)?"":"s")})},"trotz وwegen بياخدوا Genitiv: wegen des Wetters."],
 [/\bentscheidung machen\b/i,function(s){return s.replace(/entscheidung machen/i,"Entscheidung treffen")},"التركيب الثابت: eine Entscheidung treffen."],
 [/\bals ob (er|sie) alles weiß\b/i,function(s){return s.replace(/weiß/i,"wüsste")},"بعد als ob منستعمل Konjunktiv II: als ob er alles wüsste."],
 [/\bich freue mich für die (reise|prüfung|party)\b/i,function(s){return s.replace(/für die/i,"auf die")},"لشي جاي: sich freuen auf die Reise."]];
@@ -3720,6 +3728,10 @@ var DE_CORRECTIONS=[
 /* ---- mega conversation/writing brain: many more learner-error patterns,
    all of them corrected in one pass instead of only the first ---- */
 var EXTRA_CORRECTIONS=[
+[/\bi is\b/i,function(s){return s.replace(/i is/i,"I am")},"مع I دايماً am: I am."],
+[/\bi goes\b/i,function(s){return s.replace(/i goes/i,"I go")},"مع I الفعل بلا s: I go."],
+[/\b(you|we|they) is\b/i,function(s){return s.replace(/\b(you|we|they) is\b/i,"$1 are")},"مع you/we/they منستعمل are."],
+[/\b(he|she|it) have\b/i,function(s){return s.replace(/\b(he|she|it) have\b/i,"$1 has")},"مع he/she/it منستعمل has."],
  [/\b(he|she|it) have\b/i,function(s){return s.replace(/\bhave\b/i,"has")},"مع he/she/it منستعمل has مو have."],
  [/\bthey was\b/i,function(s){return s.replace(/they was/i,"they were")},"مع they الماضي were مو was."],
  [/\bwe was\b/i,function(s){return s.replace(/we was/i,"we were")},"مع we الماضي were مو was."],
@@ -3770,6 +3782,11 @@ var EXTRA_CORRECTIONS=[
  [/\bdifferent with\b/i,function(s){return s.replace(/different with/i,"different from")},"different from هو التركيب الشائع."],
  [/\bthe reason why is because\b/i,function(s){return s.replace(/the reason why is because/i,"the reason is that")},"the reason is that أخف وأصح."]];
 var EXTRA_DE_CORRECTIONS=[
+[/\bich geht\b/i,function(s){return s.replace(/ich geht/i,"ich gehe")},"مع ich الفعل بينتهي بـe: ich gehe."],
+[/\b(er|sie|es) haben\b/i,function(s){return s.replace(/\b(er|sie|es) haben\b/i,"$1 hat")},"مع er/sie/es منستعمل hat."],
+[/\bein gute (idee|frage|zeit|stadt|arbeit)\b/i,function(s){return s.replace(/ein gute/i,"eine gute")},"هالاسم مؤنث: eine gute Idee."],
+[/\bich bin ein (student|lehrer|arzt|ingenieur)\b/i,function(s){return s.replace(/ich bin ein (\w+)/i,function(m,w){return "Ich bin "+w.charAt(0).toUpperCase()+w.slice(1)})},"قبل المهنة بالألماني ما في ein، والاسم دايماً بحرف كبير: Ich bin Student."],
+[/\bich bin (student|lehrer|arzt)\b/i,function(s){return s.replace(/ich bin (\w+)/i,function(m,w){return "Ich bin "+w.charAt(0).toUpperCase()+w.slice(1)})},"الاسم بالألماني دايماً بحرف كبير: Ich bin Student."],
  [/\bdu ist\b/i,function(s){return s.replace(/du ist/i,"du bist")},"مع du دايماً bist."],
  [/\ber bin\b/i,function(s){return s.replace(/er bin/i,"er ist")},"مع er دايماً ist."],
  [/\bwir ist\b/i,function(s){return s.replace(/wir ist/i,"wir sind")},"مع wir دايماً sind."],
@@ -4195,8 +4212,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.018";
-var APP_VERSION="6.6";
+var DISPLAY_VERSION="1.019";
+var APP_VERSION="6.7";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -4279,6 +4296,7 @@ function renderNav(){var t=todayStr(),dueKey=t+"|"+(S.settings.lang||"en")+"|"+_
  var items=[["home","الرئيسية","home"],["lessons","الدروس","book"],["voice","الصوت","mic"],["cards","كلمات","layers"],["progress","ملفي","user"]];
  navEl.innerHTML=translateUi('<div class="in">'+items.map(function(it){var on=(((UI.tab==="skills"||UI.tab==="library"||UI.tab==="settings"||UI.tab==="progressdetail")?"progress":UI.tab==="scenarios"?"voice":UI.tab==="daily"||UI.tab==="placement"?"home":UI.tab==="review"?"cards":UI.tab)===it[0])&&!UI.lessonId;return '<button data-act="tab" data-v="'+it[0]+'" class="'+(on?"on":"")+'" aria-label="'+it[1]+'"'+(on?' aria-current="page"':"")+'>'+icon(it[2])+"<span>"+it[1]+"</span>"+(it[0]==="cards"&&due?'<span class="bdg">'+due+"</span>":"")+"</button>"}).join("")+"</div>")}
 var lastRenderHtml=null;
+var _lastRawHtml=null,_lastTransHtml=null,_lastTransKey="";
 var lastScreenKey=null;
 var lastAnimKey=null;
 function render(keepScroll){var sy=keepScroll?window.scrollY:0;
@@ -4328,7 +4346,10 @@ function render(keepScroll){var sy=keepScroll?window.scrollY:0;
   +'<button class="btn ghost block" data-act="name-skip" style="margin-top:9px">'+(editing?"إلغاء":"تخطي هلق")+'</button></div></div>'}
  html+=placementPromptHtml()+certModalHtml()+remindBannerHtml();
  if(UI.toast)html+='<button class="toast pop" data-act="toast-close">'+esc(UI.toast)+'</button>';
- html=S.settings.uiLang==="en"?translateUi(html):femText(html);
+ var _tk=(S.settings.uiLang==="en"?"en":(isFemale()?"f":"m"));
+ if(html===_lastRawHtml&&_tk===_lastTransKey)html=_lastTransHtml;
+ else{_lastRawHtml=html;_lastTransKey=_tk;
+  html=_lastTransHtml=(_tk==="en"?translateUi(html):femText(html))}
  if(html!==lastRenderHtml){app.innerHTML=html;lastRenderHtml=html}
  saveLessonResume()
  var focusMode=!!(UI.lessonId||UI.quiz||UI.assess||UI.tab==="daily"||UI.tab==="review"||UI.tab==="placement");
@@ -5408,6 +5429,8 @@ function finishQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId})
   else if(passed)points=5;
   S.lessons[l.id]={bestScore:Math.max(prevBest,q.score),stars:Math.max(prev?prev.stars:0,stars),completed:!!(prev&&prev.completed)||passed,attempts:(prev?prev.attempts:0)+1};
  }
+  save(); /* completed lesson is persisted at once: closing the app
+             right here must not lose it or make him repeat the lesson */
   bump(points,passed&&!(prev&&prev.completed)?1:0,0);
  if(!q.retry)recordTest("quiz","اختبار درس: "+l.titleAr,l.level,q.score,total);
  q.finished={stars:stars,points:points,retry:!!q.retry};if(passed)fx("done");noteCertIfComplete(l.level)}
@@ -5871,7 +5894,7 @@ var CURR_SKILLS=[
  {id:"listening",en:"Listening",ar:"الاستماع",icon:"vol"},
  {id:"speaking",en:"Speaking",ar:"المحادثة والنطق",icon:"mic"},
  {id:"writing",en:"Writing",ar:"الكتابة",icon:"pen"},
- {id:"practical",en:"Practical English",ar:"التطبيق العملي",icon:"globe"},
+ {id:"practical",en:"Practical English",de:"Praktisches Deutsch",ar:"التطبيق العملي",icon:"globe"},
  {id:"assessment",en:"Unit Assessment",ar:"اختبار الوحدة",icon:"target"}];
 var CURR_UNITS={
 A1:[["Introducing Yourself","التعريف بالنفس","a1-hello-be","تعرّف عن حالك وتسأل غيرك عن الاسم والبلد والشغل بثقة."],
@@ -7623,7 +7646,8 @@ function closeOpts(correct,distractors,rnd,n){
  (distractors||[]).forEach(function(d){
   var t=String(typeof d==="string"?d:(d&&d.t)||"").trim(),
    note=typeof d==="string"?"":((d&&d.note)||"");
-  if(t&&opts.length<n&&!seen[normOptKey(t)]&&!sharesSlashAlt(correct,t)){
+  if(t&&opts.length<n&&!seen[normOptKey(t)]&&!sharesSlashAlt(correct,t)
+   &&!/\b(\w+)\s+\1\b/i.test(t)){
    seen[normOptKey(t)]=1;opts.push({t:t,note:note})}});
  opts=currShuffle(opts,rnd||Math.random);
  return{options:opts.map(function(o){return o.t}),
@@ -9986,6 +10010,14 @@ function analyzeWriting(text,w){
  var coherenceScore=Math.min(100,35+conn*14+Math.min(sents.length,8)*5);
  var taskScore=Math.min(100,Math.round(lengthScore*.65+Math.min(used,3)*12));
  var overall=Math.round((lengthScore+grammarScore+vocabScore+coherenceScore+taskScore)/5);
+ /* anti-gaming: repeating one sentence, stuffing connectors, or very
+    low word variety cannot score like real writing */
+ var sentSeen={},sentDup=0;
+ sents.forEach(function(s){var k=normWords(s).join(" ");
+  if(k&&sentSeen[k])sentDup++;sentSeen[k]=1});
+ if(sentDup)overall=Math.min(overall,45);
+ if(words.length>=20&&uc/words.length<0.35)overall=Math.min(overall,45);
+ if(conn>sents.length+2)overall=Math.min(overall,55);
  return{n:n,sentences:sents.length,used:used,connectors:conn,errors:errorCount,
   overall:overall,reviews:reviews,
   rubric:[["إنجاز المهمة",taskScore],["دقة القواعد",grammarScore],
@@ -10055,9 +10087,11 @@ function checkWriting(){var w=WRITING.find(function(x){return x.id===UI.writeId}
   recordError("sentence",text.slice(0,160),"حوالي "+w.target+" كلمة بجمل كاملة",
    "كتابتك قصيرة ("+a.n+" كلمة) — وسّع كل فكرة بجملة وسبب.","كتابة: "+w.titleAr);
  UI.writeFeedback=writingFeedbackHtml(a,w);
- saveDraft();render(true)}
+ saveDraft();
+ var _ws=S.writing[UI.writeId]||{};_ws.checked=true;S.writing[UI.writeId]=_ws;save();
+ render(true)}
 var draftT=null;function saveDraft(){clearTimeout(draftT);var ta=document.getElementById("write-text");if(!ta||!UI.writeId)return;
- var prev=S.writing[UI.writeId]||{};S.writing[UI.writeId]={text:ta.value,done:!!prev.done};save()}
+ var prev=S.writing[UI.writeId]||{};S.writing[UI.writeId]={text:ta.value,done:!!prev.done,checked:!!prev.checked};save()}
 /* ---------- events ---------- */
 function startListening(kind){var p=kind==="pron"?ensurePron():UI.conv;if(!p)return;
  p.error="";p.interim="";p.listening=true;render();
@@ -10172,8 +10206,11 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
   if(lf14&&inpW){lf14.writeText=inpW.value;
    var wWords=normWords(inpW.value),target=normWords(lf14.writeVocab.word);
    var targetWord=target[target.length-1]||"";
-   lf14.writeChecked=wWords.length>=4&&wWords.indexOf(targetWord)>=0;
    var wCorr=findCorrections(inpW.value);
+   var targetOk=wWords.indexOf(targetWord)>=0||wWords.some(function(w){
+    return targetWord.length>=4&&(w.indexOf(targetWord)===0||targetWord.indexOf(w)===0&&w.length>=4)
+     ||levDist(w,targetWord)<=1});
+   lf14.writeChecked=wWords.length>=4&&targetOk&&!wCorr.length;
    lf14.writeFeedback=wCorr.length
     ?'<div class="feedback-list">'+wCorr.map(function(c){
       return '<div class="feedback-item"><span class="en wrong" dir="ltr" style="display:block;text-align:left">'+esc(inpW.value)+'</span>'
@@ -10310,11 +10347,23 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="write-open"){var wo=WRITING.find(function(x){return x.id===v});
    if(wo&&levelLocked(wo.level)){showLevelLockedToast()}else{UI.writeId=v;UI.showModel=false;UI.writeFeedback="";render()}}
  else if(act==="write-back"){saveDraft();UI.writeId=null;UI.writeFeedback="";render()}
- else if(act==="write-model"){saveDraft();UI.showModel=!UI.showModel;render(true)}
+ else if(act==="write-model"){saveDraft();
+   var mw=WRITING.find(function(x){return x.id===UI.writeId});
+   var mta=document.getElementById("write-text");
+   var mwc=wordCount(mta?mta.value:"");
+   var mSaved=S.writing[UI.writeId]||{};
+   if(!UI.showModel&&!mSaved.checked&&mw&&mwc<mw.target*0.6){
+    showToast("اكتب أولاً وقيّم كتابتك، وبعدها شوف النموذج وقارن. النموذج للتعلم بعد المحاولة، مو قبلها.")}
+   else{UI.showModel=!UI.showModel;render(true)}}
  else if(act==="write-check"){checkWriting()}
  else if(act==="write-done"){var wid=UI.writeId,ww=WRITING.find(function(x){return x.id===wid});
   saveDraft();var prevW=S.writing[wid]||{},ta2=document.getElementById("write-text"),wc=wordCount(ta2?ta2.value:"");
-  var firstDone=!prevW.done;S.writing[wid]={text:ta2?ta2.value:(prevW.text||""),done:true};save();
+  if(ww&&(!prevW.checked||wc<ww.target*0.6)){
+   UI.writeFeedback=!prevW.checked
+    ?"قبل ما تخلّص: اكتب وقيّم كتابتك مرة على الأقل، وصلّح الملاحظات."
+    :"كتابتك لسا قصيرة ("+wc+" من حوالي "+ww.target+" كلمة). وسّع كل فكرة بجملة وسبب، وبعدين خلّص.";
+   render(true);return}
+  var firstDone=!prevW.done;S.writing[wid]={text:ta2?ta2.value:(prevW.text||""),done:true,checked:true};save();
   var pts=firstDone&&ww&&wc>=ww.target*0.6?15:0;if(pts)bump(pts,0,1);fx("done");
   UI.writeFeedback=pts?"أحسنت! خلّصت التمرين وكسبت +"+pts+" نقطة. قارن كتابتك مع النموذج لتتعلم أكتر."
    :wc<((ww?ww.target:50)*0.6)?"حفظنا كتابتك كمنجزة، بس جرّب تطوّلها شوية لتكسب النقاط المرة الجاية."
@@ -10881,8 +10930,11 @@ function slimCloudData(data,stage){
  /* progressively drop the bulky/optional parts (merge:true keeps the
     cloud copies of omitted keys) so progress itself always syncs */
  var out=Object.assign({},data);
- if(stage>=1)out.lessonResume=null;
- if(stage>=2&&out.settings){out.settings=Object.assign({},out.settings);delete out.settings.photo}
+ /* omit, never null or strip-inside: updateMask replaces whole
+    sections, so nulling lessonResume or deleting settings.photo
+    would erase the cloud copies; omitted keys keep them (merge) */
+ if(stage>=1)delete out.lessonResume;
+ if(stage>=2)delete out.settings;
  if(stage>=3){delete out.writing;delete out.errorBank;delete out.testHistory;delete out.placementHistory}
  return out}
 function uploadCloud(force,full){
@@ -10904,17 +10956,25 @@ function uploadCloud(force,full){
   var digests=sectionDigests(sendData);
   var changed=Object.keys(sendData).filter(function(k){
    return full||!ACC.sectionHashes[k]||ACC.sectionHashes[k]!==digests[k]});
-  if(!changed.length)return Promise.resolve();
+  if(!changed.length)return Promise.resolve(stage);
   var partial={},paths=["v","email","updatedAt"];
   changed.forEach(function(k){partial[k]=sendData[k];paths.push("data."+k)});
   var payload={v:1,email:ACC.user.email||"",updatedAt:Date.now(),data:partial};
-  return cloudSet(payload,paths)
+  return cloudSet(payload,paths).then(function(){return stage})
    .catch(function(e){
     if(e&&e.code==="invalid-argument"&&stage<3)return attempt(stage+1);
     throw e})}
  var p=attempt(0)
-  .then(function(){if(seq!==ACC.uploadSeq)return;
-   ACC.lastHash=hash;ACC.sectionHashes=sectionDigests(data);
+  .then(function(stage){if(seq!==ACC.uploadSeq)return;
+   /* a slim upload must not poison the fingerprints: sections it
+      dropped keep no recorded digest, so they are retried next time
+      instead of being marked synced while missing from the cloud */
+   ACC.sectionHashes=sectionDigests(data);
+   if(stage>=1)delete ACC.sectionHashes.lessonResume;
+   if(stage>=2)delete ACC.sectionHashes.settings;
+   if(stage>=3){delete ACC.sectionHashes.writing;delete ACC.sectionHashes.errorBank;
+    delete ACC.sectionHashes.testHistory;delete ACC.sectionHashes.placementHistory}
+   ACC.lastHash=stage?"":hash;
    ACC.lastSync=Date.now();ACC.sync="ok";ACC.err="";ACC.errCode="";
    clearSyncRetry();persistSyncState()})
   .catch(function(e){if(seq!==ACC.uploadSeq)return;
@@ -12590,98 +12650,6 @@ function loadOfflineBlobs(){
      return ok})});
    if(changed){save();render(true)}})
  }).catch(function(){})}
-function downloadLevel(code){
- ensureFeatState();
- if(UI.offlineProg)return;
- var lang=LANG(),sprites=levelSprites(code,lang);
- if(!window.caches){
-  showToast("هالمتصفح ما بيدعم حفظ الأصوات على الجهاز، فما قدرنا ننزّل المستوى.");
-  return}
- var extras=["assets/fonts/plex-ar-400-arabic.woff2",
-  "assets/fonts/plex-ar-500-arabic.woff2",
-  "assets/fonts/plex-ar-600-arabic.woff2",
-  "assets/fonts/plex-ar-700-arabic.woff2","assets/app-icon.jpg"];
- var jobs=sprites.map(function(n){
-   return{url:"assets/audio/sprite"+n+".ogg",sprite:true}})
-  .concat(extras.map(function(u){return{url:u,sprite:false}}));
- UI.offlineProg={code:code,pct:0};render(true);
- caches.open("velo-offline-v1").then(function(cache){
-  var done=0,failed=0,next=0;
-  function fetchAndStore(job,attempt){
-   return fetch(job.url).then(function(res){
-     if(!res||!res.ok)throw new Error("http");
-     return cache.put(job.url,res.clone())})
-    .then(function(){return true})
-    .catch(function(){
-     if(attempt<1)return fetchAndStore(job,attempt+1);
-     return false})}
-  function worker(){
-   if(next>=jobs.length)return Promise.resolve();
-   var job=jobs[next++];
-   return fetchAndStore(job,0).then(function(ok){
-    if(job.sprite&&!ok)failed++;
-    done++;
-    UI.offlineProg={code:code,pct:Math.round(done/jobs.length*100)};
-    render(true);
-    return worker()})}
-  /* two at a time: parallel enough to be quick, gentle on slow lines */
-  return Promise.all([worker(),worker()]).then(function(){
-   return Promise.all(sprites.map(function(n){
-    return cache.match("assets/audio/sprite"+n+".ogg")
-     .then(function(res){return !!res})
-     .catch(function(){return false})}))
-   .then(function(present){
-    UI.offlineProg=null;
-    if(failed||present.indexOf(false)>=0){
-     showToast("ما اكتمل تنزيل مستوى "+code+" — تأكد من الإنترنت وجرّب مرة تانية.");
-     render(true);return}
-    if(!offlineDownloaded(code,lang))S.settings.offline[lang].push(code);
-    save();loadOfflineBlobs();
-    showToast("نزّل مستوى "+code+" — أصواتو محفوظة على جهازك وبتشتغل بدون إنترنت.");
-    render(true)})});
- }).catch(function(){
-  UI.offlineProg=null;
-  showToast("ما قدرنا ننزّل المستوى هلق. تأكد من الإنترنت وجرّب مرة تانية.");
-  render(true)})}
-function removeLevelDownload(code){
- ensureFeatState();
- var lang=LANG();
- S.settings.offline[lang]=S.settings.offline[lang].filter(function(c){return c!==code});
- save();
- var keep={};allDownloadedSprites().forEach(function(n){keep[n]=1});
- if(window.caches)caches.open("velo-offline-v1").then(function(cache){
-  levelSprites(code,lang).forEach(function(n){
-   if(!keep[n]){cache.delete("assets/audio/sprite"+n+".ogg");
-    if(window.__veloSpriteBlob&&window.__veloSpriteBlob[n]){
-     try{URL.revokeObjectURL(window.__veloSpriteBlob[n])}catch(e){}
-     delete window.__veloSpriteBlob[n]}
-    var el=spriteEls[n];
-    if(el&&el.paused&&el.src.indexOf("blob:")===0)
-     el.src="assets/audio/sprite"+n+".ogg"}})})
-  .catch(function(){});
- showToast("انحذف تنزيل مستوى "+code+" من جهازك.");
- render(true)}
-function offlineRowHtml(code){
- var dl=offlineDownloaded(code);
- var prog=UI.offlineProg&&UI.offlineProg.code===code?UI.offlineProg.pct:null;
- return '<div class="game-row'+(dl?" done":"")+'"><span class="game-ic">'
-  +icon(dl?"check":"layers",20)+'</span>'
-  +'<span class="grow"><b style="display:block">مستوى <span dir="ltr">'+code+'</span> · '+LEVEL_AR[code]+'</b>'
-  +'<span class="mut small">'+(dl?"منزّل على جهازك — أصواتو بتشتغل بدون إنترنت"
-    :prog!=null?"عم ينزّل… "+prog+"%"
-    :"أصوات المستوى تقريباً "+offlineSizeMb(code)+" MB")+'</span>'
-  +(prog!=null?'<span class="bar light" style="display:block;margin-top:7px;height:8px"><i style="width:'+prog+'%"></i></span>':"")
-  +'</span>'
-  +(dl?'<button class="btn ghost" data-act="offline-remove" data-v="'+code+'" style="flex:none">احذف</button>'
-    :'<button class="btn" data-act="offline-download" data-v="'+code+'" style="flex:none"'
-     +(UI.offlineProg?" disabled":"")+'>نزّل</button>')
-  +'</div>'}
-function offlineSettingsHtml(){
- return setAccHead("offline","التنزيل بدون إنترنت","layers")+'<section class="card">'
-  +'<p class="mut small" style="margin:0 0 6px">الدروس موجودة بالتطبيق أصلاً. التنزيل بيحفظ أصوات المستوى على جهازك حتى تسمعها بدون إنترنت، متل بالطيارة أو بمكان ما في تغطية.</p>'
-  +LEVELS.map(function(lv){return offlineRowHtml(lv[0])}).join("")
-  +'</section>'+setAccFoot()}
-
 /* ---------- 7) level completion certificate ---------- */
 function levelComplete(code){
  var st=levelStats(code);
@@ -12851,11 +12819,9 @@ function settingsFeatHtml(){
     :"لسا ما عملت الاختبار بـ"+langNameAr()+".")
   +(' الاختبار الكامل على معايير CEFR بيقيس خمس مهارات (استماع، قراءة، قواعد ومفردات، كتابة، محادثة) وبيعطيك مستوى كل مهارة ومستواك الإجمالي، وما بيغيّر تقدمك إلا إذا وافقت.</span></span>')
   +'<button class="btn" data-act="placement-start" style="flex:none">ابدأ</button></div>'
-  +'</section>'+setAccFoot()
-  +offlineSettingsHtml()}
+  +'</section>'+setAccFoot()}
 function academyFeatHtml(code){
  var h='<section class="card" style="margin-top:14px">'
-  +offlineRowHtml(code)
   +(levelComplete(code)
     ?'<div class="game-row done"><span class="game-ic">'+icon("award",20)+'</span>'
      +'<span class="grow"><b style="display:block">شهادة إتمام مستوى <span dir="ltr">'+code+'</span></b>'
@@ -13108,8 +13074,6 @@ document.addEventListener("click",function(e){
    try{Notification.requestPermission().then(function(){fireReminder(true)})}catch(e){fireReminder(true)}}
   else fireReminder(true)}
  else if(act==="remind-dismiss"){UI.remindBanner=false;render(true)}
- else if(act==="offline-download"){downloadLevel(v)}
- else if(act==="offline-remove"){removeLevelDownload(v)}
  else if(act==="cert-open"){openCert(v)}
  else if(act==="cert-close"){UI.cert=null;render(true)}
  else if(act==="cert-download"){
