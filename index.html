@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.7.7 -->
-<meta name="velo-version" content="7.7">
+<!-- velo-version: 3000.7.8 -->
+<meta name="velo-version" content="7.8">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -4305,8 +4305,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.029";
-var APP_VERSION="7.7";
+var DISPLAY_VERSION="1.030";
+var APP_VERSION="7.8";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5055,7 +5055,15 @@ var SKILL_STEPS={vocab:["teach","vocab","order","quiz"],
  speaking:["teach","pron","conv","quiz"],
  writing:["teach","writing","order","quiz"],
  practical:["teach","conv","order","quiz"],
- assessment:["teach","quiz"]};
+ assessment:["quiz"]};
+function writeTargetFor(l){
+ /* 1.030: writing lesson = a real paragraph task scaled by level;
+    grammar lesson = a sentence task, also scaled. Before, both were
+    "one sentence, 4+ words" even at C2. */
+ var li=LEVEL_IDX[l.level]||0;
+ if(l.skill==="writing")return{words:[25,35,50,70,90,110][li],
+  sents:[3,4,5,6,7,8][li],para:true};
+ return{words:[6,8,12,16,20,24][li],sents:li>=3?2:1,para:false}}
 function lessonStepsFor(l){
  var ids=(l&&SKILL_STEPS[l.skill])||null;
  if(!ids)return LESSON_STEPS;
@@ -5239,14 +5247,25 @@ function viewLesson(){
     +'" data-act="lesson-goto" data-v="'+i+'" aria-label="'+s.ar+'">'+icon(f.done[s.id]&&i!==f.step?"check":s.icon,16)+'</button>'}).join("")
   +'</div>'
   +'<div class="lesson-step-label"><b>'+step.ar+'</b>'
-  +'<span class="cnt">خطوة '+(f.step+1)+' من '+LESSON_STEPS.length+'</span></div></div>';
+  +'<span class="cnt">خطوة '+(f.step+1)+' من '+STEPS.length+'</span></div></div>';
  /* ---------- step bodies ---------- */
  if(step.id==="teach"){
   h+='<section class="card"><p style="margin:0 0 13px"><b>هدف الدرس:</b> '+rich(l.goalAr)+'</p>'
    +'<h3 style="margin:0 0 10px">القاعدة: '+esc(l.grammarTitleAr)+'</h3>'
-   +l.explain.map(function(p){return '<p style="margin:0 0 11px">'+rich(p)+'</p>'}).join("")
+   +l.explain.map(function(p){
+     if(l.skill==="writing"&&p.indexOf("نموذج جاهز")===0)
+      return '<details style="margin:0 0 11px"><summary class="bold" style="cursor:pointer">نموذج جاهز — اكتب محاولتك أولاً بخطوة الكتابة، وبعدين افتحه وقارن</summary><p style="margin:8px 0 0">'+rich(p)+'</p></details>';
+     return '<p style="margin:0 0 11px">'+rich(p)+'</p>'}).join("")
    +'<div class="formula">'+esc(l.formula)+'</div>'
-   +l.examples.map(function(e){return '<div class="ex">'+speakBtn(e.speakText||e.en,false,null,e.variant)+'<div class="grow"><div class="en bold">'+esc(e.en)+'</div><div class="mut small">'+esc(e.ar)+'</div></div></div>'}).join("")
+   +l.examples.map(function(e){
+     /* 1.030: gloss examples show the phrase meaning, not a sentence
+        translation (a negated sentence read as its opposite); speaking
+        task models stay hidden until the learner tries first. */
+     if(e.kind==="task")return '<details class="ex" style="display:block"><summary class="bold" style="cursor:pointer">المهمة: '+esc(e.ar)+' — حاول بصوت عالٍ، وبعدين افتح النموذج</summary><div class="row" style="margin-top:8px">'+speakBtn(e.speakText||e.en,false,null,e.variant)+'<div class="grow"><div class="en bold">'+esc(e.en)+'</div></div></div></details>';
+     var sub=e.kind==="gloss"
+      ?'<span class="en bold">'+esc(e.phrase||"")+'</span> = '+esc(e.ar)
+      :esc(e.ar);
+     return '<div class="ex">'+speakBtn(e.speakText||e.en,false,null,e.variant)+'<div class="grow"><div class="en bold">'+esc(e.en)+'</div><div class="mut small">'+sub+'</div></div></div>'}).join("")
    +'<div class="mistake" style="margin-top:13px"><b>انتبه لغلط شائع</b>'
    +'<div class="en" style="color:var(--danger);text-decoration:line-through;margin-top:5px">'+esc(l.mistake.wrong)+'</div>'
    +'<div class="good row" style="gap:8px"><span class="en bold grow">'+esc(l.mistake.right)+'</span>'+speakBtn(l.mistake.right)+'</div>'
@@ -5350,12 +5369,17 @@ function viewLesson(){
      +(f.orderChecked?pick2Praise():"لسا مو صح")+'</b> — <span class="en bold" dir="ltr">'+esc(f.orderSrc.en)+'</span></div>':"")
    +'</section>'}
  else if(step.id==="writing"){
-  h+='<section class="card pop"><p class="bold" style="margin:0 0 4px">اكتب جملة من عندك بـ'+langNameAr()+'</p>'
-   +'<p class="mut" style="margin:0 0 14px">استعمل كلمة <span class="en bold" style="color:var(--accent)">'+esc(f.writeVocab.word)+'</span> ('+esc(f.writeVocab.ar)+') بجملة من 4 كلمات على الأقل.</p>'
-   +'<div class="row"><input class="txt" id="lesson-write" placeholder="'+(LANG()==="de"?"Schreib deinen Satz…":"Write your sentence…")+'" aria-label="اكتب جملتك" value="'+esc(f.writeText)+'">'
-   +'<button class="btn" data-act="lesson-write-check" style="flex:none">تأكد</button></div>'
+  var wt=writeTargetFor(l);
+  h+='<section class="card pop"><p class="bold" style="margin:0 0 4px">'
+   +(wt.para?"اكتب فقرة من عندك بـ":"اكتب من عندك بـ")+langNameAr()+'</p>'
+   +'<p class="mut" style="margin:0 0 8px">الهدف بمستوى <span class="en bold">'+l.level+'</span>: حوالي <b>'+wt.words+' كلمة</b> بـ<b>'+wt.sents+(wt.sents>2?" جمل":" جملة")+'</b> على الأقل، واستعمل كلمة <span class="en bold" style="color:var(--accent)">'+esc(f.writeVocab.word)+'</span> ('+esc(f.writeVocab.ar)+')'
+   +(LEVEL_IDX[l.level]>=2?" ورابط واحد على الأقل (because / however / although / therefore)":"")
+   +'. اكتب محاولتك أولاً، وبعدين قارنها بالنموذج بخطوة الشرح.</p>'
+   +'<textarea class="txt area" id="lesson-write" rows="'+(wt.para?7:3)+'" placeholder="'+(LANG()==="de"?"Schreib hier…":"Write here…")+'" aria-label="اكتب هون">'+esc(f.writeText)+'</textarea>'
+   +'<div class="row" style="margin-top:10px;justify-content:space-between"><span class="mut small bold">كلماتك: <span id="lesson-write-count" dir="ltr">'+normWords(f.writeText||"").length+'</span> / '+wt.words+'</span>'
+   +'<button class="btn" data-act="lesson-write-check" style="flex:none">قيّم كتابتي</button></div>'
    +(f.writeChecked!=null?'<div class="why pop" style="margin-top:14px"><b style="color:'+(f.writeChecked?"var(--teal)":"var(--danger)")+'">'
-     +(f.writeChecked?pick2Praise()+" جملة صحيحة الاستعمال.":"قربت! تأكد إنك استعملت الكلمة وكتبت 4 كلمات على الأقل.")+'</b>'
+     +(f.writeChecked?pick2Praise()+" كتابة وصلت لهدف المستوى.":"لسا ما وصلت للهدف — شوف الملاحظات تحت وكمّل.")+'</b>'
      +(f.writeFeedback||"")
      +'<br>مثال جاهز: <span class="en bold" dir="ltr">'+esc(f.writeVocab.ex)+'</span> '+speakBtn(f.writeVocab.ex,false,"اسمع المثال")+'</div>':"")
    +'</section>'}
@@ -5367,9 +5391,9 @@ function viewLesson(){
    +'<section class="card"><div class="row"><h3 class="en grow" dir="ltr" style="text-align:left;margin:0">'+esc(l.reading.title)+'</h3>'
    +(hasRecordedText(l.reading.text)?speakBtn(l.reading.text,false,"اسمع النص الأول"):"")+'</div>'
    +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading.text)+'</p>'
-   +'<div class="chips">'+(l.reading.gloss||[]).map(function(g){
+   +'<details style="margin-top:10px"><summary class="bold" style="cursor:pointer">معاني كلمات صعبة — خمّن من السياق أولاً، وبعدين افتح</summary><div class="chips" style="margin-top:8px">'+(l.reading.gloss||[]).map(function(g){
      return '<span class="chip" style="cursor:default"><span class="en bold">'+esc(g.w)+'</span> = '+esc(g.ar)+'</span>'}).join("")
-   +'</div></section>'
+   +'</div></details></section>'
    +(l.reading2?'<section class="card" style="margin-top:14px"><div class="row"><h3 class="en grow" dir="ltr" style="text-align:left;margin:0">'+esc(l.reading2.title)+'</h3>'
      +(hasRecordedText(l.reading2.text)?speakBtn(l.reading2.text,false,"اسمع النص التاني"):"")+'</div>'
      +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading2.text)+'</p></section>':"")
@@ -6000,6 +6024,14 @@ Object.assign(LESSON_ICONS,{"de-a1-hallo":"user","de-a1-familie":"users","de-a1-
    material, or dropped while the quiz stays long enough. Explain text gets
    a lesson-specific closing paragraph built from that lesson's real items. */
 function currUnitDedupe(lessons,lang,pool){
+ /* 1.030: process assessment and authored-skill lessons first. Before,
+    assessment ran last, so most of its mixed questions were duplicates
+    of earlier lessons and got replaced by generated vocabulary items
+    (84% vocab, almost no grammar/listening). */
+ var PRIO={grammar:0,assessment:1,reading:2,listening:3,writing:4,
+  speaking:5,practical:6,vocab:7};
+ lessons=lessons.slice().sort(function(a,b){
+  return (PRIO[a.skill]==null?8:PRIO[a.skill])-(PRIO[b.skill]==null?8:PRIO[b.skill])});
  var seen={},seenQ={};
  function genericQ(t){return /^(اسمع|اختر الجملة الصحيحة|Listen and choose)/.test(t||"")}
  lessons.forEach(function(l){
@@ -6020,7 +6052,21 @@ function currUnitDedupe(lessons,lang,pool){
    else if(ps.stage===1){try{batch=genFill(l.vocab||[],r2,20,pool)}catch(e){}ps.stage=2}
    else if(ps.stage===2){try{batch=genTrans((l.phrases||[]).concat(l.examples||[]),r2,6,lang)}catch(e){}ps.stage=3}
    else if(ps.stage===3){try{batch=genDialogue((l.dialogue&&l.dialogue.lines)||[],r2,4,lang)}catch(e){}ps.stage=4}
-   else if(ps.stage===4){try{batch=genListen((l.dialogue&&l.dialogue.lines)||[],r2,4)}catch(e){}ps.stage=5;ps.vi=0}
+   else if(ps.stage===4){try{batch=genListen((l.dialogue&&l.dialogue.lines)||[],r2,4)}catch(e){}ps.stage=5}
+   else if(ps.stage===5){ps.stage=6;ps.vi=0;
+    /* grammar replacements: choose-the-correct-sentence from lesson
+       examples with one-detail error variants, plus the common-mistake
+       question, so a replaced grammar item stays grammar */
+    try{batch=[genMistake(l.mistake,l.examples||[],r2,lang)];
+     (l.examples||[]).concat(l.phrases||[]).forEach(function(e){
+      if(phraseKind(e)!=="full")return;
+      var dis=errorVariants(e.en,lang).concat(corruptOpts(e.en,lang))
+       .filter(function(x){return !isNonsenseOpt(x.t)});
+      if(dis.length>=3){var o=currOpts(e.en,dis,r2);
+       if(o.options.length<4)return;
+       batch.push(currQ("grammar",
+        "اختر الجملة الصحيحة بالمعنى والأسلوب القياسي المقصود:",
+        o.options,o.answer,e.ar+" = "+e.en,"",o.traps))}})}catch(e){}}
    else{var vocab=l.vocab||[];
     if(ps.vi>=vocab.length){ps.seed++;ps.stage=0;ps.r2=null;return nextCandBatch()}
     var v=vocab[ps.vi++];
@@ -6030,23 +6076,30 @@ function currUnitDedupe(lessons,lang,pool){
      var o=currOpts(v.word,dis,r2);
      batch.push(currQ("vocab","أي كلمة معناها «"+v.ar+"»؟",o.options,o.answer,
       v.word+" = "+v.ar+(v.ex?" · "+v.ex:""),"",o.traps));
-     if(v.ex){var o2=currOpts(v.ar,currShuffle(vocab.filter(function(x){return x.ar!==v.ar}),r2)
-       .slice(0,3).map(function(x){return x.ar}),r2);
-      batch.push(currQ("reading","شو معنى هالجملة: \""+v.ex+"\"؟",o2.options,o2.answer,
+     if(v.ex){var dis2=pool?confusableVocab(v,pool,r2,3,"ar"):[];
+      if(dis2.length<3)dis2=dis2.concat(currShuffle(vocab.filter(function(x){
+       return x.ar!==v.ar}),r2).slice(0,3).map(function(x){return x.ar}));
+      var o2=currOpts(v.ar,dis2,r2);
+      batch.push(currQ("reading","بهالجملة: \""+v.ex+"\" — شو معنى الكلمة المفتاحية «"+v.word+"»؟",o2.options,o2.answer,
       v.ex+" — الكلمة المفتاحية "+v.word+" يعني "+v.ar,"",o2.traps))}}}
    ps.cands=ps.cands.concat(batch);return true}
   (l.quiz||[]).forEach(function(q){
    var k=q.q+"|"+(q.options?q.options[q.answer]:"")+"|"+(q.audio||"");
    if(!seen[k]&&(genericQ(q.q)||!seenQ[q.q])){seen[k]=1;seenQ[q.q]=1;kept.push(q);return}
    var rep=null;
-   for(var i=0;;i++){
-    if(!poolState||i>=poolState.cands.length){
-     if(!nextCandBatch())break;
-     if(i>=poolState.cands.length)continue}
-    var c=poolState.cands[i];
-    if(!c||!c.options||c.answer==null||c.answer>=c.options.length)continue;
-    var ck=c.q+"|"+c.options[c.answer]+"|"+(c.audio||"");
-    if(!seen[ck]&&(genericQ(c.q)||!seenQ[c.q])){rep=c;seen[ck]=1;seenQ[c.q]=1;break}}
+   /* 1.030: prefer a replacement of the same kind (grammar stays
+      grammar, listening stays listening); generate batches until one
+      is found, then fall back to any unseen candidate */
+   for(var pass=0;pass<2&&!rep;pass++){
+    for(var i=0;;i++){
+     if(!poolState||i>=poolState.cands.length){
+      if(pass===0&&nextCandBatch())continue;
+      break}
+     var c=poolState.cands[i];
+     if(!c||!c.options||c.options.length<4||c.answer==null||c.answer>=c.options.length)continue;
+     if(pass===0&&c.kind!==q.kind)continue;
+     var ck=c.q+"|"+c.options[c.answer]+"|"+(c.audio||"");
+     if(!seen[ck]&&(genericQ(c.q)||!seenQ[c.q])){rep=c;seen[ck]=1;seenQ[c.q]=1;break}}}
    if(rep)kept.push(rep);
    else if(kept.length<6){kept.push(q)}
   });
@@ -7830,6 +7883,14 @@ function errorVariants(text,lang){
   "هاد الخيار بيحط الصفة بعد الاسم، وبالإنجليزي الصفة قبل الاسم.");
  ERRVAR_CACHE[_ek]=out;return out}
 /* ---------- assembling close options ---------- */
+function isNonsenseOpt(t){
+ /* 1.030: mutation artefacts ("did ied", "I I had", "mine mistake",
+    "Me went") are not plausible errors; the correct option wins by
+    elimination without any language knowledge. Filter them out. */
+ return /\b(\w+)\s+\1\b/i.test(t)||/\bied\b/i.test(t)
+  ||/\bmine\s+(mistake|car|hair|book|house|job|name|family|friend|phone|work|life|time)\b/i.test(t)
+  ||/^(Me|Us|Him|Her|Them)\s+(had|is|was|went|did|have|made|are|were)\b/.test(t)
+  ||/\bdoes you\b/i.test(t)||/\bdid you does\b/i.test(t)}
 function closeOpts(correct,distractors,rnd,n){
  n=n||4;correct=String(correct||"").trim();
  var correctObj={t:correct,note:""},opts=[correctObj],seen={};
@@ -7838,7 +7899,7 @@ function closeOpts(correct,distractors,rnd,n){
   var t=String(typeof d==="string"?d:(d&&d.t)||"").trim(),
    note=typeof d==="string"?"":((d&&d.note)||"");
   if(t&&opts.length<n&&!seen[normOptKey(t)]&&!sharesSlashAlt(correct,t)
-   &&!/\b(\w+)\s+\1\b/i.test(t)){
+   &&!isNonsenseOpt(t)){
    seen[normOptKey(t)]=1;opts.push({t:t,note:note})}});
  opts=currShuffle(opts,rnd||Math.random);
  return{options:opts.map(function(o){return o.t}),
@@ -7890,6 +7951,7 @@ function closeSentenceOpts(correct,others,rnd,lang,n){
  return closeOpts(correct,dis,rnd,n)}
 function isWeakOpt(q,opt,correct,ctx){
  var o=String(opt),c=String(correct);
+ if(isNonsenseOpt(o))return true;
  var junk=o.match(/\b(yesterday|now|today|gestern|morgen|heute)\b/i);
  if(junk&&o.split(/\s+/).length>1
   &&!new RegExp("\\b"+junk[0]+"\\b","i").test(q.q)
@@ -7956,7 +8018,7 @@ function corruptOpts(correct,lang){
  if(CORRUPT_CACHE[_ck])return CORRUPT_CACHE[_ck];
  var out=[],seen={};seen[normOptKey(correct)]=1;
  function push(t,note){t=String(t||"").trim();
-  if(t&&!seen[normOptKey(t)]){
+  if(t&&!seen[normOptKey(t)]&&!isNonsenseOpt(t)){
    seen[normOptKey(t)]=1;out.push({t:t,note:note})}}
  errorVariants(correct,lang).forEach(function(x){push(x.t,x.note)});
  var aux=lang==="de"
@@ -8491,7 +8553,7 @@ function hardenQuiz(q,lang,pool,rnd){
   for(var i=0;i<cands.length;i++){
    var cand=cands[i];
    if(cand&&cand.t&&!used[normOptKey(cand.t)]
-    &&!sharesSlashAlt(correct,cand.t)){
+    &&!sharesSlashAlt(correct,cand.t)&&!isNonsenseOpt(cand.t)){
     used[normOptKey(cand.t)]=1;return cand}}
   return null}
  function isSynonymDistractor(o){
@@ -8576,6 +8638,8 @@ function currSkillGoal(skill,unitAr,unitObj){
   practical:"تطبّق لغة «"+unitAr+"» بموقف واقعي كامل من البداية للنهاية.",
   assessment:"تثبت إتقانك لوحدة «"+unitAr+"» باختبار مختلط المهارات بدون مساعدة."};
  return (map[skill]||unitObj)+" هدف الوحدة: "+unitObj}
+var TASK_AR={"Introduce yourself in three sentences.": "عرّف عن حالك بثلاث جمل.", "Ask a new person three questions.": "اسأل شخص جديد ثلاث أسئلة.", "Say your age and your city.": "قول عمرك ومدينتك.", "Talk about your family.": "احكي عن عيلتك.", "Describe one person in your family.": "اوصف شخص من عيلتك.", "Ask about someone's family.": "اسأل عن عيلة شخص.", "Describe your morning.": "اوصف صباحك.", "Say what you do in the evening.": "قول شو بتعمل بالمسا.", "Ask about someone's day.": "اسأل عن يوم شخص.", "Order food in a restaurant.": "اطلب أكل بمطعم.", "Say what you like and do not like.": "قول شو بتحب وشو ما بتحب.", "Ask for the bill politely.": "اطلب الفاتورة بأدب.", "Describe your home.": "اوصف بيتك.", "Say where things are.": "قول وين الأشياء موجودة.", "Ask about a place.": "اسأل عن مكان.", "Say the days you study.": "قول أيام دراستك.", "Ask the time politely.": "اسأل عن الوقت بأدب.", "Talk about tomorrow.": "احكي عن بكرا.", "Ask the price of something.": "اسأل عن سعر شي.", "Say something is too expensive.": "قول إنو شي غالي زيادة.", "Ask to try clothes on.": "اطلب تجرّب ملابس.", "Ask for help politely.": "اطلب مساعدة بأدب.", "Say you do not understand.": "قول إنك ما فهمت.", "End a conversation politely.": "انهي محادثة بأدب.", "Talk about an experience you have had.": "احكي عن تجربة عشتها.", "Ask about someone's experience.": "اسأل عن تجربة شخص.", "Say something you have not done yet.": "قول شي لسا ما عملته.", "Ask for directions.": "اسأل عن الطريق.", "Explain a route.": "اشرح طريق.", "Talk about a journey.": "احكي عن رحلة.", "Give health advice.": "أعطِ نصيحة صحية.", "Say how you feel.": "قول كيف حاسس.", "Make a doctor's appointment.": "احجز موعد عند دكتور.", "Talk about your job or studies.": "احكي عن شغلك أو دراستك.", "Talk about a future plan with if.": "احكي عن خطة مستقبلية بـif.", "Ask a colleague for help.": "اطلب مساعدة من زميل.", "Talk about your weekend plans.": "احكي عن خططك للعطلة.", "Invite someone to an event.": "ادعُ شخص لمناسبة.", "Accept an invitation.": "اقبل دعوة.", "Compare two places.": "قارن بين مكانين.", "Compare two people.": "قارن بين شخصين.", "Say the best thing about your town.": "قول أحلى شي بمدينتك.", "Ask for something in a shop.": "اطلب شي بمحل.", "Complain politely.": "اشتكي بأدب.", "Ask about quantity.": "اسأل عن الكمية.", "Tell a short story.": "احكي قصة قصيرة.", "Talk about a memory.": "احكي عن ذكرى.", "Ask about someone's past.": "اسأل عن ماضي شخص.", "Talk about something you have been learning.": "احكي عن شي عم تتعلمه من فترة.", "Describe a challenge you overcame.": "اوصف تحدي تغلبت عليه.", "Encourage a learner.": "شجّع متعلم.", "Talk about how you learn best.": "احكي كيف بتتعلم بأفضل طريقة.", "Ask a teacher for help politely.": "اطلب مساعدة معلم بأدب.", "Give advice to a student.": "أعطِ نصيحة لطالب.", "Talk about your ambition.": "احكي عن طموحك.", "Answer an interview question.": "جاوب على سؤال مقابلة.", "Ask about a job politely.": "اسأل عن شغل بأدب.", "Talk about a person you trust.": "احكي عن شخص بتثق فيه.", "Apologise politely.": "اعتذر بأدب.", "Describe your community.": "اوصف مجتمعك.", "Talk about technology in your life.": "احكي عن التكنولوجيا بحياتك.", "Give advice about screen time.": "أعطِ نصيحة عن وقت الشاشة.", "Discuss fake news.": "ناقش الأخبار الكاذبة.", "Talk about a place you visited.": "احكي عن مكان زرته.", "Ask about local customs.": "اسأل عن عادات محلية.", "Describe getting lost.": "اوصف إنك ضعت.", "Describe a problem and a solution.": "اوصف مشكلة وحلها.", "Suggest an idea politely.": "اقترح فكرة بأدب.", "Discuss advantages and disadvantages.": "ناقش الإيجابيات والسلبيات.", "Give your opinion with a reason.": "أعطِ رأيك مع سبب.", "Disagree politely.": "عارض بأدب.", "Conclude a discussion.": "اختم نقاش.", "Report what someone told you.": "انقل شو قالك شخص.", "Challenge a rumour politely.": "شكك بإشاعة بأدب.", "Summarise a meeting.": "لخّص اجتماع.", "Discuss a social issue.": "ناقش قضية اجتماعية.", "Present both sides.": "اعرض الطرفين.", "Propose a policy.": "اقترح سياسة.", "Explain a scientific problem simply.": "اشرح مشكلة علمية ببساطة.", "Predict future technology.": "توقع تقنية المستقبل.", "Evaluate an invention.": "قيّم اختراع.", "Discuss a business decision.": "ناقش قرار عمل.", "Talk about money and values.": "احكي عن المال والقيم.", "Negotiate politely.": "تفاوض بأدب.", "Discuss a news story critically.": "ناقش خبر بنقد.", "Warn about fake news.": "حذّر من الأخبار الكاذبة.", "Explain why headlines mislead.": "اشرح ليش العناوين بتضلل.", "Talk about your identity.": "احكي عن هويتك.", "Discuss diversity.": "ناقش التنوع.", "Challenge a stereotype.": "تحدَّ صورة نمطية.", "Present an academic claim.": "اعرض ادعاء أكاديمي.", "Acknowledge an opposing view.": "اعترف برأي مخالف.", "Summarise research.": "لخّص بحث.", "Present a debate position.": "اعرض موقف بمناظرة.", "Respond to an opponent respectfully.": "رد على خصم باحترام.", "Propose a compromise.": "اقترح حل وسط.", "Emphasise a turning point.": "ركّز على نقطة تحول.", "Use a negative inversion formally.": "استعمل قلب نفي رسمي.", "Discuss style and restraint.": "ناقش الأسلوب والاعتدال.", "Present research findings cautiously.": "اعرض نتائج بحث بحذر.", "Question a study's method.": "شكك بمنهج دراسة.", "Explain correlation simply.": "اشرح الارتباط ببساطة.", "Make a polite professional request.": "اعمل طلب مهني مهذب.", "Delegate a task clearly.": "فوّض مهمة بوضوح.", "Follow up politely.": "تابع بأدب.", "Analyse an advertisement.": "حلّل إعلان.", "Question an assumption.": "شكك بافتراض.", "Discuss implications.": "ناقش التداعيات.", "Combine sentences elegantly.": "ادمج جمل بأناقة.", "Discuss writing style.": "ناقش أسلوب الكتابة.", "Edit a draft aloud.": "حرّر مسودة بصوت عالٍ.", "Use an idiom naturally.": "استعمل تعبير اصطلاحي طبيعياً.", "Discuss register risks.": "ناقش مخاطر مستوى اللغة.", "Explain an idiom's image.": "اشرح صورة تعبير اصطلاحي.", "Make a conditional offer.": "اعمل عرض شرطي.", "Explore interests, not positions.": "استكشف المصالح مو المواقف.", "Close an agreement.": "اختم اتفاق.", "Summarise an opposing argument fairly.": "لخّص حجة مخالفة بعدل.", "Find common ground.": "لاقي أرضية مشتركة.", "Moderate a heated debate.": "أدر نقاش حاد.", "Soften bad news tactfully.": "خفف خبر سيئ بلباقة.", "Explain a connotation.": "اشرح دلالة ضمنية.", "Read between the lines.": "اقرأ بين السطور.", "Drive home a point with a metaphor.": "رسّخ نقطة باستعارة.", "Interrogate a persuasive speech.": "استجوب خطاب مقنع.", "Conclude rhetorically.": "اختم بلاغياً.", "Discuss a book you reread.": "ناقش كتاب أعدت قراءته.", "Describe a narrator.": "اوصف راوي.", "Use literary imagery.": "استعمل صور أدبية.", "Analyse tone and subtext.": "حلّل النبرة والمعنى الخفي.", "Discuss ambiguity.": "ناقش الغموض.", "Defend an interpretation.": "دافع عن تفسير.", "Concede then rebut.": "تنازل بعدين رد.", "Expose a fallacy.": "اكشف مغالطة.", "Close a debate elegantly.": "اختم مناظرة بأناقة.", "Issue a formal directive.": "أصدر توجيه رسمي.", "Take responsibility publicly.": "تحمّل المسؤولية علناً.", "Calibrate register to purpose.": "عاير مستوى اللغة للهدف.", "Use precise collocations.": "استعمل متلازمات دقيقة.", "Explain intuition in language.": "اشرح الحدس باللغة.", "Discuss exposure and noticing.": "ناقش التعرض والانتباه.", "Discuss life beyond certification.": "ناقش الحياة بعد الشهادة.", "Set a proficiency milestone.": "حدد علامة إتقان.", "Reflect on sustained practice.": "تأمل بالممارسة المستمرة."};
+function taskAr(t){return TASK_AR[t]||t}
 function buildEnglishCurriculum(){
  if(CURR_CACHE)return CURR_CACHE;
  var coreById={};DATA.lessons.forEach(function(l){coreById[l.id]=l});
@@ -8655,11 +8719,11 @@ function buildEnglishCurriculum(){
       .concat(genDialogue(dlgLines,rnd,2)).concat(genMatch(extraVocab,rnd,2,levelPool))
       .concat(genTrans(core.phrases,rnd,1)))}
     else if(sk.id==="speaking"){
-     l.explain=["المحادثة مهارة بتتبنى بالتقليد أولاً: اسمع النموذج، كرره بنفس النبرة والإيقاع (shadowing)، وبعدين بدّل كلماته بمعلوماتك الشخصية.",
-      "مهام الحكي بهالدرس: "+pack.s.map(function(s){return s[0]}).join(" / ")+". جاوب بصوت عالٍ قبل ما تشوف النموذج، وقارن."];
+     l.explain=["المحادثة مهارة بتتبنى بالتقليد أولاً: جرّب تجاوب بصوت عالٍ على كل مهمة قبل ما تفتح النموذج، وبعدين اسمعه وكرره بنفس النبرة والإيقاع (shadowing)، وبدّل كلماته بمعلوماتك الشخصية.",
+      "مهام الحكي بهالدرس: "+pack.s.map(function(s){return taskAr(s[0])}).join(" / ")+". النماذج مخفية تحت كل مهمة — حاول أولاً، وبعدين قارن."];
      l.dialogue={titleAr:"حوار نموذجي: "+unitAr,lines:dlgLines};
-     l.phrases=pack.s.map(function(s){return{en:s[1],ar:s[0],kind:"task"}}).concat(collPhrases);
-     l.examples=pack.s.map(function(s){return{en:s[1],ar:s[0],kind:"task"}});
+     l.phrases=pack.s.map(function(s){return{en:s[1],ar:taskAr(s[0]),kind:"task"}}).concat(collPhrases);
+     l.examples=pack.s.map(function(s){return{en:s[1],ar:taskAr(s[0]),kind:"task"}});
      l.quiz=currDedupeQuiz(genDialogue(dlgLines,rnd,3)
       .concat(genTrans(l.phrases,rnd,3))
       .concat(packQuiz.filter(function(q){return q.kind==="vocab"||q.kind==="grammar"}).slice(0,2))
@@ -10404,18 +10468,29 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
    var targetOk=wWords.indexOf(targetWord)>=0||wWords.some(function(w){
     return targetWord.length>=4&&(w.indexOf(targetWord)===0||targetWord.indexOf(w)===0&&w.length>=4)
      ||levDist(w,targetWord)<=1});
-   lf14.writeChecked=wWords.length>=4&&targetOk&&!wCorr.length;
+   var lesW=LESSONS.find(function(x){return x.id===UI.lessonId})||{level:"A1",skill:"grammar"};
+   var wt2=writeTargetFor(lesW);
+   var sentN=(inpW.value.match(/[.!?]+/g)||[]).length;
+   var connOk=LEVEL_IDX[lesW.level]<2||/\b(because|however|although|therefore|moreover|nevertheless|whereas|consequently|weil|aber|obwohl|deshalb)\b/i.test(inpW.value);
+   var miss=[];
+   if(wWords.length<wt2.words)miss.push("كلماتك "+wWords.length+" من "+wt2.words+" — زيد "+(wt2.words-wWords.length)+" كلمة على الأقل بفكرة أو سبب جديد.");
+   if(sentN<wt2.sents)miss.push("جملك "+sentN+" من "+wt2.sents+" — قسّم أفكارك لجمل كاملة بتنتهي بنقطة.");
+   if(!targetOk)miss.push("ما استعملت الكلمة المطلوبة «"+lf14.writeVocab.word+"» ("+lf14.writeVocab.ar+").");
+   if(!connOk)miss.push("زيد رابط واحد: because / however / although / therefore.");
+   lf14.writeMiss=miss;
+   lf14.writeChecked=!miss.length&&!wCorr.length;
    lf14.writeFeedback=wCorr.length
     ?'<div class="feedback-list">'+wCorr.map(function(c){
       return '<div class="feedback-item"><span class="en wrong" dir="ltr" style="display:block;text-align:left">'+esc(inpW.value)+'</span>'
       +'<span class="en right" dir="ltr" style="display:block;text-align:left">'+esc(c.fixed)+'</span>'
       +'<span class="small">'+rich(c.noteAr)+'</span></div>'}).join("")+'</div>'
-    :(lf14.writeChecked?'<p class="small" style="margin:8px 0 0">ما لقينا غلط قواعد معروف بجملتك — جرّب تزيد سبب بـ'+(LANG()==="de"?"weil":"because")+' لتكون أقوى.</p>':"");
+    :((lf14.writeMiss&&lf14.writeMiss.length?'<ul class="checklist" style="margin:8px 0 0">'+lf14.writeMiss.map(function(m){return '<li>'+esc(m)+'</li>'}).join("")+'</ul>':"")
+     +(lf14.writeChecked?'<p class="small" style="margin:8px 0 0">ما لقينا غلط قواعد معروف بكتابتك، والطول والجمل والكلمة المطلوبة كلها تمام. قارنها هلق بالنموذج بخطوة الشرح: شو عبارة منه فيك تسرقها لكتابتك الجاية؟</p>':""));
    wCorr.forEach(function(c){recordError("grammar",inpW.value,c.fixed,c.noteAr,"كتابة بالدرس")});
       if(lf14.writeChecked)lf14.done.writing=true;
     else{var near=wWords.find(function(w){return w!==targetWord&&levDist(w,targetWord)<=2});
      if(near)recordError("spelling",near,lf14.writeVocab.word,"انتبه لإملاء الكلمة: "+lf14.writeVocab.word,"كتابة بالدرس");
-     else recordError("sentence",inpW.value,"جملة كاملة فيها كلمة "+lf14.writeVocab.word,"اكتب جملة من 4 كلمات على الأقل وفيها الكلمة المطلوبة.","كتابة بالدرس")}
+     else recordError("sentence",inpW.value.slice(0,160),"كتابة بمستوى "+lesW.level+" فيها كلمة "+lf14.writeVocab.word,(lf14.writeMiss||[]).join(" ")||"كمّل لهدف المستوى.","كتابة بالدرس")}
     fx(lf14.writeChecked?"correct":"wrong");render(true)}}
  else if(act==="read-pick"){var lf15=UI.lessonFlow;
   if(lf15&&lf15.readPick==null){lf15.readPick=parseInt(v,10);
@@ -11573,6 +11648,32 @@ C2:[["Little ___ she realise how much the decision would cost her.",["did","has"
 }catch(e){}})();
 
 
+/* 1.030 placement anti-guessing: correct options were the uniquely longest
+   in 110/150 listening+reading items (73 pct), so picking the longest option
+   inflated the level without knowing English. Distractors below are
+   rewritten to similar length/detail; correct text and answer index are
+   unchanged. Duplicate use-of-language items (exact repeats from merged
+   bank expansions) are replaced with new items at the same level. */
+(function(){try{
+ var FIX={"listening|A1|1": ["The speaker is a student at school.", "The speaker is a teacher at school.", "The speaker works in a shop.", "The speaker does not work at all."], "listening|A1|2": ["It is big and new, with many rooms.", "It has three rooms but no kitchen.", "It is near a shop and a school.", "It is small, with three rooms and a kitchen."], "listening|A1|5": ["Two evening train tickets.", "One morning train ticket.", "Two evening bus tickets.", "One ticket for tomorrow."], "listening|A1|10": ["Tea with milk and a piece of cake.", "Tea without milk, and cake.", "Coffee with milk and a piece of cake.", "Only a piece of cake, no tea."], "listening|A1|12": ["The girl's bag, the blue one.", "The boy's bag, the black one.", "The brother's.", "Nobody in the room knows."], "listening|A2|1": ["It is quieter and cheaper than before.", "It is boring, but cheap and quiet.", "It is exciting, but noisy and expensive.", "It is more expensive and less exciting."], "listening|A2|2": ["The speaker moved here in 2020 and still lives here.", "The speaker lived here for a short time before 2020.", "The speaker is planning to move here later in 2020.", "The speaker visited here once during the year 2020."], "listening|A2|4": ["The speaker moved in 2019 and will move again soon.", "The speaker is planning to move here in 2019.", "The speaker has lived in one place and never moved.", "The speaker moved into this flat only last month."], "listening|A2|6": ["Have a picnic by the river anyway.", "The speaker does not say.", "Go to the river without any food.", "Stay in bed all day instead."], "listening|A2|7": ["Every week, as she did before.", "Once a month.", "Never, she has stopped playing.", "Every day of the week now."], "listening|A2|9": ["Take photographs anywhere in the museum.", "Join the last guided tour of the day.", "Use a flash near old paintings.", "Enter the museum after five o'clock."], "listening|A2|10": ["The shirt is the wrong colour for her.", "The shirt is too small and the size she wants is not in white.", "She has lost the receipt for the shirt.", "The shop is closed for the rest of today."], "listening|A2|11": ["Board the plane immediately at the gate.", "Go to gate twelve and prepare their documents.", "Buy a new ticket for the flight to Istanbul.", "Wait at gate twenty until boarding begins."], "listening|A2|12": ["His car broke down on the way to work.", "The traffic was very bad.", "Cycling to work is faster than driving.", "He moved house to a different area."], "listening|B1|3": ["The neighbour is at work in the office.", "The neighbour is asleep in his flat.", "The neighbour is away travelling.", "The neighbour never visits anyone here."], "listening|B1|4": ["Before leaving home that morning.", "While waiting for the bus.", "On the bus on the way to work.", "After arriving at work that day."], "listening|B1|5": ["The company's own training manager.", "An external consultant.", "The training team inside the company.", "A journalist writing about training."], "listening|B1|6": ["Pleased about the booking being changed.", "Annoyed that they were told late.", "Unsure about travelling at all now.", "Grateful for the news about the booking."], "listening|B1|7": ["It was too expensive for most students.", "It was good value despite the cost.", "It was free for all the students.", "It was too short to be useful."], "listening|B1|8": ["She regrets changing careers at forty.", "It was worth it despite a hard start.", "It was easy from the very beginning.", "She wants her old job back again."], "listening|B1|9": ["The rent on the flat was reduced.", "Extra savings may offset the higher rent.", "Tom offers to pay for everything himself.", "It is larger than they had expected."], "listening|B1|10": ["They are cheaper than younger bakers.", "Their experience improves quality and teaches younger staff.", "Young people refuse to work as bakers.", "The law requires employing older bakers."], "listening|B1|11": ["Traffic noise outside at night.", "A baby upstairs in the early morning.", "The rent increasing next year.", "No parking space near the apartment."], "listening|B1|12": ["The brain organises memories during sleep.", "You dream about the lesson all night.", "Bedrooms are quiet places for revising.", "It makes you tired enough to sleep."], "listening|B2|0": ["Sent the finished report to her.", "Finished the report.", "Started writing the report earlier.", "Read the report someone sent her."], "listening|B2|3": ["Proud of starting to learn early.", "Sorry about starting late.", "Happy to stop learning English now.", "Afraid of learning English at all."], "listening|B2|4": ["The committee rejected the proposal outright.", "The committee was informed late and did not reject it.", "The proposal was withdrawn early by its authors.", "The committee approved it enthusiastically at once."], "listening|B2|5": ["She was the least reliable member.", "She was the most reliable member.", "She had only just joined the team.", "She never worked hard for the team."], "listening|B2|6": ["It is definitely effective as claimed.", "It may be much less effective than claimed.", "It has no effect at all on patients.", "It was never tested on any patients."], "listening|B2|7": ["Shares rose sharply after the announcement.", "Shares fell sharply.", "Trading stopped for the rest of the day.", "Nothing changed in the market at all."], "listening|B2|8": ["Data is useless for making decisions.", "Extra data can raise confidence without improving accuracy.", "Managers need much more data than they have.", "Confidence in a decision guarantees accuracy."], "listening|B2|9": ["The critics are entirely wrong about it.", "The plan includes a safeguard against the critics' concern.", "Local families should move away from the area.", "Below-market rents were removed from the plan."], "listening|B2|10": ["Confidence that the book would succeed.", "Stubbornness and a firm editor.", "A large advance payment from publishers.", "Letters from readers who encouraged her."], "listening|B2|11": ["Attention is a spotlight we control.", "Attention is like money that gets spent.", "Notifications are free and cost nothing.", "Work itself is a budget to manage."], "listening|B2|12": ["He supports the budget decision fully.", "He thinks it will cost more later.", "He was absent from the vote itself.", "He wants a bigger training budget."], "listening|B2|13": ["Cities are dying and becoming empty.", "Economic activity has shifted to the suburbs.", "Remote work will end soon for everyone.", "Offices in the centre are full again."], "listening|C1|0": ["She learned the piano quickly and easily.", "She stopped practising the piano years ago.", "Mastering the piano took years of practice.", "She never mastered the piano at all."], "listening|C1|1": ["The tickets are cheap at the moment.", "They booked early and saved money.", "They cannot buy tickets any more.", "The tickets cost more because they booked late."], "listening|C1|3": ["The course is easy and rather useless.", "The course is hard, but probably the most valuable.", "The course is demanding, so nobody should take it.", "Other courses are certainly more rewarding."], "listening|C1|4": ["The policy itself was flawed in design.", "Implementation, not design, was the problem.", "The policy succeeded once it was implemented.", "Nobody implemented anything anywhere at all."], "listening|C1|7": ["Both sides celebrated the new agreement.", "Disputes over interpretation began.", "The agreement was cancelled by both sides.", "Ink was unavailable for signing it."], "listening|C1|8": ["They are fully accurate about the findings.", "They overstate and oversimplify the result.", "They ignore bilingual children completely.", "They were written by the research team."], "listening|C1|9": ["It was genuinely equal for both sides.", "One side effectively took over.", "Both product lines expanded after it.", "Executives were shared fairly between them."], "listening|C1|10": ["The intervention worked for everyone involved.", "It helped mainly those who needed it least.", "Attendance made no difference to outcomes.", "Outcomes improved dramatically for all."], "listening|C1|11": ["It makes the film colder and more distant.", "It makes the audience experience the emotion themselves.", "It shortens the film and speeds it up.", "It hides weak acting by the cast."], "listening|C1|12": ["The public, who stopped trusting experts.", "Individual experts and their predictions.", "Institutions that rewarded overconfidence.", "The media alone, for reporting predictions."], "listening|C1|13": ["They are always wrong and misleading.", "They can hide who actually benefits.", "They favour the poor over the rich.", "They should never be used by anyone."], "listening|C2|1": ["It was too expensive for the speaker.", "The quality was not good enough.", "The shop was closed when they arrived.", "The price was too low to trust."], "listening|C2|2": ["How much the course costs in total.", "Whether the course starts in September.", "Where the course takes place exactly.", "Who teaches the course this year."], "listening|C2|3": ["Disappointed with the exam result.", "The result was only average overall.", "Very pleased; it is strong praise.", "Angry about how the exam went."], "listening|C2|4": ["He answered everything the audience asked.", "Despite eloquence, he avoided the key question.", "The audience was silent throughout his speech.", "He was ineloquent and hard to follow."], "listening|C2|5": ["Insulting people openly without any tact.", "Expressing difficult truths tactfully.", "Flattering people insincerely and nothing else.", "Avoiding speech whenever things get difficult."], "listening|C2|6": ["The book is worthless and without merit.", "It has merit, but its core evidence is weak.", "Its argument is proven beyond any doubt.", "Scrutiny of its evidence is unnecessary."], "listening|C2|7": ["He was genuinely spontaneous and relaxed.", "His spontaneity seemed practised and artificial.", "He was silent for most of the evening.", "He was nervous and completely unprepared."], "listening|C2|8": ["The fast-moving, eventful plot of it.", "The subtle portrayal of a deteriorating marriage.", "The dramatic final confrontation scene.", "The large cast of characters in it."], "listening|C2|9": ["Growth actually accelerated under the policy.", "The slowdown was the intended effect in housing.", "Housing prices rose sharply because of it.", "The policy had no objective at all."], "listening|C2|10": ["A fair compromise between the two parties.", "An imposed settlement dressed up as agreement.", "A diplomatic triumph for both sides equally.", "A temporary arrangement between the parties."], "listening|C2|11": ["It is too subtle for most readers.", "It over-explains instead of trusting the reader.", "It leaves too much unstated for readers.", "Its prose is too plain and simple."], "listening|C2|13": ["To apologise to critics of her career.", "Because honesty is more convincing than self-praise.", "The publisher demanded it in the contract.", "To sell more copies of the book abroad."], "reading|A1|0-0": ["Because she likes buses very much.", "Because the school is far from her house.", "Because her mother drives her there.", "Because she has no house near school."], "reading|A1|1-0": ["The market is quiet at that time.", "The best tomatoes sell quickly.", "The café is closed later in the day.", "She works there on Saturday mornings."], "reading|A1|1-1": ["It was her birthday that Saturday.", "The writer helped carry the bags.", "She bought honey from the market.", "She knows the sellers by name."], "reading|A1|2-0": ["She is funny and makes her laugh.", "She helps her every day.", "She gives presents to her students.", "She is young and new at school."], "reading|A1|2-2": ["Visit the school and meet her teacher.", "Write to her soon.", "Send a photo of her family.", "Call the teacher at the school."], "reading|A2|0-0": ["His manager was unkind to him.", "He had never worked in a hotel.", "The hotel was too small for him.", "He could not answer the phone well."], "reading|A2|0-1": ["He meets people from many countries.", "He works alone for most of the day.", "He carries heavy bags for the guests.", "He speaks French with the guests."], "reading|A2|1-0": ["His uncle gave it to him as a gift.", "He worked on Saturdays and saved.", "He sold his games to buy it.", "His friends lent him the money."], "reading|A2|1-1": ["They look nice on a blue bicycle.", "Village roads are rough.", "They are cheaper than other tyres.", "His uncle advised him to buy blue."], "reading|A2|2-2": ["It was too little money for him.", "He hoped someone would help him one day too.", "He was in a hurry to get home.", "The officer told him to refuse it."], "reading|B1|0-1": ["They learn about farming from books.", "They can drive the bus themselves.", "They get a chance to talk to someone.", "They borrow story books every week."], "reading|B1|0-2": ["Buses are better than libraries for villages.", "A travelling library serves villages without one.", "Children should read more stories at home.", "Mr Karim wants a new bus for himself."], "reading|B1|1-2": ["Swimming is only for young children.", "Adults learn faster than children do.", "It is never too late to learn something.", "Pools are dangerous places for adults."], "reading|B1|2-0": ["They worked days and needed evening study.", "The library was too noisy for studying.", "Staff at the library were unpaid.", "Books at the library were expensive."], "reading|B1|2-1": ["Closing the library at six every evening.", "A company paid evening staff; city kept building open.", "Students paid entry fees in the evening.", "Volunteers replaced all the library staff."], "reading|B1|2-2": ["an investment in the city's future", "a cost rather than an investment", "a business that should make money", "a school for students and immigrants"], "reading|B1|3-0": ["She wanted a new job as a cook.", "Her doctor warned her about her diet.", "Her friends asked her to cook for them.", "Restaurants became expensive near her flat."], "reading|B1|3-1": ["Watched the teacher cook the dish.", "Cooked the same dish and tasted each other's food.", "Read cookery books together in class.", "Cooked a special dish for the teacher."], "reading|B1|3-2": ["They should be avoided at all costs.", "They teach you more than success.", "They waste money and good ingredients.", "They embarrass students in front of others."], "reading|B2|0-1": ["Travelling to work takes too long every day.", "Companies pay too much rent for offices.", "Some people feel lonely and cannot concentrate.", "Technology for working at home is too expensive."], "reading|B2|0-2": ["Working only at home every day.", "Working only in an office every day.", "A balance between home and office.", "Stopping the use of technology at work."], "reading|B2|1-0": ["Trains are faster than planes are.", "Trains are more comfortable.", "Trains are always cheaper than planes.", "Airports are quieter than train stations."], "reading|B2|1-2": ["Everyone should fly whenever they travel.", "Speed is the most important thing of all.", "The best journey is the one you enjoy.", "Stations are crowded and stressful places."], "reading|B2|2-0": ["Deadlines were missed and clients complained.", "Productivity per hour rose and sick leave fell.", "Clients complained about the shorter week.", "Days became longer and more exhausting."], "reading|B2|2-1": ["creation of new products and ideas", "coordination", "sick leave taken by the staff", "sleep and rest during the day"], "reading|B2|2-2": ["demand for the service is strong", "presence itself is the service", "staff are highly skilled workers", "meetings exist in the organisation"], "reading|B2|3-0": ["Meetings became shorter and stress fell.", "Staff refused to work without email.", "Email use increased during the month.", "The firm lost clients because of it."], "reading|B2|3-1": ["Meetings became longer than before.", "Some decisions were forgotten.", "Staff felt more stressed than before.", "Days became longer for the staff."], "reading|B2|3-2": ["Banned email permanently for all staff.", "Kept two email-free mornings a week.", "Fired the director of the company.", "Moved the firm to Rotterdam city."], "reading|C1|0-0": ["They protect them carefully in every city.", "They treat them as decoration rather than essential.", "They plant too many of them in streets.", "They remove them only when they are old."], "reading|C1|0-1": ["Young trees cost more to plant.", "The benefits take decades to return.", "Young trees need more water daily.", "Mature trees look better in streets."], "reading|C1|0-2": ["Plant more young trees everywhere in cities.", "Widen roads in hot cities for traffic.", "Protect existing trees as part of climate adaptation.", "Make streets look more pleasant for people."], "reading|C1|1-1": ["All boredom is healthy for the mind.", "Only long boredom is useful for people.", "Brief everyday boredom may be useful, but chronic boredom is harmful.", "Boredom should always be filled with activity."], "reading|C1|1-2": ["They are the best solution to boredom.", "Reaching for them may remove something valuable.", "They help the mind wander and plan.", "They are linked to planning the future."], "reading|C1|2-0": ["nothing at all from new material", "two-thirds within a day", "everything within a single hour", "only names and dates they studied"], "reading|C1|2-1": ["coverage of topics with politics", "familiarity with knowledge", "retrieval practice with spacing", "memory decay with forgetting curves"], "reading|C1|2-2": ["less coverage for better retention", "more examinations for every topic", "faster syllabuses with more coverage", "no revisiting of topics at all"], "reading|C1|3-0": ["Newton and Curie were not talented scientists.", "Discovery usually depends on hidden collaboration.", "Scientists should work alone on discoveries.", "History books are always wrong about science."], "reading|C1|3-1": ["Scientists promote it to gain fame.", "A single hero is easier to celebrate than a network.", "It attracts funding for scientific research.", "It is mostly accurate about discoveries."], "reading|C1|3-2": ["It wastes money on famous scientists.", "It may discourage people from entering science.", "It angers historians who study science.", "It slows research in laboratories today."], "reading|C2|0-0": ["Shops stock too few products for customers.", "Most brands belong to a few companies and differ mainly in packaging.", "Customers cannot read the labels on products.", "Prices are all the same in supermarkets."], "reading|C2|0-1": ["People choose more quickly and easily.", "People become more anxious about choosing badly.", "People stop shopping in supermarkets altogether.", "People feel more free with more options."], "reading|C2|0-2": ["Between cereal and toothpaste in shops.", "Between consumption and genuine freedom.", "Between jobs and governments in society.", "Between quantity and price of products."], "reading|C2|1-0": ["People have forgotten how to repair things.", "Products are designed in ways that discourage repair.", "Spare parts are too cheap to sell.", "Repair shops have closed in most towns."], "reading|C2|1-1": ["Repair should be free for everyone everywhere.", "Control of repair means control over a product's life and profit.", "Manufacturers should make simpler phones for people.", "Amateur repair is always safe to attempt."], "reading|C2|1-2": ["As completely false and without truth.", "As containing some truth, like the campaigners' claim.", "As the deeper cultural question about objects.", "As a reason to discard devices quickly."], "reading|C2|2-0": ["a malfunction of the mind to cure", "a signal that prompts mind-wandering and association", "chronic corrosion only, with no benefit", "screen addiction in modern daily life"], "reading|C2|2-1": ["perform worse creatively on later tasks", "generate more original ideas afterwards", "demand screens to fill their time", "forget problems they were working on"], "reading|C2|3-0": ["Poetry is difficult for most students.", "Difficulty in a text is always a failure.", "Teachers should set homework every day.", "Students dislike reading difficult texts."], "reading|C2|3-1": ["Smooth, easy texts that resist nothing.", "The slow attention forced by resistance.", "Memorising definitions of difficult words.", "Gatekeeping by teachers in the classroom."], "reading|C2|3-2": ["All difficulty is good for students.", "Obscurity should be celebrated in texts.", "Struggle is valuable when it repays the student.", "Curricula should frustrate students on purpose."]};
+ Object.keys(FIX).forEach(function(k){
+  var parts=k.split("|"),sec=parts[0],lv=parts[1],idx=parts[2];
+  if(sec==="listening"){var it=PLACE_BANK.en.listening[lv][+idx];if(it)it[2]=FIX[k].slice()}
+  else{var pp=idx.split("-");var ps=PLACE_BANK.en.reading[lv][+pp[0]];
+   if(ps&&ps.qs[+pp[1]])ps.qs[+pp[1]][1]=FIX[k].slice()}});
+ var NEWUSE={
+  "A1|5":["My brother ___ his homework in the evening.",["do","does","doing","done"],1],
+  "C1|4":["Hardly ___ the meeting started when the fire alarm sounded.",["had","has","did","was"],0],
+  "C1|5":["The new bridge is expected ___ by the end of next year.",["complete","to complete","to be completed","completing"],2],
+  "C1|6":["___ he apologised repeatedly, she refused to forgive him.",["Despite","Although","In spite","However"],1],
+  "C1|7":["Rarely ___ such a convincing argument from a first-time speaker.",["we hear","do we hear","we heard yesterday","hear we"],1],
+  "C2|4":["The minister denied ___ the report before the vote.",["to see","having seen","see","seen"],1],
+  "C2|5":["No sooner ___ the words than he regretted them.",["he had spoken","had he spoken","he speaks","did he had spoken"],1],
+  "C2|6":["She spoke ___ length about the risks involved in the plan.",["at","in","on","by"],0],
+  "C2|7":["The findings are ___ consistent with earlier research on the topic.",["broadly","wide","widen","broad"],0]};
+ Object.keys(NEWUSE).forEach(function(k){
+  var parts=k.split("|");PLACE_BANK.en.use[parts[0]][+parts[1]]=NEWUSE[k]});
+}catch(e){}})();
 /* ---- German placement v5: writing + speaking, same shape as English ---- */
 var PLACE_WRITE_DE=[
 [{t:"Schreiben Sie über sich: Ihr Name, Ihr Land, Ihre Stadt und was Sie in Ihrer Freizeit machen.",ar:"اكتب عن حالك: اسمك، بلدك، مدينتك، وشو بتعمل بوقت فراغك.",target:45,keys:["ich","heiße","komme","wohne","gern"]},
