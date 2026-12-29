@@ -3496,6 +3496,13 @@ function bundledAudioUrl(rel){
  try{if(window.VeloNative&&VeloNative.bundledAudio&&VeloNative.bundledAudio())
   return "https://velo-audio.local/"+rel}catch(e){}
  return rel}
+/* Native playback bridge (1.021): media-element requests to a fake
+   local host never reliably reach the shell intercept on real WebViews
+   (the 1.020 velo-audio.local path stayed silent on the phone), so the
+   shell now plays the bundled sprite segment itself with MediaPlayer.
+   No network, no DNS, no service worker in the path at all. */
+var nativeClipSeq=0;window.__veloNativeCbs={};
+window.__veloNativeAudioDone=function(id,ok){var f=window.__veloNativeCbs[id];if(f)f(!!ok)};
 function spriteEl(n){var a=spriteEls[n];
  var blob=window.__veloSpriteBlob&&window.__veloSpriteBlob[n];
  var bundled=bundledAudioUrl("assets/audio/sprite"+n+".ogg");
@@ -3510,6 +3517,19 @@ function playRecorded(file,slow,token,done,variant){
  var prof=VOICE_PROFILES[variant];
  var rate=(slow?0.72:Math.min(1.12,Math.max(0.85,(S.settings.rate||0.92)/0.92)))*(prof?prof.rate:1);
  var seg=AUDIO_INDEX[file];
+ if(window.VeloNative&&VeloNative.playBundledClip){
+  var nid="c"+(++nativeClipSeq),nfin=false;
+  var nDone=function(ok){if(nfin)return;nfin=true;delete window.__veloNativeCbs[nid];
+   if(activeAudioFin===nStop)activeAudioFin=null;done(ok)};
+  var nStop=function(){try{VeloNative.stopBundledClip()}catch(e){}nDone(true)};
+  window.__veloNativeCbs[nid]=nDone;activeAudioFin=nStop;
+  var nOk=false;
+  try{nOk=seg?VeloNative.playBundledClip(nid,seg[0],Math.max(0,seg[1]-0.03),seg[1]+seg[2]+0.02,rate,prof?rate:1)
+             :VeloNative.playBundledFile(nid,file+".ogg",rate,prof?rate:1)}catch(e){nOk=false}
+  if(nOk){setTimeout(function(){nDone(token!==speakToken)},
+    seg?(seg[2]/rate*1000+20000):60000);return}
+  delete window.__veloNativeCbs[nid];if(activeAudioFin===nStop)activeAudioFin=null;
+  /* bridge refused: fall through to the web path below */}
  if(!seg){var a0=new Audio(bundledAudioUrl("assets/audio/"+file+".ogg"));curAudio=a0;
   try{a0.preservesPitch=!prof;a0.playbackRate=rate}catch(e){}
   var fin0=false;function done0(ok){if(fin0)return;fin0=true;if(activeAudioFin===done0)activeAudioFin=null;done(ok)}
@@ -4225,8 +4245,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.020";
-var APP_VERSION="6.8";
+var DISPLAY_VERSION="1.021";
+var APP_VERSION="6.9";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
