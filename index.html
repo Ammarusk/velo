@@ -3524,7 +3524,7 @@ function playRecorded(file,slow,token,done,variant){
   var nStop=function(){try{VeloNative.stopBundledClip()}catch(e){}nDone(true)};
   window.__veloNativeCbs[nid]=nDone;activeAudioFin=nStop;
   var nOk=false;
-  try{nOk=seg?VeloNative.playBundledClip(nid,seg[0],Math.max(0,seg[1]-0.03),seg[1]+seg[2]+0.02,rate,prof?rate:1)
+  try{nOk=seg?VeloNative.playBundledClip(nid,seg[0],Math.max(0,seg[1]-0.03),seg[1]+seg[2]+0.22,rate,prof?rate:1)
              :VeloNative.playBundledFile(nid,file+".ogg",rate,prof?rate:1)}catch(e){nOk=false}
   if(nOk){setTimeout(function(){nDone(token!==speakToken)},
     seg?(seg[2]/rate*1000+20000):60000);return}
@@ -4245,8 +4245,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.021";
-var APP_VERSION="6.9";
+var DISPLAY_VERSION="1.022";
+var APP_VERSION="7.0";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
