@@ -1,4 +1,4 @@
-const C="velo-7.2";
+const C="velo-7.3";
 const KEEP=[C,"velo-offline-v1"]; // offline level downloads must survive updates
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","version.json"])).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>KEEP.indexOf(k)<0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
