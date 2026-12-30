@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.9.0 -->
-<meta name="velo-version" content="9.0">
+<!-- velo-version: 3000.9.1 -->
+<meta name="velo-version" content="9.1">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -4395,8 +4395,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.042";
-var APP_VERSION="9.0";
+var DISPLAY_VERSION="1.043";
+var APP_VERSION="9.1";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5107,7 +5107,7 @@ function viewAssessment(){
   +'<section class="card pop">'
   +(q.kind==="reading"?readingPassagesHtml(item.lesson):"")
   +quizQHtml(q.q);
- if(q.kind==="listening"&&q.audio)h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(q.audio,false,"اسمع الجملة")+speakBtn(q.audio,true,"اسمع الجملة ببطء")+'<span class="mut small">اسمع الجملة وبعدين اختر</span></div>'+(a.picked!=null?'<p class="en bold" style="margin-top:11px">'+esc(q.audio)+'</p>':"");
+ if(q.kind==="listening"&&q.audio)h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(q.audio,false,"اسمع الجملة",q.variant)+speakBtn(q.audio,true,"اسمع الجملة ببطء",q.variant)+'<span class="mut small">اسمع الجملة وبعدين اختر</span></div>'+(a.picked!=null?'<p class="en bold" style="margin-top:11px">'+esc(q.audio)+'</p>':"");
  h+='<div style="margin-top:16px">'+q.options.map(function(o,i){var cls="";
    if(a.picked!=null){if(i===q.answer)cls=" right";else if(i===a.picked)cls=" wrong"}
    var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
@@ -5176,13 +5176,14 @@ function ensureLessonFlow(l){
  var vocabTraps=vocabBuilt.map(function(o){return o.traps});
  var lines=l.dialogue.lines;
  var listenLine=lines.slice().sort(function(a,b){return b.en.length-a.en.length})[0]||lines[0];
+ listenLine=Object.assign({},listenLine,{variant:dialogueVariants(lines)[listenLine.who]});
  var listenBuilt=closeSentenceOpts(listenLine.ar,
   lines.map(function(x){return x.ar}).concat(l.phrases.map(function(x){return x.ar})),
   Math.random,"ar",4);
  var listenOpts=listenBuilt.options;
  var pronSrc=l.phrases.filter(isFullPhrase)[0]
   ||l.examples.filter(isFullPhrase)[0]||l.phrases[0]||l.examples[0];
- var pronTarget={text:pronSrc.en,ar:pronSrc.ar};
+ var pronTarget={text:pronSrc.en,ar:pronSrc.ar,variant:pronSrc.variant};
  var orderSrc=null;
  var cands=l.examples.concat(l.phrases)
   .concat(lines.map(function(x){return{en:x.en,ar:x.ar,kind:"full"}}));
@@ -5190,16 +5191,43 @@ function ensureLessonFlow(l){
  /* 1.042: assign sentence-order sources greedily across the unit's
     order-step lessons (vocab/grammar/writing/practical) so they do not
     all serve the identical first safe sentence. */
- function orderPoolFor(x){
+ function orderPoolFor(x,unitLs){
   var cs=x.examples.concat(x.phrases)
+   .concat(x.mistake?[{en:x.mistake.right,ar:x.mistake.noteAr,kind:"full"}]:[])
    .concat(((x.dialogue&&x.dialogue.lines)||[]).map(function(d){
     return{en:d.en,ar:d.ar,kind:"full"}}))
    .concat((x.vocab||[]).filter(function(v){return v.ex}).map(function(v){
     return{en:v.ex,ar:v.word+" = "+v.ar,kind:"full"}}));
   var safe=cs.filter(function(c){var wc=normWords(c.en).length;
    return wc>=4&&wc<=maxW2&&isSafeOrderSource(c,LANG())});
+  /* 1.043: German pools were tiny (writing/practical often 1-2 safe
+     sentences, one unit none), so four order lessons in a unit kept
+     serving the identical sentence. Widen with longer safe sentences,
+     then single comma sentences (relative clauses) if still empty. */
+  if(safe.length<6)safe=safe.concat(cs.filter(function(c){
+   var wc=normWords(c.en).length;
+   return wc>maxW2&&wc<=maxW2+4&&isSafeOrderSource(c,LANG())
+    &&safe.indexOf(c)<0}));
   if(!safe.length)safe=cs.filter(function(c){var wc=normWords(c.en).length;
    return wc>=3&&wc<=16&&isSafeOrderSource(c,LANG())});
+  if(!safe.length)safe=cs.filter(function(c){var wc=normWords(c.en).length;
+   return wc>=4&&wc<=16&&isSafeOrderSource(c,LANG(),true)});
+  /* last resort: sentences taught in other lessons of the same unit,
+     appended after this lesson's own candidates */
+  if(unitLs){var own={};safe.forEach(function(c){own[c.en.toLowerCase()]=1});
+   unitLs.forEach(function(y){if(y.id===x.id)return;
+    y.examples.map(function(c){return c.kind==="gloss"
+      ?{en:c.en,ar:(c.phrase||"")+" = "+c.ar,kind:"full"}:c})
+     .concat(y.phrases)
+     .concat(((y.dialogue&&y.dialogue.lines)||[]).map(function(d){
+      return{en:d.en,ar:d.ar,kind:"full"}}))
+     .concat((y.vocab||[]).filter(function(v){return v.ex}).map(function(v){
+      return{en:v.ex,ar:v.word+" = "+v.ar,kind:"full"}}))
+     .concat(y.mistake?[{en:y.mistake.right,ar:y.mistake.noteAr,kind:"full"}]:[])
+     .forEach(function(c){
+     var wc=normWords(c.en).length;
+     if(wc>=4&&wc<=maxW2+4&&isSafeOrderSource(c,LANG())
+      &&!own[c.en.toLowerCase()]){own[c.en.toLowerCase()]=1;safe.push(c)}})})}
   return safe}
  if(typeof LESSONS!=="undefined"&&l.unit){
   var orderSkills=["vocab","grammar","writing","practical"];
@@ -5208,12 +5236,19 @@ function ensureLessonFlow(l){
    .sort(function(a,b){return orderSkills.indexOf(a.skill)
     -orderSkills.indexOf(b.skill)});
   var takenOrder={};
-  unitOrder.forEach(function(x){
-   var pool=orderPoolFor(x);
-   var pick=pool.filter(function(c){
-    return !takenOrder[c.en.toLowerCase()]})[0]||pool[0];
-   if(pick)takenOrder[pick.en.toLowerCase()]=1;
-   if(x.id===l.id)orderSrc=pick||null})}
+  function orderKey(t){return String(t).toLowerCase()
+   .replace(/[^a-z0-9äöüß ]+/g," ").replace(/\s+/g," ").trim()}
+  /* most-constrained lesson (smallest safe pool) picks first, so a
+     lesson with one safe sentence is not blocked by an earlier lesson
+     that had many choices */
+  var unitAll=LESSONS.filter(function(x){return x.level===l.level&&x.unit===l.unit});
+  unitOrder.map(function(x){return{x:x,pool:orderPoolFor(x,unitAll)}})
+   .sort(function(a,b){return a.pool.length-b.pool.length})
+   .forEach(function(e){
+   var pick=e.pool.filter(function(c){
+    return !takenOrder[orderKey(c.en)]})[0]||e.pool[0];
+   if(pick)takenOrder[orderKey(pick.en)]=1;
+   if(e.x.id===l.id)orderSrc=pick||null})}
  if(!orderSrc){var myPool=orderPoolFor(l);orderSrc=myPool[0]||null}
  if(!orderSrc)for(var i2=0;i2<cands.length;i2++){
   var wc2=normWords(cands[i2].en).length;
@@ -5431,7 +5466,7 @@ function viewLesson(){
   h+='<section class="card pop" style="text-align:center"><p class="bold" style="margin:0 0 6px">اسمع الجملة واختر معناها الصحيح</p>'
    +'<p class="mut small" style="margin:0">من حوار الدرس: '+esc(l.dialogue.titleAr)+'</p>'
    +'<div style="display:flex;gap:10px;justify-content:center;align-items:center;margin:18px 0">'
-   +speakBtn(f.listenLine.en,false,"اسمع الجملة")+speakBtn(f.listenLine.en,true,"اسمع الجملة ببطء")
+   +speakBtn(f.listenLine.en,false,"اسمع الجملة",f.listenLine.variant)+speakBtn(f.listenLine.en,true,"اسمع الجملة ببطء",f.listenLine.variant)
    +'<span class="mut small">اسمع أولاً، وبعدين اختر</span></div>'
    +(f.listenPick!=null?'<p class="en bold" dir="ltr">'+esc(f.listenLine.en)+'</p>'
      :'<p class="mut bold" style="margin:0">الجملة مخفية — اسمعها أولاً، وبعدين اختر معناها</p>')
@@ -5447,7 +5482,7 @@ function viewLesson(){
    +'<div class="en" dir="ltr" style="font-size:25px;font-weight:700;line-height:1.6;margin:16px 0 4px">'+esc(f.pronTarget.text)+'</div>'
    +'<div class="mut">'+esc(f.pronTarget.ar)+'</div>'
    +'<div style="display:flex;gap:9px;justify-content:center;margin:16px 0;align-items:center">'
-   +speakBtn(f.pronTarget.text)+speakBtn(f.pronTarget.text,true)+'<span class="mut small">اسمع أولاً</span></div>';
+   +speakBtn(f.pronTarget.text,false,null,f.pronTarget.variant)+speakBtn(f.pronTarget.text,true,null,f.pronTarget.variant)+'<span class="mut small">اسمع أولاً</span></div>';
   if(f.pronResult){
    var pr=f.pronResult;
    h+='<div class="score" style="color:'+(pr.score>=80?"var(--teal)":pr.score>=50?"var(--accent)":"var(--danger)")+'" dir="ltr">'+pr.score+'%</div>'
@@ -5513,7 +5548,7 @@ function viewLesson(){
      +(hasRecordedText(l.reading2.text)?speakBtn(l.reading2.text,false,"اسمع النص التاني"):"")+'</div>'
      +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading2.text)+'</p></section>':"")
    +'<h3 style="margin:18px 2px 11px">سؤال فهم</h3><section class="card pop">'+quizQHtml(rq.q)
-   +(rq.kind==="listening"&&rq.audio?'<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(rq.audio,false,"اسمع الجملة")+speakBtn(rq.audio,true,"اسمع الجملة ببطء")+'</div>':"")
+   +(rq.kind==="listening"&&rq.audio?'<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(rq.audio,false,"اسمع الجملة",rq.variant)+speakBtn(rq.audio,true,"اسمع الجملة ببطء",rq.variant)+'</div>':"")
    +'<div style="margin-top:16px">'+(f.readOpts||rq).options.map(function(o,i){
      var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
      return lessonOptBtn(o,f.readPick==null?null:f.readPick===i,i===(f.readOpts||rq).answer,"read-pick",i,enOpt)}).join("")
@@ -5623,7 +5658,7 @@ function lessonSummaryHtml(l,q){
     return '<span class="sum-word"><span class="en bold">'+esc(v.word)+'</span> = '+esc(v.ar)+'</span>'}).join("")+'</div>'
   +'<b style="display:block;margin:16px 0 9px">عبارات تثبت معك</b>'
   +l.phrases.slice(0,3).map(function(ph){
-    return '<div class="ex">'+speakBtn(ph.en)+'<div class="grow"><div class="en bold">'+esc(ph.en)+'</div><div class="mut small">'+esc(ph.ar)+'</div></div></div>'}).join("");
+    return '<div class="ex">'+speakBtn(ph.en,false,null,ph.variant)+'<div class="grow"><div class="en bold">'+esc(ph.en)+'</div><div class="mut small">'+esc(ph.ar)+'</div></div></div>'}).join("");
  if(mist.length)
   h+='<b style="display:block;margin:16px 0 9px">أخطاءك بهالدرس ('+mist.length+') — هيك بتتعلم منها</b>'
    +mist.map(function(m){
@@ -5652,7 +5687,7 @@ function viewQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId}),q
  +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'+(q.pos/q.order.length*100)+'%"></i></div>'
  +'<section class="card pop">'
  +(item.kind==="reading"?readingPassagesHtml(l):"")+quizQHtml(item.q);
- if(item.kind==="listening"&&item.audio)h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(item.audio,false,"اسمع الجملة")+speakBtn(item.audio,true,"اسمع الجملة ببطء")+'<span class="mut small">اسمع الجملة وبعدين اختر</span></div>'+(q.picked!=null?'<p class="en bold" style="margin-top:11px">'+esc(item.audio)+"</p>":"");
+ if(item.kind==="listening"&&item.audio)h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(item.audio,false,"اسمع الجملة",item.variant)+speakBtn(item.audio,true,"اسمع الجملة ببطء",item.variant)+'<span class="mut small">اسمع الجملة وبعدين اختر</span></div>'+(q.picked!=null?'<p class="en bold" style="margin-top:11px">'+esc(item.audio)+"</p>":"");
  var qopts3=(q.opts&&q.opts[q.idx])||item;
  h+='<div style="margin-top:16px">'+qopts3.options.map(function(o,i){var cls="";
    if(q.picked!=null){if(i===qopts3.answer)cls=" right";else if(i===q.picked)cls=" wrong"}
@@ -6147,10 +6182,12 @@ function currUnitDedupe(lessons,lang,pool,shared){
   speaking:5,practical:6,vocab:7};
  lessons=lessons.slice().sort(function(a,b){
   return (PRIO[a.skill]==null?8:PRIO[a.skill])-(PRIO[b.skill]==null?8:PRIO[b.skill])});
- /* 1.042: English dedupe is global across units (shared seen), so a
-    question already asked in an earlier unit is replaced here too,
-    not only inside its own unit. German keeps per-unit scope. */
+ /* 1.042/1.043: dedupe is global across units in both languages
+    (shared seen), so a question already asked in an earlier unit is
+    replaced here too, not only inside its own unit. */
  var seen=shared?shared.seen:{},seenQ=shared?shared.seenQ:{};
+ function dqKey(t){return String(t||"").toLowerCase()
+  .replace(/[.!?؟…]+/g," ").replace(/\s+/g," ").trim()}
  function genericQ(t){return /^(اسمع|اختر الجملة الصحيحة|Listen and choose)/.test(t||"")}
  lessons.forEach(function(l){
   var rnd=currRng(l.id+"-dedupe"),kept=[],poolState=null;
@@ -6202,8 +6239,8 @@ function currUnitDedupe(lessons,lang,pool,shared){
       v.ex+" — الكلمة المفتاحية "+v.word+" يعني "+v.ar,"",o2.traps))}}}
    ps.cands=ps.cands.concat(batch);return true}
   (l.quiz||[]).forEach(function(q){
-   var k=q.q+"|"+(q.options?q.options[q.answer]:"")+"|"+(q.audio||"");
-   if(!seen[k]&&(genericQ(q.q)||!seenQ[q.q])){seen[k]=1;seenQ[q.q]=1;kept.push(q);return}
+   var k=dqKey(q.q)+"|"+dqKey(q.options?q.options[q.answer]:"")+"|"+dqKey(q.audio||"");
+   if(!seen[k]&&(genericQ(q.q)||!seenQ[dqKey(q.q)])){seen[k]=1;seenQ[dqKey(q.q)]=1;kept.push(q);return}
    var rep=null;
    /* 1.030: prefer a replacement of the same kind (grammar stays
       grammar, listening stays listening); generate batches until one
@@ -6216,8 +6253,8 @@ function currUnitDedupe(lessons,lang,pool,shared){
      var c=poolState.cands[i];
      if(!c||!c.options||c.options.length<4||c.answer==null||c.answer>=c.options.length)continue;
      if(pass===0&&c.kind!==q.kind)continue;
-     var ck=c.q+"|"+c.options[c.answer]+"|"+(c.audio||"");
-     if(!seen[ck]&&(genericQ(c.q)||!seenQ[c.q])){rep=c;seen[ck]=1;seenQ[c.q]=1;break}}}
+     var ck=dqKey(c.q)+"|"+dqKey(c.options[c.answer])+"|"+dqKey(c.audio||"");
+     if(!seen[ck]&&(genericQ(c.q)||!seenQ[dqKey(c.q)])){rep=c;seen[ck]=1;seenQ[dqKey(c.q)]=1;break}}}
    if(rep)kept.push(rep);
    else if(kept.length<6){kept.push(q)}
   });
@@ -6241,7 +6278,7 @@ function currUnitDedupe(lessons,lang,pool,shared){
 function currUnitDedupeAll(out,lang){
  var byUnit={};
  out.forEach(function(l){var k=l.level+"-"+l.unit;(byUnit[k]=byUnit[k]||[]).push(l)});
- var shared=lang==="en"?{seen:{},seenQ:{}}:null;
+ var shared={seen:{},seenQ:{}};
  Object.keys(byUnit).forEach(function(k){
   var ls=byUnit[k];
   currUnitDedupe(ls,lang,vocabPoolFor(lang,ls[0].level),shared)});
@@ -6700,7 +6737,7 @@ var CURR_CACHE=null;
 function currRng(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}
  return function(){h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296}}
 function currShuffle(a,rnd){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function currQ(kind,q,options,answer,why,audio,traps){var o={kind:kind,q:q,options:options,answer:answer,why:why,traps:traps||options.map(function(){return""})};if(audio)o.audio=audio;return o}
+function currQ(kind,q,options,answer,why,audio,traps,variant){var o={kind:kind,q:q,options:options,answer:answer,why:why,traps:traps||options.map(function(){return""})};if(audio)o.audio=audio;if(variant)o.variant=variant;return o}
 function currOpts(correct,distractors,rnd){return closeOpts(correct,distractors,rnd,4)}
 /* One-right-answer helpers: options that differ only by spacing, case,
    final punctuation or an Arabic gender diacritic are the same answer,
@@ -6737,10 +6774,10 @@ function arStemSet(t){var out={};
  String(t||"").split(/[\s\/،]+/).forEach(function(w){
   var stem=arStemToken(w);if(stem.length>2)out[stem]=1});
  return out}
-function isSafeOrderSource(e,lang){
+function isSafeOrderSource(e,lang,allowComma){
  if(!e||!isFullPhrase(e))return false;
  var text=String(e.en||"").trim();
- if(!text||/[,;:\/()«»"“”]|\.\.\.|…/.test(text))return false;
+ if(!text||(allowComma?/[;:\/()«»"“”]|\.\.\.|…/:/[,;:\/()«»"“”]|\.\.\.|…/).test(text))return false;
  if((text.match(/[.!?]/g)||[]).length!==1||!/[.!?]$/.test(text))return false;
  var low=" "+text.toLowerCase().replace(/[.!?]+$/,"")+" ";
  var movable=lang==="de"
@@ -6856,7 +6893,7 @@ function genDialogue(lines,rnd,n,lang){lang=lang||"en";var out=[],idx=[];
   out.push(currQ("listening","أكمل الحوار: "+lines[i2].who+": \""+lines[i2].en+"\" — شو الرد اللي معناه «"+correct.ar+"»؟",
    o.options,o.answer,correct.en+" · "+correct.ar,"",o.traps))}
  return out}
-function genListen(lines,rnd,n){var out=[],src=currShuffle(lines,rnd);
+function genListen(lines,rnd,n){var out=[],src=currShuffle(lines,rnd),vars=dialogueVariants(lines);
  for(var i=0;i<Math.min(n,src.length);i++){var line=src[i];
   var dis=mutateOpts(line.ar,"ar");
   if(dis.length<3)dis=dis.concat(mutateOpts2(line.ar,"ar"));
@@ -6866,7 +6903,7 @@ function genListen(lines,rnd,n){var out=[],src=currShuffle(lines,rnd);
    note:"هاد معنى جملة تانية من الحوار، مو الجملة اللي سمعتها."}}));
   var o=currOpts(line.ar,dis,rnd);
   out.push(currQ("listening","اسمع واختر المعنى الصح:",o.options,o.answer,
-   line.en+" = "+line.ar,line.en,o.traps))}
+   line.en+" = "+line.ar,line.en,o.traps,vars[line.who]))}
  return out}
 function genMistake(mistake,examples,rnd,lang){lang=lang||"en";
  var right=firstSlashAlt(mistake.right);
@@ -8634,6 +8671,7 @@ function hardenQuiz(q,lang,pool,rnd){
   answer:q.answer,why:q.why,
   traps:q.options.map(function(_,i){return(q.traps&&q.traps[i])||""})};
  if(q.audio)out.audio=q.audio;
+ if(q.variant)out.variant=q.variant;
  if(/\bNOT true\b|not true|except|ما عدا|مو صحيح|ليس صحيح/.test(q.q)){
   fillTrapNotes(out,q);return out}
  var cloze=q.q.indexOf("___")>=0;
@@ -8959,7 +8997,7 @@ function buildEnglishCurriculum(){
       .concat(genFill(allVocab,rnd,1,levelPool))
       .concat(core.quiz.filter(function(q){return q.kind==="reading"}).slice(0,1)))}
     else if(sk.id==="listening"){
-     l.explain=["اسمع الحوار كامل أول مرة بدون ما تقرأ النص، وحدد: مين عم يحكي؟ وشو المشكلة أو الهدف؟ بعدين اسمع مرة تانية للتفاصيل.",
+     l.explain=["اسمع الجزء الأول من الحوار أول مرة بدون ما تقرأ النص، وحدد: مين عم يحكي؟ وشو المشكلة أو الهدف؟ بعدين اسمع مرة تانية للتفاصيل. الجزء الأخير رح تشتغل عليه بدرس المحادثة، والحوار كامل بالتطبيق العملي.",
       li>=4?"بمستوى "+code+" الاستماع بيختبر القصد والنبرة، مو بس الكلمات: شو قصد المتكلم فعلاً؟ وين التخفيف أو السخرية أو التردد؟"
        :"انتبه للكلمات المفتاحية: الأرقام، الأوقات، وكلمات النفي. أغلب أخطاء الاستماع من تفصيل صغير فاتك."];
      /* 1.042: listening works on the opening part of the unit dialogue,
@@ -9047,6 +9085,16 @@ function buildGermanCurriculum(){
    var allVocab=core.vocab.concat(extraVocab);
    var pool=vocabPoolFor("de",code);
    var unitAr=core.themeAr,unitEn=core.titleEn;
+   var dlgLines=core.dialogue.lines;
+   /* 1.043: speaking/writing/practical teach a different common
+      mistake from the level pool (all already recorded), instead of
+      the identical core mistake box in all seven teach lessons */
+   var mistakePool=(DE_DATA.mistakes||[]).filter(function(m){
+    return m.level===code&&m.right!==core.mistake.right});
+   function deMistake(off){
+    if(!mistakePool.length)return core.mistake;
+    var m=mistakePool[(ui*3+off)%mistakePool.length];
+    return{wrong:m.wrong,right:m.right,noteAr:m.noteAr}}
    CURR_SKILLS.forEach(function(sk){
     var rnd=currRng("de-"+code+"-"+(ui+1)+"-"+sk.id);
     var base={level:code,unit:ui+1,unitTitleEn:unitEn,unitTitleAr:unitAr,
@@ -9068,8 +9116,19 @@ function buildGermanCurriculum(){
       listening:"استماع للفكرة والتفاصيل والقصد",speaking:"محادثة ونطق: نماذج جاهزة للتقليد",
       writing:"كتابة موجهة بنموذج ومعايير",practical:"موقف واقعي كامل",
       assessment:"اختبار وحدة مختلط المهارات"}[sk.id],
-     formula:core.formula,
-     mistake:core.mistake,
+     /* 1.043: teach-step focus box is skill-specific, not the core
+        grammar formula repeated in every lesson of the unit */
+     formula:sk.id==="vocab"?(extraVocab.length?extraVocab:core.vocab).slice(0,6).map(function(v){return v.word}).join("  •  ")
+      :sk.id==="reading"?((core.reading.gloss||[]).length?core.reading.gloss.slice(0,6).map(function(g){return g.w}):extraVocab.slice(0,6).map(function(v){return v.word})).join("  •  ")
+      :sk.id==="listening"?dlgLines.map(function(d){return d.who}).filter(function(w,ix,a){return a.indexOf(w)===ix}).join("  ↔  ")+"  •  الجزء الأول من الحوار"
+      :sk.id==="speaking"?core.phrases.slice(0,3).map(function(p){return p.en}).join("  •  ")
+      :sk.id==="writing"?"فقرة عن «"+unitAr+"»  •  "+core.grammarTitleAr
+      :sk.id==="practical"?core.phrases.slice(-3).map(function(p){return p.en}).join("  •  ")
+      :"اختبار وحدة «"+unitAr+"» — قواعد ومفردات وقراءة واستماع",
+     mistake:(sk.id==="vocab"||sk.id==="reading"||sk.id==="listening")?core.mistake
+      :sk.id==="speaking"?deMistake(0)
+      :sk.id==="writing"?deMistake(1)
+      :sk.id==="practical"?deMistake(2):deMistake(1),
      vocab:sk.id==="vocab"?allVocab:sk.id==="assessment"?extraVocab.concat(core.vocab.slice(0,6)):extraVocab.length?extraVocab:core.vocab,
      phrases:core.phrases,
      dialogue:core.dialogue,
@@ -9096,28 +9155,39 @@ function buildGermanCurriculum(){
       :"اقرأ بنقد: شو ادعاء الكاتب؟ شو الدليل؟ وشو النبرة والدلالة الضمنية؟ الأسئلة بتختبر الاستنتاج والموقف، مو استرجاع المعلومات.";
      l.explain=["بهالدرس في نصان أطول بمستوى "+code+" الحقيقي، متل امتحانات Goethe. "+strat,
       "الكلمات الصعبة معلّمة تحت النص، بس حاول تخمن معناها من السياق قبل ما تشوف الترجمة. التخمين من السياق مهارة امتحانات أساسية."];
-     l.examples=core.examples;
+     /* 1.043: reading teach examples are the unit-vocab example
+        sentences (already recorded), not the grammar core examples */
+     l.examples=extraVocab.slice(0,4).map(function(v){
+      return{en:v.ex,ar:v.ar,phrase:v.word,kind:"gloss",speakText:v.speakText}});
      l.quiz=currDedupeQuiz(coreReadingQ.concat(nextReadingQ.slice(0,2)).concat((typeof DE_STORY_QS!=="undefined"&&DE_STORY_QS[core.id])||[])
       .concat(genMatch(extraVocab,rnd,2,pool))
       .concat(genTrans(core.examples,rnd,2,"de"))
       .concat(genFill(allVocab,rnd,1,pool)))}
     else if(sk.id==="listening"){
-     l.explain=["اسمع الحوار كامل أول مرة بدون ما تقرأ النص، وحدد: مين عم يحكي؟ وشو المشكلة أو الهدف؟ بعدين اسمع مرة تانية للتفاصيل.",
+     l.explain=["اسمع الجزء الأول من الحوار أول مرة بدون ما تقرأ النص، وحدد: مين عم يحكي؟ وشو المشكلة أو الهدف؟ بعدين اسمع مرة تانية للتفاصيل. الجزء الأخير رح تشتغل عليه بدرس المحادثة، والحوار كامل بالتطبيق العملي.",
       li>=4?"بمستوى "+code+" الاستماع بيختبر القصد والنبرة، مو بس الكلمات: شو قصد المتكلم فعلاً؟ وين التخفيف أو التردد؟"
        :"انتبه للكلمات المفتاحية: الأرقام، الأوقات، وكلمات النفي nicht وkein. أغلب أخطاء الاستماع من تفصيل صغير فاتك."];
-     var deDlgVars=dialogueVariants(core.dialogue.lines);l.phrases=core.dialogue.lines.map(function(d){return{en:d.en,ar:d.ar,variant:deDlgVars[d.who]}});
-     l.examples=core.dialogue.lines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(core.dialogue.lines)[d.who]}});
-     l.quiz=currDedupeQuiz(genListen(core.dialogue.lines,rnd,4)
-      .concat(genDialogue(core.dialogue.lines,rnd,2,"de"))
+     /* 1.043: listening works on the opening part of the unit dialogue,
+        speaking on the closing part, practical on the whole dialogue as
+        integration — no longer the identical full dialogue in all three */
+     var listenLines=dlgLines.slice(0,Math.ceil(dlgLines.length/2)+1);
+     l.dialogue={titleAr:"حوار استماع (الجزء الأول): "+unitAr,lines:listenLines};
+     var deDlgVars=dialogueVariants(listenLines);l.phrases=listenLines.map(function(d){return{en:d.en,ar:d.ar,variant:deDlgVars[d.who]}});
+     l.examples=listenLines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:deDlgVars[d.who]}});
+     l.quiz=currDedupeQuiz(genListen(listenLines,rnd,4)
+      .concat(genDialogue(listenLines,rnd,2,"de"))
       .concat(core.quiz.filter(function(q){return q.kind==="listening"}).slice(0,1))
       .concat(genMatch(extraVocab,rnd,2,pool)))}
     else if(sk.id==="speaking"){
-     l.explain=["المحادثة مهارة بتتبنى بالتقليد أولاً: اسمع النموذج، كرره بنفس النبرة والإيقاع، وبعدين بدّل كلماته بمعلوماتك الشخصية.",
+     l.explain=["المحادثة مهارة بتتبنى بالتقليد أولاً: هون بتشتغل على الجزء الأخير من حوار الوحدة. اسمع النموذج، كرره بنفس النبرة والإيقاع، وبعدين بدّل كلماته بمعلوماتك الشخصية.",
       "انتبه لترتيب الجملة الألمانية: الفعل المصرف دايماً بالمكان التاني بالجملة الخبرية، وبالأخير بعد weil وdass وwenn."];
      l.phrases=core.phrases.concat(extraVocab.slice(0,3).map(function(v){
      return{en:v.ex,ar:v.ar,phrase:v.word,kind:"gloss",speakText:v.speakText}}));
-     l.examples=core.phrases.slice(0,3);
-     l.quiz=currDedupeQuiz(genDialogue(core.dialogue.lines,rnd,3,"de")
+     var speakLines=dlgLines.slice(Math.max(1,Math.floor(dlgLines.length/2)-1));
+     l.dialogue={titleAr:"حوار نموذجي (الجزء الأخير): "+unitAr,lines:speakLines};
+     var spkVars=dialogueVariants(speakLines);
+     l.examples=speakLines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:spkVars[d.who]}});
+     l.quiz=currDedupeQuiz(genDialogue(speakLines,rnd,3,"de")
       .concat(genTrans(core.phrases,rnd,3,"de"))
       .concat(genMatch(extraVocab,rnd,2,pool))
       .concat(core.quiz.filter(function(q){return q.kind==="grammar"}).slice(0,2)))}
@@ -9126,7 +9196,7 @@ function buildGermanCurriculum(){
       "نموذج جاهز للدراسة (مو للحفظ الحرفي): "+core.examples[0].en+" — "+core.examples[0].ar,
       "معايير التحقق قبل ما تسلّم: الفعل بالمكان الصحيح، الأسماء بحرف كبير، وروابط متل weil وaber وdeshalb بين الجمل. اقرأ نصك بصوت عالٍ؛ إذا تعثرت، فالجملة غالباً معقدة زيادة."];
      l.examples=core.examples.concat(core.phrases.slice(0,2));
-     l.quiz=currDedupeQuiz([genMistake(core.mistake,core.examples,rnd,"de")]
+     l.quiz=currDedupeQuiz([genMistake(l.mistake,core.examples,rnd,"de")]
       .concat(core.quiz.filter(function(q){return q.kind==="grammar"}).slice(0,2))
       .concat(genFill(allVocab,rnd,2,pool))
       .concat(genMatch(extraVocab,rnd,2,pool))
@@ -9134,8 +9204,9 @@ function buildGermanCurriculum(){
     else if(sk.id==="practical"){
      l.explain=["هاد تطبيق عملي كامل لوحدة «"+unitAr+"»: حوار واقعي من أوله لآخره. ادرسه، اسمعه، وبعدين مثّله بصوتك وبدّل التفاصيل (أسماء، أرقام، أماكن) لتصير قادر تستعمله بحياتك.",
       "عبارات الموقف الأساسية موجودة تحت الحوار. جرّب تقولها بدون ما تقرأ، وبعدين قارن نطقك بالنموذج."];
+     l.dialogue={titleAr:"موقف واقعي كامل: "+unitAr,lines:dlgLines};
      l.phrases=core.phrases;
-     l.examples=core.dialogue.lines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(core.dialogue.lines)[d.who]}});
+     l.examples=dlgLines.slice(-3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(dlgLines)[d.who]}});
      l.quiz=currDedupeQuiz(genDialogue(core.dialogue.lines,rnd,3,"de")
       .concat(genTrans(core.phrases,rnd,3,"de"))
       .concat(genMatch(extraVocab,rnd,2,pool))
@@ -9268,7 +9339,7 @@ function viewStoryDetail(){
  h+='<h2>أسئلة الفهم والاستنتاج</h2>'+qs.map(function(q,qi){
   var pick=st.picks[qi],so=st.opts[qi]||q;
   return '<section class="card pop" style="margin-bottom:12px">'+quizQHtml(q.q)
-   +(q.kind==="listening"&&q.audio?'<div style="margin-top:12px">'+speakBtn(q.audio,false,"اسمع")+'</div>':"")
+   +(q.kind==="listening"&&q.audio?'<div style="margin-top:12px">'+speakBtn(q.audio,false,"اسمع",q.variant)+'</div>':"")
    +'<div style="margin-top:15px">'+so.options.map(function(o,i){
      var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
      return lessonOptBtn(o,pick==null?null:pick===i,i===so.answer,"story-pick",qi+":"+i,enOpt)}).join("")
