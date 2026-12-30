@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.8.9 -->
-<meta name="velo-version" content="8.9">
+<!-- velo-version: 3000.9.0 -->
+<meta name="velo-version" content="9.0">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -4395,8 +4395,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.041";
-var APP_VERSION="8.9";
+var DISPLAY_VERSION="1.042";
+var APP_VERSION="9.0";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5187,9 +5187,34 @@ function ensureLessonFlow(l){
  var cands=l.examples.concat(l.phrases)
   .concat(lines.map(function(x){return{en:x.en,ar:x.ar,kind:"full"}}));
  var maxW2=levelIdx(l.level)>=3?13:levelIdx(l.level)>=2?11:9;
- for(var i=0;i<cands.length;i++){var wc=normWords(cands[i].en).length;
-  if(wc>=4&&wc<=maxW2&&isSafeOrderSource(cands[i],LANG())){
-   orderSrc=cands[i];break}}
+ /* 1.042: assign sentence-order sources greedily across the unit's
+    order-step lessons (vocab/grammar/writing/practical) so they do not
+    all serve the identical first safe sentence. */
+ function orderPoolFor(x){
+  var cs=x.examples.concat(x.phrases)
+   .concat(((x.dialogue&&x.dialogue.lines)||[]).map(function(d){
+    return{en:d.en,ar:d.ar,kind:"full"}}))
+   .concat((x.vocab||[]).filter(function(v){return v.ex}).map(function(v){
+    return{en:v.ex,ar:v.word+" = "+v.ar,kind:"full"}}));
+  var safe=cs.filter(function(c){var wc=normWords(c.en).length;
+   return wc>=4&&wc<=maxW2&&isSafeOrderSource(c,LANG())});
+  if(!safe.length)safe=cs.filter(function(c){var wc=normWords(c.en).length;
+   return wc>=3&&wc<=16&&isSafeOrderSource(c,LANG())});
+  return safe}
+ if(typeof LESSONS!=="undefined"&&l.unit){
+  var orderSkills=["vocab","grammar","writing","practical"];
+  var unitOrder=LESSONS.filter(function(x){return x.level===l.level
+   &&x.unit===l.unit&&orderSkills.indexOf(x.skill)>=0})
+   .sort(function(a,b){return orderSkills.indexOf(a.skill)
+    -orderSkills.indexOf(b.skill)});
+  var takenOrder={};
+  unitOrder.forEach(function(x){
+   var pool=orderPoolFor(x);
+   var pick=pool.filter(function(c){
+    return !takenOrder[c.en.toLowerCase()]})[0]||pool[0];
+   if(pick)takenOrder[pick.en.toLowerCase()]=1;
+   if(x.id===l.id)orderSrc=pick||null})}
+ if(!orderSrc){var myPool=orderPoolFor(l);orderSrc=myPool[0]||null}
  if(!orderSrc)for(var i2=0;i2<cands.length;i2++){
   var wc2=normWords(cands[i2].en).length;
   if(wc2>=3&&wc2<=16&&isSafeOrderSource(cands[i2],LANG())){
@@ -6113,7 +6138,7 @@ Object.assign(LESSON_ICONS,{"de-a1-hallo":"user","de-a1-familie":"users","de-a1-
    freshly generated question of a different form from the same lesson's own
    material, or dropped while the quiz stays long enough. Explain text gets
    a lesson-specific closing paragraph built from that lesson's real items. */
-function currUnitDedupe(lessons,lang,pool){
+function currUnitDedupe(lessons,lang,pool,shared){
  /* 1.030: process assessment and authored-skill lessons first. Before,
     assessment ran last, so most of its mixed questions were duplicates
     of earlier lessons and got replaced by generated vocabulary items
@@ -6122,7 +6147,10 @@ function currUnitDedupe(lessons,lang,pool){
   speaking:5,practical:6,vocab:7};
  lessons=lessons.slice().sort(function(a,b){
   return (PRIO[a.skill]==null?8:PRIO[a.skill])-(PRIO[b.skill]==null?8:PRIO[b.skill])});
- var seen={},seenQ={};
+ /* 1.042: English dedupe is global across units (shared seen), so a
+    question already asked in an earlier unit is replaced here too,
+    not only inside its own unit. German keeps per-unit scope. */
+ var seen=shared?shared.seen:{},seenQ=shared?shared.seenQ:{};
  function genericQ(t){return /^(اسمع|اختر الجملة الصحيحة|Listen and choose)/.test(t||"")}
  lessons.forEach(function(l){
   var rnd=currRng(l.id+"-dedupe"),kept=[],poolState=null;
@@ -6197,7 +6225,9 @@ function currUnitDedupe(lessons,lang,pool){
   var items=[];
   if(l.skill==="vocab")items=(l.vocab||[]).slice(0,5).map(function(v){return v.word+" = "+v.ar});
   else if(l.skill==="reading")items=[(l.reading&&l.reading.title)||""];
-  else if(l.skill==="listening"||l.skill==="speaking"||l.skill==="practical")
+  else if(l.skill==="practical")
+   items=((l.dialogue&&l.dialogue.lines)||[]).slice(-2).map(function(d){return d.who+": "+d.en});
+  else if(l.skill==="listening"||l.skill==="speaking")
    items=((l.dialogue&&l.dialogue.lines)||[]).slice(0,2).map(function(d){return d.who+": "+d.en});
   else if(l.skill==="writing")items=(l.examples||[]).slice(0,1).map(function(e){return e.en});
   else if(l.skill==="grammar")items=[l.formula||""];
@@ -6211,9 +6241,10 @@ function currUnitDedupe(lessons,lang,pool){
 function currUnitDedupeAll(out,lang){
  var byUnit={};
  out.forEach(function(l){var k=l.level+"-"+l.unit;(byUnit[k]=byUnit[k]||[]).push(l)});
+ var shared=lang==="en"?{seen:{},seenQ:{}}:null;
  Object.keys(byUnit).forEach(function(k){
   var ls=byUnit[k];
-  currUnitDedupe(ls,lang,vocabPoolFor(lang,ls[0].level))});
+  currUnitDedupe(ls,lang,vocabPoolFor(lang,ls[0].level),shared)});
  return out}
 var CURR_SKILLS=[
  {id:"vocab",en:"Vocabulary",ar:"المفردات",icon:"book"},
@@ -8883,8 +8914,18 @@ function buildEnglishCurriculum(){
       listening:"استماع للفكرة والتفاصيل والقصد",speaking:"محادثة ونطق: نماذج جاهزة للتقليد",
       writing:"كتابة موجهة بنموذج ومعايير",practical:"موقف واقعي كامل",
       assessment:"اختبار وحدة مختلط المهارات"}[sk.id],
-     formula:pack.c.map(function(c){return c[0]}).join("  •  "),
-     mistake:packMistake,
+     /* 1.042: the teach-step focus box is skill-specific, not the same
+        collocation list in all seven lessons of the unit. */
+     formula:sk.id==="vocab"?pack.c.map(function(c){return c[0]}).join("  •  ")
+      :sk.id==="reading"?extraVocab.slice(0,6).map(function(v){return v.word}).join("  •  ")
+      :sk.id==="listening"?dlgLines.map(function(d){return d.who}).filter(function(w,ix,a){return a.indexOf(w)===ix}).join("  ↔  ")+"  •  "+(Math.ceil(dlgLines.length/2)+1)+" lines"
+      :sk.id==="speaking"?pack.s.map(function(x){return taskAr(x[0])}).join("  •  ")
+      :sk.id==="writing"?pack.w[0]
+      :sk.id==="practical"?core.phrases.slice(0,3).map(function(p){return p.en}).join("  •  ")
+      :"اختبار وحدة «"+unitAr+"» — قواعد ومفردات وقراءة واستماع",
+     /* unit common mistake alternates core/pack by skill instead of the
+        identical pack mistake in every lesson */
+     mistake:(sk.id==="vocab"||sk.id==="reading"||sk.id==="listening")?core.mistake:packMistake,
      vocab:sk.id==="vocab"?allVocab:sk.id==="assessment"?extraVocab.concat(core.vocab.slice(0,6)):extraVocab,
      phrases:core.phrases,
      dialogue:core.dialogue,
@@ -8908,7 +8949,10 @@ function buildEnglishCurriculum(){
      l.reading={title:pack.r[0],text:pack.r[1],
       gloss:extraVocab.slice(0,4).map(function(v){return{w:v.word,ar:v.ar}})};
      l.reading2=core.reading;
-     l.examples=collPhrases;
+     /* 1.042: reading teach examples are the text-vocab example sentences
+        (already recorded), not the vocab lesson's collocation set. */
+     l.examples=extraVocab.slice(0,4).map(function(v){
+      return{en:v.ex,ar:v.ar,phrase:v.word,kind:"gloss"}});
      var rq=pack.r[2].map(function(q){return currQ("reading",q[0],q[1].slice(),q[2],q[3],"",q[4]||null)});
      l.quiz=currDedupeQuiz(rq.concat(packQuiz.filter(function(q){return q.kind==="reading"}).slice(0,1))
       .concat(genMatch(extraVocab,rnd,2,levelPool)).concat(genTrans(core.examples,rnd,2))
@@ -8918,20 +8962,26 @@ function buildEnglishCurriculum(){
      l.explain=["اسمع الحوار كامل أول مرة بدون ما تقرأ النص، وحدد: مين عم يحكي؟ وشو المشكلة أو الهدف؟ بعدين اسمع مرة تانية للتفاصيل.",
       li>=4?"بمستوى "+code+" الاستماع بيختبر القصد والنبرة، مو بس الكلمات: شو قصد المتكلم فعلاً؟ وين التخفيف أو السخرية أو التردد؟"
        :"انتبه للكلمات المفتاحية: الأرقام، الأوقات، وكلمات النفي. أغلب أخطاء الاستماع من تفصيل صغير فاتك."];
-     l.dialogue={titleAr:"حوار استماع: "+unitAr,lines:dlgLines};
-     var dlgVars2=dialogueVariants(dlgLines);l.phrases=dlgLines.map(function(d){return{en:d.en,ar:d.ar,variant:dlgVars2[d.who]}});
-     l.examples=dlgLines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(dlgLines)[d.who]}});
-     l.quiz=currDedupeQuiz(genListen(dlgLines,rnd,4)
+     /* 1.042: listening works on the opening part of the unit dialogue,
+        speaking on the closing part, practical on the whole dialogue as
+        integration — the three conversation steps are no longer the
+        identical full dialogue in every unit. */
+     var listenLines=dlgLines.slice(0,Math.ceil(dlgLines.length/2)+1);
+     l.dialogue={titleAr:"حوار استماع (الجزء الأول): "+unitAr,lines:listenLines};
+     var dlgVars2=dialogueVariants(listenLines);l.phrases=listenLines.map(function(d){return{en:d.en,ar:d.ar,variant:dlgVars2[d.who]}});
+     l.examples=listenLines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(listenLines)[d.who]}});
+     l.quiz=currDedupeQuiz(genListen(listenLines,rnd,4)
       .concat(packQuiz.filter(function(q){return q.kind==="listening"}).slice(0,1))
-      .concat(genDialogue(dlgLines,rnd,2)).concat(genMatch(extraVocab,rnd,2,levelPool))
+      .concat(genDialogue(listenLines,rnd,2)).concat(genMatch(extraVocab,rnd,2,levelPool))
       .concat(genTrans(core.phrases,rnd,1)))}
     else if(sk.id==="speaking"){
      l.explain=["المحادثة مهارة بتتبنى بالتقليد أولاً: جرّب تجاوب بصوت عالٍ على كل مهمة قبل ما تفتح النموذج، وبعدين اسمعه وكرره بنفس النبرة والإيقاع (shadowing)، وبدّل كلماته بمعلوماتك الشخصية.",
       "مهام الحكي بهالدرس: "+pack.s.map(function(s){return taskAr(s[0])}).join(" / ")+". النماذج مخفية تحت كل مهمة — حاول أولاً، وبعدين قارن."];
-     l.dialogue={titleAr:"حوار نموذجي: "+unitAr,lines:dlgLines};
+     var speakLines=dlgLines.slice(Math.max(1,Math.floor(dlgLines.length/2)-1));
+     l.dialogue={titleAr:"حوار نموذجي (الجزء الأخير): "+unitAr,lines:speakLines};
      l.phrases=pack.s.map(function(s){return{en:s[1],ar:taskAr(s[0]),kind:"task"}}).concat(collPhrases);
      l.examples=pack.s.map(function(s){return{en:s[1],ar:taskAr(s[0]),kind:"task"}});
-     l.quiz=currDedupeQuiz(genDialogue(dlgLines,rnd,3)
+     l.quiz=currDedupeQuiz(genDialogue(speakLines,rnd,3)
       .concat(genTrans(l.phrases,rnd,3))
       .concat(packQuiz.filter(function(q){return q.kind==="vocab"||q.kind==="grammar"}).slice(0,2))
       .concat(genMatch(extraVocab,rnd,2,levelPool)))}
@@ -8950,9 +9000,9 @@ function buildEnglishCurriculum(){
     else if(sk.id==="practical"){
      l.explain=["هاد تطبيق عملي كامل لوحدة «"+unitAr+"»: حوار واقعي من أوله لآخره. ادرسه، اسمعه، وبعدين مثّله بصوتك وبدّل التفاصيل (أسماء، أرقام، أماكن) لتصير قادر تستعمله بحياتك.",
       "عبارات الموقف الأساسية: "+pack.c.map(function(c){return c[0]}).join("، ")+"."];
-     l.dialogue={titleAr:"موقف واقعي: "+unitAr,lines:dlgLines};
+     l.dialogue={titleAr:"موقف واقعي كامل: "+unitAr,lines:dlgLines};
      l.phrases=collPhrases.concat(core.phrases.slice(0,3));
-     l.examples=dlgLines.slice(0,3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(dlgLines)[d.who]}});
+     l.examples=dlgLines.slice(-3).map(function(d){return{en:d.en,ar:d.ar,variant:dialogueVariants(dlgLines)[d.who]}});
      l.quiz=currDedupeQuiz(genDialogue(dlgLines,rnd,3)
       .concat(genTrans(l.phrases,rnd,3)).concat(genMatch(extraVocab,rnd,2,levelPool))
       .concat(packQuiz.slice(0,2)))}
