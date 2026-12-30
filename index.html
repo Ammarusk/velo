@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.8.2 -->
-<meta name="velo-version" content="8.2">
+<!-- velo-version: 3000.8.3 -->
+<meta name="velo-version" content="8.3">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -2768,6 +2768,18 @@ html[dir="ltr"] .set-acc.open .set-acc-chev{transform:rotate(90deg)}
 html[dir="ltr"] .dash-chev svg,html[dir="ltr"] .prof-chev svg{transform:scaleX(1)}
 html[dir="ltr"] .set-acc-chev svg{transform:rotate(90deg)}
 @media print{body{padding-bottom:0}body:before,body:after{display:none}}
+
+/* 1.035 theme audit: ivory body was transparent (gradient shorthand reset
+   background-color), so edges/overscroll relied on html alone; light-theme
+   small text (dim/accent/level colours) sat at 4.0-4.4:1, under 4.5:1. */
+:root[data-palette="ivory"] body{background-color:var(--bg)}
+:root[data-palette="ivory"]{--dim:#5f5546;--hero-dim:#5f5546;--accent:#755c2c;--secondary:#755c2c}
+:root[data-palette="rose"]{--dim:#6d4f5c;--accent:#86465e;--secondary:#86465e}
+:root[data-palette="sage"]{--dim:#4f6052}
+:root[data-theme="light"]{--lvl-a1:#256b57;--lvl-a2:#35648f;--lvl-b1:#624f96;--lvl-b2:#8c4767;--lvl-c1:#835613;--lvl-c2:#933f2c}
+.dash-cont-sub{opacity:.92}
+:root[data-palette="sage"]{--gold:#7f9c7e}
+:root[data-theme="light"]{--danger:#a83a29}
 </style>
 </head>
 <body>
@@ -4249,6 +4261,54 @@ UI_EN_PAIRS.push(
 ["بعد درسك الأول، جرّب موقف تعارف قصير بصوتك بـالإنجليزي — اسمع السؤال وجاوب، ومنصحّحلك فوراً.","After your first lesson, try a short getting-to-know-you scenario out loud in English — listen, answer, and get instant correction."],
 ["بعد درسك الأول، جرّب موقف تعارف قصير بصوتك بـالألماني — اسمع السؤال وجاوب، ومنصحّحلك فوراً.","After your first lesson, try a short getting-to-know-you scenario out loud in German — listen, answer, and get instant correction."],
 ["جرّب موقفاً","Try a scenario"]);
+UI_EN_PAIRS.push(
+["قراءة مريحة","Comfortable reading"],["راجع كلماتك","Review your words"],
+["نطق","Pronunciation"],["جمل كاملة","Full sentences"],["اسمع أولاً","Listen first"],
+["اضغط واحكي الجملة بصوتك","Tap and say the sentence out loud"],["تأكد","Check"],
+["تخطّي للي بعدها","Skip to the next one"],["تحدي النطق","Pronunciation challenge"],
+["مواقف أساسية","Essential scenarios"],["كل المواقف","All scenarios"],
+["مثّل مواقف حقيقية بصوتك","Act out real-life scenarios in your voice"],
+["شو معنى هالكلمة؟","What does this word mean?"],["خصوصيتك:","Your privacy:"],
+["تقدمك الكلي","Your overall progress"],["لسا ما في بيانات","No data yet"],
+["مقارنة الأداء بالفترات السابقة","Comparing performance with previous periods"],
+["نتائج الاختبارات السابقة","Previous test results"],["الأخطاء الأكثر تكراراً","Most frequent mistakes"],
+["بنك أخطائك الشخصي","Your personal error bank"],["نقاط الأسبوع","Weekly points"],
+["أيام نشطة هالأسبوع","Active days this week"],["دروس هالأسبوع","Lessons this week"],
+["تحدي الأسبوع","Weekly challenge"],["استلم مكافأة الأسبوع","Claim the weekly reward"],
+["جملة للتدريب","Practice sentence"],["استمع ثم سجل صوتك","Listen, then record your voice"],
+["قارن","Compare"],["جملة تانية","Another sentence"],["الأصوات الصعبة","Difficult sounds"],
+["تمييز الكلمات المتشابهة","Telling similar words apart"],["المستويات المفتوحة","Open levels"],
+["تعلّمتها","Learned"],["كلمات وعبارات وتعابير وجمل","words, phrases, expressions and sentences"],
+["حوارات وإعلانات ومقابلات مسجّلة، بتسمع كل وحدة مرتين بالكتير، والنص ما بيبين","Recorded dialogues, announcements and interviews; you can hear each twice at most, and the text stays hidden"],
+["نصوص كاملة بمستوى CEFR مع أسئلة فهم واستنتاج ومفردات من السياق","Full CEFR-level texts with comprehension, inference and vocabulary-in-context questions"],
+["أزمنة وشرطيات ومبني للمجهول وphrasal verbs ومتلازمات بأسلوب الامتحانات العالمية","Tenses, conditionals, passive voice, phrasal verbs and collocations in international-exam style"],
+["حالات إعراب وترتيب جملة وأفعال منفصلة ومتلازمات بأسلوب Goethe","Cases, sentence order, separable verbs and collocations in Goethe style"],
+["مهمتين كتابة بيتأقلموا مع مستواك، وبيتقيّموا على القواعد والمفردات والترابط وإنجاز المهمة","Two writing tasks that adapt to your level, assessed on grammar, vocabulary, coherence and task achievement"],
+["٣ أجزاء: تعريف بنفسك، حديث مطوّل عن موضوع، ومناقشة أعمق — بتسجّل صوتك","3 parts: introducing yourself, a longer talk on a topic, and a deeper discussion — you record your voice"],
+["القواعد والمفردات","Grammar & Vocabulary"],["الاستماع","Listening"],["القراءة","Reading"],
+["الكتابة","Writing"],["المحادثة","Speaking"],["تقديري من دروسك وتمارينك ومراجعاتك","Estimated from your lessons, exercises and reviews"],
+["مبني على مهاراتك الحقيقية: دروس وكلمات متقنة وتمارين صوتية، مو على النقاط بس","Built on your real skills: lessons, mastered words and voice exercises, not points alone"],
+["تقدم المهارات الكلي","Overall skill progress"],["كلمات متقنة","Mastered words"],
+["تمارين صوتية","voice exercises"],["اكتب هلق","Write now"],["مراجعة","Review"],
+["أخطاؤك الأكثر تكراراً، وتوصياتك","your most frequent mistakes, and your recommendations"],
+["خلّصت","Finished"],["قصة وقراءة طويلة مفتوحة إلك هلق","stories and long reading texts open to you now"],
+["اختر موقفاً، اسمع السؤال، وجاوب بصوتك بـالإنجليزي. المحادثات مرتبة من الأسهل للأصعب، ورح نصحّحلك ونكمّل المحادثة معك خطوة بخطوة.","Choose a scenario, listen to the question, and answer in English. Conversations are ordered from easiest to hardest; we will correct you and continue step by step."],
+["اختر موقفاً، اسمع السؤال، وجاوب بصوتك بـالألماني. المحادثات مرتبة من الأسهل للأصعب، ورح نصحّحلك ونكمّل المحادثة معك خطوة بخطوة.","Choose a scenario, listen to the question, and answer in German. Conversations are ordered from easiest to hardest; we will correct you and continue step by step."],
+["اسمع السؤال بصوت طبيعي، جاوب، وخود تصحيح فوري.","listen to the question in a natural voice, answer, and get instant correction."],
+["بدون حساب، تقدمك بيضل على هالجهاز. مع الحساب، بيانات تعلمك بتتزامن مع حسابك لتكمل على جهاز تاني.","Without an account, your progress stays on this device. With an account, your learning data syncs so you can continue on another device."],
+["الاختبار الكامل على معايير CEFR بيقيس خمس مهارات (استماع، قراءة، قواعد ومفردات، كتابة، محادثة) وبيعطيك مستوى كل مهارة ومستواك الإجمالي، وما بيغيّر تقدمك إلا إذا وافقت.","The full CEFR placement test measures five skills (listening, reading, grammar and vocabulary, writing, speaking), gives you a level for each skill and overall, and does not change your progress unless you agree."],
+["آخر نتيجة:","Last result:"],["مبني على مهاراتك الحقيقية: دروس وكلمات متقنة وتمارين صوتية، مو على عدد الضغطات.","Built on your real skills: lessons, mastered words and voice exercises, not on tap counts."],
+["أتقنت","Mastered"],["صاعد","Rising"],["صاعدة","Rising"],["مجتهد","Hard-working"],["مجتهدة","Hard-working"],
+["مبتدئ","Beginner"],["مبتدئة","Beginner"],["مثابر","Persistent"],["متقدم","Advanced"],["متقدمة","Advanced"],
+["آخر 7 أيام مقابل الـ7 أيام اللي قبلها، من نشاطك الحقيقي.","The last 7 days compared with the 7 days before, from your real activity."],
+["أفضل نتيجة وصلتلها بكل درس جرّبته:","The best score you reached in each lesson you tried:"],
+["لسا ما تسجّل عندك أخطاء","No mistakes recorded for you yet"],
+["أي غلط بالدروس أو النطق أو الكتابة أو المحادثة بيتصنّف وبيظهر هون لحاله.","Any mistake in lessons, pronunciation, writing or speaking is classified and appears here automatically."],
+["اختر تمرين، اكتب بـالإنجليزي، وقارن مع نموذج جاهز. كتابتك بتنحفظ على جهازك.","Choose an exercise, write in English, and compare with a ready model. Your writing is saved on your device."],
+["اختر تمرين، اكتب بـالألماني، وقارن مع نموذج جاهز. كتابتك بتنحفظ على جهازك.","Choose an exercise, write in German, and compare with a ready model. Your writing is saved on your device."],
+["كل تمارين الكتابة","All writing exercises"],["هدفك حوالي","Your target is about"],
+["كلمات الوحدة قبل القراءة:","Unit words before reading:"],
+["10 أسئلة مرتبة حسب الأولوية: الأغلاط اللي بتغلط فيها بترجعلك أسرع،","10 questions ordered by priority: mistakes you make return sooner,"]);
 var UI_EN_MAP={},UI_EN_RE=null,UI_TITLE_MAP=null,UI_TITLE_RE=null;
 function uiTitleRegex(){
  if(UI_TITLE_RE)return UI_TITLE_RE;
@@ -4270,6 +4330,32 @@ function translateUi(html){
  if(!html||S.settings.uiLang!=="en")return html;
  return String(html).split(/(<textarea[\s\S]*?<\/textarea>)/g).map(function(part){
   if(part.indexOf("<textarea")===0)return part;
+  /* 1.035: whole dynamic chrome sentences before word-by-word pairs,
+     which used to leave half-translated lines on home/skills/placement */
+  part=part
+   .replace(/ضل ([\d,]+) نقطة وبقي (\d+) أيام لهدف الأسبوع، ومكافأتو \+(\d+) نقطة/g,"$1 points left and $2 days to the weekly goal; reward +$3 points")
+   .replace(/ضل ([\d,]+) نقطة واليوم آخر يوم لهدف الأسبوع، ومكافأتو \+(\d+) نقطة/g,"$1 points left and today is the last day for the weekly goal; reward +$2 points")
+   .replace(/ضل ([\d,]+) نقطة وبقي يوم واحد لهدف الأسبوع، ومكافأتو \+(\d+) نقطة/g,"$1 points left and one day to the weekly goal; reward +$2 points")
+   .replace(/اجمع ([\d,]+) نقطة من الاثنين للأحد واكسب \+(\d+) نقطة مكافأة\. ضل ([\d,]+) نقطة\./g,"Collect $1 points from Monday to Sunday and earn a +$2 point reward. $3 points left.")
+   .replace(/مهارة ([^<]{2,30}?) هي الأضعف عندك هلق \((\d+)%\)\. راجع 10 كلمات بالمراجعة الذكية اليوم، وبتثبت بذاكرتك\./g,"Your $1 skill is the weakest right now ($2%). Review 10 words in smart review today and they will stick.")
+   .replace(/مهارة ([^<]{2,30}?) هي الأضعف هلق \((\d+)%\)/g,"Your $1 skill is the weakest right now ($2%)")
+   .replace(/عندك (\d+) كلمة مستحقة للمراجعة اليوم\. المراجعة الذكية بترتب الأقدم والأضعف أولاً — 5 دقائق بتكفي\./g,"You have $1 words due for review today. Smart review orders them oldest and weakest first — 5 minutes is enough.")
+   .replace(/ملخص الأداء خلال آخر 7 أيام بـ(الإنجليزي|الألماني) — تطورك ملموساً بالأرقام\./g,"Your performance summary for the last 7 days — your progress in numbers.")
+   .replace(/آخر 7 أيام · المجموع (\d+) من (\d+) درس/g,"Last 7 days · $1 of $2 lessons in total")
+   .replace(/خلّصت (\d+) من (\d+) دروس مستوى <span dir="ltr">([A-C][12])<\/span>، و(\d+) من (\d+) درس بالمجمل بـ(الإنجليزي|الألماني)\./g,"You finished $1 of $2 Level $3 lessons, and $4 of $5 lessons overall.")
+   .replace(/(\d+) كلمة متقنة · (\d+) مستحقة للمراجعة اليوم/g,"$1 mastered words · $2 due for review today")
+   .replace(/(\d+) درس قواعد مكتمل · (\d+) من (\d+) درس بالمجمل/g,"$1 grammar lessons completed · $2 of $3 lessons overall")
+   .replace(/(\d+) من 48 درس قراءة مكتمل · (\d+) قصة مخلّصة بأسئلتها/g,"$1 of 48 reading lessons completed · $2 stories finished with their questions")
+   .replace(/أداء ([^<]{2,40}?) هو الأقوى عندك \((\d+)%\)، لكن مهارة ([^<]{2,40}?) تحتاج إلى مزيد من التدريب \((\d+)%\)\. نقترح 10 دقائق يومياً من ([^<]{2,40}?) لتتوازن مهاراتك الست\./g,"Your $1 performance is the strongest ($2%), but $3 needs more practice ($4%). We suggest 10 minutes of $5 a day to balance your six skills.")
+   .replace(/ضل (\d+) ([^<]{2,30}?) للهدف الجاي/g,"$1 $2 left to the next goal")
+   .replace(/بقي (\d+) نقطة لمستوى (\d+) \(([^<]{2,30}?)\)/g,"$1 points left to level $2 ($3)")
+   .replace(/خلّصت (\d+) من (\d+) مهام\. المكافآت بتنضاف لحالها بس تخلّص المهمة\./g,"You finished $1 of $2 tasks. Rewards are added automatically when you finish a task.")
+   .replace(/هالأسبوع أقوى من اللي قبله \((\d+) نقطة\)\. كمّل هيك!/g,"This week is stronger than the last ($1 points). Keep going!")
+   .replace(/(\d+) نقطة هالأسبوع/g,"$1 points this week")
+   .replace(/عم تعرض (\d+) من ([\d,]+) عنصر تعلم/g,"Showing $1 of $2 learning items")
+   .replace(/([\d,]+) عنصر تعلم مفتوح إلك هلق بـ(الإنجليزي|الألماني)/g,"$1 learning items open to you now")
+   .replace(/آخر نتيجة: Band ([\d.]+) · مستوى ([A-C][12]) بـ(الإنجليزي|الألماني)/g,"Last result: Band $1 · Level $2")
+   .replace(/خمس مهارات متل الامتحانات العالمية: استماع وقراءة وقواعد ومفردات وكتابة ومحادثة، على معايير CEFR من A1 لـ C2 وبأسلوب (IELTS وCambridge|Goethe)\. 45 خطوة بتتأقلم مع مستواك: كل ما جاوبت صح بتصعب، وكل ما غلطت بتسهل، وكل مهارة إلها نتيجتها لحالها، والخيارات متقاربة ما بتنحل بالتخمين\. الاختبار بياخد حوالي ٢٥ لـ ٣٥ دقيقة، وما في تصحيح أثناءه\. النتيجة تقدير تعليمي داخلي لمستواك، مو شهادة رسمية\. فيك تعيدو أي وقت، بس الأدق تعيدو بعد ما تدرس أسبوعين على الأقل، والأسئلة ما بتتكرر بين المحاولات\./g,"Five skills like the international exams: listening, reading, grammar and vocabulary, writing and speaking, on CEFR standards from A1 to C2. 45 adaptive steps: correct answers make it harder, wrong answers make it easier, each skill gets its own result, and the options are close enough that guessing will not work. The test takes about 25 to 35 minutes, with no correction during it. The result is an internal educational estimate, not an official certificate. You can retake it any time, but it is most accurate after at least two weeks of study, and questions do not repeat between attempts.");
   part=part.replace(uiTitleRegex(),function(m,prefix,key){return prefix+(UI_TITLE_MAP[key]||key)});
   part=part.replace(UI_EN_RE,function(m,prefix,key){return prefix+(UI_EN_MAP[key]||key)});
   part=part.replace(/ضل (\d+) points واليوم آخر يوم لهدف الأسبوع، ومكافأتو \+(\d+) points/g,"$1 points left and today is the last day for the weekly goal; reward +$2 points")
@@ -4306,8 +4392,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.034";
-var APP_VERSION="8.2";
+var DISPLAY_VERSION="1.035";
+var APP_VERSION="8.3";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -11658,7 +11744,7 @@ function placeSections(){var de=typeof LANG==="function"&&LANG()==="de";
  {id:"writing",ar:"الكتابة",en:"Writing",icon:"feather",n:2},
  {id:"speaking",ar:"المحادثة",en:"Speaking",icon:"mic",n:3}]}
 function placeTotal(){return placeSections().reduce(function(s,x){return s+x.n},0)}
-function placeThresh(){return [0.8,1.8,2.8,3.85,4.65]}
+function placeThresh(){return [0.95,1.85,2.8,3.7,4.5]}
 /* German placement: extra Use-of-Language items so the German bank is not
    thinner than the English one at every CEFR level (text items only). */
 var PLACE_EXTRA_DE_USE={
@@ -12043,9 +12129,28 @@ function placeAnalyzeText(text,target,keys,spoken,segments){
  var coherence=placeClamp5(0.2+Math.min(conn,9)*0.28+Math.min(sub,8)*0.13+Math.min(sent,10)*0.07+(asl>=8&&asl<=28?0.5:0.1));
  var task=placeClamp5(0.6+Math.min(target?n/target:0,1.15)*1.7+keyCov*1.4);
  if(arabic>10){vocab*=0.6;grammar*=0.7;task*=0.6}
- return{words:n,sentences:sent,errors:errors,keyCov:keyCov,
+ var structure=placeClamp5(0.3+struct*0.34+Math.min(asl,24)*0.05);
+ /* 1.035 anti-salad gate (English): keyword/connector stuffing and
+    long-word gibberish used to outscore real B1/C1 writing (a connector
+    list scored 3.3-3.9, above a genuine C1 paragraph) because vocab
+    rewarded word length and advanced-word hits with no sentence check.
+    Real English has ~40% core function words, sentences under ~34 words
+    and varied vocabulary; lists and repetition fail all three. */
+ var quality=1;
+ if(!de&&n>=40){
+  var CORE=" the a an and or but if when because of to in on for with without by at from as is are was were be been have has had do does did will would can could should may might must i you he she it we they my your his her our their this that these those there not no very more most than then so such into about after before between through during each other some any all one who what which where why how ";
+  var funcN=words.filter(function(w){return CORE.indexOf(" "+w+" ")>=0}).length;
+  var funcRatio=n?funcN/n:0;
+  if(asl>34)quality*=0.62;
+  if(asl>48)quality*=0.78;
+  if(funcRatio<0.20)quality*=0.68;
+  if(funcRatio<0.10)quality*=0.68;
+  if(uniqRatio<0.32)quality*=0.78;
+  if(uniqRatio<0.18)quality*=0.72;
+  vocab*=quality;grammar*=quality;coherence*=quality;task*=quality;structure*=quality}
+ return{words:n,sentences:sent,errors:errors,keyCov:keyCov,quality:quality,
   vocab:vocab,grammar:grammar,coherence:coherence,task:task,
-  structure:placeClamp5(0.3+struct*0.34+Math.min(asl,24)*0.05)}}
+  structure:structure}}
 function placeLengthCap(n,spoken){
  var caps=spoken?[[15,0.9],[30,1.6],[50,2.5],[80,3.4],[120,4.2]]
                :[[20,1],[35,1.7],[50,2.5],[75,3.3],[110,4.1]];
@@ -12055,7 +12160,7 @@ function placeScoreWriting(text,task){
  var a=placeAnalyzeText(text,task.target,task.keys,false,0);
  var theta=a.grammar*0.28+a.vocab*0.26+a.coherence*0.18+a.task*0.14+a.structure*0.14;
  theta=Math.min(theta,placeLengthCap(a.words,false),task.levelIdx+1.7);
- if(a.words>=task.target*0.8&&a.keyCov>=0.5&&a.errors<=2)
+ if(a.words>=task.target*0.8&&a.keyCov>=0.5&&a.errors<=2&&(a.quality==null||a.quality>=0.85))
   theta=Math.max(theta,Math.min(task.levelIdx-0.2,placeLengthCap(a.words,false)));
  return{theta:placeClamp5(theta),rubric:a}}
 function placeScoreSpeaking(text,task,seconds,segments,conf,typed){
@@ -12063,10 +12168,12 @@ function placeScoreSpeaking(text,task,seconds,segments,conf,typed){
  var wpm=seconds>5?a.words/(seconds/60):0;
  var wps=segments?a.words/segments:a.words;
  var fluency=placeClamp5(0.6+Math.min(wps,18)*0.11+(wpm>=70?0.9:wpm>=45?0.5:0.15)+Math.min(segments||0,8)*0.08);
+ if(a.quality!=null&&a.quality<1)fluency*=a.quality;
  var theta;
  if(typed)theta=a.grammar*0.34+a.vocab*0.3+a.coherence*0.18+a.task*0.18;
  else theta=a.grammar*0.26+a.vocab*0.24+a.coherence*0.15+a.task*0.15+fluency*0.2;
  theta=Math.min(theta,placeLengthCap(a.words,true),task.levelIdx+1.8);
+ if(typed)theta=Math.min(theta,4.2); /* typed answers can be pasted/prepared */
  if(!typed&&conf!=null&&conf>0){
   var pron=placeClamp5(1.2+conf*3.6);
   theta=theta*0.9+pron*0.1;a.pronunciation=pron}
@@ -12096,6 +12203,13 @@ function placePickVariant(p,kind,arr){
  p.used[kind+":"+idx]=1;return{idx:idx,item:arr[idx]}}
 function placeSetupItem(p){
  var sec=placeSections()[p.secIdx];if(!sec)return;
+ /* 1.035: each MCQ section is estimated independently from a neutral
+    prior. The old cumulative theta meant 0/12 in reading after a perfect
+    listening section still scored A2/Band 3.5 for reading. Item
+    selection still adapts from the running average (p.theta); only the
+    section score is independent. */
+ if(sec.id!=="writing"&&sec.id!=="speaking"&&p.secThetaIdx!==p.secIdx){
+  p.secTheta=1.3;p.secThetaIdx=p.secIdx}
  p.picked=null;p.listenPlays=0;p.itemAt=Date.now();p.item=null;
  p.writeTask=null;p.writeText="";p.speakTask=null;
  p.speak={recording:false,transcript:"",interim:"",seconds:0,segments:0,
@@ -12127,7 +12241,19 @@ function placeSecTheta(p,sec){
   var w=[0.25,0.4,0.35],s=0,tw=0;
   p.speakScores.forEach(function(x,i){s+=x.theta*(w[i]||0.3);tw+=(w[i]||0.3)});
   return s/tw}
- return p.theta}
+ /* 1.035: section ability by maximum likelihood from this section's
+    answers alone (item levels + guessing floor + a weak neutral prior),
+    so a section score can no longer inherit another section's strength.
+    0/12 on hard items estimates A1; 12/12 on hard items estimates C2. */
+ var ans=p.answers.filter(function(x){return x.section===sec.id&&x.ok!=null});
+ if(!ans.length)return p.theta;
+ function phat(th,lv){return 0.25+0.75/(1+Math.exp(-1.6*(th-lv)))}
+ var target=ans.reduce(function(sum,x){return sum+(x.dk?0.25:(x.ok?1:0))},0)+1.0;
+ var lo=-0.6,hi=5.6;
+ for(var i=0;i<48;i++){var mid=(lo+hi)/2;
+  var pred=ans.reduce(function(sum,x){return sum+phat(mid,x.levelIdx)},0)+2*phat(mid,1.3);
+  if(pred<target)lo=mid;else hi=mid}
+ return (lo+hi)/2}
 function placeStepDone(p){
  var secs=placeSections(),sec=secs[p.secIdx];
  p.qInSec++;
@@ -12258,7 +12384,7 @@ function startPlacement(){
  ensureFeatState();
  var prev={};((S.placementUsed&&S.placementUsed[LANG()])||[])
   .forEach(function(k){prev[k]=1});
- UI.placement={lang:LANG(),intro:true,secIdx:0,qInSec:0,theta:1.6,secThetas:[],
+ UI.placement={lang:LANG(),intro:true,secIdx:0,qInSec:0,theta:1.3,secTheta:1.3,secThetaIdx:-1,secThetas:[],
   picked:null,used:{},prevUsed:prev,answers:[],item:null,listenPlays:0,
   finished:null,readQueue:null,startedAt:0,itemAt:0,
   writeTask:null,writeText:"",writeScores:[],
@@ -12269,7 +12395,10 @@ function placeIdxForTheta(theta){
  return 5}
 function placeBand(theta,idx){
  var b=Math.round((1.5+theta*1.45)*2)/2;
- b=Math.max([1,3,4,5.5,7,8.5][idx],Math.min([2.5,3.5,5,6.5,8,9][idx],b));
+ /* 1.035: cap at the level ceiling only. The old per-level floor pushed
+    every just-over-threshold result up half a band (C2 at theta 4.65
+    showed Band 8.5 for a formula value of 8.24). */
+ b=Math.min([2.5,3.5,5,6.5,8,9][idx],b);
  return Math.max(1,Math.min(9,b))}
 function placeSectionResult(sec,theta,answers){
  var a=answers.filter(function(x){return x.section===sec.id});
@@ -12299,7 +12428,18 @@ function finishPlacement(p){
  var ratio=mcq.length?mcq.filter(function(x){return x.ok}).length/mcq.length:0;
  if(idx===5&&(c2Sections<2||minIdx<4||ratio<0.75))idx=4;
  if(idx===4&&(c1Sections<2||ratio<0.62))idx=3;
+ /* 1.035: an incomplete attempt is provisional. Skipping writing and
+    speaking used to beat attempting them weakly (all-correct MCQ alone
+    gave C2/Band 9; the same MCQ with weak writing/speaking gave A2).
+    Cap incomplete results at B2 / Band 6.5 until all five skills are
+    assessed. */
+ var completeAll=assessed.length===secs.length;
+ var skippedN=secs.length-assessed.length;
+ var capIdx=skippedN>=2?3:4,capBand=skippedN>=2?6.5:7.5;
+ var cappedIncomplete=false;
+ if(!completeAll&&idx>capIdx){idx=capIdx;cappedIncomplete=true}
  var band=placeBand(theta,idx);
+ if(!completeAll&&band>capBand){band=capBand;cappedIncomplete=true}
  var score=mcq.filter(function(x){return x.ok}).length;
  var sorted=assessed.slice().sort(function(a,b){return b.theta-a.theta});
  var strengths=sorted.filter(function(x){return x.idx>=idx}).slice(0,2)
@@ -12312,7 +12452,7 @@ function finishPlacement(p){
  var duration=p.startedAt?Math.round((Date.now()-p.startedAt)/1000):0;
  p.finished={level:LEVELS[idx][0],idx:idx,band:band,sections:secs,
   score:score,total:mcq.length,recommended:LEVELS[idx][0],
-  strengths:strengths,weaknesses:weaknesses,plan:plan,complete:complete,
+  strengths:strengths,weaknesses:weaknesses,plan:plan,complete:complete,cappedIncomplete:cappedIncomplete,
   duration:duration,answers:p.answers,
   writeRubric:p.writeScores.length?p.writeScores[p.writeScores.length-1].rubric:null,
   speakRubric:p.speakScores.length?p.speakScores[p.speakScores.length-1].rubric:null};
@@ -12419,8 +12559,9 @@ function viewPlacement(){
    +placeRubricHtml("تقييم الكتابة بالتفصيل",f.writeRubric,false)
    +placeRubricHtml("تقييم المحادثة بالتفصيل",f.speakRubric,true)
    +(!f.complete?'<p class="small" style="color:var(--hero-dim);margin-top:12px">'
-     +'في مهارة ما تقيّمت بهالمحاولة، فالنتيجة مبنية على باقي المهارات. '
-     +'أعد الاختبار كامل لما تقدر لتكون النتيجة أدق.</p>':"")
+     +'في مهارة ما تقيّمت بهالمحاولة، فالنتيجة مؤقتة ومبنية على باقي المهارات'
+     +(f.cappedIncomplete?'، ومحدودة حتى تكمّل كل المهارات':'')
+     +'. أعد الاختبار كامل لما تقدر لتكون النتيجة أدق.</p>':"")
    +'<p class="small" style="color:var(--hero-dim);margin-top:12px">'
    +'المستوى المقترح تبلّش منو: <b dir="ltr">'+f.recommended+'</b>'
    +(already?' — وانت أصلاً '+g("واصل","واصلة")+' لمستوى <b dir="ltr">'+cur
@@ -13389,12 +13530,19 @@ document.addEventListener("click",function(e){
  else if(act==="placement-next"){
   var p2=UI.placement;if(!p2||p2.picked==null||!p2.item)return;
   var ok=p2.picked===p2.item.q.answer;
-  p2.answers.push({section:p2.item.section,levelIdx:p2.item.levelIdx,ok:ok,
+  var dk=p2.picked===-1;
+  p2.answers.push({section:p2.item.section,levelIdx:p2.item.levelIdx,ok:ok,dk:dk,
    secs:p2.itemAt?Math.round((Date.now()-p2.itemAt)/1000):0});
-  /* IRT-style ability update: hard items move the estimate more */
-  var phat=1/(1+Math.exp(-1.6*(p2.theta-p2.item.levelIdx)));
-  p2.theta=Math.max(-0.6,Math.min(5.6,
-   p2.theta+(1.15/(1+0.1*p2.qInSec))*((ok?1:0)-phat)));
+  /* IRT-style ability update with a guessing floor (1.035): a correct
+     guess at a hard level moves the estimate less, and an honest
+     "don't know" counts as the expected guessing outcome (0.25) so it
+     is never worse in expectation than guessing blindly. */
+  var outcome=dk?0.25:(ok?1:0),stepK=1.15/(1+0.1*p2.qInSec);
+  var phat=0.25+0.75/(1+Math.exp(-1.6*(p2.theta-p2.item.levelIdx)));
+  p2.theta=Math.max(-0.6,Math.min(5.6,p2.theta+stepK*(outcome-phat)));
+  if(p2.secTheta!=null){
+   var sphat=0.25+0.75/(1+Math.exp(-1.6*(p2.secTheta-p2.item.levelIdx)));
+   p2.secTheta=Math.max(-0.6,Math.min(5.6,p2.secTheta+stepK*(outcome-sphat)))}
   placeStepDone(p2)}
  else if(act==="placement-write-next"){
   var pw=UI.placement;if(!pw||!pw.writeTask)return;
