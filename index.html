@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/app-icon.jpg">
 <link rel="apple-touch-icon" href="assets/app-icon.jpg">
 <title>Velo</title>
-<!-- velo-version: 3000.9.2 -->
-<meta name="velo-version" content="9.2">
+<!-- velo-version: 3000.9.3 -->
+<meta name="velo-version" content="9.3">
 <script>(function(){var _p="midnight",_P={midnight:["#111215",1],navy:["#0f1725",1],emerald:["#0f1e1a",1],burgundy:["#23121a",1],ivory:["#f5f2ea",0],mystic:["#191426",1],ocean:["#0d2029",1],mocha:["#241c18",1],obsidian:["#171716",1],sage:["#eef1e9",0],rose:["#f7eff1",0]};try{var _s=(JSON.parse(localStorage.getItem("learnEnglish.v1")||"{}").settings||{});if(_P[_s.palette])_p=_s.palette}catch(e){}var _f=_P[_p],_d=!!_f[1],_r=document.documentElement;_r.setAttribute("data-palette",_p);_r.setAttribute("data-theme",_d?"dark":"light");var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute("content",_f[0]);var _ab=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(_ab)_ab.setAttribute("content",_d?"black-translucent":"default");_r.style.background=_f[0];_r.style.colorScheme=_d?"dark":"light";try{if(window.VeloNative&&typeof window.VeloNative.setBarColors==="function")window.VeloNative.setBarColors(_f[0])}catch(e){}var _ui=_s&&_s.uiLang==="en"?"en":"ar";_r.setAttribute("lang",_ui);_r.setAttribute("dir",_ui==="en"?"ltr":"rtl");var _fs={s:.92,m:1,l:1.12,xl:1.25}[_s&&_s.fontScale]||1;_r.style.setProperty("--app-zoom",_fs);_r.setAttribute("data-density",_s&&_s.density==="compact"?"compact":"comfortable")})()</script>
 <style>
 :root{color-scheme:light;--bg:#f7f3ea;--surface:#fdfbf6;--surface2:#efe7d6;--text:#1d2742;--dim:#5f6785;--border:#e4dbc7;--accent:#96700f;--accent-soft:#f3e5bd;--on-accent:#fff8ea;--teal:#0a6a5e;--teal-soft:#cfe9df;--danger:#b42318;--danger-soft:#f3d2cb;--gold:#c9a45c;--gold2:#e3c888;--ink:#060d21;--shadow:0 2px 14px rgba(60,48,20,.10);--hero-bg:#fdfbf6;--hero-text:#1d2742;--hero-dim:#5f6785;--hero-line:#e4dbc7;--hero-chip:#efe7d6;--bar-track:#e9dfc9;--deep-bg:#f8eed6;--deep-text:#1d2742;--deep-accent:#8a660c;--star-off:rgba(96,74,32,.28)}
@@ -3517,7 +3517,11 @@ function utter(sentence,slow,variant,idx,onEnd){var u=new SpeechSynthesisUtteran
  var prof=VOICE_PROFILES[variant],base=prof?prof.pitch:1,wob=[0,.02,-.015,.025,-.01][idx%5],pitch=base+wob,rs=1;
  if(/\?$/.test(sentence)){pitch=base+.09+wob;rs=.98}else if(/!$/.test(sentence)){pitch=base+.11+wob;rs=1.03}
  u.pitch=pitch;u.rate=slow?0.68:Math.min(1.1,Math.max(.85,S.settings.rate*1.03*(prof?prof.rate:1)))*rs;
- var v=pickVoice(prof?prof.gender:variant);if(v)u.voice=v;if(onEnd){u.onend=onEnd;u.onerror=onEnd}speechSynthesis.speak(u)}
+ var v=pickVoice(prof?prof.gender:variant);if(v)u.voice=v;
+ if(onEnd){var uDone=false,uFin=function(){if(uDone)return;uDone=true;onEnd()};
+  u.onend=uFin;u.onerror=uFin;
+  setTimeout(uFin,Math.max(2500,sentence.length*160))}
+ speechSynthesis.speak(u)}
 function splitS(t){var p=t.match(/[^.!?…]+[.!?…]*/g);return(p||[t]).map(function(s){return s.trim()}).filter(function(s){return /[A-Za-z0-9ÄÖÜäöüß]/.test(s)})}
 /* recorded natural voice first; device voice as fallback */
 var speakToken=0,speakBtnEl=null;
@@ -3565,122 +3569,308 @@ function bundledAudioUrl(rel){
    No network, no DNS, no service worker in the path at all. */
 var nativeClipSeq=0;window.__veloNativeCbs={};
 window.__veloNativeAudioDone=function(id,ok){var f=window.__veloNativeCbs[id];if(f)f(!!ok)};
+/* 1.045 internal audio delivery: sprites 61+ were recorded after the
+   installed 1.041 package, whose native bridge only accepts sprites
+   up to 60 and whose APK does not contain the new files. The internal
+   page update therefore has to carry the new audio itself: each new
+   sprite is fetched once from the update origin, stored in IndexedDB
+   inside the app (Cache Storage / service workers do not run reliably
+   in the Android WebView shell), and played from a local blob URL.
+   Blob playback seeks locally and exactly, instead of streaming a
+   multi-MB sprite over a slow line and seeking deep inside it, which
+   is what left sentences silent or cut the first word. The same blob
+   path is the fallback for older sprites if the native bridge ever
+   refuses or errors, instead of falling back to a device voice that
+   may not exist in the WebView at all. */
+var INTERNAL_SPRITES=[61,62,63,64];
+var spriteBlobUrls={},spriteBlobPromises={},spriteDbPromise=null;
+window.__veloAudioStore={ready:[],warming:false,done:false};
+function spriteDb(){
+ if(spriteDbPromise)return spriteDbPromise;
+ spriteDbPromise=new Promise(function(resolve,reject){
+  if(!window.indexedDB){reject(new Error("no indexedDB"));return}
+  var req=indexedDB.open("velo-audio-store",1);
+  req.onupgradeneeded=function(){req.result.createObjectStore("sprites")};
+  req.onsuccess=function(){resolve(req.result)};
+  req.onerror=function(){reject(req.error||new Error("idb open failed"))};
+ });
+ return spriteDbPromise}
+function idbGetSprite(n){
+ return spriteDb().then(function(db){
+  return new Promise(function(resolve){
+   try{
+    var tx=db.transaction("sprites","readonly");
+    var rq=tx.objectStore("sprites").get(n);
+    rq.onsuccess=function(){resolve(rq.result||null)};
+    rq.onerror=function(){resolve(null)};
+   }catch(e){resolve(null)}
+  })})}
+function idbPutSprite(n,blob){
+ return spriteDb().then(function(db){
+  return new Promise(function(resolve){
+   try{
+    var tx=db.transaction("sprites","readwrite");
+    tx.objectStore("sprites").put(blob,n);
+    tx.oncomplete=function(){resolve(true)};
+    tx.onerror=function(){resolve(false)};
+    tx.onabort=function(){resolve(false)};
+   }catch(e){resolve(false)}
+  })}).catch(function(){return false})}
+function ensureSpriteBlob(n){
+ if(spriteBlobUrls[n])return Promise.resolve(spriteBlobUrls[n]);
+ if(spriteBlobPromises[n])return spriteBlobPromises[n];
+ var p=idbGetSprite(n).then(function(blob){
+   if(blob&&blob.size>100000)return blob;
+   return fetch("assets/audio/sprite"+n+".ogg").then(function(r){
+     if(!r.ok)throw new Error("sprite fetch "+r.status);
+     return r.blob();
+    }).then(function(fresh){
+     if(!fresh||fresh.size<100000)throw new Error("sprite too small");
+     return idbPutSprite(n,fresh).then(function(){return fresh});
+    });
+  }).then(function(blob){
+   var url=URL.createObjectURL(blob);
+   spriteBlobUrls[n]=url;
+   window.__veloSpriteBlob=window.__veloSpriteBlob||{};
+   window.__veloSpriteBlob[n]=url;
+   if(window.__veloAudioStore.ready.indexOf(n)<0)
+     window.__veloAudioStore.ready.push(n);
+   return url;
+  }).catch(function(e){
+   delete spriteBlobPromises[n];
+   throw e;
+  });
+ spriteBlobPromises[n]=p;
+ return p}
+function warmInternalSprites(){
+ if(window.__veloAudioStore.warming)return;
+ window.__veloAudioStore.warming=true;
+ var chain=Promise.resolve();
+ INTERNAL_SPRITES.forEach(function(n){
+  chain=chain.then(function(){
+   return ensureSpriteBlob(n).catch(function(){return null})});
+ });
+ chain.then(function(){
+  window.__veloAudioStore.warming=false;
+  window.__veloAudioStore.done=
+    INTERNAL_SPRITES.every(function(n){return !!spriteBlobUrls[n]});
+ })}
+if(window.addEventListener)
+ window.addEventListener("load",function(){
+  setTimeout(warmInternalSprites,1200)});
 function spriteEl(n){var a=spriteEls[n];
- var blob=window.__veloSpriteBlob&&window.__veloSpriteBlob[n];
+ var blob=spriteBlobUrls[n]||
+   (window.__veloSpriteBlob&&window.__veloSpriteBlob[n]);
  var bundled=n>=29?("assets/audio/sprite"+n+".ogg"):bundledAudioUrl("assets/audio/sprite"+n+".ogg");
- var want=bundled.indexOf("velo-audio.local")>=0?bundled:(blob||bundled);
+ var want=blob||bundled;
  if(!a){a=new Audio();a.preload="auto";a.src=want;spriteEls[n]=a}
- else if(a.paused&&a.src!==want&&a.src.indexOf("blob:")!==0)a.src=want;
- else if(blob&&bundled.indexOf("velo-audio.local")<0&&a.paused&&a.src!==blob)a.src=blob;
+ else if(a.paused&&a.src!==want)a.src=want;
  return a}
-function preloadRecorded(text,variant){var f=recordedFor(text,variant),seg=f&&AUDIO_INDEX[f];
- if(seg)spriteEl(seg[0])}
+function preloadRecorded(text,variant){
+ var f=recordedFor(text,variant),seg=f&&AUDIO_INDEX[f];
+ if(!seg)return;
+ if(seg[0]>60){ensureSpriteBlob(seg[0]).catch(function(){});return}
+ if(spriteBlobUrls[seg[0]])spriteEl(seg[0])}
+function playBlobSegment(seg,rate,prof,token,done){
+ var start=seg[1],end=seg[1]+seg[2]+0.25,attempts=0,finished=false;
+ var a=null,poll=null;
+ function fin(ok){
+  if(finished)return;finished=true;
+  if(poll){clearInterval(poll);poll=null}
+  if(a){a.onended=a.onerror=null;try{a.volume=1}catch(e){}}
+  if(activeAudioFin===stopThis)activeAudioFin=null;
+  done(ok)}
+ function stopThis(){
+  if(a){try{a.volume=0;a.pause()}catch(e){}}
+  fin(true)}
+ activeAudioFin=stopThis;
+ function failOrRetry(){
+  if(finished)return;
+  if(token!==speakToken){fin(true);return}
+  if(attempts<2){attempts++;setTimeout(attempt,600)}
+  else fin(false)}
+ function attempt(){
+  if(finished)return;
+  if(token!==speakToken){fin(true);return}
+  ensureSpriteBlob(seg[0]).then(function(url){
+   if(finished)return;
+   if(token!==speakToken){fin(true);return}
+   a=spriteEls[seg[0]];
+   if(!a||a.src!==url){
+     a=new Audio();a.preload="auto";a.src=url;spriteEls[seg[0]]=a}
+   curAudio=a;
+   playFromBlob(url);
+  }).catch(function(){failOrRetry()})}
+ function waitEvent(el,name,timeoutMs){
+  return new Promise(function(resolve){
+   var settled=false;
+   function on(){if(settled)return;settled=true;
+     el.removeEventListener(name,on);resolve(true)}
+   el.addEventListener(name,on);
+   setTimeout(function(){
+     if(settled)return;settled=true;
+     el.removeEventListener(name,on);resolve(false)},timeoutMs);
+  })}
+ function playFromBlob(url){
+  var seekTo=Math.max(0,start-0.30),seekRetries=0;
+  try{a.pause()}catch(e){}
+  try{a.volume=0;a.playbackRate=rate;
+      a.preservesPitch=!prof;a.webkitPreservesPitch=!prof}catch(e){}
+  function doSeek(target){
+   return new Promise(function(resolve){
+    var settled=false;
+    function onSeeked(){if(settled)return;settled=true;
+      a.removeEventListener("seeked",onSeeked);resolve(true)}
+    a.addEventListener("seeked",onSeeked);
+    try{a.currentTime=target}catch(e){}
+    setTimeout(function(){
+      if(settled)return;settled=true;
+      a.removeEventListener("seeked",onSeeked);resolve(false)},10000);
+   })}
+  function seekStep(){
+   if(finished)return;
+   if(token!==speakToken){fin(true);return}
+   doSeek(seekTo).then(function(){
+    if(finished)return;
+    var pos=a.currentTime;
+    /* Never start audible playback from a position that already ate
+       into the sentence: re-seek to the very start of the silence gap
+       once, and fail honestly (retry with a fresh element) if the
+       player still lands inside the clip. */
+    if(pos>start-0.02&&seekRetries<1){
+      seekRetries++;seekTo=Math.max(0,start-0.345);seekStep();return}
+    if(pos>start+0.02){
+      delete spriteEls[seg[0]];failOrRetry();return}
+    if(pos<seekTo-0.60&&seekRetries<1){
+      seekRetries++;seekStep();return}
+    startPlaying();
+   })}
+  function startPlaying(){
+   if(finished)return;
+   if(token!==speakToken){fin(true);return}
+   var playStartedAt=Date.now(),lastPos=a.currentTime,
+       lastAdvance=Date.now();
+   a.onerror=function(){failOrRetry()};
+   a.onended=function(){
+     if(a.currentTime>=end-0.15)fin(true);else failOrRetry()};
+   var p;
+   try{p=a.play()}catch(e){failOrRetry();return}
+   if(p&&p.catch)p.catch(function(){failOrRetry()});
+   if(poll)clearInterval(poll);
+   poll=setInterval(function(){
+    if(finished)return;
+    if(token!==speakToken){stopThis();return}
+    var pos=a.currentTime;
+    if(pos-lastPos>0.005){lastPos=pos;lastAdvance=Date.now()}
+    if(pos<start-0.12){try{a.volume=0}catch(e){}}
+    else if(pos<end-0.07){
+      try{a.volume=Math.min(1,(pos-(start-0.12))/0.06)}catch(e){}}
+    else{
+      try{a.volume=Math.max(0,(end-pos)/0.07)}catch(e){}}
+    if(pos>=end){
+      try{a.volume=0;a.pause()}catch(e){}
+      fin(true);return}
+    if(!a.paused&&Date.now()-lastAdvance>4000&&pos<end-0.15){
+      /* stalled mid-sentence: retry the whole clip once instead of
+         silently skipping to the next line */
+      try{a.pause()}catch(e){}
+      failOrRetry();return}
+    if(Date.now()-playStartedAt>seg[2]/rate*1000+25000){
+      try{a.pause()}catch(e){}
+      failOrRetry();return}
+   },20)}
+  if(a.readyState>=1)seekStep();
+  else waitEvent(a,"loadedmetadata",15000).then(function(ok){
+    if(finished)return;
+    if(!ok&&a.readyState<1){failOrRetry();return}
+    seekStep()})}
+ attempts=1;attempt()}
+function playNativeSegment(seg,rate,prof,token,done){
+ var nid="c"+(++nativeClipSeq),nfin=false;
+ function nDone(ok){
+  if(nfin)return;nfin=true;delete window.__veloNativeCbs[nid];
+  if(activeAudioFin===nStop)activeAudioFin=null;done(ok)}
+ function nStop(){
+  try{VeloNative.stopBundledClip()}catch(e){}
+  nDone(true)}
+ window.__veloNativeCbs[nid]=nDone;activeAudioFin=nStop;
+ var nOk=false;
+ /* Seek to the very start of the 0.35s silence gap and open the volume
+    gate 0.10s before the clip, so seek-landing error and decoder
+    priming are absorbed by silence, never by the first word. */
+ try{
+  if(VeloNative.playBundledClip2)
+    nOk=VeloNative.playBundledClip2(nid,seg[0],
+      Math.max(0,seg[1]-0.34),Math.max(0,seg[1]-0.18),
+      seg[1]+seg[2]+0.30,rate,prof?rate:1);
+  else
+    nOk=VeloNative.playBundledClip(nid,seg[0],
+      Math.max(0,seg[1]-0.34),seg[1]+seg[2]+0.30,rate,prof?rate:1);
+ }catch(e){nOk=false}
+ if(!nOk){
+  delete window.__veloNativeCbs[nid];
+  if(activeAudioFin===nStop)activeAudioFin=null;
+  return false}
+ setTimeout(function(){nDone(false)},seg[2]/rate*1000+20000);
+ return true}
 function playRecorded(file,slow,token,done,variant){
  var prof=VOICE_PROFILES[variant];
  var rate=(slow?0.72:Math.min(1.12,Math.max(0.85,(S.settings.rate||0.92)/0.92)))*(prof?prof.rate:1);
  var seg=AUDIO_INDEX[file];
- if(window.VeloNative&&VeloNative.playBundledClip){
-  var nid="c"+(++nativeClipSeq),nfin=false;
-  var nDone=function(ok){if(nfin)return;nfin=true;delete window.__veloNativeCbs[nid];
-   if(activeAudioFin===nStop)activeAudioFin=null;done(ok)};
-  var nStop=function(){try{VeloNative.stopBundledClip()}catch(e){}nDone(true)};
-  window.__veloNativeCbs[nid]=nDone;activeAudioFin=nStop;
-  var nOk=false;
-  /* 1.025: pre-roll into the 0.35s silence gap before the clip. A fresh
-     MediaPlayer seek+start on a deep Opus sprite eats the first
-     100-300ms (decoder priming / seek landing late), which swallowed
-     whole short words or cut them mid-way even though every indexed
-     clip is present and audible. Seek 0.32s early (still inside the
-     silence gap, never into the previous clip), keep the volume gated
-     until just before the word, and end 0.30s into the following gap
-     so the tail is never clipped either. */
-  try{if(seg&&VeloNative.playBundledClip2)
-        nOk=VeloNative.playBundledClip2(nid,seg[0],Math.max(0,seg[1]-0.32),
-          Math.max(0,seg[1]-0.04),seg[1]+seg[2]+0.30,rate,prof?rate:1);
-      else nOk=seg?VeloNative.playBundledClip(nid,seg[0],Math.max(0,seg[1]-0.32),seg[1]+seg[2]+0.30,rate,prof?rate:1)
-             :VeloNative.playBundledFile(nid,file+".ogg",rate,prof?rate:1)}catch(e){nOk=false}
-  if(nOk){setTimeout(function(){nDone(token!==speakToken)},
-    seg?(seg[2]/rate*1000+20000):60000);return}
-  delete window.__veloNativeCbs[nid];if(activeAudioFin===nStop)activeAudioFin=null;
-  /* bridge refused: fall through to the web path below */}
- if(!seg){var a0=new Audio(bundledAudioUrl("assets/audio/"+file+".ogg"));curAudio=a0;
+ if(!seg){
+  var a0=new Audio(bundledAudioUrl("assets/audio/"+file+".ogg"));curAudio=a0;
   try{a0.preservesPitch=!prof;a0.playbackRate=rate}catch(e){}
-  var fin0=false;function done0(ok){if(fin0)return;fin0=true;if(activeAudioFin===done0)activeAudioFin=null;done(ok)}
+  var fin0=false;
+  function done0(ok){if(fin0)return;fin0=true;
+    if(activeAudioFin===done0)activeAudioFin=null;done(ok)}
   activeAudioFin=function(){try{a0.pause()}catch(e){}done0(true)};
-  a0.onended=function(){done0(true)};a0.onerror=function(){done0(token!==speakToken)};
-  var p0=a0.play();if(p0&&p0.catch)p0.catch(function(){done0(token!==speakToken)});return}
- var a=spriteEl(seg[0]);curAudio=a;
- /* silence between clips in a sprite is 0.35s. Stay well inside it:
-    start 0.03s early, stop 0.02s after the indexed end, fade the last
-    70ms to silence so a late pause() can never leak the next clip. */
- var start=seg[1],end=seg[1]+seg[2]+0.02,seekTo=Math.max(0,start-0.30); /* 1.025 pre-roll in the silence gap, same reason as native */
- var finished=false,playing=false,poll=null,raf=null,endTimer=null,seekWait=null,deadline=Date.now()+25000+seg[2]/rate*1000;
- function clearTimers(){if(poll){clearInterval(poll);poll=null}
-  if(raf&&window.cancelAnimationFrame){cancelAnimationFrame(raf);raf=null}
-  if(endTimer){clearTimeout(endTimer);endTimer=null}
-  if(seekWait){clearTimeout(seekWait);seekWait=null}}
- function fin(ok){if(finished)return;finished=true;clearTimers();
-  a.onplaying=a.onwaiting=a.onended=a.onerror=a.ontimeupdate=null;
-  try{a.volume=1}catch(e){}
-  if(activeAudioFin===stopThis)activeAudioFin=null;done(ok)}
- function stopThis(){try{a.volume=0;a.pause()}catch(e){}fin(true)}
- activeAudioFin=stopThis;
- function checkEnd(){if(finished)return;
-  var pos=a.currentTime,left=end-pos;
-  if(left<=0.07){try{a.volume=Math.max(0,left/0.07)}catch(e){}}
-  if(pos>=end-0.015||a.ended){try{a.volume=0;a.pause()}catch(e){}fin(true);return}
-  if(Date.now()>deadline){try{a.volume=0;a.pause()}catch(e){}fin(true)}}
- function armEndTimer(){if(endTimer)clearTimeout(endTimer);
-  if(finished||a.paused)return;
-  var remain=Math.max(0,(end-a.currentTime)/rate*1000);
-  endTimer=setTimeout(function(){endTimer=null;if(finished)return;
-   checkEnd();
-   /* not at the end yet (stall/seek drift): re-arm from the real
-      position instead of pausing late into the next clip */
-   if(!finished)armEndTimer()},remain)}
- function watch(){if(finished)return;checkEnd();
-  if(!finished&&window.requestAnimationFrame)raf=requestAnimationFrame(watch)}
- a.onplaying=function(){if(finished)return;playing=true;armEndTimer();
-  if(window.requestAnimationFrame&&!raf)raf=requestAnimationFrame(watch);
-  if(!poll)poll=setInterval(checkEnd,25)};
- a.ontimeupdate=checkEnd;
- a.onwaiting=function(){if(endTimer){clearTimeout(endTimer);endTimer=null}};
- a.onended=function(){fin(true)};
- a.onerror=function(){fin(token!==speakToken)};
- function tryPlay(){if(finished)return;
-  if(token!==speakToken){fin(true);return}
-  try{a.preservesPitch=!prof;a.webkitPreservesPitch=!prof;a.mozPreservesPitch=!prof;
-   a.playbackRate=rate}catch(e){}
-  try{a.volume=1}catch(e){}
-  var p;try{p=a.play()}catch(e){fin(false);return}
-  if(p&&p.catch)p.catch(function(){fin(token!==speakToken)});
-  /* if "playing" never fires (odd WebView), still guard the end by position */
-  setTimeout(function(){if(!finished&&!playing&&!a.paused){
-   armEndTimer();if(!poll)poll=setInterval(checkEnd,25)}},400)}
- function seekAndPlay(){if(finished)return;
-  if(token!==speakToken){fin(true);return}
-  if(Math.abs(a.currentTime-seekTo)<0.03&&a.readyState>=2){tryPlay();return}
-  var went=false;
-  function go(){if(went||finished)return;went=true;
-   a.removeEventListener("seeked",go);
-   if(seekWait){clearTimeout(seekWait);seekWait=null}tryPlay()}
-  a.addEventListener("seeked",go);
-  try{a.currentTime=seekTo}catch(e){}
-  seekWait=setTimeout(go,900) /* seeked may not fire if already buffered there */}
- if(a.readyState>=1)seekAndPlay();
- else{var onMeta=function(){a.removeEventListener("loadedmetadata",onMeta);seekAndPlay()};
-  a.addEventListener("loadedmetadata",onMeta);
-  try{a.load()}catch(e){}
-  seekWait=setTimeout(function(){a.removeEventListener("loadedmetadata",onMeta);
-   if(!finished)fin(token!==speakToken)},20000)}}
-function speakQueue(items){var token=++speakToken,i=0;
+  a0.onended=function(){done0(true)};
+  a0.onerror=function(){done0(false)};
+  var p0=a0.play();if(p0&&p0.catch)p0.catch(function(){done0(false)});
+  return}
+ function blobThenNative(){
+  playBlobSegment(seg,rate,prof,token,function(ok){
+   if(ok||token!==speakToken){done(true);return}
+   if(window.VeloNative&&VeloNative.playBundledClip&&
+      playNativeSegment(seg,rate,prof,token,done))return;
+   done(false)})}
+ function nativeThenBlob(){
+  var accepted=playNativeSegment(seg,rate,prof,token,function(ok){
+   if(ok||token!==speakToken){done(true);return}
+   playBlobSegment(seg,rate,prof,token,done)});
+  if(!accepted)playBlobSegment(seg,rate,prof,token,done)}
+ /* 1.045: blob-first for every recorded clip, not only new sprites.
+    Sentence clips on bundled sprites were also reported silent or
+    missing their first word on the phone: the native path seeks deep
+    into a sprite, gates volume by a 25ms main-thread poll and reports
+    success even on its stall deadline, so a late seek/poll eats the
+    first word with no error to fall back on. Fetching the sprite once
+    (from the APK assets through the shell intercept when bundled,
+    from the update origin when not), storing it in IndexedDB and
+    playing the segment from a local blob with a verified seek
+    position removes that whole class; the native bridge remains the
+    fallback if the blob path ever fails. */
+ blobThenNative()}
+function speakQueue(items){var token=++speakToken,i=0,warned=false;
+ function failNext(it){
+  /* 1.045: recorded audio already retried through the blob path by
+     here. A device voice with no voices installed (common in the
+     Android WebView) is silence, not a fallback: say so once instead
+     of pretending the sentence was spoken. */
+  if("speechSynthesis" in window&&loadVoices().length){
+    utter(it.text,it.slow,it.variant||"default",i,next);return}
+  if(!warned){warned=true;
+    try{showToast("الصوت ما وصل هالمرة، جرّب كبسة الصوت مرة تانية")}catch(e){}}
+  next()}
  function playItem(it){var file=recordedFor(it.text,it.variant);
   if(items[i])preloadRecorded(items[i].text,items[i].variant);
   if(file){playRecorded(file,it.slow,token,function(ok){if(token!==speakToken)return;
-    if(ok||it.recOnly)next();else if("speechSynthesis" in window)utter(it.text,it.slow,it.variant||"default",i,next);else next()},it.variant)}
+    if(ok)next();else if(it.recOnly){
+      if(!warned){warned=true;
+        try{showToast("الصوت ما وصل هالمرة، جرّب كبسة الصوت مرة تانية")}catch(e){}}
+      next()}else failNext(it)},it.variant)}
   else if(it.recOnly)next();
-  else if("speechSynthesis" in window)utter(it.text,it.slow,it.variant||"default",i,next);
-  else next()}
+  else failNext(it)}
  function next(){if(token!==speakToken)return;if(i>=items.length){clearSpeakBtn();return}var it=items[i++];
   if(it.gap)setTimeout(function(){if(token===speakToken)playItem(it)},it.gap);
   else playItem(it)}
@@ -4395,8 +4585,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.044";
-var APP_VERSION="9.2";
+var DISPLAY_VERSION="1.045";
+var APP_VERSION="9.3";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
