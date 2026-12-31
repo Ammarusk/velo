@@ -4852,8 +4852,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.050";
-var APP_VERSION="9.8";
+var DISPLAY_VERSION="1.051";
+var APP_VERSION="9.9";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -11195,6 +11195,32 @@ function grammarDoneCount(level){
   return (!level||r.level===level)&&st[r.id]&&st[r.id].done}).length}
 function grammarRule(id){
  return GRAMMAR_RULES.find(function(r){return r.id===id})||null}
+/* 1.051: grammar levels lock sequentially like the rest of the app.
+   A1 is open; each next level opens only when every rule of the
+   previous level is actually completed (done in saved progress). */
+function grammarLevelTotal(level){
+ return GRAMMAR_RULES.filter(function(r){return r.level===level}).length}
+function grammarLevelDone(level){
+ var t=grammarLevelTotal(level);
+ return t>0&&grammarDoneCount(level)>=t}
+function grammarLevelLocked(level){
+ var i=GRAMMAR_LEVELS.indexOf(level);
+ if(i<=0)return false;
+ return !grammarLevelDone(GRAMMAR_LEVELS[i-1])}
+function grammarCurrentLevel(){
+ for(var i=0;i<GRAMMAR_LEVELS.length;i++){
+  if(!grammarLevelDone(GRAMMAR_LEVELS[i]))return GRAMMAR_LEVELS[i]}
+ return GRAMMAR_LEVELS[GRAMMAR_LEVELS.length-1]}
+function grammarLockReason(level){
+ var i=GRAMMAR_LEVELS.indexOf(level);
+ if(i<=0)return "";
+ var prev=GRAMMAR_LEVELS[i-1];
+ return "مقفول — خلّص كل قواعد "+prev+" ("+grammarDoneCount(prev)+"/"+grammarLevelTotal(prev)+") ليفتح "+level}
+function showGrammarLockedToast(level){
+ UI.toast=grammarLockReason(level);
+ clearTimeout(UI.toastT);
+ UI.toastT=setTimeout(function(){UI.toast="";render(true)},4200);
+ render(true)}
 function grammarLevelIntro(level){
  return {A1:"قواعد الأساس اللي لازم تكون معك بمستوى A1: جمل قصيرة وواضحة عن حالك ويومك.",
   A2:"قواعد A2 المطلوبة: تحكي عن الماضي وخططك وتقارن وتطلب وتنصح بثقة.",
@@ -11205,6 +11231,7 @@ function grammarLevelIntro(level){
 function viewGrammar(){
  if(UI.grammarId)return viewGrammarRule();
  var level=UI.grammarLevel||"A1";
+ if(grammarLevelLocked(level)){level=grammarCurrentLevel();UI.grammarLevel=level}
  var rules=GRAMMAR_RULES.filter(function(r){return r.level===level});
  var st=grammarState();
  var totalDone=grammarDoneCount(null);
@@ -11214,9 +11241,16 @@ function viewGrammar(){
   +GRAMMAR_LEVELS.map(function(lv){
     var n=GRAMMAR_RULES.filter(function(r){return r.level===lv}).length;
     var d=grammarDoneCount(lv);
+    if(grammarLevelLocked(lv)){
+     return '<button class="chip" data-act="grammar-locked" data-v="'+lv+'" aria-label="'+esc(grammarLockReason(lv))+'" style="opacity:.55">'
+      +icon("lock",14)+' '+lv+' · '+d+'/'+n+'</button>'}
     return '<button class="chip'+(lv===level?" on":"")+'" data-act="grammar-level" data-v="'+lv+'" aria-pressed="'+(lv===level)+'">'
-     +lv+' · '+d+'/'+n+'</button>'}).join("")
+     +(grammarLevelDone(lv)?icon("check",14)+' ':"")+lv+' · '+d+'/'+n+'</button>'}).join("")
   +'</div>'
+  +(function(){var li=GRAMMAR_LEVELS.indexOf(level);
+     if(li<GRAMMAR_LEVELS.length-1&&grammarLevelLocked(GRAMMAR_LEVELS[li+1]))
+      return '<div class="lock-note">'+icon("lock",17)+'<span>'+esc(grammarLockReason(GRAMMAR_LEVELS[li+1]))+'.</span></div>';
+     return ""})()
   +'<section class="card"><b>قواعد مستوى '+level+' المطلوبة</b>'
   +'<p class="mut small" style="margin:7px 0 0">'+grammarLevelIntro(level)+'</p>'
   +'<div class="bar" style="margin-top:12px"><i style="width:'+Math.round(grammarDoneCount(level)/Math.max(1,rules.length)*100)+'%"></i></div>'
@@ -11315,6 +11349,7 @@ function eduSentenceTypes(examples){
 function viewGrammarRule(){
  var r=grammarRule(UI.grammarId);
  if(!r){UI.grammarId=null;return viewGrammar()}
+ if(grammarLevelLocked(r.level)){UI.grammarId=null;UI.grammarLevel=grammarCurrentLevel();return viewGrammar()}
  var st=grammarState(),prog=st[r.id]||{};
  var picks=UI.grammarPicks||{};
  var h='<button class="back-btn" data-act="grammar-back" aria-label="رجوع لقواعد '+r.level+'">'
@@ -11376,6 +11411,9 @@ function grammarPick(v){
  render(true)}
 function grammarOpen(id){
  var r=grammarRule(id);if(!r)return;
+ if(grammarLevelLocked(r.level)){
+  UI.tab="grammar";UI.grammarId=null;UI.grammarLevel=grammarCurrentLevel();
+  UI.lessonId=null;showGrammarLockedToast(r.level);return}
  UI.tab="grammar";UI.grammarLevel=r.level;UI.grammarId=id;
  UI.grammarPicks={};UI.lessonId=null;render()}
 function grammarNext(){
@@ -11386,14 +11424,21 @@ function grammarNext(){
  if(next){grammarOpen(next.id);return}
  var li=GRAMMAR_LEVELS.indexOf(r.level);
  if(li<GRAMMAR_LEVELS.length-1){
-  UI.grammarLevel=GRAMMAR_LEVELS[li+1];UI.grammarId=null;UI.grammarPicks={};
-  UI.toast="خلّصت قواعد "+r.level+". هي قواعد "+UI.grammarLevel+" المطلوبة.";
+  UI.grammarId=null;UI.grammarPicks={};
+  if(grammarLevelDone(r.level)){
+   UI.grammarLevel=GRAMMAR_LEVELS[li+1];
+   UI.toast="خلّصت كل قواعد "+r.level+"، وانفتح مستوى "+UI.grammarLevel+".";
+  }else{
+   UI.grammarLevel=r.level;
+   UI.toast="ضل "+(grammarLevelTotal(r.level)-grammarDoneCount(r.level))+" قاعدة بـ"+r.level+" ليفتح "+GRAMMAR_LEVELS[li+1]+".";
+  }
   clearTimeout(UI.toastT);
   UI.toastT=setTimeout(function(){UI.toast="";render(true)},4200);
   render();return}
  UI.grammarId=null;render()}
 function grammarReview(){
  var level=UI.grammarLevel||"A1",st=grammarState();
+ if(grammarLevelLocked(level))level=grammarCurrentLevel();
  var pool=GRAMMAR_RULES.filter(function(r){return r.level===level});
  var open=pool.filter(function(r){return !(st[r.id]&&st[r.id].done)});
  var list=open.length?open:pool;
@@ -11416,8 +11461,9 @@ document.addEventListener("click",function(e){var el=e.target.closest("[data-act
  else if(act==="go-assessment"){UI.tab="lessons";UI.academyLevel=currentLevel();UI.lessonId=null;UI.assess=null;render();
   setTimeout(function(){var ae=document.getElementById("acad-assess");if(ae)ae.scrollIntoView({behavior:"smooth",block:"start"})},60)}
  else if(act==="go-back"){goBackOne()}
- else if(act==="grammar-home"){UI.tab="grammar";UI.grammarId=null;UI.grammarPicks={};if(!UI.grammarLevel)UI.grammarLevel="A1";UI.lessonId=null;render()}
- else if(act==="grammar-level"){UI.grammarLevel=v;UI.grammarId=null;UI.grammarPicks={};render()}
+ else if(act==="grammar-home"){UI.tab="grammar";UI.grammarId=null;UI.grammarPicks={};if(!UI.grammarLevel||grammarLevelLocked(UI.grammarLevel))UI.grammarLevel=grammarCurrentLevel();UI.lessonId=null;render()}
+ else if(act==="grammar-level"){if(grammarLevelLocked(v)){showGrammarLockedToast(v)}else{UI.grammarLevel=v;UI.grammarId=null;UI.grammarPicks={};render()}}
+ else if(act==="grammar-locked"){showGrammarLockedToast(v)}
  else if(act==="grammar-open"){grammarOpen(v)}
  else if(act==="grammar-back"){UI.grammarId=null;UI.grammarPicks={};render()}
  else if(act==="grammar-pick"){grammarPick(v)}
