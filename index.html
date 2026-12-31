@@ -2780,6 +2780,46 @@ html[dir="ltr"] .set-acc-chev svg{transform:rotate(90deg)}
 .dash-cont-sub{opacity:.92}
 :root[data-palette="sage"]{--gold:#7f9c7e}
 :root[data-theme="light"]{--danger:#a83a29}
+
+/* 1.050 structured education design: every lesson/grammar/learning screen */
+.card{line-height:1.85}
+.edu-card{margin-top:14px}
+.edu-head{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:17px;font-weight:900}
+.edu-head .feat-ic{flex:none}
+.edu-goal{background:var(--accent-soft);border:1px solid var(--border);border-radius:16px;padding:13px 15px;line-height:1.85}
+.edu-para{margin:0 0 10px;line-height:1.95;font-size:15.5px}
+.edu-para:last-child{margin-bottom:0}
+.edu-para .en,.edu-note .en{color:var(--accent);font-weight:800}
+.edu-formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;direction:ltr;text-align:center;background:var(--accent-soft);border:1px solid var(--border);border-radius:16px;padding:14px 12px}
+.edu-comp{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:6px 11px;font-family:Georgia,serif;font-weight:800;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.edu-plus{color:var(--accent);font-weight:900}
+.edu-form-row{margin-top:10px}
+.edu-form-label{display:inline-block;font-size:12.5px;font-weight:900;color:var(--accent);margin-bottom:6px}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.edu-mini{background:var(--surface2);border:1px solid var(--border);border-radius:15px;padding:12px 13px;line-height:1.75;overflow-wrap:anywhere}
+.edu-mini b.en{color:var(--accent);font-size:16px}
+.edu-ex{background:var(--surface2);border:1px solid var(--border);border-radius:15px;padding:12px 13px;margin-top:10px}
+.edu-ex .en{line-height:1.75}
+.edu-hl{color:var(--accent);font-weight:900;border-bottom:2px solid var(--accent)}
+.edu-note{background:var(--accent-soft);border:1px solid var(--border);border-radius:15px;padding:12px 14px;margin-top:10px;line-height:1.9}
+.edu-wrong{color:var(--danger);text-decoration:line-through;line-height:1.75}
+.edu-right{font-weight:800;line-height:1.75}
+.edu-summary{background:var(--surface2);border:1px solid var(--accent);border-radius:16px;padding:14px 15px;line-height:1.9}
+.edu-summary ul{margin:6px 0 0;padding-inline-start:20px}
+.edu-summary li{margin:4px 0}
+.ex{background:var(--surface2);border:1px solid var(--border);border-radius:15px;padding:12px 13px;margin-top:10px;border-bottom:1px solid var(--border)}
+.ex:last-child{border-bottom:1px solid var(--border)}
+.reading{line-height:1.95;font-size:17px;overflow-wrap:anywhere}
+.why{line-height:1.9;margin-top:12px}
+.mistake{line-height:1.85;border:1px solid var(--border)}
+details{line-height:1.9}
+details summary{min-height:44px;display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.lesson-title{font-size:26px}
+.lesson-sub{line-height:1.8}
+.vocab-ex{line-height:1.85;overflow-wrap:anywhere}
+.opt{line-height:1.8;overflow-wrap:anywhere}
+@media(max-width:380px){.edu-grid{grid-template-columns:1fr 1fr}.card{padding:15px}.lesson-title{font-size:23px}}
 </style>
 </head>
 <body>
@@ -4812,8 +4852,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.049";
-var APP_VERSION="9.7";
+var DISPLAY_VERSION="1.050";
+var APP_VERSION="9.8";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5524,7 +5564,7 @@ function viewAssessment(){
   +'<span class="mut small bold" dir="ltr">'+a.level+'</span>'
   +'<span class="mut small bold">سؤال '+(a.idx+1)+' من '+a.items.length+'</span></div>'
   +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'+(a.idx/a.items.length*100)+'%"></i></div>'
-  +'<section class="card pop">'
+  +'<section class="card pop edu-card">'
   +(q.kind==="reading"?readingPassagesHtml(item.lesson):"")
   +quizQHtml(q.q);
  if(q.kind==="listening"&&q.audio)h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(q.audio,false,"اسمع الجملة",q.variant)+speakBtn(q.audio,true,"اسمع الجملة ببطء",q.variant)+'<span class="mut small">اسمع الجملة وبعدين اختر</span></div>'+(a.picked!=null?'<p class="en bold" style="margin-top:11px">'+esc(q.audio)+'</p>':"");
@@ -5821,31 +5861,28 @@ function viewLesson(){
   +'<span class="cnt">خطوة '+(f.step+1)+' من '+STEPS.length+'</span></div></div>';
  /* ---------- step bodies ---------- */
  if(step.id==="teach"){
-  h+='<section class="card"><p style="margin:0 0 13px"><b>هدف الدرس:</b> '+rich(l.goalAr)+'</p>'
-   +'<h3 style="margin:0 0 10px">القاعدة: '+esc(l.grammarTitleAr)+'</h3>'
-   +l.explain.map(function(p){
-     if(l.skill==="writing"&&p.indexOf("نموذج جاهز")===0)
-      return '<details style="margin:0 0 11px"><summary class="bold" style="cursor:pointer">نموذج جاهز — اكتب محاولتك أولاً بخطوة الكتابة، وبعدين افتحه وقارن</summary><p style="margin:8px 0 0">'+rich(p)+'</p></details>';
-     return '<p style="margin:0 0 11px">'+rich(p)+'</p>'}).join("")
-   +'<div class="formula">'+esc(l.formula)+'</div>'
-   +l.examples.map(function(e){
-     /* 1.030: gloss examples show the phrase meaning, not a sentence
-        translation (a negated sentence read as its opposite); speaking
-        task models stay hidden until the learner tries first. */
-     if(e.kind==="task")return '<details class="ex" style="display:block"><summary class="bold" style="cursor:pointer">المهمة: '+esc(e.ar)+' — حاول بصوت عالٍ، وبعدين افتح النموذج</summary><div class="row" style="margin-top:8px">'+speakBtn(e.speakText||e.en,false,null,e.variant)+'<div class="grow"><div class="en bold">'+esc(e.en)+'</div></div></div></details>';
-     var sub=e.kind==="gloss"
-      ?'<span class="en bold">'+esc(e.phrase||"")+'</span> = '+esc(e.ar)
-      :esc(e.ar);
-     return '<div class="ex">'+speakBtn(e.speakText||e.en,false,null,e.variant)+'<div class="grow"><div class="en bold">'+esc(e.en)+'</div><div class="mut small">'+sub+'</div></div></div>'}).join("")
-   +'<div class="mistake" style="margin-top:13px"><b>انتبه لغلط شائع</b>'
-   +'<div class="en" style="color:var(--danger);text-decoration:line-through;margin-top:5px">'+esc(l.mistake.wrong)+'</div>'
-   +'<div class="good row" style="gap:8px"><span class="en bold grow">'+esc(l.mistake.right)+'</span>'+speakBtn(l.mistake.right)+'</div>'
-   +'<p class="small" style="margin:8px 0 0">'+rich(l.mistake.noteAr)+'</p></div></section>'}
+  h+='<section class="card edu-card"><div class="edu-goal"><b>هدف الدرس:</b> '+rich(l.goalAr)+'</div></section>'
+   +eduSection("الشرح ببساطة: "+esc(l.grammarTitleAr),"hint",
+     l.explain.map(function(p){
+      if(l.skill==="writing"&&p.indexOf("نموذج جاهز")===0)
+       return '<details class="edu-note"><summary class="bold" style="cursor:pointer">نموذج جاهز — اكتب محاولتك أولاً بخطوة الكتابة، وبعدين افتحه وقارن</summary>'+eduParas(p)+'</details>';
+      return eduParas(p)}).join(""))
+   +(l.formula?eduSection("القاعدة والصيغة","book",eduFormula(l.formula)):"")
+   +eduSentenceTypes(l.examples.filter(function(e){return e.kind!=="task"}).map(function(e){return [e.en,e.kind==="gloss"?(e.phrase||"")+" = "+e.ar:e.ar]}))
+   +eduQWords(l.grammarTitleAr+" "+l.explain.join(" ")+" "+(l.formula||""),l.examples.map(function(e){return [e.en,e.ar]}))
+   +eduSection("أمثلة بصوت","vol",
+     l.examples.map(function(e){
+      if(e.kind==="task")return '<details class="edu-ex"><summary class="bold" style="cursor:pointer">المهمة: '+esc(e.ar)+' — حاول بصوت عالٍ، وبعدين افتح النموذج</summary>'+eduExample(e.en,"",e.speakText||e.en,e.variant)+'</details>';
+      var sub=e.kind==="gloss"?(e.phrase||"")+" = "+e.ar:e.ar;
+      return eduExample(e.en,sub,e.speakText||e.en,e.variant)}).join(""))
+   +eduSection("ملاحظات مهمة وأخطاء شائعة","shield",eduMistake(l.mistake.wrong,l.mistake.right,l.mistake.noteAr))
+   +eduSummary([l.formula,l.mistake.noteAr]);
+ }
  else if(step.id==="vocab"){
   if(!f.vocabPhase)f.vocabPhase="learn";
   if(f.vocabPhase==="learn"){
    var v=l.vocab[f.vocabIdx],lastLearn=f.vocabIdx>=l.vocab.length-1;
-   h+='<section class="card vocab-hero pop" data-initial="'+wordInitial(v.word)+'"><span class="vocab-new">تعلّم الكلمة</span>'
+   h+='<section class="card vocab-hero pop edu-card" data-initial="'+wordInitial(v.word)+'"><span class="vocab-new">تعلّم الكلمة</span>'
     +'<div class="vocab-word en" dir="ltr">'+esc(v.word)+'</div>'
     +'<div class="vocab-ar pop">'+esc(v.ar)+'</div>'
     +'<div class="mut small" style="margin-top:5px">'+esc(v.pos)+(v.ipa?' · <span class="en">'+esc(v.ipa)+'</span>':"")+(v.pron?' · تنطق: '+esc(v.pron):"")+'</div>'
@@ -5861,7 +5898,7 @@ function viewLesson(){
   else{
    var ci=f.checkIdx||0,cv=l.vocab[ci],pick=f.vocabPick[ci];
    var answered=Object.keys(f.vocabPick).length,lastCheck=ci>=l.vocab.length-1;
-   h+='<section class="card vocab-hero pop" data-initial="'+wordInitial(cv.word)+'"><span class="vocab-new">اختبار بعد التعلم</span>'
+   h+='<section class="card vocab-hero pop edu-card" data-initial="'+wordInitial(cv.word)+'"><span class="vocab-new">اختبار بعد التعلم</span>'
     +'<div class="vocab-word en" dir="ltr">'+esc(cv.word)+'</div>'
     +(pick==null?'<div class="vocab-ar" style="color:var(--dim)" aria-label="المعنى مخفي حتى تجاوب">؟؟؟</div>'
       :'<div class="vocab-ar pop">'+esc(cv.ar)+'</div>')
@@ -5884,7 +5921,7 @@ function viewLesson(){
         :'<button class="btn block" data-act="vocab-check-next" style="margin-top:12px">الكلمة اللي بعدها بالاختبار</button>')
       :"")}}
  else if(step.id==="listening"){
-  h+='<section class="card pop" style="text-align:center"><p class="bold" style="margin:0 0 6px">اسمع الجملة واختر معناها الصحيح</p>'
+  h+='<section class="card pop edu-card" style="text-align:center"><p class="bold" style="margin:0 0 6px">اسمع الجملة واختر معناها الصحيح</p>'
    +'<p class="mut small" style="margin:0">من حوار الدرس: '+esc(l.dialogue.titleAr)+'</p>'
    +'<div style="display:flex;gap:10px;justify-content:center;align-items:center;margin:18px 0">'
    +speakBtn(f.listenLine.en,false,"اسمع الجملة",f.listenLine.variant)+speakBtn(f.listenLine.en,true,"اسمع الجملة ببطء",f.listenLine.variant)
@@ -5899,7 +5936,7 @@ function viewLesson(){
      +(f.listenOpts[f.listenPick]===f.listenLine.ar?pick2Praise():"مو تمام")+'</b> — '+esc(f.listenLine.ar)+trapHtml(f.listenTraps,f.listenPick)+'</div>':"")
    +'<button class="btn ghost block" data-act="speak-dialogue" style="margin-top:14px">'+icon("play",18)+' اسمع الحوار كامل</button>'}
  else if(step.id==="pron"){
-  h+='<section class="card pop" style="text-align:center"><p class="bold" style="margin:0">اسمع الجملة، وبعدين قولها بصوتك</p>'
+  h+='<section class="card pop edu-card" style="text-align:center"><p class="bold" style="margin:0">اسمع الجملة، وبعدين قولها بصوتك</p>'
    +'<div class="en" dir="ltr" style="font-size:25px;font-weight:700;line-height:1.6;margin:16px 0 4px">'+esc(f.pronTarget.text)+'</div>'
    +'<div class="mut">'+esc(f.pronTarget.ar)+'</div>'
    +'<div style="display:flex;gap:9px;justify-content:center;margin:16px 0;align-items:center">'
@@ -5923,7 +5960,7 @@ function viewLesson(){
   h+='</section>'}
  else if(step.id==="order"){
   var built=f.orderPicked.map(function(i){return f.orderWords[i]});
-  h+='<section class="card pop"><p class="bold" style="margin:0 0 4px">رتّب الكلمات لتكوّن جملة صحيحة</p>'
+  h+='<section class="card pop edu-card"><p class="bold" style="margin:0 0 4px">رتّب الكلمات لتكوّن جملة صحيحة</p>'
    +'<p class="mut" style="margin:0 0 14px">'+esc(f.orderSrc.ar)+'</p>'
    +'<div class="order-built" dir="ltr">'+(built.length
      ?built.map(function(w,pos){return '<button class="word-chip placed en" data-act="order-undo" data-v="'+pos+'">'+esc(w)+'</button>'}).join("")
@@ -5941,7 +5978,7 @@ function viewLesson(){
    +'</section>'}
  else if(step.id==="writing"){
   var wt=writeTargetFor(l);
-  h+='<section class="card pop"><p class="bold" style="margin:0 0 4px">'
+  h+='<section class="card pop edu-card"><p class="bold" style="margin:0 0 4px">'
    +(wt.para?"اكتب فقرة من عندك بـ":"اكتب من عندك بـ")+langNameAr()+'</p>'
    +'<p class="mut" style="margin:0 0 8px">الهدف بمستوى <span class="en bold">'+l.level+'</span>: حوالي <b>'+wt.words+' كلمة</b> بـ<b>'+wt.sents+(wt.sents>2?" جمل":" جملة")+'</b> على الأقل، واستعمل كلمة <span class="en bold" style="color:var(--accent)">'+esc(f.writeVocab.word)+'</span> ('+esc(f.writeVocab.ar)+')'
    +(LEVEL_IDX[l.level]>=2?" ورابط واحد على الأقل (because / however / although / therefore)":"")
@@ -5968,7 +6005,7 @@ function viewLesson(){
    +(l.reading2?'<section class="card" style="margin-top:14px"><div class="row"><h3 class="en grow" dir="ltr" style="text-align:left;margin:0">'+esc(l.reading2.title)+'</h3>'
      +(hasRecordedText(l.reading2.text)?speakBtn(l.reading2.text,false,"اسمع النص التاني"):"")+'</div>'
      +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading2.text)+'</p></section>':"")
-   +'<h3 style="margin:18px 2px 11px">سؤال فهم</h3><section class="card pop">'+quizQHtml(rq.q)
+   +'<h3 style="margin:18px 2px 11px">سؤال فهم</h3><section class="card pop edu-card">'+quizQHtml(rq.q)
    +(rq.kind==="listening"&&rq.audio?'<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(rq.audio,false,"اسمع الجملة",rq.variant)+speakBtn(rq.audio,true,"اسمع الجملة ببطء",rq.variant)+'</div>':"")
    +'<div style="margin-top:16px">'+(f.readOpts||rq).options.map(function(o,i){
      var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
@@ -5980,7 +6017,7 @@ function viewLesson(){
  else if(step.id==="conv"){
   var dlgVars=dialogueVariants(l.dialogue.lines),spkOrder=[];
   l.dialogue.lines.forEach(function(line){if(spkOrder.indexOf(line.who)<0)spkOrder.push(line.who)});
-  h+='<section class="card pop"><p class="bold" style="margin:0 0 12px">'+esc(l.dialogue.titleAr)+' — اختر الرد اللي معناه «'+esc(f.convCorrect.ar)+'»</p>'
+  h+='<section class="card pop edu-card"><p class="bold" style="margin:0 0 12px">'+esc(l.dialogue.titleAr)+' — اختر الرد اللي معناه «'+esc(f.convCorrect.ar)+'»</p>'
    +'<div class="ex">'+speakBtn(l.dialogue.lines[0].en,false,null,dlgVars[l.dialogue.lines[0].who])
    +'<div class="grow"><span class="badge">'+esc(l.dialogue.lines[0].who)+'</span>'
    +'<div class="en bold" style="margin-top:3px">'+esc(l.dialogue.lines[0].en)+'</div>'
@@ -6106,7 +6143,7 @@ function viewQuiz(){var l=LESSONS.find(function(x){return x.id===UI.lessonId}),q
  var h='<button class="back" data-act="back-lesson">'+icon("chev",18)+" رجوع · "+esc(l.titleAr)+"</button>"
  +'<div class="row" style="justify-content:space-between"><span class="badge">'+kindAr+'</span>'+(q.retry?'<span class="badge teal">إعادة الغلط بس</span>':"")+'<span class="mut small bold">سؤال '+(q.pos+1)+" من "+q.order.length+'</span></div>'
  +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'+(q.pos/q.order.length*100)+'%"></i></div>'
- +'<section class="card pop">'
+ +'<section class="card pop edu-card">'
  +(item.kind==="reading"?readingPassagesHtml(l):"")+quizQHtml(item.q);
  if(item.kind==="listening"&&item.audio)h+='<div style="margin-top:13px;display:flex;gap:9px;align-items:center">'+speakBtn(item.audio,false,"اسمع الجملة",item.variant)+speakBtn(item.audio,true,"اسمع الجملة ببطء",item.variant)+'<span class="mut small">اسمع الجملة وبعدين اختر</span></div>'+(q.picked!=null?'<p class="en bold" style="margin-top:11px">'+esc(item.audio)+"</p>":"");
  var qopts3=(q.opts&&q.opts[q.idx])||item;
@@ -6274,7 +6311,7 @@ function viewPron(){var p=ensurePron(),item=p.items[p.idx%p.items.length];
  +levelLockNoteHtml()
  +'<div class="seg" style="margin-bottom:16px"><button class="'+(p.kind==="sentences"?"on":"")+'" data-act="pron-kind" data-v="sentences">جمل كاملة</button><button class="'+(p.kind==="words"?"on":"")+'" data-act="pron-kind" data-v="words">كلمات</button><button class="'+(p.kind==="challenge"?"on":"")+'" data-act="pron-kind" data-v="challenge">تحدي النطق</button></div>';
  if(!recCtor())h+='<div class="alert" style="margin-bottom:14px">الميكروفون مو متوفر على هالمتصفح. فيك تكتب الجملة تحت لتتأكد، أو افتح بمتصفح Chrome على أندرويد لتحكي بصوتك.</div>';
- h+='<section class="card pop" style="text-align:center"><span class="badge">'+esc(item.lessonTitleAr)+"</span>";
+ h+='<section class="card pop edu-card" style="text-align:center"><span class="badge">'+esc(item.lessonTitleAr)+"</span>";
  if(p.result){var r=p.result,words=item.text.replace(/[^A-Za-z0-9' -]/g,"").split(/\s+/).filter(Boolean);
   /* matched[] is over normalized words; show target words colored by best-effort alignment */
   var norm=normWords(item.text);
@@ -6486,14 +6523,14 @@ function viewConv(){var c=UI.conv;
  +'<div class="chat">'+c.messages.map(function(m){return '<div class="bub '+m.from+'">'
    +(m.from==="partner"?'<div class="row" style="gap:8px"><span class="badge">'+esc(s.partnerName)+'</span><span class="grow"></span>'+speakBtn(m.text,false,null,(s.partnerGender||partnerVariant(s.partnerName)))+"</div>":"")
    +'<div class="en">'+esc(m.text)+"</div>"+(m.ar?'<div class="mut small">'+esc(m.ar)+"</div>":"")+"</div>"}).join("")+"</div>";
- if(c.finished){h+='<section class="card pop" style="text-align:center;margin-top:16px"><div style="color:var(--accent);display:flex;justify-content:center">'+icon("award",46)+'</div>'
+ if(c.finished){h+='<section class="card pop edu-card" style="text-align:center;margin-top:16px"><div style="color:var(--accent);display:flex;justify-content:center">'+icon("award",46)+'</div>'
   +'<h3 style="margin-top:8px">أحسنت! خلّصت المحادثة</h3>'
   +(memoryNoteAr(c)?'<p class="small bold" style="color:var(--accent)">'+esc(memoryNoteAr(c))+'</p>':"")
   +(c.stats?'<p class="mut small">جاوبت '+c.stats.answers+' مرات، '+(c.stats.corrections?'وصلّحنا '+c.stats.corrections+' غلط صغير سوا.':'وبلا أغلاط تحتاج تصليح!')+'</p>':"")
   +'<p class="mut small">جرّب موقف تاني أو عيد نفس المحادثة بصوت أعلى وثقة أكبر.</p>'
   +'<div class="grid2"><button class="btn ghost" data-act="conv-start" data-v="'+s.id+'">عيدها</button><button class="btn" data-act="conv-exit">محادثة تانية</button></div></section>';return h}
  if(c.feedback){var f=c.feedback;
-  h+='<section class="card pop" style="margin-top:16px">'
+  h+='<section class="card pop edu-card" style="margin-top:16px">'
   +(f.corrections&&f.corrections.length
     ?'<b style="color:var(--accent)">تصحيحات جوابك ('+f.corrections.length+')</b>'
      +'<div class="feedback-list">'+f.corrections.map(function(corr){
@@ -9759,7 +9796,7 @@ function viewStoryDetail(){
   +'<p class="reading" dir="ltr" lang="'+LANG()+'" style="text-align:left">'+esc(l.reading2.text)+'</p></div>';
  h+='<h2>أسئلة الفهم والاستنتاج</h2>'+qs.map(function(q,qi){
   var pick=st.picks[qi],so=st.opts[qi]||q;
-  return '<section class="card pop" style="margin-bottom:12px">'+quizQHtml(q.q)
+  return '<section class="card pop edu-card" style="margin-bottom:12px">'+quizQHtml(q.q)
    +(q.kind==="listening"&&q.audio?'<div style="margin-top:12px">'+speakBtn(q.audio,false,"اسمع",q.variant)+'</div>':"")
    +'<div style="margin-top:15px">'+so.options.map(function(o,i){
      var enOpt=/[A-Za-zÄÖÜäöüß]/.test(o)&&!/[\u0600-\u06FF]/.test(o);
@@ -10575,7 +10612,7 @@ function viewErrTrain(){
  +'<div class="row" style="justify-content:space-between"><span class="badge">'+c.ar+'</span>'
  +'<span class="mut small bold">غلط '+(tr.idx+1)+' من '+tr.items.length+' · تكرر ×'+(e.count||1)+'</span></div>'
  +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'+(tr.idx/tr.items.length*100)+'%"></i></div>'
- +'<section class="card pop">';
+ +'<section class="card pop edu-card">';
  if(e.cat==="pronunciation"){
   h+='<p class="mut small" style="margin-top:0">اسمع الجملة النموذجية وكرّرها بصوتك:</p>'
   +'<div class="row" style="gap:10px;align-items:flex-start"><div class="en bold grow" dir="ltr" style="font-size:21px;text-align:start">'+esc(e.right)+'</div>'
@@ -10960,7 +10997,7 @@ function viewMistakes(){var q=UI.mistQuiz;
   var h='<button class="back" data-act="mist-exit">'+icon("chev",18)+'رجوع · قائمة الأخطاء</button>'
   +'<div class="row" style="justify-content:space-between"><span class="badge">اختر الصحيحة بالمعنى والأسلوب القياسي المقصود</span>'+(q.retry?'<span class="badge teal">إعادة الغلط بس</span>':"")+'<span class="mut small bold">سؤال '+(q.pos+1)+' من '+q.order.length+'</span></div>'
   +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'+(q.pos/q.order.length*100)+'%"></i></div>'
-  +'<section class="card pop"><p class="mut small" style="margin-top:0">هالجملة فيها غلط شائع:</p>'
+  +'<section class="card pop edu-card"><p class="mut small" style="margin-top:0">هالجملة فيها غلط شائع:</p>'
   +'<div class="en bold" style="font-size:19px;color:var(--danger)">'+esc(item.m.wrong)+'</div>'
   +'<div style="margin-top:16px">'+item.options.map(function(o,i){var cls="";
     if(q.picked!=null){if(i===item.answer)cls=" right";else if(i===q.picked)cls=" wrong"}
@@ -11196,6 +11233,85 @@ function viewGrammar(){
   +'<button class="btn ghost block" data-act="grammar-review" style="margin-top:14px">'
   +icon("repeat",18)+' راجع قاعدة من مستوى '+level+'</button>';
  return h}
+
+/* 1.050 reusable structured-education components (grammar + all lessons) */
+function eduParas(input){
+ var arr=Array.isArray(input)?input:[input],out=[];
+ arr.forEach(function(t){
+  String(t||"").split(/(?<=[.!؟?])\s+/).forEach(function(x){x=x.trim();if(x)out.push(x)});
+ });
+ return out.map(function(x){return '<p class="edu-para">'+rich(x)+'</p>'}).join("");
+}
+function eduSection(title,ic,body){
+ return '<section class="card edu-card"><h3 class="edu-head"><span class="feat-ic">'+icon(ic,20)+'</span>'+title+'</h3>'+body+'</section>';
+}
+function eduFormula(formula){
+ var rows=String(formula||"").split(/\n|;/).map(function(x){return x.trim()}).filter(Boolean);
+ if(!rows.length)return "";
+ return rows.map(function(row){
+  var label=/\?|^(do|does|did|is|are|was|were|have|has|can|could|will|would|what|where|when|who|why|how)\b/i.test(row)?"سؤال":
+    /\b(not|n't|never|no)\b/i.test(row)?"منفي":"مثبت / الصيغة";
+  var comps=row.split(/\s*\+\s*/).filter(Boolean);
+  var inner=comps.length>1?comps.map(function(c){return '<span class="edu-comp">'+esc(c)+'</span>'}).join('<span class="edu-plus">+</span>')
+    :'<span class="edu-comp">'+esc(row)+'</span>';
+  return '<div class="edu-form-row"><span class="edu-form-label">'+label+'</span><div class="edu-formula">'+inner+'</div></div>';
+ }).join("");
+}
+var EDU_AUX=/\b(am|is|are|was|were|do|does|did|have|has|had|will|would|can|could|should|must|may|might|not|n't)\b/gi;
+function eduHighlight(text){
+ return esc(text).replace(EDU_AUX,function(m){return '<span class="edu-hl">'+m+'</span>'});
+}
+function eduExample(en,ar,speakText,variant){
+ return '<div class="edu-ex"><div class="row" style="align-items:flex-start">'
+  +'<div class="grow"><div class="en bold" dir="ltr" style="text-align:start;font-size:16px">'+eduHighlight(en)+'</div>'
+  +(ar?'<div class="mut small" style="margin-top:5px;line-height:1.8">'+esc(ar)+'</div>':"")
+  +'</div>'+speakBtn(speakText||en,false,null,variant)+speakBtn(speakText||en,true,null,variant)+'</div></div>';
+}
+function eduMistake(wrong,right,note){
+ return '<div class="edu-mini" style="margin-top:10px">'
+  +'<div class="mut small bold">Incorrect</div><div class="en edu-wrong" dir="ltr" style="text-align:start">'+esc(wrong)+'</div>'
+  +'<div class="mut small bold" style="margin-top:8px">Correct</div>'
+  +'<div class="row" style="align-items:flex-start"><div class="en edu-right grow" dir="ltr" style="text-align:start">'+eduHighlight(right)+'</div>'+speakBtn(right)+'</div>'
+  +(note?'<p class="mut small" style="margin:7px 0 0;line-height:1.85">'+rich(note)+'</p>':"")+'</div>';
+}
+var EDU_QWORDS=[["WHAT","ماذا / ما"],["WHERE","أين"],["WHEN","متى"],["WHO","من"],["WHY","لماذا"],["HOW MUCH","كم (لغير المعدود / السعر)"],["HOW MANY","كم (للمعدود)"],["HOW","كيف"]];
+function eduQWords(text,examples){
+ var hay=String(text||"")+" "+(examples||[]).map(function(e){return e[0]||e.en||""}).join(" ");
+ var found=EDU_QWORDS.filter(function(q){
+  return new RegExp("\\b"+q[0].replace(" ","\\s+")+"\\b","i").test(hay);
+ });
+ /* HOW alone is covered by HOW MUCH/MANY cards when those are present */
+ if(found.some(function(q){return q[0]==="HOW MUCH"||q[0]==="HOW MANY"}))
+  found=found.filter(function(q){return q[0]!=="HOW"||/\bhow\b(?!\s+(much|many))/i.test(hay)});
+ if(found.length<2)return "";
+ return eduSection("كلمات السؤال","help",'<div class="edu-grid">'+found.map(function(q){
+   var ex=(examples||[]).filter(function(e){return new RegExp("^"+q[0].replace(" ","\\s+")+"\\b","i").test(e[0]||e.en||"")})[0];
+   return '<div class="edu-mini"><b class="en" dir="ltr">'+q[0]+'</b><div>'+q[1]+'</div>'
+    +(ex?'<div class="en mut small" dir="ltr" style="text-align:start;margin-top:5px">'+esc(ex[0]||ex.en)+'</div>':"")+'</div>';
+  }).join("")+'</div>');
+}
+function eduSummary(items){
+ items=items.filter(Boolean);if(!items.length)return "";
+ return '<section class="edu-summary" style="margin-top:14px"><h3 class="edu-head" style="margin-bottom:4px"><span class="feat-ic">'+icon("check",20)+'</span>ملخص سريع</h3><ul>'
+  +items.map(function(x){return '<li>'+rich(x)+'</li>'}).join("")+'</ul></section>';
+}
+function eduSentenceTypes(examples){
+ var pos=[],neg=[],que=[];
+ (examples||[]).forEach(function(e){
+  var en=e[0]||e.en||"";
+  if(/\?\s*$/.test(en))que.push(e);
+  else if(/\b(not|n't|never)\b/i.test(en))neg.push(e);
+  else pos.push(e);
+ });
+ var groups=[["مثبت",pos],["منفي",neg],["سؤال",que]].filter(function(g){return g[1].length});
+ if(groups.length<2)return "";
+ return eduSection("تكوين الجملة","shuffle",'<div class="edu-grid">'+groups.map(function(g){
+   var e=g[1][0];
+   return '<div class="edu-mini"><span class="edu-form-label">'+g[0]+'</span>'
+    +'<div class="en bold" dir="ltr" style="text-align:start">'+eduHighlight(e[0]||e.en)+'</div>'
+    +'<div class="mut small" style="margin-top:5px">'+esc(e[1]||e.ar||"")+'</div></div>';
+  }).join("")+'</div>');
+}
 function viewGrammarRule(){
  var r=grammarRule(UI.grammarId);
  if(!r){UI.grammarId=null;return viewGrammar()}
@@ -11204,51 +11320,37 @@ function viewGrammarRule(){
  var h='<button class="back-btn" data-act="grammar-back" aria-label="رجوع لقواعد '+r.level+'">'
   +icon("arrow-r",19)+'<span>قواعد '+r.level+'</span></button>'
   +'<h1 class="acad-title" style="margin-top:10px">'+esc(r.titleAr)+'</h1>'
-  +'<p class="acad-sub" dir="ltr" style="text-align:start">'+esc(r.titleEn)+' · '+r.level+'</p>'
+  +'<p class="acad-sub"><span class="en" dir="ltr">'+esc(r.titleEn)+'</span> · <span class="badge">'+r.level+'</span></p>'
   +(prog.done?'<p><span class="badge teal">خلّصتها · أحسن نتيجة '+(prog.best||0)+'/2</span></p>':"")
-  +'<section class="card"><b>الشرح ببساطة</b>'
-  +'<p style="margin:9px 0 0;line-height:1.9">'+esc(r.explain)+'</p>'
-  +'<div class="why" dir="ltr" style="text-align:start;margin-top:13px;font-weight:700">'+esc(r.formula)+'</div>'
-  +'</section>'
-  +'<section class="card"><b>أمثلة بصوت</b>'
-  +r.examples.map(function(e){
-    return '<div style="border-top:1px solid var(--hairline);padding:11px 0 2px;margin-top:11px">'
-     +'<div class="row" style="align-items:flex-start"><p class="reading grow" dir="ltr" style="margin:0;text-align:start;font-size:16px">'+esc(e[0])+'</p>'
-     +speakBtn(e[0])+speakBtn(e[0],true)+'</div>'
-     +'<p class="mut small" style="margin:5px 0 0">'+esc(e[1])+'</p></div>'}).join("")
-  +'</section>'
-  +'<section class="card"><b>أخطاء شائعة</b>'
-  +r.mistakes.map(function(m){
-    return '<div style="border-top:1px solid var(--hairline);padding:11px 0 2px;margin-top:11px">'
-     +'<p dir="ltr" style="margin:0;text-align:start;color:var(--danger);text-decoration:line-through">'+esc(m[0])+'</p>'
-     +'<p dir="ltr" style="margin:4px 0 0;text-align:start;font-weight:700">'+esc(m[1])+'</p>'
-     +'<p class="mut small" style="margin:4px 0 0">'+esc(m[2])+'</p></div>'}).join("")
-  +'</section>'
-  +'<section class="card"><b>احفظها هيك</b>'
-  +'<p style="margin:9px 0 0;line-height:1.9">'+esc(r.tip)+'</p></section>'
-  +'<section class="card"><b>تدريب قصير</b>'
-  +'<p class="mut small" style="margin:7px 0 0">اختار الجواب، وبعدها بيبين الصح مع السبب.</p>'
-  +r.quiz.map(function(q,qi){
+  +eduSection("الشرح ببساطة","hint",eduParas(r.explain))
+  +eduSection("القاعدة والصيغة","book",eduFormula(r.formula))
+  +eduSentenceTypes(r.examples)
+  +eduQWords(r.titleEn+" "+r.explain+" "+r.formula,r.examples)
+  +eduSection("ملاحظات مهمة","shield",'<div class="edu-note">'+eduParas(r.tip)+'</div>')
+  +eduSection("أمثلة بصوت","vol",r.examples.map(function(e){return eduExample(e[0],e[1])}).join(""))
+  +eduSection("أخطاء شائعة","target",r.mistakes.map(function(m){return eduMistake(m[0],m[1],m[2])}).join(""))
+  +eduSummary([r.formula,r.tip])
+  +eduSection("تدريب قصير","target",
+   '<p class="mut small" style="margin:0 0 4px">اختار الجواب، وبعدها بيبين الصح مع السبب.</p>'
+   +r.quiz.map(function(q,qi){
     var picked=picks[qi];
-    return '<div style="border-top:1px solid var(--hairline);padding:13px 0 2px;margin-top:13px">'
-     +'<p dir="ltr" style="margin:0 0 10px;text-align:start;font-weight:700">'+(qi+1)+'. '+esc(q[0])+'</p>'
+    return '<div class="edu-mini" style="margin-top:10px">'
+     +'<p dir="ltr" style="margin:0 0 10px;text-align:start;font-weight:700;line-height:1.8">'+(qi+1)+'. '+esc(q[0])+'</p>'
      +'<div class="grid2">'
      +q[1].map(function(opt,oi){
        var cls="btn ghost";
        if(picked!=null&&oi===q[2])cls="btn";
-       else if(picked===oi)cls="btn ghost";
        return '<button class="'+cls+'" data-act="grammar-pick" data-v="'+qi+":"+oi+'" dir="ltr"'
         +(picked!=null?" disabled":"")+'>'+esc(opt)+'</button>'}).join("")
      +'</div>'
-     +(picked!=null?'<div class="why pop" style="margin-top:11px">'
+     +(picked!=null?'<div class="why pop">'
        +(picked===q[2]?"صح. ":"مو صح. الجواب الصح: <b dir=\"ltr\">"+esc(q[1][q[2]])+"</b>. ")
        +esc(q[3])+'</div>':"")
      +'</div>'}).join("")
-  +(Object.keys(picks).length>=r.quiz.length
-    ?'<button class="btn block" data-act="grammar-retry" style="margin-top:14px">'
-     +icon("repeat",18)+' عيد التدريب</button>':"")
-  +'</section>'
-  +'<button class="btn ghost block" data-act="grammar-next" style="margin-top:6px">القاعدة اللي بعدها</button>';
+   +(Object.keys(picks).length>=r.quiz.length
+     ?'<button class="btn block" data-act="grammar-retry" style="margin-top:14px">'
+      +icon("repeat",18)+' عيد التدريب</button>':""))
+  +'<button class="btn ghost block" data-act="grammar-next" style="margin-top:14px">القاعدة اللي بعدها</button>';
  return h}
 function grammarPick(v){
  var r=grammarRule(UI.grammarId);if(!r)return;
@@ -13474,7 +13576,7 @@ function viewPlacement(){
   +(done/placeTotal()*100)+'%"></i></div>';
  if(sec.id==="writing"&&p.writeTask){
   var wt=p.writeTask;
-  return h+'<section class="card pop">'
+  return h+'<section class="card pop edu-card">'
    +'<span class="badge">مهمة كتابة '+(p.qInSec+1)+' من 2 · حوالي '+wt.target+' كلمة</span>'
    +'<p class="en" dir="ltr" style="text-align:left;font-size:18px;margin:14px 0 6px">'+esc(wt.t)+'</p>'
    +'<p class="mut small" style="margin:0 0 12px">'+esc(wt.ar)+'</p>'
@@ -13493,7 +13595,7 @@ function viewPlacement(){
   var st=p.speakTask,sp=p.speak;
   var partAr=["الجزء الأول · تعريف ونفس وحياة يومية","الجزء التاني · احكي عن موضوع لحالك",
    "الجزء التالت · مناقشة أعمق ورأيك"][st.part];
-  h+='<section class="card pop"><span class="badge">'+partAr+'</span>'
+  h+='<section class="card pop edu-card"><span class="badge">'+partAr+'</span>'
    +'<p class="en" dir="ltr" style="text-align:left;font-size:18px;margin:14px 0 6px">'+esc(st.t)+'</p>'
    +(st.pts?'<ul class="checklist" dir="ltr" style="text-align:left">'
      +st.pts.map(function(x){return '<li class="en">'+esc(x)+'</li>'}).join("")+'</ul>'
@@ -13527,7 +13629,7 @@ function viewPlacement(){
    +'ما بقدر احكي هلق — تخطي قسم المحادثة</button></section>';
   return h}
  var item=p.item,q=item.q;
- h+='<section class="card pop">';
+ h+='<section class="card pop edu-card">';
  if(sec.id==="reading"&&item.passage){
   h+='<div class="reading-passage" style="margin-top:0">'
    +'<b class="en" dir="ltr" style="display:block;text-align:left">'
@@ -13714,7 +13816,7 @@ function viewDaily(){
   +'<span class="mut small bold">خطوة '+(d.idx+1)+' من '+d.steps.length+'</span></div>'
   +'<div class="bar light" style="margin:10px 0 18px"><i style="width:'
   +(d.idx/d.steps.length*100)+'%"></i></div>'
-  +'<section class="card pop"><p class="bold" style="margin:0 0 6px;font-size:17px">'+esc(step.title)+'</p>';
+  +'<section class="card pop edu-card"><p class="bold" style="margin:0 0 6px;font-size:17px">'+esc(step.title)+'</p>';
  if(step.kind==="vocab"){
   h+='<div class="en" dir="ltr" style="font-size:34px;font-weight:800;text-align:center;margin:10px 0 2px">'
    +esc(step.word)+'</div>'
@@ -13916,7 +14018,7 @@ function viewReview(){
      :'<p class="mut small" style="text-align:center;margin-top:14px">حاول تتذكر المعنى قبل ما تقلب البطاقة.</p>')}
  else{
   var item=it.item;
-  h+='<section class="card pop"><p class="mut small" style="margin-top:0">غلط شائع مستحق للمراجعة — اختر الصحيحة بالمعنى والأسلوب القياسي المقصود:</p>'
+  h+='<section class="card pop edu-card"><p class="mut small" style="margin-top:0">غلط شائع مستحق للمراجعة — اختر الصحيحة بالمعنى والأسلوب القياسي المقصود:</p>'
    +'<div class="en bold" style="font-size:19px;color:var(--danger)">'+esc(item.m.wrong)+'</div>'
    +'<div style="margin-top:16px">'+item.options.map(function(o,i){
      var cls="";
