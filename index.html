@@ -4404,7 +4404,7 @@ var UI_EN_PAIRS=[
 ["الدروس موجودة بالتطبيق أصلاً. التنزيل بيحفظ أصوات المستوى على جهازك حتى تسمعها بدون إنترنت، متل بالطيارة أو بمكان ما في تغطية.","Lessons are already in the app. Downloading saves this level's audio on your device so you can listen offline, like on a plane or somewhere with no coverage."],
 ["اضغط الزر لنتحقق إذا في نسخة أجدد من Velo. إذا في تحديث، رح يتحمّل لحالو وتقدّمك بيضل محفوظ متل ما هو.","Tap the button to check for a newer version of Velo. If there's an update, it downloads automatically and your progress stays exactly as it is."],
 ["اربط حسابك بالإيميل وكلمة السر ليضل تقدمك محفوظ وينتقل معك لأي جهاز. بدون حساب التطبيق بيشتغل عادي وتقدمك محفوظ على هالجهاز بس.","Link your account with email and password so your progress stays saved and moves with you to any device. Without an account the app works normally and your progress is saved on this device only."],
-["سجّل دخول بنفس الحساب على أي جهاز وبتلاقي تقدمك بالإنجليزية والألمانية متل ما تركتو.","Sign in with the same account on any device and you'll find your English and German progress exactly as you left it."],
+["سجّل دخول بنفس الحساب على أي جهاز وبتلاقي تقدمك متل ما تركتو.","Sign in with the same account on any device and you'll find your progress exactly as you left it."],
 ["ما في شي مستحق اليوم — ذاكرتك ثابتة. فيك تتدرّب زيادة إذا بدك.","Nothing is due today — your memory is solid. You can practise extra if you like."],
 ["7 خطوات قصيرة: كلمات واستماع ونطق وترتيب جملة، بخمس دقائق.","7 short steps: words, listening, pronunciation and sentence order, in five minutes."],
 ["بلّشتو وضل عندك خطوات — كمّل من وين وقفت.","You started it and have steps left — continue where you stopped."],
@@ -4507,7 +4507,7 @@ var UI_EN_PAIRS=[
 ["خلصت اختبار المفردات","Vocabulary quiz complete"],["ارجع راجع الكلمات","Go back and review the words"],
 ["كلمات الدروس","Lesson words"],["بنك الكلمات والعبارات","Word and phrase bank"],["هدف 5000 عنصر تعلم","Goal: 5,000 learning items"],
 ["كلها بمراجعة ذكية وصوت طبيعي","all with smart review and natural voice"],["عنصر بـالإنجليزي","items in English"],["عنصر بـالألماني","items in German"],
-["عنصر بين الإنجليزية والألمانية","items across English and German"],
+
 ["خلصت جلسة الكلمات!","Word session complete!"],["جلسة تانية","Another session"],["شوف المعنى","Show meaning"],["ارجع للكلمة","Back to word"],
 ["بتعرفها منيح؟","Do you know it well?"],["لسا ما بعرفها","I don't know it yet"],["بعرفها","I know it"],
 ["حاول تتذكر المعنى قبل ما تقلب البطاقة.","Try to recall the meaning before flipping the card."],
@@ -4812,8 +4812,8 @@ function applyUiLang(){
    version as older than a short one. Bump DISPLAY_VERSION (+0.001),
    APP_VERSION and the marker together on every release; never show
    APP_VERSION in the UI. */
-var DISPLAY_VERSION="1.048";
-var APP_VERSION="9.6";
+var DISPLAY_VERSION="1.049";
+var APP_VERSION="9.7";
 function normVersion(v){var p=String(v).split(".");if(p[0]==="3000")p.shift();return p}
 function cmpVersion(a,b){var pa=normVersion(a),pb=normVersion(b);
  var la=(parseInt(pa[0],10)||0)>=1000,lb=(parseInt(pb[0],10)||0)>=1000;
@@ -5541,8 +5541,8 @@ function viewLessons(){
  if(UI.academyLevel)return viewAcademyLevel(UI.academyLevel);
  var h='<h1 class="acad-title">مسار تعلم '+(LANG()==="de"?"الألمانية":"الإنجليزية")+'</h1>'
   +'<p class="acad-sub">اختر مستواك وتابع مسارك التعليمي بـ'+langNameAr()+' — وحدات ودروس وتدريب وتقييم ومراجعة بكل مستوى.</p>'
-  +quickSearchHtml()+langSegHtml()
-  +'<button class="feat-row" data-act="grammar-home"><span class="feat-ic">'+icon("book",22)+'</span><span class="grow"><b style="display:block">قواعد الإنجليزية حسب المستوى</b><span class="mut small">كل مستوى قواعده المطلوبة من A1 لحد C2، بشرح وأمثلة بصوت وتدريب.</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>'
+  +quickSearchHtml()
+   +(LANG()==="de"?"":'<button class="feat-row" data-act="grammar-home"><span class="feat-ic">'+icon("book",22)+'</span><span class="grow"><b style="display:block">قواعد الإنجليزية حسب المستوى</b><span class="mut small">كل مستوى قواعده المطلوبة من A1 لحد C2، بشرح وأمثلة بصوت وتدريب.</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>')
    +(UI.lessonSearch?'<div class="row" style="margin-bottom:14px"><span class="chip on">دروس مطابقة لـ «'+esc(UI.lessonSearch)+'»</span><button class="chip" data-act="lesson-search-clear">امسح الفلتر</button></div>':"")
   +'<div id="lesson-list">'+academyPathHtml()+'</div>';
  return h}
@@ -9792,13 +9792,13 @@ function wordBankStats(){
  return WORDBANK_CACHE}
 function wordBankHtml(){
  var wb=wordBankStats(),cur=LANG()==="de"?wb.de:wb.en;
- var pct=Math.min(100,Math.round(wb.total/5000*100));
+ var pct=Math.min(100,Math.round(cur/5000*100));
  return '<section class="wordbank"><div class="row" style="align-items:flex-start">'
   +'<span class="feat-ic">'+icon("layers",24)+'</span><div class="grow">'
   +'<b style="font-size:18px;display:block">بنك الكلمات والعبارات</b>'
   +'<span class="mut small">'+cur+' عنصر بـ'+langNameAr()
-  +' · '+wb.total+' عنصر بين الإنجليزية والألمانية، كلها بمراجعة ذكية وصوت طبيعي.</span></div>'
-  +'<span class="wordbank-num" dir="ltr">'+wb.total+'</span></div>'
+  +'، كلها بمراجعة ذكية وصوت طبيعي.</span></div>'
+  +'<span class="wordbank-num" dir="ltr">'+cur+'</span></div>'
   +'<div class="bar light" style="margin-top:15px"><i style="width:'+pct+'%"></i></div>'
   +'<div class="row" style="justify-content:space-between;margin-top:8px">'
   +'<span class="mut small bold">هدف 5000 عنصر تعلم</span>'
@@ -9821,7 +9821,7 @@ function megaHubHtml(){
   +'<span class="mega-num" dir="ltr">'+scen+'</span></button>'
   +'<button class="mega-tile" data-act="tab" data-v="cards"><span class="feat-ic">'+icon("layers",23)+'</span>'
   +'<b>بنك الكلمات</b><span class="small mut">مراجعة ذكية قبل ما تنسى</span>'
-  +'<span class="mega-num" dir="ltr">'+wb.total+'</span></button>'
+  +'<span class="mega-num" dir="ltr">'+(LANG()==="de"?wb.de:wb.en)+'</span></button>'
   +'</div></section>'}
 
 /* Conversations are always listed easiest first. A range level such as
@@ -10110,7 +10110,7 @@ function viewScenarios(){
  var openScen=openItems(SCENARIOS);
  var doneN=openScen.filter(function(s){return S.scenDone[s.id]&&S.scenDone[s.id].n>0}).length;
  var h=backBtnHtml()+quickSearchHtml()+'<h1>مواقف من الحياة</h1><p class="mut small" style="margin:4px 0 14px">مثّل مواقف حقيقية بصوتك بـ'+langNameAr()+': اسمع السؤال بصوت طبيعي، جاوب، وخود تصحيح فوري. خلّصت '+doneN+' من '+openScen.length+' موقف مفتوح إلك هلق.</p>'
- +langSegHtml()+levelLockNoteHtml();
+ +levelLockNoteHtml();
  if(!recCtor())h+='<div class="alert" style="margin-bottom:13px">الميكروفون مو متوفر على هالمتصفح. فيك تتمرّن بالكتابة، أو افتح بمتصفح Chrome على أندرويد لتحكي بصوتك.</div>';
  h+='<h2 style="margin-top:2px">مواقف أساسية</h2><div class="scen-grid">'
  +featured.map(function(s,i){return scenCard(s,i)}).join("")+'</div>';
@@ -10634,7 +10634,6 @@ function viewSkills(){
   :"أداء "+strongest.ar+" هو الأقوى عندك ("+strongest.pct+"%)، لكن مهارة "+weakest6.ar+" تحتاج إلى مزيد من التدريب ("+weakest6.pct+"%). نقترح 10 دقائق يومياً من "+weakest6.ar+" لتتوازن مهاراتك الست.";
  var h=backBtnHtml()+quickSearchHtml()+'<h1 style="margin-bottom:2px">تحليلات التعلم</h1>'
  +'<p class="mut" style="margin:0 0 6px">ملخص الأداء خلال آخر 7 أيام بـ'+langNameAr()+' — تطورك ملموساً بالأرقام.</p>'
- +langSegHtml()
  +'<div class="an-top">'
  +'<section class="card"><div class="lab">'+icon("clock",16)+' وقت التعلم</div>'
  +'<div class="big en" dir="ltr">'+fmtHM(sk.minutesEst)+'</div>'
@@ -12343,7 +12342,7 @@ function accountHtml(){
    +'<span class="mut small" style="display:block" dir="ltr">'+esc(ACC.user.email)+'</span></span>'
    +'<span class="badge">متصل ✓</span></div>'
    +'<p class="mut small" style="margin:12px 0 0">'+syncStatusHtml()+'</p>'
-   +'<p class="mut small" style="margin:6px 0 0">سجّل دخول بنفس الحساب على أي جهاز وبتلاقي تقدمك بالإنجليزية والألمانية متل ما تركتو.</p>'
+   +'<p class="mut small" style="margin:6px 0 0">سجّل دخول بنفس الحساب على أي جهاز وبتلاقي تقدمك متل ما تركتو.</p>'
    +'<div class="grid2" style="margin-top:14px">'
    +'<button class="btn ghost" data-act="acc-sync"'+(ACC.busy?" disabled":"")+'>'+icon("refresh",17)+(ACC.busy==="sync"?"عم نزامن…":"زامِن هلق")+'</button>'
    +'<button class="btn ghost" data-act="acc-signout"'+(ACC.busy?" disabled":"")+'>'+(ACC.busy==="out"?"عم نسجّل خروجك…":"تسجيل الخروج")+'</button></div>';
@@ -14317,7 +14316,7 @@ function homeFeatHtml(){
    +'<span class="mut small">نتيجتك القديمة ('+prec.level+') كانت من اختبار بلا كتابة ومحادثة. '
    +'أعد الاختبار الجديد على معايير CEFR لتعرف مستواك الحقيقي بكل مهارة.</span></span>'
    +'<span class="dash-chev">'+icon("chev",19)+'</span></button>';
- h+='<button class="feat-row" data-act="grammar-home"><span class="feat-ic">'+icon("book",22)+'</span><span class="grow"><b style="display:block">قواعد الإنجليزية حسب المستوى</b><span class="mut small">A1 لحد C2: كل مستوى قواعده المطلوبة، بشرح بسيط وأمثلة بصوت وتدريب. خلّصت '+grammarDoneCount(null)+' من '+GRAMMAR_RULES.length+' قاعدة.</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>';
+ if(LANG()!=="de")h+='<button class="feat-row" data-act="grammar-home"><span class="feat-ic">'+icon("book",22)+'</span><span class="grow"><b style="display:block">قواعد الإنجليزية حسب المستوى</b><span class="mut small">A1 لحد C2: كل مستوى قواعده المطلوبة، بشرح بسيط وأمثلة بصوت وتدريب. خلّصت '+grammarDoneCount(null)+' من '+GRAMMAR_RULES.length+' قاعدة.</span></span><span class="dash-chev">'+icon("chev",19)+'</span></button>';
  h+=weeklyStripHtml();
  return h}
 function settingsFeatHtml(){
