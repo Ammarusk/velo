@@ -1,4 +1,4 @@
-const C="velo-10.9";
+const C="velo-11.0";
 const OFF="velo-offline-v1"; // sprites survive updates in here
 const KEEP=[C,OFF];
 const PRECACHE=["./","index.html","version.json","assets/app-icon.jpg",
